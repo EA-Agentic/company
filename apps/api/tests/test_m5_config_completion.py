@@ -7,6 +7,7 @@ from agentic_company.config_repository import digest
 from agentic_company.main import create_app
 from test_knowledge_sources import source
 from test_memory_records import memory
+from test_managed_artifacts import upload
 from test_security import grant, secured, signing_key, workspace  # noqa: F401
 
 
@@ -116,10 +117,32 @@ def test_shareable_references_portable_review_and_retirement_recovery(tmp_path):
         _, change, binding = open_change(client, repo, "references")
         ok(review(client, repo, change, binding))
         merged = merge(client, repo, change, binding)
-        body = release(client, repo, "reference-v1", change, merged, notes="  Recorded shared definitions.  ")
+        shared_artifact = ok(upload(client, wid, b"Shared review evidence", visibility="workspace"), 201)
+        private_artifact = ok(upload(client, wid, b"Private review evidence"), 201)
+        assert not any(r["resource_id"] in {shared_artifact["id"], private_artifact["id"]}
+                       for r in ok(client.get(repo + "/extended-resources"))["items"])
+        artifact_ref = {"artifact_id": shared_artifact["id"], "content_sha256": shared_artifact["sha256"]}
+        body = release(client, repo, "reference-v1", change, merged, notes="  Recorded shared definitions.  ",
+                       artifact_refs=[artifact_ref])
+        for invalid, status in (
+            ([{"artifact_id": private_artifact["id"], "content_sha256": private_artifact["sha256"]}], 404),
+            ([{**artifact_ref, "content_sha256": "0"*64}], 409),
+            ([artifact_ref, artifact_ref], 422),
+        ):
+            assert client.post(repo + "/releases", json={**body, "artifact_refs": invalid}).status_code == status
         published = ok(client.post(repo + "/releases", json=body), 201)
         assert published["manifest"]["schema_version"] == 2 and published["manifest"]["notes"] == "Recorded shared definitions."
+        assert published["manifest"]["artifact_refs"] == [artifact_ref]
+        assert "Shared review evidence" not in repr(published)
         assert ok(client.post(repo + "/releases", json=body), 201) == published
+        assert client.delete(root + "/artifacts/" + shared_artifact["id"]).status_code == 204
+        assert client.get(repo + "/releases/" + published["id"]).status_code == 404
+        # Offline integrity inspection can validate the original manifest but
+        # cannot select or publish the retired artifact again.
+        from agentic_company.config_releases import _release
+        with client.app.state.security.factory() as session:
+            _, historical = _release(session, wid, published["id"], historical=True)
+            assert historical == published["manifest"]
         assert client.delete(sources + "/" + knowledge["id"], params={"expected_version": 1}).status_code == 204
         assert client.delete(memories + "/" + note["id"], params={"expected_version": 1}).status_code == 204
         assert client.get(repo + "/commits/" + chosen_commit).status_code == 404

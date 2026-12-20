@@ -21,9 +21,18 @@ from agentic_company.config_repository import (
 )
 from agentic_company.config_resource_adapters import extended_refs
 from agentic_company.config_git_bridge import GitProof, verify_git_proof
+from agentic_company.db import ManagedArtifactRow
+from agentic_company.managed_artifacts import verified_content
+from agentic_company.mission_delivery_models import MissionDocumentOutputRow
 from agentic_company.version_control_models import (
     WorkspaceConfigReleaseRow, WorkspaceConfigChannelEventRow, WorkspaceConfigReviewRow,
 )
+
+
+class ReleaseArtifactRef(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    artifact_id: Identifier
+    content_sha256: Digest
 
 
 class ReleaseCreate(Initialize):
@@ -32,6 +41,7 @@ class ReleaseCreate(Initialize):
     commit_id: Identifier
     expected_commit_sha256: Digest
     notes: str | None = Field(default=None, max_length=4000)
+    artifact_refs: list[ReleaseArtifactRef] | None = Field(default=None, min_length=1, max_length=16)
 
 
 class ChannelSelect(Initialize):
@@ -98,6 +108,34 @@ def _release_notes(value):
     return notes
 
 
+def _release_artifacts(session, wid, refs, *, historical=False):
+    """Include only metadata for explicitly shared, exact managed uploads.
+
+    Mission document output has additional source-specific authority which
+    cannot be inferred by a Workspace-wide release reader. Never attach it
+    via this route. The operator may separately upload an allowed release
+    artifact with explicit Workspace visibility.
+    """
+    refs = sorted(refs, key=lambda ref: ref.artifact_id)
+    if not 1 <= len(refs) <= 16 or len({ref.artifact_id for ref in refs}) != len(refs):
+        raise HTTPException(422, "Release artifacts must have distinct bounded identities")
+    result = []
+    for ref in refs:
+        artifact = session.get(ManagedArtifactRow, ref.artifact_id, populate_existing=True)
+        if (not artifact or artifact.workspace_id != wid or artifact.visibility != "workspace"
+                or artifact.status != "active" and not (historical and artifact.status == "revoked")):
+            raise HTTPException(404, "Shared release artifact unavailable")
+        if session.scalar(select(MissionDocumentOutputRow.id).where(
+                MissionDocumentOutputRow.workspace_id == wid,
+                MissionDocumentOutputRow.artifact_id == artifact.id).limit(1)) is not None:
+            raise HTTPException(404, "Document-source artifact unavailable for Workspace release")
+        verified_content(artifact)
+        if artifact.sha256 != ref.content_sha256:
+            raise HTTPException(409, "Release artifact identity changed")
+        result.append(ref.model_dump(mode="json"))
+    return result
+
+
 def _review(session, security, change, commit):
     review = session.get(WorkspaceConfigReviewRow, change.id, populate_existing=True)
     if (change.state != "merged" or change.target_name != "main" or change.merge_commit_id != commit.id
@@ -121,13 +159,23 @@ def _release(session, wid, rid, security=None, *, historical=False):
         value = json.loads(row.manifest_json)
         fields = {"schema_version", "workspace_id", "tag", "commit_id", "commit_sha256", "change_id",
                   "reviewer", "review_authority", "tree", "purpose"}
-        if (not isinstance(value, dict) or
-                (value.get("schema_version") == 1 and set(value) != fields) or
-                (value.get("schema_version") == 2 and (set(value) != fields | {"notes"}
-                    or not isinstance(value["notes"], str) or _release_notes(value["notes"]) != value["notes"])) or
-                type(value.get("schema_version")) is not int or value["schema_version"] not in (1, 2)
-                or value.get("purpose") != "validation_candidate"):
+        if not isinstance(value, dict) or type(value.get("schema_version")) is not int:
             raise ValueError("Invalid manifest")
+        version = value["schema_version"]
+        extra = set(value) - fields
+        if (version not in (1, 2) or not fields <= set(value) or
+                (version == 1 and extra) or
+                (version == 2 and (not extra or not extra <= {"notes", "artifact_refs"})) or
+                value.get("purpose") != "validation_candidate"):
+            raise ValueError("Invalid manifest")
+        if "notes" in value and (not isinstance(value["notes"], str) or _release_notes(value["notes"]) != value["notes"]):
+            raise ValueError("Invalid notes")
+        if "artifact_refs" in value:
+            if not isinstance(value["artifact_refs"], list) or not 1 <= len(value["artifact_refs"]) <= 16:
+                raise ValueError("Invalid artifact list")
+            refs = [ReleaseArtifactRef.model_validate(ref) for ref in value["artifact_refs"]]
+            if [r.artifact_id for r in refs] != sorted({r.artifact_id for r in refs}):
+                raise ValueError("Invalid artifact identities")
     except (ValueError, TypeError, HTTPException, KeyError, UnicodeError):
         raise HTTPException(409, "Release integrity failed") from None
     if (digest(value) != row.manifest_sha256 or canonical_json(value).decode() != row.manifest_json
@@ -136,6 +184,8 @@ def _release(session, wid, rid, security=None, *, historical=False):
         or value["change_id"] != row.change_id
         or value["tree"] != (historical_tree(session, wid, commit.id)[0] if historical else read_tree(session, wid, commit.id))):
         raise HTTPException(409, "Release integrity failed")
+    if "artifact_refs" in value:
+        _release_artifacts(session, wid, refs, historical=historical)
     if security is not None:
         change = get_change(session, wid, row.change_id)
         review = _review(session, security, change, commit)
@@ -279,12 +329,11 @@ def register_release_routes(app: FastAPI, factory):
     def release(wid: str, payload: ReleaseCreate, request: Request):
         with factory.begin() as session:
             actor = write_actor(session, request, wid, "review")
-            if payload.notes is None:
-                # Match the original request identity for v1 clients and replays.
-                sha = digest({"schema_version": 1, "action": "release", "scope": {"workspace_id": wid},
-                              "request": payload.model_dump(mode="json", exclude={"notes"})})
-            else:
-                sha = request_digest("release", payload, workspace_id=wid)
+            # Match the original request identity for v1 and notes-only
+            # clients. Omitted optional fields never change a historical replay.
+            omitted = {name for name in ("notes", "artifact_refs") if getattr(payload, name) is None}
+            sha = digest({"schema_version": 1, "action": "release", "scope": {"workspace_id": wid},
+                          "request": payload.model_dump(mode="json", exclude=omitted)})
             prior = session.scalar(select(WorkspaceConfigReleaseRow).where(
                 WorkspaceConfigReleaseRow.workspace_id == wid, WorkspaceConfigReleaseRow.request_id == payload.request_id))
             if prior:
@@ -310,6 +359,8 @@ def register_release_routes(app: FastAPI, factory):
                      "tree": read_tree(session, wid, commit.id), "purpose": "validation_candidate"}
             if payload.notes is not None:
                 value.update(schema_version=2, notes=_release_notes(payload.notes))
+            if payload.artifact_refs is not None:
+                value.update(schema_version=2, artifact_refs=_release_artifacts(session, wid, payload.artifact_refs))
             row = WorkspaceConfigReleaseRow(id=str(uuid4()), workspace_id=wid, tag=payload.tag,
                 commit_id=commit.id, change_id=payload.change_id, manifest_json=canonical_json(value).decode(),
                 manifest_sha256=digest(value), actor=actor, request_id=payload.request_id, request_sha256=sha)
