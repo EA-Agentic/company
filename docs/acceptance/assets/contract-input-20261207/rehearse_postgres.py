@@ -41,8 +41,8 @@ with database() as (owner, port), tempfile.TemporaryDirectory() as home:
         "apps/api/tests/test_mission_contract_approval.py",
         "docs/acceptance/assets/lifecycle-20261206/test_contract_reference_eligibility.py",
     ]
-    if any("test_native_recovery_faults.py" in selector for selector in suite):
-        recovery_only = all("test_native_recovery_faults.py" in selector for selector in suite)
+    if any(any(case in selector for case in ("test_native_recovery_faults.py", "test_m4_recovery.py")) for selector in suite):
+        recovery_only = all(any(case in selector for case in ("test_native_recovery_faults.py", "test_m4_recovery.py")) for selector in suite)
         if not recovery_only:
             raise SystemExit("Run the process-death fixture alone on its own empty model queue.")
         for role in ("API", "MODEL"):
