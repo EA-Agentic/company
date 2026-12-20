@@ -221,10 +221,12 @@ def test_a2a_pinned_status_and_peer_quarantine_with_live_scope(tmp_path, signing
     with secured_client(url, signing_key, bootstrap=True, service_audience="fixture-service") as (c, app, token, state):
         admin={"Authorization":"Bearer "+token(azp="agentic-company-browser")}
         reviewer={"Authorization":"Bearer "+token("reviewer",azp="agentic-company-browser")}
+        publisher={"Authorization":"Bearer "+token("publisher",azp="agentic-company-browser")}
         wid=checked(c.post("/api/workspaces",headers=admin,json={"name":"A2A fixture","blueprint_id":"blank"}))["id"]
         root=f"/api/workspaces/{wid}"
         admin_id=checked(c.put(root+"/members",headers=admin,json={"subject":"admin","role":"admin"}))["principal_id"]
         checked(c.put(root+"/members",headers=admin,json={"subject":"reviewer","role":"reviewer"}))
+        checked(c.put(root+"/members",headers=admin,json={"subject":"publisher","role":"reviewer"}))
         aid=checked(c.post(root+"/organization/agents",headers=admin,json={"name":"Fixture Agent","role":"Triage"}))["id"]
         pid=checked(c.post(root+"/projects",headers=admin,json={"request_id":str(uuid4()),"name":"Reviewed Project"}))["id"]
         project=f"{root}/projects/{pid}"
@@ -248,7 +250,7 @@ def test_a2a_pinned_status_and_peer_quarantine_with_live_scope(tmp_path, signing
         post(base+"/review",headers=reviewer,expected_version=1,decision="accepted",note="Reviewed exact revision",**pins)
         merged=post(base+"/merge",expected_version=2,confirm=True,**pins)
         commit=checked(c.get(repo+"/commits/"+merged["head_commit_id"],headers=admin))
-        release=post("/releases",headers=reviewer,tag="published-fixture",change_id=change["id"],commit_id=commit["id"],
+        release=post("/releases",headers=publisher,tag="published-fixture",change_id=change["id"],commit_id=commit["id"],
                      expected_commit_sha256=commit["commit_sha256"])
         path=root+"/identity/service-grants"
         from agentic_company.service_identity import ADMIN, SERVICE_A2A, SERVICE_SCOPE
