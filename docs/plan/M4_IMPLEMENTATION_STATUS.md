@@ -1,5 +1,9 @@
 # M4 implementation status
 
+## 2026-12-20 verification
+
+[Scoped checks and remaining gates](../acceptance/m4-results.md) cover the fourteen independent cards. 12/15 (80.0%) accepted. GATE-04 still requires GATE-03 and its other dependencies. Earlier entries below preserve their original dates.
+
 ## 2026-12-03 — Native Routine contract and schedule preview
 
 Base develop: `51b9d4d7a3761de0845a8a97f4d96de0c89b537f`.

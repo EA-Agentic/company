@@ -1,0 +1,40 @@
+{
+  "fixture": "synthetic TLS origin and offline Chromium, fixture signing key",
+  "docker_controls": null,
+  "snapshot": {
+    "invocation_id": "0e9abb1a-cab3-4c84-901b-86a1739b55a0",
+    "read_sha256": "7c77c12747e3bcca96fe4634a4a9a2c13c0b1bbc44a80ca9bb380fe5a842e59d",
+    "observed_at": "2026-12-20T05:13:35.280103+00:00",
+    "target": "https://public.example.org/fixture",
+    "redirect_chain": [],
+    "profile": "http.read-v1/workbench-browser-v1",
+    "workspace_id": "826d62e9-ce40-4731-b924-7f843ac97d60",
+    "native_run_id": "8f930855-bb03-4e4a-af61-411104e17780",
+    "job_id": "b061c80e-bcbd-4b05-8ab1-f38c44490fcc",
+    "manifest_sha256": "c5d25a83ceef4cbe8a94f6a9929a28e82d6c7c1a792d53c2b613a2e26c0b595a",
+    "receipt_sha256": "28a55aa70941aa8a7d735469e97f74198560ebed284b5baf96a4d0d7521964ad",
+    "source_sha256": "c3e831db3f17e4e2ea746574b5248e7dc5c663204c3a627b6f915848654a9ec1",
+    "image_id": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "viewport": [
+      1280,
+      900
+    ],
+    "screenshot_sha256": "18e0c1b091cdade6174d378623fac603974cc5ef891bec0c3287a69babd7fe25",
+    "generation": "c39a15177a83aaee5394e2c4377e92d082cdff4272fcd1454f45341e016d6123",
+    "source_landmarks": [
+      {
+        "tag": "h1",
+        "ordinal": 0,
+        "ref": "ac06fe5c6ef17646ab65e0f116f69188a40bb93dfcca877440f280a9450d59ea"
+      },
+      {
+        "tag": "h2",
+        "ordinal": 1,
+        "ref": "5320fb991636ba837bde2ce51f1d4e8de90b87ede7dd947beecac0e5b8d199d7"
+      }
+    ],
+    "functional_qa": false,
+    "untrusted_page": true,
+    "handoff": "/api/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/workbench-jobs/b061c80e-bcbd-4b05-8ab1-f38c44490fcc/browser-snapshot?expected_generation=c39a15177a83aaee5394e2c4377e92d082cdff4272fcd1454f45341e016d6123"
+  }
+}

@@ -10393,12 +10393,577 @@
     },
     "A-12": {
       "status": "in_progress",
-      "branch": "feat/m4-occurrence-workbench",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/65",
-      "commit": "ad5bf9241733c5330126a004a5c4fab520eef809",
+      "branch": "feat/m4-independent",
+      "pr": "https://github.com/EA-Agentic/company/pull/266",
+      "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
       "local_reason": null,
-      "evidence": [],
-      "notes": "New screenshot receipt binds source, manifest, sandbox image, viewport, run/workspace and image bytes; status revalidates the identity and PNG. Legacy receipt does not fabricate a snapshot identity. Full visual comparison, revision acceptance and real browser evidence remain open."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "a-12-d7b60490-api-unit",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d7b604902ebe5e71233d19e2533ab7656a35961d"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-unit",
+            "roles": [
+              "test-operator"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_m4_browser_snapshot.py::test_one_exact_read_no_cookie_replay_redirect_or_oversize",
+            "apps/api/tests/test_m4_browser_snapshot.py::test_browser_snapshot_rechecks_native_read_and_signed_job",
+            "apps/api/tests/test_m4_browser_snapshot.py::test_operator_capture_denies_revocation_and_duplicate_claim"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_m4_browser_snapshot.py::test_one_exact_read_no_cookie_replay_redirect_or_oversize",
+              "source_paths": [
+                "apps/api/tests/test_m4_browser_snapshot.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_m4_browser_snapshot.py::test_browser_snapshot_rechecks_native_read_and_signed_job",
+              "source_paths": [
+                "apps/api/tests/test_m4_browser_snapshot.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_m4_browser_snapshot.py::test_operator_capture_denies_revocation_and_duplicate_claim",
+              "source_paths": [
+                "apps/api/tests/test_m4_browser_snapshot.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "M4_SNAPSHOT_DIR=/tmp/m4proof/snap M4_SNAPSHOT_CHROME=/tmp/chromium python -m pytest -q --junitxml=/tmp/m4proof/workbench.xml apps/api/tests/test_m4_exports.py apps/api/tests/test_workbench_jobs.py apps/api/tests/test_m4_browser_snapshot.py apps/api/tests/test_provider_egress.py",
+          "artifact": "docs/acceptance/assets/m4-d7b60490/tests.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "a-12-d7b60490-handoff-320-light",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d7b604902ebe5e71233d19e2533ab7656a35961d"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "handoff-320-light",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "handoff-320-light"
+          ],
+          "checks": [
+            {
+              "id": "handoff-320-light",
+              "source_paths": [
+                "apps/api/tests/test_m4_browser_snapshot.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api:apps/api/tests:scripts M4_SNAPSHOT_CHROME=/tmp/chromium M4_SNAPSHOT_DIR=/tmp/m4proof/handoff python -m pytest -q --tb=short /tmp/test_m4_handoff.py >/tmp/handofflog 2>&1",
+          "artifact": "docs/acceptance/assets/m4-d7b60490/ui-handoff-320-light.png",
+          "browser": {
+            "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "fixture_id": "handoff-320-light",
+            "role": "local-operator",
+            "viewport": {
+              "width": 320,
+              "height": 740,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "id": "a-12-d7b60490-handoff-320-light-capture",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m4-d7b60490/ui-handoff-320-light.png",
+              "sha256": "87c506204e20acbb0bc6a1232dc142e320ceab6ac5cffcbd7c8f1316e1d6975f",
+              "source_binding_sha256": "df46dee546817d921972965a26aaba8a949cac24eb274daa5ab3ae96cea4a15e",
+              "check_ids": [
+                "handoff-320-light"
+              ],
+              "browser": {
+                "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "fixture_id": "handoff-320-light",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 320,
+                  "height": 740,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              },
+              "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+              "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-12-d7b60490-handoff-320-dark",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d7b604902ebe5e71233d19e2533ab7656a35961d"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "handoff-320-dark",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "handoff-320-dark"
+          ],
+          "checks": [
+            {
+              "id": "handoff-320-dark",
+              "source_paths": [
+                "apps/api/tests/test_m4_browser_snapshot.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api:apps/api/tests:scripts M4_SNAPSHOT_CHROME=/tmp/chromium M4_SNAPSHOT_DIR=/tmp/m4proof/handoff python -m pytest -q --tb=short /tmp/test_m4_handoff.py >/tmp/handofflog 2>&1",
+          "artifact": "docs/acceptance/assets/m4-d7b60490/ui-handoff-320-dark.png",
+          "browser": {
+            "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "fixture_id": "handoff-320-dark",
+            "role": "local-operator",
+            "viewport": {
+              "width": 320,
+              "height": 740,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "id": "a-12-d7b60490-handoff-320-dark-capture",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m4-d7b60490/ui-handoff-320-dark.png",
+              "sha256": "e0166db1872d460bdca848f5b2dd42f1b51db1c3879c3a6298ea1cd7c091e27d",
+              "source_binding_sha256": "df46dee546817d921972965a26aaba8a949cac24eb274daa5ab3ae96cea4a15e",
+              "check_ids": [
+                "handoff-320-dark"
+              ],
+              "browser": {
+                "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "fixture_id": "handoff-320-dark",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 320,
+                  "height": 740,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "mode": "seeded"
+              },
+              "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+              "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-12-d7b60490-handoff-390-light",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d7b604902ebe5e71233d19e2533ab7656a35961d"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "handoff-390-light",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "handoff-390-light"
+          ],
+          "checks": [
+            {
+              "id": "handoff-390-light",
+              "source_paths": [
+                "apps/api/tests/test_m4_browser_snapshot.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api:apps/api/tests:scripts M4_SNAPSHOT_CHROME=/tmp/chromium M4_SNAPSHOT_DIR=/tmp/m4proof/handoff python -m pytest -q --tb=short /tmp/test_m4_handoff.py >/tmp/handofflog 2>&1",
+          "artifact": "docs/acceptance/assets/m4-d7b60490/ui-handoff-390-light.png",
+          "browser": {
+            "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "fixture_id": "handoff-390-light",
+            "role": "local-operator",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "id": "a-12-d7b60490-handoff-390-light-capture",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m4-d7b60490/ui-handoff-390-light.png",
+              "sha256": "1278e9db7bdd15e5567c5ea6e66d37ca13f05b9e43429bafd21da58d37f8a24f",
+              "source_binding_sha256": "df46dee546817d921972965a26aaba8a949cac24eb274daa5ab3ae96cea4a15e",
+              "check_ids": [
+                "handoff-390-light"
+              ],
+              "browser": {
+                "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "fixture_id": "handoff-390-light",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              },
+              "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+              "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-12-d7b60490-handoff-390-dark",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d7b604902ebe5e71233d19e2533ab7656a35961d"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "handoff-390-dark",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "handoff-390-dark"
+          ],
+          "checks": [
+            {
+              "id": "handoff-390-dark",
+              "source_paths": [
+                "apps/api/tests/test_m4_browser_snapshot.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api:apps/api/tests:scripts M4_SNAPSHOT_CHROME=/tmp/chromium M4_SNAPSHOT_DIR=/tmp/m4proof/handoff python -m pytest -q --tb=short /tmp/test_m4_handoff.py >/tmp/handofflog 2>&1",
+          "artifact": "docs/acceptance/assets/m4-d7b60490/ui-handoff-390-dark.png",
+          "browser": {
+            "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "fixture_id": "handoff-390-dark",
+            "role": "local-operator",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "id": "a-12-d7b60490-handoff-390-dark-capture",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m4-d7b60490/ui-handoff-390-dark.png",
+              "sha256": "6bbbadfcb5c81b9d62690c7f61db3fcf2016cb93e0361baeefc2f14cb170e5ef",
+              "source_binding_sha256": "df46dee546817d921972965a26aaba8a949cac24eb274daa5ab3ae96cea4a15e",
+              "check_ids": [
+                "handoff-390-dark"
+              ],
+              "browser": {
+                "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "fixture_id": "handoff-390-dark",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "mode": "seeded"
+              },
+              "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+              "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-12-d7b60490-handoff-1366-light",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d7b604902ebe5e71233d19e2533ab7656a35961d"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "handoff-1366-light",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "handoff-1366-light"
+          ],
+          "checks": [
+            {
+              "id": "handoff-1366-light",
+              "source_paths": [
+                "apps/api/tests/test_m4_browser_snapshot.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api:apps/api/tests:scripts M4_SNAPSHOT_CHROME=/tmp/chromium M4_SNAPSHOT_DIR=/tmp/m4proof/handoff python -m pytest -q --tb=short /tmp/test_m4_handoff.py >/tmp/handofflog 2>&1",
+          "artifact": "docs/acceptance/assets/m4-d7b60490/ui-handoff-1366-light.png",
+          "browser": {
+            "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "fixture_id": "handoff-1366-light",
+            "role": "local-operator",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "id": "a-12-d7b60490-handoff-1366-light-capture",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m4-d7b60490/ui-handoff-1366-light.png",
+              "sha256": "48cf4a80e3a39f4145bf2224bbf5ba8ad189213034042abc8671a0ab41f0016b",
+              "source_binding_sha256": "df46dee546817d921972965a26aaba8a949cac24eb274daa5ab3ae96cea4a15e",
+              "check_ids": [
+                "handoff-1366-light"
+              ],
+              "browser": {
+                "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "fixture_id": "handoff-1366-light",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              },
+              "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+              "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-12-d7b60490-handoff-1366-dark",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+          "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d7b604902ebe5e71233d19e2533ab7656a35961d"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "handoff-1366-dark",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "handoff-1366-dark"
+          ],
+          "checks": [
+            {
+              "id": "handoff-1366-dark",
+              "source_paths": [
+                "apps/api/tests/test_m4_browser_snapshot.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api:apps/api/tests:scripts M4_SNAPSHOT_CHROME=/tmp/chromium M4_SNAPSHOT_DIR=/tmp/m4proof/handoff python -m pytest -q --tb=short /tmp/test_m4_handoff.py >/tmp/handofflog 2>&1",
+          "artifact": "docs/acceptance/assets/m4-d7b60490/ui-handoff-1366-dark.png",
+          "browser": {
+            "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+            "fixture_id": "handoff-1366-dark",
+            "role": "local-operator",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "id": "a-12-d7b60490-handoff-1366-dark-capture",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m4-d7b60490/ui-handoff-1366-dark.png",
+              "sha256": "645ae6a0773a1dc13694281bd7e0c1b2fdf8076c2dfa14726c38a6047af41485",
+              "source_binding_sha256": "df46dee546817d921972965a26aaba8a949cac24eb274daa5ab3ae96cea4a15e",
+              "check_ids": [
+                "handoff-1366-dark"
+              ],
+              "browser": {
+                "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "entry_route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+                "fixture_id": "handoff-1366-dark",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "mode": "seeded"
+              },
+              "commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "source_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1",
+              "tested_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+              "tested_tree": "693546fb7ab5791375e6fb06e54f5f6ce1ac43f1"
+            }
+          ]
+        }
+      ],
+      "notes": "Verified scoped implementation and case mapping in docs/acceptance/m4-automation.md and docs/acceptance/m4-results.md. Open until CAP-03 acceptance."
     },
     "E-GIT-02": {
       "status": "in_progress",

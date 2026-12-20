@@ -4,9 +4,9 @@ The owner requests completion of Repository Health, Branding and Product Readine
 
 Inspected develop [b20741919581](https://github.com/EA-Agentic/company/commit/b207419195811dc0871a9f05f49e8ba86ac37a39), with unchanged canonical ledgers. [PR #220](https://github.com/EA-Agentic/company/pull/220) merged after its hosted CI and Documentation passed. Source audit corrected obsolete public statements about native classified MCP read, invitation scope and operations; no runtime behavior or history changed.
 
-## Follow-up on 2026-12-19
+## Follow-up on 2026-12-20
 
-[GATE-01](../acceptance/gate-01.md) passed on the reviewed integration tree. All twelve direct prerequisites have recorded acceptance. The 83 outstanding cards include 71 in progress, 9 explicitly unstarted and three without ledger entries (E-GATE-02 through E-GATE-04). The planner treats those three as unstarted for scheduling.
+[GATE-01](../acceptance/gate-01.md) passed on the reviewed integration tree. All twelve direct prerequisites have recorded acceptance. The 71 outstanding cards include 60 in progress, 8 explicitly unstarted and three without ledger entries (E-GATE-02 through E-GATE-04). The planner treats those three as unstarted for scheduling.
 
 The [eight published architecture revisions](ecosystem/INTEGRATION_RECORD.md#architecture-publication-verified-on-2026-12-19) supersede earlier publication references. PR #218 closed. [Draft #117 comparison](https://github.com/EA-Agentic/company/compare/7618e4e565f1768dae7504115897793375c7948c...ecc7d517fae08892eb20c6d812348a8fea236da0) shows eight draft-only and 535 develop-only commits. Review its test fixture and evidence independently before disposition. Issues #114 and #145 remain open.
 
@@ -42,9 +42,9 @@ BRAND-01/02/03/04/08 source deliverables and seven companion publications exist 
 
 ## Product readiness (canonical P00)
 
-<img src="../assets/core-acceptance.svg" width="100%" alt="88 — Accepted — Each has a recorded acceptance decision. 71 — In progress — These still need an acceptance decision. 12 — Without a recorded start — 9 unstarted and 3 without entries." />
+<img src="../assets/core-acceptance.svg" width="100%" alt="100 — Accepted — Each has a recorded acceptance decision. 60 — In progress — These still need an acceptance decision. 11 — Without a recorded start — 8 unstarted and 3 without entries." />
 
-The two canonical task maps, [core](progress.json) and [program](program-progress.json), were read together with [program mapping](program.json). The additional start records verification work. **88/171 accepted (51.5%); 159/171 started or accepted (93.0%); 83 not yet accepted.** Source-bearing starts are 154/154 under the existing definition; this is not proof of implementation completion.
+The two canonical task maps, [core](progress.json) and [program](program-progress.json), were read together with [program mapping](program.json). The additional start records verification work. **100/171 accepted (58.5%) · 160/171 started or accepted (93.6%) · 71 not yet accepted.** Source-bearing starts are 154/154 under the existing definition; this is not proof of implementation completion.
 
 | Milestone | Started or accepted | Accepted | Remaining |
 | --- | ---: | ---: | ---: |
@@ -52,7 +52,7 @@ The two canonical task maps, [core](progress.json) and [program](program-progres
 | M1 | 11/11 | 11/11 (100.0%) | 0 |
 | M2 | 36/36 | 35/36 (97.2%) | 1 |
 | M3 | 18/19 | 17/19 (89.5%) | 2 |
-| M4 | 13/15 | 0/15 (0.0%) | 15 |
+| [M4](../acceptance/m4-results.md) | 14/15 | 12/15 (80.0%) | 3 |
 | M5 | 17/18 | 6/18 (33.3%) | 12 |
 | M6 | 17/18 | 0/18 (0.0%) | 18 |
 | M7 | 11/12 | 1/12 (8.3%) | 11 |
@@ -77,7 +77,7 @@ This table is a dependency readback from the original backlog, not a new task li
 | GATE-03 | Verify the coherent daily collaborative workspace | `GATE-02`, `UX-22` | plan, api-unit, api-scope, postgres, web, browser |
 | UX-18 | Create native Agent Studio on existing scoped route | [Accepted](../acceptance/m3-studio.md) | web, browser, api-unit |
 | UX-22 | Verify coherent native journey and visual acceptance | [Verification in progress](../acceptance/m3-studio.md) | web, browser, api-unit, api-scope, postgres, docker, live-model, docs, plan |
-| GATE-04 | Verify bounded repeatability and additional native capabilities | `GATE-03`, `CTX-02`, `CTX-04`, `TOOL-03`, `TOOL-04`, `TOOL-05`, `AUTO-01`, `AUTO-02`, `AUTO-03`, `AUTO-04`, `AUTO-05`, `AUTO-06`, `CAP-01`, `CAP-02`, `CAP-03`, `CAP-04` | plan, api-unit, api-scope, postgres, docker, web, browser, live-model, docs |
+| GATE-04 | Verify bounded repeatability and additional native capabilities | `GATE-03`, `CTX-02`, `CTX-04`, `CAP-03` | plan, api-unit, api-scope, postgres, docker, web, browser, live-model, docs |
 | GATE-05 | Verify a dependable supported private installation | `GATE-04`, `QA-06`, `QA-07`, `QA-08`, `OPS-01`, `OPS-02`, `OPS-03`, `OPS-04`, `OPS-05`, `OPS-06`, `OPS-07`, `OPS-08`, `OPS-09`, `OPS-10`, `REL-01`, `REL-02` | plan, api-scope, postgres, docker, browser, live-model, docs |
 | OPS-01 | Verify all native model calls use the existing reservation ledger | Ready for scoped verification/source review | api-unit, postgres, live-model |
 | OPS-02 | Rehearse provider credential replacement and revocation | Ready for scoped verification/source review | api-unit, api-scope, postgres, live-model, docs |

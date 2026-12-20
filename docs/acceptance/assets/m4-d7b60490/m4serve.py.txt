@@ -1,0 +1,8 @@
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+import os
+os.chdir('apps/web/dist')
+class App(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if not os.path.isfile(self.translate_path(self.path)):self.path='/index.html'
+        super().do_GET()
+ThreadingHTTPServer(('127.0.0.1',5194),App).serve_forever()
