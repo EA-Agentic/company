@@ -80,8 +80,13 @@ def _portable(session, wid, manifest):
     value = manifest.model_dump(mode="json")
     if manifest.workspace_id != wid:
         raise HTTPException(404, "Portable configuration unavailable")
-    tree = verified_tree(session, wid, canonical_json(manifest.tree).decode(), manifest.tree_sha256)
-    return tree, digest(value)
+    try:
+        raw = canonical_json(manifest.tree).decode()
+        manifest_sha = digest(value)
+    except (ValueError, TypeError, RecursionError, UnicodeError):
+        raise HTTPException(422, "Invalid portable configuration encoding") from None
+    tree = verified_tree(session, wid, raw, manifest.tree_sha256)
+    return tree, manifest_sha
 
 
 def _release_notes(value):

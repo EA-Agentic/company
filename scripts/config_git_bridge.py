@@ -108,6 +108,10 @@ class Repository:
         else:
             previous = self.oid(expected_head)
             self.proof(previous)  # Never discard unrelated Git files.
+        # A symbolic bridge branch would redirect a normal update-ref to
+        # another branch. Refuse it and use non-dereferencing CAS on update.
+        if self.call("symbolic-ref", "--quiet", REF, allow_missing=True):
+            raise BridgeError("Bridge ref must not be symbolic")
         refs = self.call("for-each-ref", "--format=%(refname) %(objectname)", REF).decode("ascii").splitlines()
         exact = [line.split(" ", 1)[1] for line in refs if line.startswith(REF + " ")]
         if len(exact) > 1 or (exact[0] if exact else "0" * self.width) != previous:
@@ -122,7 +126,7 @@ class Repository:
         if verify_git_proof(proof)[0] != manifest:
             raise BridgeError("Export readback mismatch")
         # Atomic compare-and-swap; never rewrite a diverged ref.
-        self.call("update-ref", REF, commit, previous)
+        self.call("update-ref", "--no-deref", REF, commit, previous)
         return proof
 
 

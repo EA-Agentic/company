@@ -79,8 +79,12 @@ def test_shareable_references_portable_review_and_retirement_recovery(tmp_path):
         suite = ok(post(client, root + "/evaluation/suites", name="release-verification",
                         expected_latest_version=0, definition={}), 201)
         refs = ok(client.get(repo + "/extended-resources"))["items"]
+        assert {"knowledge.search", "knowledge.artifact_excerpt", "http.read", "repository.inspect",
+                "woocommerce.catalog_read", "mcp.read"} == {
+                    ref["resource_id"] for ref in refs if ref["resource_kind"] == "tool_contract"}
+        refs = [r for r in refs if r["resource_kind"] != "tool_contract" or r["resource_id"] == "knowledge.search"]
         refs_by_kind = {ref["resource_kind"]: ref for ref in refs}
-        assert set(refs_by_kind) == {"knowledge_source", "memory_note", "evaluation_suite"}
+        assert set(refs_by_kind) == {"knowledge_source", "memory_note", "evaluation_suite", "tool_contract"}
         assert refs_by_kind["knowledge_source"]["resource_id"] == knowledge["id"]
         assert refs_by_kind["memory_note"]["resource_id"] == note["id"]
         assert refs_by_kind["evaluation_suite"]["revision_id"] == suite["id"]
@@ -92,6 +96,7 @@ def test_shareable_references_portable_review_and_retirement_recovery(tmp_path):
             {**refs_by_kind["knowledge_source"], "resource_id": private["id"]},
             {**refs_by_kind["memory_note"], "resource_id": hidden["id"]},
             {**refs_by_kind["knowledge_source"], "workspace_id": str(uuid4())},
+            {**refs_by_kind["tool_contract"], "resource_id": "draft.label.set"},
         ):
             assert post(client, repo + "/branches/references/commits", expected_generation=1, expected_head=None,
                         message="Deny foreign or private resource", entries=[changed]).status_code == 404
@@ -124,7 +129,8 @@ def test_shareable_references_portable_review_and_retirement_recovery(tmp_path):
                     manifest_sha256=published["manifest_sha256"], expected_generation=0).status_code == 404
         parent = branch(client, repo, "remove-retired")
         assert parent == merged["head_commit_id"]
-        commit(client, repo, "remove-retired", [refs_by_kind["evaluation_suite"]], parent)
+        retained = [refs_by_kind["evaluation_suite"], refs_by_kind["tool_contract"]]
+        commit(client, repo, "remove-retired", retained, parent)
         removal, change, binding = open_change(client, repo, "remove-retired")
         assert len(removal["changes"]) == 2 and all(r["unavailable"] for r in removal["changes"])
         assert knowledge["id"] not in repr(removal) and note["id"] not in repr(removal)
@@ -132,7 +138,7 @@ def test_shareable_references_portable_review_and_retirement_recovery(tmp_path):
         ok(review(client, repo, change, binding))
         merged = merge(client, repo, change, binding)
         new_tree = ok(client.get(repo + "/commits/" + merged["head_commit_id"]))["tree"]
-        assert [e["revision"] for e in new_tree["entries"]] == [refs_by_kind["evaluation_suite"]]
+        assert [e["revision"] for e in new_tree["entries"]] == retained
 
 
 def test_all_source_contributors_and_publisher_must_be_independent(secured):
@@ -168,3 +174,72 @@ def test_all_source_contributors_and_publisher_must_be_independent(secured):
     result = ok(client.post(repo + "/releases", headers=headers("publisher"), json=body), 201)
     assert result["manifest"]["schema_version"] == 1
     assert ok(client.post(repo + "/releases", headers=headers("publisher"), json=body), 201) == result
+
+
+def test_git_object_proof_and_reviewed_import(tmp_path):
+    import base64
+    import hashlib
+    import json
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    from agentic_company.agent_revision_codec import canonical_json
+    from agentic_company.config_git_bridge import object_hash
+
+    bridge_script = Path(__file__).resolve().parents[3] / "scripts" / "config_git_bridge.py"
+    with TestClient(create_app(f"sqlite:///{tmp_path / 'm5-git.db'}")) as client:
+        wid = ok(client.post("/api/workspaces", json={"name":"Git review fixture", "blueprint_id":"blank"}), 201)["id"]
+        repo = f"/api/workspaces/{wid}/version-control"
+        initialize(client, repo)
+        branch(client, repo, "native-ref")
+        ref = next(r for r in ok(client.get(repo + "/extended-resources"))["items"]
+                   if r["resource_kind"] == "tool_contract" and r["resource_id"] == "knowledge.search")
+        event = commit(client, repo, "native-ref", [ref], None)
+        candidate = ok(client.get(repo + "/commits/" + event["head_commit_id"] + "/portable"))
+        branch(client, repo, "git-ref")
+        manifest = tmp_path / "manifest.json"
+        manifest.write_bytes(canonical_json(candidate["manifest"]))
+        for algorithm in ("sha1", "sha256"):
+            git_dir = tmp_path / (algorithm + ".git")
+            def git(*args):
+                return subprocess.run(["git", "--git-dir", str(git_dir), *args],
+                                      capture_output=True, check=True).stdout
+            git("init", "--bare", "--object-format=" + algorithm)
+            def script(*args, expected=0):
+                result = subprocess.run([sys.executable, str(bridge_script), "--git-dir", str(git_dir),
+                                         *args], capture_output=True, text=True, timeout=30)
+                assert result.returncode == expected, result.stderr
+                return json.loads(result.stdout) if expected == 0 else None
+            sha = hashlib.sha256(manifest.read_bytes()).hexdigest()
+            args = ("export", "--manifest", str(manifest), "--expected-manifest-sha256", sha, "--expected-head")
+            proof = script(*args, "empty")
+            previous = proof["commit_sha"]
+            assert proof["object_format"] == algorithm and script("import-proof", "--commit", previous) == proof
+            script(*args, "empty", expected=2)  # Existing ref cannot be replaced by an empty-head request.
+            git("update-ref", "refs/heads/another", previous)
+            git("symbolic-ref", "refs/heads/agentic-config", "refs/heads/another")
+            script(*args, previous, expected=2)
+            assert git("rev-parse", "refs/heads/another").decode().strip() == previous
+            git("symbolic-ref", "--delete", "refs/heads/agentic-config")
+            git("update-ref", "refs/heads/agentic-config", previous)
+            proof = script(*args, previous)
+            assert proof["commit_sha"] != previous
+            path = repo + "/branches/git-ref"
+            wrong = {**proof}
+            forged = f"tree {proof['tree_sha']}\n\nNot a valid Git commit\n".encode()
+            wrong["commit_b64"] = base64.b64encode(forged).decode()
+            wrong["commit_sha"] = object_hash("commit", forged, algorithm)
+            assert client.post(path + "/git-import-preview", json=wrong).status_code == 422
+            valid = ok(client.post(path + "/git-import-preview", json=proof))
+            assert valid["runtime_activated"] is False
+            if algorithm == "sha1":
+                payload = {"request_id": str(uuid4()), "proof": proof, "expected_proof_sha256": valid["proof_sha256"],
+                           "expected_generation": valid["generation"], "expected_head": valid["head_commit_id"],
+                           "message": "Import the reviewed native manifest"}
+                assert client.post(path + "/git-import", json={**payload,
+                            "expected_proof_sha256": "0"*64}).status_code == 409
+                assert client.post(repo + "/branches/main/git-import", json=payload).status_code == 403
+                imported = ok(client.post(path + "/git-import", json=payload), 201)
+                assert ok(client.post(path + "/git-import", json=payload), 201) == imported
+                assert ok(client.get(repo + "/commits/" + imported["head_commit_id"]))["tree"] == candidate["manifest"]["tree"]

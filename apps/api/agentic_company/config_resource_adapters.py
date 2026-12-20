@@ -97,6 +97,25 @@ def evaluation_ref(session, row):
                                                         "definition_sha256": row.definition_sha256})}
 
 
+
+def tool_contract_ref(wid, key):
+    """Pin only an existing versioned built-in read function definition.
+
+    Scope, effect and the exact schema are code-owned. Endpoint availability,
+    live grants, credentials and execution authority remain in other domains.
+    """
+    from dataclasses import asdict
+    from agentic_company.tool_registry import TOOLS, READ_TOOL_INPUTS, function_schema
+    spec = TOOLS.get(key)
+    if not spec or spec.effect != "read" or key not in READ_TOOL_INPUTS:
+        raise HTTPException(404, "Versioned read tool contract unavailable")
+    value = {"schema_version": 1, "workspace_id": wid, "resource_kind": "tool_contract",
+             "resource_id": key, "revision_id": _identity(wid, "tool-contract-version", f"{key}:{spec.version}"),
+             "revision_number": spec.version}
+    return {**value, "content_sha256": _content_digest({**value, "spec": asdict(spec),
+                                                         "function_schema": function_schema(key)})}
+
+
 def retired_shared_ref(session, wid, ref):
     """Internal recovery classification; never present this historical metadata.
 
@@ -154,6 +173,9 @@ def resolve_extended_ref(session, wid, ref):
             raise HTTPException(404, "Shared configuration reference unavailable")
         actual, definition = _shared_ref(row, revision, ref.resource_kind), {}
         path = f"{CONTENT_KINDS[ref.resource_kind]}/{row.id}.json"
+    elif ref.resource_kind == "tool_contract":
+        actual, definition = tool_contract_ref(wid, ref.resource_id), {}
+        path = f"tool-contracts/{ref.resource_id}.json"
     elif ref.resource_kind == "evaluation_suite":
         row = session.get(EvaluationSuiteRow, ref.revision_id, populate_existing=True)
         if not row or row.workspace_id != wid:
@@ -192,6 +214,8 @@ def extended_refs(session, wid):
     items = ([routine_ref(session, row, row.latest_version)[0] for row in routines[:64]]
              + [blueprint_ref(row)[0] for row in templates[:64]]
              + [evaluation_ref(session, row) for row in suites[:64]])
+    from agentic_company.tool_registry import READ_TOOL_INPUTS
+    items.extend(tool_contract_ref(wid, key) for key in sorted(READ_TOOL_INPUTS))
     partial = len(routines) > 64 or len(templates) > 64 or len(suites) > 64
     for model, rev_model, key, kind in (
         (KnowledgeSourceRow, KnowledgeRevisionRow, KnowledgeRevisionRow.source_id, "knowledge_source"),

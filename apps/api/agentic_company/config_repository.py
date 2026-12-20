@@ -46,7 +46,7 @@ class RevisionRef(BaseModel):
     schema_version: Literal[1]
     workspace_id: Identifier
     resource_kind: Literal["agent", "skill", "routine", "blueprint",
-                           "knowledge_source", "memory_note", "evaluation_suite"]
+                           "knowledge_source", "memory_note", "evaluation_suite", "tool_contract"]
     resource_id: str = Field(min_length=1, max_length=64)
     revision_id: Identifier
     revision_number: int = Field(strict=True, ge=1)
