@@ -140,15 +140,15 @@ function DuplicateReview({workspaceId,graph,onSaved}:{workspaceId:string;graph:M
   return <details><summary>Review identical private memories</summary>
     <p>Retire only an exact duplicate that has no earlier revisions. The retained memory and its sources stay unchanged.</p>
     <label>Memory to retain<select value={keeper} disabled={busy} onChange={event=>{setKeeper(event.target.value);setDuplicate('');invalidate();}}>
-      <option value="">Choose memory</option>{candidates.map(node=><option key={node.id} value={node.object_id}>{node.snippet.slice(0,65)} · {node.object_id.slice(0,8)}</option>)}
+      <option value="">Choose memory</option>{candidates.map(node=><option key={node.id} value={node.object_id}>{node.object_id.slice(0,8)} · {node.snippet.slice(0,65)}</option>)}
     </select></label>
     <label>Duplicate to forget<select value={duplicate} disabled={busy||!keeper} onChange={event=>{setDuplicate(event.target.value);invalidate();}}>
-      <option value="">Choose duplicate</option>{candidatesFor(keeper).map(node=><option key={node.id} value={node.object_id}>{node.snippet.slice(0,65)} · {node.object_id.slice(0,8)}</option>)}
+      <option value="">Choose duplicate</option>{candidatesFor(keeper).map(node=><option key={node.id} value={node.object_id}>{node.object_id.slice(0,8)} · {node.snippet.slice(0,65)}</option>)}
     </select></label>
     <button type="button" disabled={!keeper||!duplicate||busy} onClick={()=>void review()}>Preview exact duplicate</button>
     {preview&&<><pre dir="auto" style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{preview.content}</pre>
       <p>Retain revision {preview.keep_revision} of {preview.keep_record_id.slice(0,8)}. Forget {preview.retire_record_id.slice(0,8)}.</p>
-      <label><input type="checkbox" checked={confirm} disabled={busy} onChange={event=>setConfirm(event.target.checked)}/>
+      <label style={{display:'flex',alignItems:'flex-start',gap:8}}><input type="checkbox" checked={confirm} disabled={busy} style={{width:16,height:16,minHeight:16,flex:'none',margin:0}} onChange={event=>setConfirm(event.target.checked)}/>
         I reviewed these identical memories. Forgetting the duplicate will invalidate references to it.</label>
       <ActionButton type="button" disabled={busy||!confirm} onClick={()=>void retire()}>Forget exact duplicate</ActionButton>
     </>}
