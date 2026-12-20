@@ -64,7 +64,7 @@ def current_mcp_target(session, wid, target):
         tool = next(item for item in json.loads(row.catalog_json) if item["name"] == target.tool_name)
         schema = tool["input_schema"]
         # Deliberately support only a closed empty-object input contract.
-        if (set(schema) - {"type", "properties", "required", "additionalProperties", "$schema"}
+        if (not isinstance(schema, dict) or set(schema) - {"type", "properties", "required", "additionalProperties", "$schema"}
             or schema.get("type") != "object" or schema.get("properties", {}) != {}
             or schema.get("required", []) != [] or schema.get("additionalProperties") is not False):
             return None
@@ -78,27 +78,25 @@ def call_mcp_read(session, wid, target):
     if not row:
         raise McpReadError("MCP_READ_APPROVAL_CHANGED")
     endpoint = row.endpoint
+    stateful = stateful_endpoint(endpoint)
     try:
         def check_catalog(fresh):
             if hashlib.sha256(fresh.encode()).hexdigest() != target.catalog_sha256:
                 raise McpReadError("MCP_CATALOG_CHANGED")
             current = current_mcp_target(session, wid, target)
-            if not current or current.endpoint != endpoint:
+            if not current or current.endpoint != endpoint or stateful_endpoint(endpoint) != stateful:
                 raise McpReadError("MCP_READ_APPROVAL_CHANGED")
 
-        if stateful_endpoint(endpoint):
+        if stateful:
             with stateful_catalog(endpoint) as (fresh, client):
                 check_catalog(fresh)
                 result = client.call_empty_read(target.tool_name)
         else:
             fresh = discover_catalog(endpoint)
             check_catalog(fresh)
-            # Do not silently switch transport after catalog verification.
-            if stateful_endpoint(endpoint):
-                raise McpReadError("MCP_READ_APPROVAL_CHANGED")
             result = mcp_request(endpoint, "tools/call", {"name": target.tool_name, "arguments": {}}, 3, initialized=True)
         current = current_mcp_target(session, wid, target)
-        if not current or current.endpoint != endpoint:
+        if not current or current.endpoint != endpoint or stateful_endpoint(endpoint) != stateful:
             raise McpReadError("MCP_READ_APPROVAL_CHANGED")
         if result.get("isError", False) is not False or set(result) - {"content", "isError", "_meta"}:
             raise McpReadError("MCP_READ_RESULT_UNSUPPORTED")
@@ -109,7 +107,8 @@ def call_mcp_read(session, wid, target):
                or not isinstance(item["text"], str) for item in content):
             raise McpReadError("MCP_READ_RESULT_UNSUPPORTED")
         text = "\n".join(item["text"] for item in content)
-        if not text or len(text.encode("utf-8")) > 5000 or "\x00" in text:
+        if (not text.strip() or len(text.encode("utf-8")) > 5000
+                or any(ord(char) < 32 and char not in "\n\r\t" for char in text)):
             raise McpReadError("MCP_READ_RESULT_UNSUPPORTED")
     except McpReadError:
         raise

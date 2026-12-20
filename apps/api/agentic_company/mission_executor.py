@@ -1,4 +1,4 @@
-"""Isolated local MVP executor: one exact, owner-approved file replacement.
+"""Isolated local MVP executor: one exact, owner-approved file edit or manifest candidate.
 
 This container has worktree access but NO Git credentials or model credentials.
 It never runs repository code, shell, package managers, hooks, tests or deployment.
@@ -17,7 +17,7 @@ import tempfile
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from sqlalchemy import select, update
 from sqlalchemy.orm import sessionmaker
@@ -27,6 +27,9 @@ from agentic_company.db import (
     RepositoryCheckoutRow, make_session_factory,
 )
 from agentic_company.git_workspace import worktree_location
+from agentic_company.manifest_executor import candidate_root, inspect_overlay, stage_overlay
+from agentic_company.patch_manifests import MANIFEST_PREFIX, capture_snapshot, reviewed_draft
+from agentic_company.patch_snapshot_worker import SnapshotError
 from agentic_company.mission_delivery import validate_target
 
 LOG = logging.getLogger(__name__)
@@ -138,6 +141,63 @@ def apply_approved_edit(root: Path, execution: MissionExecutionRow, source_id: s
     }
 
 
+def _manifest_evidence(session, root, row, patch, source_id, *, token=None, inspect_only=False):
+    """Use one private immutable slot per execution, including after a crash."""
+    def assert_current():
+        session.refresh(row)
+        if token is not None:
+            lease = row.lease_until
+            if lease and lease.tzinfo is None:
+                lease = lease.replace(tzinfo=timezone.utc)
+            if (row.state != "running" or row.claim_token != token or not lease or lease < utcnow()):
+                raise EditFailure("EXECUTION_LEASE_LOST")
+        elif row.state != "interrupted":
+            raise EditFailure("EXECUTION_LEASE_LOST")
+
+        mission = session.get(MissionRow, row.mission_id, populate_existing=True)
+        approval = session.get(MissionApprovalRow, row.mission_id, populate_existing=True)
+        tree = session.get(GitWorktreeRow, row.worktree_id, populate_existing=True)
+        checkout = session.get(RepositoryCheckoutRow, tree.checkout_id, populate_existing=True) if tree else None
+        if patch:
+            session.refresh(patch)
+        if (any(not x or x.workspace_id != row.workspace_id for x in
+                (mission, approval, tree, checkout, patch)) or
+                mission.state != ("executing" if token else "execution_interrupted") or
+                not mission.proposal_json or sha256(mission.proposal_json.encode()) != row.plan_sha256 or
+                approval.plan_sha256 != row.plan_sha256 or checkout.source_id != source_id or
+                tree.state != "ready" or checkout.state != "ready" or
+                patch.state != "accepted" or patch.mission_id != row.mission_id or
+                patch.plan_sha256 != row.plan_sha256 or patch.worktree_id != row.worktree_id or
+                patch.snapshot_sha256 != row.expected_sha256 or patch.file_path != row.file_path or
+                patch.replacement_sha256 != row.replacement_sha256 or patch.replacement != row.replacement):
+            raise EditFailure("EXECUTION_AUTHORITY_INVALID")
+        return reviewed_draft(patch, source_id=source_id, checkout_id=tree.checkout_id, revision=tree.revision_sha)
+
+    try:
+        snapshot, proposal = assert_current()
+        candidates = candidate_root(root)
+        claim_id = UUID(row.id)
+        if token and not inspect_only:
+            candidates.mkdir(mode=0o700, exist_ok=True)
+            stage_overlay(source_root=root, candidate_root=candidates, claim_id=claim_id,
+                          snapshot=snapshot, proposal=proposal, approved_sha256=row.replacement_sha256,
+                          assert_current=assert_current)
+        receipt = inspect_overlay(candidate_root=candidates, claim_id=claim_id,
+                                  snapshot=snapshot, proposal=proposal)
+        if capture_snapshot(root, snapshot.scope, [f.path for f in snapshot.files]).digest != snapshot.digest:
+            raise EditFailure("PREIMAGE_MISMATCH")
+        assert_current()
+    except (ValueError, OSError, SnapshotError):
+        raise EditFailure("MANIFEST_VERIFICATION_FAILED") from None
+    return {
+        "verification": "byte_integrity_only", "functional_tests": "not_run",
+        "approval_sha256": row.plan_sha256, "file_path": row.file_path,
+        "before_sha256": row.expected_sha256, "after_sha256": row.replacement_sha256,
+        "worktree_id": row.worktree_id, "review_required": True, "manifest": receipt,
+        "source_mutated": False,
+    }
+
+
 def reconcile_interrupted(factory: sessionmaker, root: Path) -> bool:
     """Read one interrupted exact edit; never issue a replacement or retry.
 
@@ -172,7 +232,10 @@ def reconcile_interrupted(factory: sessionmaker, root: Path) -> bool:
             row.error_code = "EXECUTION_RECONCILE_AUTHORITY_CHANGED"
             return True
         try:
-            evidence = apply_approved_edit(root, row, checkout.source_id, inspect_only=True)
+            if row.file_path.startswith(MANIFEST_PREFIX):
+                evidence = _manifest_evidence(session, root, row, patch, checkout.source_id)
+            else:
+                evidence = apply_approved_edit(root, row, checkout.source_id, inspect_only=True)
         except EditFailure as exc:
             row.error_code = ("EXECUTION_POSTIMAGE_CONFLICT" if exc.code == "PREIMAGE_MISMATCH"
                               else "EXECUTION_READBACK_UNAVAILABLE")
@@ -238,7 +301,10 @@ def apply_claimed_edit(factory: sessionmaker, root: Path, execution_id: str,
             raise EditFailure("EXECUTION_LEASE_LOST")
         patch = session.scalar(select(MissionPatchDraftRow).where(
             MissionPatchDraftRow.mission_id == row.mission_id))
-        evidence = apply_approved_edit(root, row, source_id)
+        if row.file_path.startswith(MANIFEST_PREFIX):
+            evidence = _manifest_evidence(session, root, row, patch, source_id, token=token)
+        else:
+            evidence = apply_approved_edit(root, row, source_id)
         if patch is not None:
             evidence["proposal_id"] = patch.id
             evidence["proposal_sha256"] = patch.replacement_sha256
@@ -300,14 +366,36 @@ def claim(factory: sessionmaker, *, now: datetime | None = None):
 
 def finish(factory: sessionmaker, execution_id: str, token: str, *,
            evidence: dict | None, error: str | None = None,
-           now: datetime | None = None) -> bool:
-    now = now or utcnow()
+           now: datetime | None = None, root: Path | None = None) -> bool:
     with factory.begin() as session:
+        if evidence:
+            current = session.get(MissionExecutionRow, execution_id, with_for_update=True)
+            if current is None or current.state != "running" or current.claim_token != token:
+                return False
+            if current.file_path.startswith(MANIFEST_PREFIX):
+                if root is None:
+                    return False
+                patch = session.scalar(select(MissionPatchDraftRow).where(
+                    MissionPatchDraftRow.mission_id == current.mission_id))
+                tree = session.get(GitWorktreeRow, current.worktree_id)
+                checkout = session.get(RepositoryCheckoutRow, tree.checkout_id) if tree else None
+                if not checkout:
+                    raise EditFailure("EXECUTION_AUTHORITY_INVALID")
+                # Re-read the complete candidate and authority in the same transaction
+                # as the publication CAS, even if the earlier readback succeeded.
+                actual = _manifest_evidence(session, root, current, patch, checkout.source_id,
+                                            token=token, inspect_only=True)
+                actual.update(proposal_id=patch.id, proposal_sha256=patch.replacement_sha256,
+                              provenance="exact_patch_acceptance")
+                if actual != evidence:
+                    raise EditFailure("MANIFEST_VERIFICATION_FAILED")
+        now = now or utcnow()
         updated = session.execute(
             update(MissionExecutionRow)
             .where(MissionExecutionRow.id == execution_id, MissionExecutionRow.state == "running",
                    MissionExecutionRow.claim_token == token,
                    MissionExecutionRow.lease_until >= now)
+            .execution_options(synchronize_session="fetch")
             .values(state="review_ready" if evidence else "failed", claim_token=None,
                     lease_until=None, error_code=error)
         )
@@ -333,7 +421,7 @@ def process_one(factory: sessionmaker, root: Path) -> bool:
     execution_id, token, source_id = item
     try:
         evidence = apply_claimed_edit(factory, root, execution_id, token, source_id)
-        if not finish(factory, execution_id, token, evidence=evidence):
+        if not finish(factory, execution_id, token, evidence=evidence, root=root):
             LOG.warning("Discarded stale execution result for %s", execution_id)
     except EditFailure as exc:
         finish(factory, execution_id, token, evidence=None, error=exc.code)

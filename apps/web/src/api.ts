@@ -258,9 +258,9 @@ export type RunInspection = {test_model_id?:string;id:string;state:string;turn_s
       {kind:'repository';revision_sha:string}|{kind:'knowledge';revision:number}|
       {kind:'catalog';sku:string;status:'found'|'not_found';environment_id:string;report_sha256:string}}[];
   tool_calls_truncated:boolean};
-export type WorkbenchTarget = {capability:'terminal.inspect'|'browser.screenshot';artifact_id:string;source_sha256:string;image_id:string};
-export type WorkbenchJob = {id:string;state:string;run_id?:string;capability?:WorkbenchTarget['capability'];manifest_sha256?:string;source_sha256?:string;receipt_sha256?:string|null;receipt?:{error_code:string|null;artifact:{name:string;sha256:string;size_bytes:number}|null}|null;model_tool_invocation:false};
-export type WorkbenchJobList = {run_id:string;items:WorkbenchJob[];truncated:boolean;eligible_grants:{id:string;version:number;target:WorkbenchTarget;remaining_calls:number}[];blocker:string|null};
+export type WorkbenchTarget = {capability:'terminal.inspect'|'browser.screenshot'|'document.pdf'|'document.docx'|'document.outline';artifact_id:string;source_sha256:string;image_id:string};
+export type WorkbenchJob = {id:string;browser_snapshot_href?:string;delivery?:{document_id:string;revision:number};state:string;run_id?:string;capability?:WorkbenchTarget['capability'];manifest_sha256?:string;source_sha256?:string;receipt_sha256?:string|null;receipt?:{error_code:string|null;artifact:{name:string;sha256:string;size_bytes:number}|null}|null;model_tool_invocation:false};
+export type WorkbenchJobList = {run_id:string;items:WorkbenchJob[];truncated:boolean;eligible_grants:{id:string;version:number;target:WorkbenchTarget;browser_read?:{id:string;observed_at:string};delivery?:{document_id:string;revision:number};remaining_calls:number}[];blocker:string|null};
 export type RunHistoryAttempt = {recording?:{
   input_sha256:string|null;output_sha256:string|null;release_pin_sha256:string|null;
   reproduction_blockers:string[];fork_available:false;
@@ -508,12 +508,20 @@ export type MissionExecution = {
     functional_tests: string;
     after_sha256?: string;
     file_path: string;
-    recovered_prior_write: boolean;
+    recovered_prior_write?: boolean;
+    manifest?: { files: { path: string; after_sha256: string }[] };
     human_review?: { decision: string; note: string };
   } | null;
 };
 
 export type PatchProposal = {
+  file_paths?: string[] | null;
+  manifest?: {
+    proposal_sha256: string;
+    snapshot_sha256: string;
+    scope: {revision: string; workspace_id: string; worktree_id: string};
+    changes: {path: string; diff: string; before_sha256: string; after_sha256: string}[];
+  } | null;
   id: string;
   mission_id: string;
   workspace_id: string;
@@ -1225,7 +1233,7 @@ export const api = {
   conversationTurns: (wid: string, cid: string, after?: string, signal?: AbortSignal) => request<{items: ConversationTurn[]; next_cursor: string | null}>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns${after ? '?after=' + encodeURIComponent(after) : ''}`, {signal}),
   inspectConversationRun: (wid:string,cid:string,tid:string) => request<RunInspection>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run`),
   workbenchJobs: (wid:string,cid:string,tid:string) => request<WorkbenchJobList>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`),
-  workbenchQueue: (wid:string,cid:string,tid:string,body:{request_id:string;grant_id:string;expected_grant_version:number;expected_run_id:string;confirm_offline_runner_transfer:true}) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`,{method:'POST',body:JSON.stringify(body)}),
+  workbenchQueue: (wid:string,cid:string,tid:string,body:{request_id:string;grant_id:string;expected_grant_version:number;expected_run_id:string;expected_browser_invocation_id?:string;confirm_offline_runner_transfer:true}) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`,{method:'POST',body:JSON.stringify(body)}),
   workbenchResult: (wid:string,id:string,body:unknown) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/workbench-jobs/${encodeURIComponent(id)}/result`,{method:'POST',body:JSON.stringify(body)}),
   cancelConversationRun: (wid:string,cid:string,tid:string) => request<ConversationTurn>(
     `/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/cancel`,
@@ -1461,6 +1469,11 @@ export const api = {
   skillResourceDiff: (wid:string, slug:string, from:string, to:string) => request<ResourceDiff>(
     `/workspaces/${encodeURIComponent(wid)}/version-control/skills/${encodeURIComponent(slug)}/revision-diff?${new URLSearchParams({from_revision:from,to_revision:to})}`),
   routines: (wid:string,before?:string) => request<{items:RoutineRecord[];next_before:string|null}>(`/workspaces/${encodeURIComponent(wid)}/routines${before?'?before='+encodeURIComponent(before):''}`),
+  routinePreferences: (wid:string) => request<{generation:number;show_optional:boolean}>(
+    `/workspaces/${encodeURIComponent(wid)}/attention-preferences`),
+  saveRoutinePreferences: (wid:string,expected_generation:number,show_optional:boolean) =>
+    request<{generation:number;show_optional:boolean}>(`/workspaces/${encodeURIComponent(wid)}/attention-preferences`,
+      {method:'PUT',body:JSON.stringify({expected_generation,show_optional})}),
   routineAttention: (wid:string,after?:string) => request<RoutineCuePage>(
     `/workspaces/${encodeURIComponent(wid)}/routine-attention?limit=20${after?'&after='+encodeURIComponent(after):''}`),
   readRoutineCue: (wid:string,rid:string,cue:string) => request<{cue:string;read:boolean}>(
@@ -1729,11 +1742,12 @@ export const api = {
   patchStatus: (wid: string, mid: string) => request<PatchProposal | null>(
     `/workspaces/${encodeURIComponent(wid)}/missions/${encodeURIComponent(mid)}/patch-draft`,
   ),
-  requestPatch: (wid: string, mid: string, worktree_id: string, file_path: string, instruction: string) =>
+  requestPatch: (wid: string, mid: string, worktree_id: string, files: string[], instruction: string) =>
     request<PatchProposal>(
       `/workspaces/${encodeURIComponent(wid)}/missions/${encodeURIComponent(mid)}/patch-draft`,
       { method: 'POST', body: JSON.stringify({
-        worktree_id, file_path, instruction, consent_send_source_to_model: true,
+        worktree_id, ...(files.length === 1 ? {file_path: files[0]} : {file_paths: files}),
+        instruction, consent_send_source_to_model: true,
       }) },
     ),
   acceptPatch: (wid: string, mid: string, proposal_id: string, expected_proposal_sha256: string) =>

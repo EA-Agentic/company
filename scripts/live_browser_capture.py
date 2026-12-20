@@ -35,7 +35,11 @@ def capture(*, workspace_id: str, run_id: str, url: str, image_id: str,
     _save_receipt(claim / "attempt.json", {**request, "approved_sha256": approved_sha256,
         "created_at": datetime.now(timezone.utc).isoformat()})
     data, content_type = read_public_https(url)
-    if not data or content_type.split(";", 1)[0].strip().lower() != "text/html":
+    observed = datetime.now(timezone.utc).isoformat()
+    # A slow response may overlap a policy refresh. Never retry a claimed GET.
+    if url not in approved_https_urls("AGENTIC_COMPANY_APPROVED_BROWSER_URLS"):
+        raise WorkbenchError("LIVE_CAPTURE_REVOKED")
+    if not data or len(data) > 65536 or content_type.split(";", 1)[0].strip().lower() != "text/html":
         raise WorkbenchError("LIVE_CAPTURE_HTML_REQUIRED")
     source_sha = hashlib.sha256(data).hexdigest()
     manifest = Manifest(**{"workspace_id": workspace_id, "run_id": run_id,
@@ -48,7 +52,11 @@ def capture(*, workspace_id: str, run_id: str, url: str, image_id: str,
         (tree / "page.html").write_bytes(data)
         result = run(manifest, manifest_sha=manifest_sha, worktree=tree,
                      output_root=root, socket=socket)
+    if url not in approved_https_urls("AGENTIC_COMPANY_APPROVED_BROWSER_URLS"):
+        raise WorkbenchError("LIVE_CAPTURE_REVOKED")
     receipt = {"version": 1, "approved_sha256": approved_sha256, "url": url,
+               "observed_at": observed, "redirect_chain": [], "image_id": image_id,
+               "profile": "http.read-v1/workbench-browser-v1", "functional_qa": False,
                "source_sha256": source_sha, "result": result}
     _save_receipt(claim / "result.json", receipt)
     return receipt

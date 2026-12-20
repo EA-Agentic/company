@@ -85,6 +85,7 @@ def stage_overlay(*, source_root: Path, candidate_root: Path, claim_id: UUID,
     assert_current()
     if capture_snapshot(source_root, snapshot.scope, paths).digest != snapshot.digest:
         raise ValueError("Source changed before publication")
+    _verify_contents(stage, claim_id, review)
     assert_current()
     published = claim / "published"
     os.rename(stage, published)
@@ -101,20 +102,29 @@ def inspect_overlay(*, candidate_root: Path, claim_id: UUID,
     published = claim / "published"
     if claim.is_symlink() or published.is_symlink() or not published.is_dir():
         raise ValueError("Candidate publication unavailable")
+    return _verify_contents(published, claim_id, review)
+
+
+def _verify_contents(published: Path, claim_id: UUID, review: dict) -> dict:
+    if published.is_symlink() or {p.name for p in published.iterdir()} != {"manifest.json", "files"}:
+        raise ValueError("Unexpected candidate entries")
     expected = {key: value for key, value in review.items() if key != "changes"}
     expected["claim_id"] = str(claim_id)
     expected["files"] = [{key: value for key, value in change.items() if key != "diff"}
                          for change in review["changes"]]
     manifest = published / "manifest.json"
-    if manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_size > 16384:
+    if manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_nlink != 1 or manifest.stat().st_size > 32768:
         raise ValueError("Invalid candidate receipt")
-    if json.loads(manifest.read_bytes()) != expected:
+    if manifest.read_bytes() != json.dumps(expected, sort_keys=True, separators=(",", ":")).encode():
         raise ValueError("Candidate receipt mismatch")
     files = published / "files"
     if files.is_symlink() or not files.is_dir():
         raise ValueError("Invalid candidate files")
+    expected_dirs = {str(d) for item in expected["files"] for d in Path(item["path"]).parents}
     actual_paths = []
     for directory, dirs, names in os.walk(files, followlinks=False):
+        if str(Path(directory).relative_to(files)) not in expected_dirs:
+            raise ValueError("Unexpected candidate directory")
         for name in dirs + names:
             if (Path(directory) / name).is_symlink():
                 raise ValueError("Unexpected candidate symlink")
@@ -123,6 +133,9 @@ def inspect_overlay(*, candidate_root: Path, claim_id: UUID,
         raise ValueError("Unexpected candidate file set")
     for change in expected["files"]:
         path = files / change["path"]
-        if not path.is_file() or path.stat().st_size != change["size_bytes"] or sha(path.read_bytes()) != change["after_sha256"]:
+        if not path.is_file() or path.stat().st_nlink != 1 or path.stat().st_size != change["size_bytes"] or sha(path.read_bytes()) != change["after_sha256"]:
             raise ValueError("Candidate content mismatch")
     return {"status": "published_overlay", **expected}
+
+def candidate_root(root: Path) -> Path:
+    return root.resolve(strict=True) / "manifest-candidates"

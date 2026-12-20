@@ -9,11 +9,11 @@ from __future__ import annotations
 
 import hashlib
 import json
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID, NAMESPACE_URL, uuid5
 
 from fastapi import HTTPException, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 
@@ -41,6 +41,16 @@ from agentic_company.runtime_prompt_skills import prompt_skills_for_agent
 BASE = "/api/workspaces/{wid}/routines/{rid}/occurrences/{oid}/admit"
 
 
+def _explicit_consent(value):
+    # Literal[True] alone also accepts the JSON number 1.
+    if value is not True:
+        raise ValueError("Confirm the exact routine action explicitly")
+    return value
+
+
+RoutineConsent = Annotated[Literal[True], BeforeValidator(_explicit_consent)]
+
+
 class Admit(BaseModel):
     model_config = ConfigDict(extra="forbid")
     expected_generation: int = Field(strict=True, ge=1)
@@ -48,7 +58,7 @@ class Admit(BaseModel):
     expected_payload_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     confirm_reservation_amount: int = Field(strict=True, ge=1, le=1_000_000_000_000)
     budget_unit: Literal["USD", "codex_credit"]
-    confirm_provider_send: Literal[True]
+    confirm_provider_send: RoutineConsent
 
 
 def _security(settings):

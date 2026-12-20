@@ -1,0 +1,36 @@
+.routine-panel :is(form, fieldset, section, details, label, .routine-allowance) {
+  min-width: 0;
+  max-width: 100%;
+}
+.routine-panel :is(fieldset, .routine-allowance, section) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.routine-panel :is(fieldset, .routine-allowance) {
+  border: 1px solid var(--ux-line);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0;
+}
+.routine-panel .routine-allowance {
+  background: var(--ux-raised);
+  gap: 4px;
+}
+.routine-panel label:not(:has(input[type=checkbox])) {
+  display: grid;
+  gap: 4px;
+}
+.routine-panel :is(input:not([type=checkbox]), textarea, select) {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.routine-panel :is(button, summary) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.routine-panel [role=alert] { color: var(--ux-danger); }
+.routine-panel details > label { margin-top: 8px; }

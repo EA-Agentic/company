@@ -356,7 +356,11 @@ function MissionEvidence({ workspaceId, mission, onStateChange }: { workspaceId:
     {loaded&&execution && <>
       <ReviewRevision kind="execution" revision={execution.replacement_sha256}/>
       <p><strong>Status:</strong> {execution.state.replaceAll('_', ' ')}</p>
-      <p><strong>Target:</strong> {execution.file_path}</p>
+      <p><strong>Target:</strong> {execution.file_path.startsWith('/manifest-v1/') ? 'Private multi-file candidate' : execution.file_path}</p>
+      {execution.evidence?.manifest && <details className="technical-details">
+        <summary>Verified candidate files · source unchanged</summary>
+        {execution.evidence.manifest.files.map(item => <p key={item.path}><bdi>{item.path}</bdi> · <code>{item.after_sha256}</code></p>)}
+      </details>}
       {execution.control_version !== undefined && execution.state === 'queued' && <ActionButton permission="edit" type="button" disabled={busy || !!error}
         onClick={() => void control('cancel')}>Cancel queued edit</ActionButton>}
       {execution.state === 'cancelled' &&
