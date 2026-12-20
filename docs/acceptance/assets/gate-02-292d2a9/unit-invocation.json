@@ -1,0 +1,548 @@
+{
+  "schema": "agentic-company-pytest-evidence-v1",
+  "invocation_id": "888879d4-6407-4cc0-8cff-c17802e61268",
+  "selectors": [
+    "apps/api/tests/test_native_decisions.py",
+    "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size",
+    "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_framing_keeps_the_reference_only_final_contract",
+    "apps/api/tests/test_native_task_text_delivery.py::test_invalid_literal_unicode_is_a_typed_protocol_error",
+    "apps/api/tests/test_native_recovery_faults.py"
+  ],
+  "pytest_version": "9.2.0",
+  "status": "PASS",
+  "code": "OK",
+  "exit_code": 0,
+  "reported_exit_code": 0,
+  "counts": {
+    "collected": 17,
+    "selected": 17,
+    "deselected": 0,
+    "executed": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "not_run": 0,
+    "errors": 0,
+    "collection_skipped": 0
+  },
+  "selected_nodes": [
+    "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[plain]",
+    "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[missing-input]",
+    "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[unknown-output]",
+    "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[duplicate-fields]",
+    "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[sensitive-field]",
+    "apps/api/tests/test_native_decisions.py::test_repeated_typed_question_is_bounded_in_a_single_conversation",
+    "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields0]",
+    "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields1]",
+    "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields2]",
+    "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields3]",
+    "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields4]",
+    "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields5]",
+    "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_framing_keeps_the_reference_only_final_contract",
+    "apps/api/tests/test_native_task_text_delivery.py::test_invalid_literal_unicode_is_a_typed_protocol_error",
+    "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+    "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+    "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]"
+  ],
+  "deselected_nodes": [],
+  "missing_selectors": [],
+  "tests": [
+    {
+      "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[plain]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[plain]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[plain]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[plain]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[missing-input]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[missing-input]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[missing-input]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[missing-input]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[unknown-output]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[unknown-output]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[unknown-output]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[unknown-output]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[duplicate-fields]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[duplicate-fields]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[duplicate-fields]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[duplicate-fields]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[sensitive-field]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[sensitive-field]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[sensitive-field]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_decision_is_saved_or_withheld_according_to_exact_envelope[sensitive-field]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_decisions.py::test_repeated_typed_question_is_bounded_in_a_single_conversation",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_repeated_typed_question_is_bounded_in_a_single_conversation",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_repeated_typed_question_is_bounded_in_a_single_conversation",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_decisions.py::test_repeated_typed_question_is_bounded_in_a_single_conversation",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields0]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields0]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields0]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields0]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields1]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields1]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields1]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields1]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields2]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields2]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields2]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields2]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields3]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields3]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields3]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields3]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields4]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields4]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields4]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields4]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields5]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields5]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields5]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields5]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_framing_keeps_the_reference_only_final_contract",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_framing_keeps_the_reference_only_final_contract",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_framing_keeps_the_reference_only_final_contract",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_framing_keeps_the_reference_only_final_contract",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_invalid_literal_unicode_is_a_typed_protocol_error",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_invalid_literal_unicode_is_a_typed_protocol_error",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_invalid_literal_unicode_is_a_typed_protocol_error",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_invalid_literal_unicode_is_a_typed_protocol_error",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    }
+  ],
+  "collection": [],
+  "output_sha256": "bdf49694339b070b4bc65ca86968a5d71336139c2879ac1a17dadbcca28ef980"
+}

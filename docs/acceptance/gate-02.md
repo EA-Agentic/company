@@ -2,6 +2,12 @@
 
 **In progress.** [Individual prerequisite evidence](m2-delivery.md) covers the other 35 M2 cards. The final gate requires a separate integrated decision.
 
+## Integrated verification on 292d2a9
+
+The [exact-source evidence](assets/gate-02-292d2a9/README.md) records all 28 direct prerequisites, seven passing offline gates, 255 browser checks including two native Chromium 200% zoom cases, and three isolated PostgreSQL worker exits. The latest candidate includes the integrated focus fix and M3 changes. Historical evidence below remains bound to its original tested sources.
+
+The owner authorized the synthetic Mission up to USD 1.00. Researcher, Writer and the spending policy were set on the designated Local workspace. The exact candidate's isolated deployment has encrypted credential storage, a draft Mission, two synthetic source pins and distinct OIDC operator and reviewer memberships. Six live checks are blocked on the missing compatible provider connection, exact model and price resolution, and the genuine independent decisions. No provider calls, tokens, cost or human decisions have been recorded. M2 remains 35 of 36 (97.2%).
+
 ## Integrated browser follow-up on 93b90ea
 
 [PR #261](https://github.com/EA-Agentic/company/pull/261) integrated the original evidence with [PR #259](https://github.com/EA-Agentic/company/pull/259). The application already restores focus after the React commit. The alternative implementation in #260 was closed without merging. The unchanged keyboard assertion passed for all six viewport and theme combinations after a simulated 409. See [320 px light](assets/gate-02-93b90ea/320-light.png), [320 px dark](assets/gate-02-93b90ea/320-dark.png) and the [sanitized local receipt](assets/gate-02-93b90ea/browser.json).

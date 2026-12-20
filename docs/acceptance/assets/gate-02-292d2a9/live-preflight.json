@@ -1,0 +1,249 @@
+{
+  "commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+  "source_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064",
+  "tested_commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+  "tested_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064",
+  "probe_source": "existing_local_service_read_only_not_the_candidate_fixture",
+  "operator_designated": true,
+  "matching_active_test_workspaces_examined": 1,
+  "probed_routes": [
+    "GET /api/workspaces",
+    "GET /api/workspaces/{workspace_id}/organization/agents",
+    "GET /api/workspaces/{workspace_id}/model-connections",
+    "GET /api/workspaces/{workspace_id}/model-connections/budget-policy/current for both supported currencies"
+  ],
+  "readiness": {
+    "connection_count": 0,
+    "enabled_connections": 0,
+    "agents": {
+      "Researcher": [],
+      "Writer": []
+    },
+    "budget": {
+      "USD": {
+        "configured": false,
+        "positive_remaining": null,
+        "http_status": 200
+      },
+      "codex_credit": {
+        "configured": false,
+        "positive_remaining": null,
+        "http_status": 200
+      }
+    }
+  },
+  "model_price_capacity": "UNRESOLVED_NO_ENABLED_BINDING",
+  "operator_authorization": {
+    "explicit_live_calls": true,
+    "currency": "USD",
+    "aggregate_cap_microusd": 1000000
+  },
+  "preferred_provider": "OpenRouter",
+  "authorized_existing_workspace_setup": {
+    "agents": {
+      "Researcher": {
+        "created": true,
+        "enabled": true,
+        "bound": false,
+        "readiness": {
+          "ready": false,
+          "blocker": "MODEL_NOT_CONFIGURED"
+        }
+      },
+      "Writer": {
+        "created": true,
+        "enabled": true,
+        "bound": false,
+        "readiness": {
+          "ready": false,
+          "blocker": "MODEL_NOT_CONFIGURED"
+        }
+      }
+    },
+    "budget": {
+      "configured": true,
+      "currency": "USD",
+      "period": "fixed",
+      "limit_microusd": 1000000,
+      "reserved_microusd": 0,
+      "spent_microusd": 0,
+      "version": 1,
+      "enforcement_available": false
+    }
+  },
+  "credential_storage_existing_stack": "NOT_CONFIGURED",
+  "isolated_candidate_runtime": {
+    "candidate": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+    "source_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064",
+    "clean_install_and_smoke": "PASS",
+    "application_version": "0.3.0-alpha.1",
+    "services": {
+      "api": {
+        "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+        "state": "running",
+        "health": "healthy",
+        "revision": "292d2a9e9eac27ce7a69250bceacc2bb8d990290"
+      },
+      "chat-model-worker": {
+        "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+        "state": "running",
+        "health": null,
+        "revision": "292d2a9e9eac27ce7a69250bceacc2bb8d990290"
+      },
+      "db": {
+        "image": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c",
+        "state": "running",
+        "health": "healthy"
+      },
+      "task-coordinator": {
+        "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+        "state": "running",
+        "health": null
+      },
+      "task-delivery-worker": {
+        "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+        "state": "running",
+        "health": null
+      },
+      "task-dispatcher": {
+        "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+        "state": "running",
+        "health": null
+      },
+      "task-interaction-worker": {
+        "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+        "state": "running",
+        "health": null
+      },
+      "web": {
+        "image": "sha256:94947fee8b7e113e6b7d63b4ac425a56a440d8ef5c98f04c7b85d502acbd4880",
+        "state": "running",
+        "health": "healthy",
+        "revision": "292d2a9e9eac27ce7a69250bceacc2bb8d990290"
+      }
+    },
+    "encrypted_provider_key_file_readable_by_api_and_native_worker": true,
+    "newly_seeded_source_pins": [
+      {
+        "revision": 2,
+        "sha256": "74e2b1c2cc77abef0699bde8355ec0da401f694e76298aa57efb10c286917cf8"
+      },
+      {
+        "revision": 2,
+        "sha256": "2c7929fda47b376349ebd6079a883f81afddaab374499798a96dc96f4bb38a8e"
+      }
+    ],
+    "mission_state": "draft",
+    "workflow_phase": "objective_and_sources_only",
+    "identity_mode": "local",
+    "plan_preflight": {
+      "Researcher": {
+        "http_status": 409,
+        "ready": null,
+        "blocker": null,
+        "error": "Agent model or budget is unavailable"
+      },
+      "Writer": {
+        "http_status": 409,
+        "ready": null,
+        "blocker": null,
+        "error": "Agent model or budget is unavailable"
+      }
+    },
+    "real_submissions": 0
+  },
+  "candidate_budget_setup": {
+    "agents": {
+      "Researcher": {
+        "created": true,
+        "enabled": true,
+        "bound": false,
+        "readiness": {
+          "ready": false,
+          "blocker": "MODEL_NOT_CONFIGURED"
+        }
+      },
+      "Writer": {
+        "created": true,
+        "enabled": true,
+        "bound": false,
+        "readiness": {
+          "ready": false,
+          "blocker": "MODEL_NOT_CONFIGURED"
+        }
+      }
+    },
+    "budget": {
+      "configured": true,
+      "currency": "USD",
+      "period": "fixed",
+      "limit_microusd": 1000000,
+      "reserved_microusd": 0,
+      "spent_microusd": 0,
+      "version": 1,
+      "enforcement_available": false
+    }
+  },
+  "preferred_provider_public_catalog_probe": {
+    "http_status": 403,
+    "authentication": "not_attempted"
+  },
+  "exact_candidate_source_existing_stack": "SOURCE_FILE_MISMATCH",
+  "independent_human_reviewer": "DISTINCT_AUTHORIZED_REVIEWER_MEMBERSHIP_VERIFIED_GENUINE_DECISION_PENDING",
+  "actual_sends": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "settled_cost": 0,
+  "human_decisions": 0,
+  "checks": [
+    {
+      "id": "resolve-and-authorize-both-configured-agent-models-price-capacity-and-budget",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "docs/plan/GATE_02_LOCAL_CODEX.md"
+      ]
+    },
+    {
+      "id": "confirm-and-dispatch-first-live-native-mission",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "docs/plan/GATE_02_LOCAL_CODEX.md"
+      ]
+    },
+    {
+      "id": "verify-and-download-first-immutable-live-revision-and-check-revocation",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "docs/plan/GATE_02_LOCAL_CODEX.md"
+      ]
+    },
+    {
+      "id": "record-independent-human-change-request",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "docs/plan/GATE_02_LOCAL_CODEX.md"
+      ]
+    },
+    {
+      "id": "dispatch-corrected-live-revision-and-reject-stale-review",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "docs/plan/GATE_02_LOCAL_CODEX.md"
+      ]
+    },
+    {
+      "id": "record-independent-human-acceptance-of-exact-corrected-hash",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "docs/plan/GATE_02_LOCAL_CODEX.md"
+      ]
+    }
+  ],
+  "isolated_oidc_readiness": "docs/acceptance/assets/gate-02-292d2a9/oidc-readiness.json"
+}
