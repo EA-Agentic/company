@@ -1,0 +1,37 @@
+{
+  "source_commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+  "source_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064",
+  "connection": {
+    "kind": "openai_compatible",
+    "credential_storage": "encrypted_native_workspace_connection",
+    "workspace": "operator_authorized_synthetic_test",
+    "authorized_aggregate_cap_microusd": 1000000
+  },
+  "catalog": {
+    "native_http_status": 200,
+    "reported_models": 35,
+    "with_reported_context": 35,
+    "with_reported_output_limit": 35,
+    "with_reported_tool_flag": 35,
+    "price_records": 0,
+    "native_operation": "POST scoped model connection /discover-models"
+  },
+  "pricing": {
+    "unauthenticated_http_status": 401,
+    "supplied_connection_bearer_http_status": 401,
+    "request": "GET the documented same-origin pricing route",
+    "request_billable": false,
+    "verified_usd_rates": 0
+  },
+  "model_selected": null,
+  "bound_agent_count": 0,
+  "live_checks_blocked": 6,
+  "mission_state": "draft",
+  "live_provider_submissions": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "settled_cost_microusd": 0,
+  "remaining_authorized_microusd": 1000000,
+  "human_review_decisions": 0,
+  "blocker": "Authoritative input and output rates for eligible configured routes are unavailable. The execution cap cannot be bounded with the available catalog alone."
+}

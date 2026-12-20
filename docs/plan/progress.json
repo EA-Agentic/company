@@ -31733,7 +31733,7 @@
           ]
         }
       ],
-      "notes": "Exact-source follow-up revalidated all 28 prerequisites. The integrated browser and isolated recovery evidence is recorded under docs/acceptance/assets/gate-02-292d2a9. Six live checks are blocked on missing provider credential, model and pricing resolution, and genuine change-request and exact-hash decisions from the distinct authorized reviewer. Historical evidence is retained."
+      "notes": "Exact-source follow-up revalidated all 28 prerequisites. The integrated browser and isolated recovery evidence is recorded under docs/acceptance/assets/gate-02-292d2a9. Six live checks are blocked on unavailable authoritative USD pricing on the configured provider, live delivery, and genuine change-request and exact-hash decisions from the distinct authorized reviewer. The authorized read-only catalog returned 35 models and the pricing route returned 401. Historical evidence is retained."
     },
     "RUN-01": {
       "status": "done",

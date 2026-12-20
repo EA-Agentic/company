@@ -90,6 +90,14 @@ CONFIG_JOURNEY_CAPTURE_DIR=<isolated-directory> python docs/acceptance/assets/co
 
 The real Local API journey records one authorized fixture mutation per intended action. The existing HTTP 409 scenario retains the draft and returns focus to Refresh actions in all six settings. [320 px light](assistant-320-light-focus.png) · [320 px dark](assistant-320-dark-focus.png). The [Chromium tab zoom receipt](browser-zoom.json) measures native 200% zoom in light and dark on Home and Assistant through the extension API. The browser cases also cover real synthetic form writes, stored sessions, exact intercepted document bytes, stale/revoked access and signed synthetic viewer denial. These browser receipts contain no actual paid request or human decision.
 
+## Authorized provider follow-up
+
+[PR #265's initial verification commit](https://github.com/EA-Agentic/company/commit/fb55a1d3fb944795c534b3ed646cbe8874c8cd71) finished all six [GitHub CI jobs](https://github.com/EA-Agentic/company/actions/runs/50581803201). This pricing follow-up adds evidence only.
+
+After the initial preflight, the operator provided an authorized compatible gateway credential. The native connection stored it encrypted and its read-only discovery returned HTTP 200 with 35 model IDs, advertised context/output limits and tool metadata. The catalog declared no rates. A separate read of the gateway's documented pricing route returned HTTP 401 both without authentication and with the supplied connection bearer. That credential does not establish access to pricing or execute a model. [Redacted pricing preflight](provider-pricing-preflight.json) · [Gateway pricing route contract](https://github.com/decolua/9router/blob/master/src/app/api/pricing/route.js).
+
+The six live acceptance checks remain blocked. Selecting a lowest-cost model and confirming a native reservation require authoritative USD input/output prices for the provider routes eligible under this connection. The Mission is still a draft, both Agent model bindings are unset, and no provider submission, token usage, settlement or human decision occurred. USD 1.00 remains authorized. This follow-up supersedes the earlier missing-credential readiness observation below.
+
 ## Live readiness and next decision
 
 The operator authorized the existing Local Test workspace, the synthetic scenario and an aggregate USD 1.00 cap. Native setup created enabled Researcher and Writer agents and a USD 1.00 budget on that installation. Readiness stayed blocked at model binding. No relevant authorized model credential was available through the installation's connection records or configured secret references. The client also received HTTP 403 from one unauthenticated OpenRouter catalog read. This leaves authenticated access unverified.
