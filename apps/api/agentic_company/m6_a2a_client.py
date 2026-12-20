@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import time
+from datetime import timezone
 from urllib.parse import urlsplit
 from uuid import UUID, uuid4
 
@@ -22,6 +23,7 @@ from agentic_company.a2a_observation_models import A2AObservationRow
 from agentic_company.agent_revision_codec import canonical_json
 from agentic_company.config_repository import write_actor
 from agentic_company.m6_cloudevents import strict_json
+from agentic_company.managed_identity import _audit
 from agentic_company.model_connections import validate_url
 from agentic_company.oidc import InvalidIdentity, OIDCUnavailable
 from agentic_company.project_scope import ProjectScopeError, require_project_executor
@@ -106,13 +108,13 @@ def _scope(session, request, wid, peer, expected_version):
         raise HTTPException(403, "Human OIDC authorization required")
     actor = write_actor(session, request, wid, "admin")
     try:
-        require_project_executor(session, wid, str(peer.project_id), actor)
+        membership = require_project_executor(session, wid, str(peer.project_id), actor)
         task = _task_scope(session, wid, str(peer.project_id), str(peer.task_id))
     except ProjectScopeError:
         raise HTTPException(403, "Project execution authority required") from None
     if task.version != expected_version:
         raise HTTPException(409, "Native Task version changed")
-    return actor
+    return actor, membership.version
 
 
 def _token(security, peer):
@@ -155,6 +157,7 @@ def _observe(security, peer, rpc_id):
         card = strict_json(_exchange(peer, token, "GET", "/agent-card"))
         if (not isinstance(card, dict) or card.get("protocolVersion") != "0.3.0"
                 or card.get("url") != peer.endpoint or card.get("preferredTransport") != "JSONRPC"
+                or not isinstance(card.get("capabilities"), dict)
                 or _sha(canonical_json(card)) != peer.card_sha256):
             raise ValueError("Peer card identity changed")
         raw = _exchange(peer, token, "POST", "", {"jsonrpc": "2.0", "id": rpc_id,
@@ -174,7 +177,9 @@ def _observe(security, peer, rpc_id):
         artifacts = task.get("artifacts", [])
         if (not isinstance(state, str) or state not in STATES
                 or not isinstance(artifacts, list) or len(artifacts) > 16
-                or any(not isinstance(item, dict) for item in artifacts)):
+                or any(not isinstance(item, dict) or not isinstance(item.get("artifactId"), str)
+                       or not 1 <= len(item["artifactId"]) <= 128 for item in artifacts)
+                or len({item["artifactId"] for item in artifacts}) != len(artifacts)):
             raise ValueError("Invalid remote status")
         # No artifact data is interpreted, rendered, downloaded or trusted.
         return raw, state, len(artifacts)
@@ -183,13 +188,17 @@ def _observe(security, peer, rpc_id):
 
 
 def _receipt(row):
-    if len(row.response_bytes) != row.size_bytes or _sha(row.response_bytes) != row.response_sha256:
+    if (len(row.response_bytes) != row.size_bytes or _sha(row.response_bytes) != row.response_sha256
+            or row.remote_state not in STATES or not 0 <= row.artifact_count <= 16):
         raise HTTPException(409, "Quarantine receipt integrity failed")
+    stamp = row.created_at
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
     return {"id": row.id, "peer": row.peer, "peer_sha256": row.peer_sha256,
             "task_id": row.task_id, "remote_reported_state": row.remote_state,
             "response_sha256": row.response_sha256, "size_bytes": row.size_bytes,
             "quarantined_artifact_count": row.artifact_count, "quarantined": True,
-            "native_completion_verified": False, "created_at": row.created_at}
+            "native_completion_verified": False, "created_at": stamp.astimezone(timezone.utc)}
 
 
 def register_a2a_peer_routes(app, factory):
@@ -235,15 +244,16 @@ def register_a2a_peer_routes(app, factory):
                 raise HTTPException(409, "Workspace peer quarantine capacity reached")
         # Do not keep a database transaction or membership lock across network.
         with factory.begin() as session:
-            actor = _scope(session, request, workspace_id, peer, payload.expected_task_version)
+            actor, authority_version = _scope(session, request, workspace_id, peer, payload.expected_task_version)
             found = prior(session, actor)
             if found:
                 return _receipt(found)
             capacity(session)
         raw, state, artifact_count = _observe(request.app.state.security, peer, request_id)
         with factory.begin() as session:
-            actor_after = _scope(session, request, workspace_id, peer, payload.expected_task_version)
-            if actor_after != actor or _pin(_peer(workspace_id, name)) != pin:
+            actor_after, version_after = _scope(session, request, workspace_id, peer, payload.expected_task_version)
+            if (actor_after != actor or version_after != authority_version
+                    or _pin(_peer(workspace_id, name)) != pin):
                 raise HTTPException(409, "Peer observation authorization changed")
             found = prior(session, actor)
             if found:
@@ -256,4 +266,7 @@ def register_a2a_peer_routes(app, factory):
                 artifact_count=artifact_count, response_bytes=raw)
             session.add(row)
             session.flush()
+            _audit(session, request, workspace_id, "a2a_peer_observation", actor,
+                   {"task_id": row.task_id, "peer_sha256": row.peer_sha256,
+                    "observation_id": row.id, "response_sha256": row.response_sha256})
             return _receipt(row)

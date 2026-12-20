@@ -1,0 +1,69 @@
+"""ACP stdio framing and exact native receipt boundaries, without network."""
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+from uuid import uuid4
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import agentic_acp as acp
+
+
+def native_status():
+    return {"binding_sha256":"a"*64,"task_id":str(uuid4()),"task_version":1,
+            "task_state":"active","file_path":"src/fixture.py","completion_verified":False,
+            "proposal":{"id":str(uuid4()),"state":"proposed","delivery_state":"proposal_ready",
+                "preimage_sha256":"b"*64,"replacement_sha256":"c"*64,"functional_tests":"not_run",
+                "reviewed_functional_evidence":False,"diff":"-old\n+new\n","diff_omitted":False,
+                "release_ready":False,"unexpected_secret":"DO_NOT_EXPOSE"},"internal_secret":"DO_NOT_EXPOSE"}
+
+
+def test_native_receipt_projection_and_boundaries():
+    value = native_status()
+    out = acp.native_view(value, "a"*64, "GET")
+    assert out["proposal"]["diff"] == "-old\n+new\n"
+    assert "internal_secret" not in out and "unexpected_secret" not in out["proposal"]
+    for forged in ({**value,"binding_sha256":"0"*64},{**value,"completion_verified":True},
+                   {**value,"proposal":{**value["proposal"],"release_ready":True}},
+                   {**value,"proposal":{**value["proposal"],"diff_omitted":True}},
+                   {**value,"proposal":{**value["proposal"],"id":{"secret":"malformed"}}}):
+        with pytest.raises(ValueError):
+            acp.native_view(forged, "a"*64, "GET")
+    admission = {**value,"patch_id":str(uuid4()),"patch_state":"queued","delivery_state":"proposal_queued",
+                 "release_ready":False}
+    assert acp.native_view(admission,"a"*64,"POST")["completion_verified"] is False
+    assert "proposal" not in acp.native_view(admission,"a"*64,"POST")
+
+
+@pytest.mark.parametrize("data", [b'{"x":1e999}', b'{"x":"\\udc00"}', b'{"x":1,"x":2}', '{"x":0}'.encode("utf-16")])
+def test_strict_acp_json(data):
+    with pytest.raises((ValueError,UnicodeError)):
+        acp.decode(data)
+
+
+def test_rpc_cancel_no_duplicate_remote_request_or_false_cancellation(monkeypatch):
+    adapter = acp.Adapter(SimpleNamespace(endpoint="https://fixture.example",binding_sha="a"*64,
+        cwd="/fixture",confirm_send_source=True))
+    messages, calls = [], []
+    adapter.send = messages.append
+    adapter.session = str(uuid4())
+    state = {"cancelled":True,"network_started":False}
+    def send(*args, **kwargs):
+        calls.append(args)
+        adapter.receive({"jsonrpc":"2.0","method":"session/cancel","params":{"sessionId":adapter.session}})
+        return {"proposal":"queued"}
+    monkeypatch.setattr(adapter,"request",send)
+    try:
+        adapter.prompt("before",adapter.session,"Create fixture",state)
+        assert not calls and messages[-1]["result"]["stopReason"]=="cancelled"
+        state={"cancelled":False,"network_started":False}
+        adapter.pending=state
+        adapter.prompt("after",adapter.session,"Create fixture",state)
+        assert len(calls)==1 and messages[-1]["result"]["stopReason"]=="end_turn"
+        assert any("Remote work was not canceled" in m.get("params",{}).get("update",{}).get("content",{}).get("text","") for m in messages)
+        assert adapter.pending is None
+        with pytest.raises(acp.RpcFailure):
+            adapter.receive({"jsonrpc":"2.0","id":{"bad":1},"method":"initialize"})
+    finally:
+        adapter.executor.shutdown(wait=True)

@@ -227,7 +227,9 @@ export type McpServer = {id:string;name:string;endpoint:string;enabled:boolean;a
   catalog_sha256:string|null;tools:{name:string;description:string;input_schema:Record<string,unknown>}[]};
 export type ProtocolStudioSnapshot = {
   workspace_id:string;service_audience_configured:boolean;
-  profiles:{protocol:string;version:string|null;source_profile:string;configuration_requirement:string;conformance:string}[];
+  profiles:{protocol:string;version:string|null;source_profile:string;configuration_requirement:string;conformance:string;
+    configuration_state?:'configured'|'unconfigured'|'invalid';configured_count?:number|null}[];
+  observations?:{a2a_peer:{quarantined_count:number;last_observed_at:string|null;native_completion_verified:false}};
   mcp_servers:{id:string;version:number;enabled:boolean;operator_approved:boolean;transport:string;catalog_sha256:string|null}[];
   truncated:boolean;probe_mode:'non_executing';execution_authority:false;
 };

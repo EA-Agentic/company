@@ -88,7 +88,7 @@ def _pin(binding):
     return _sha(canonical_json(binding.model_dump(mode="json")))
 
 
-def _binding(wid, name):
+def _bindings():
     try:
         raw = os.getenv("AGENTIC_COMPANY_ACP_BINDINGS", "[]")
         if len(raw.encode("utf-8")) > 65536:
@@ -102,7 +102,11 @@ def _binding(wid, name):
             raise ValueError()
     except (ValueError, UnicodeError, TypeError, RecursionError):
         raise HTTPException(503, "ACP binding configuration unavailable") from None
-    item = index.get((wid, name))
+    return index
+
+
+def _binding(wid, name):
+    item = _bindings().get((wid, name))
     if item is None:
         raise HTTPException(404, "ACP binding unavailable")
     return item

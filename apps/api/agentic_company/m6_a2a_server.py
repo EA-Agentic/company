@@ -39,7 +39,7 @@ class Publication(BaseModel):
     agent_id: UUID
 
 
-def _configuration(wid, gid):
+def _publications():
     from agentic_company.m6_service_mcp import _pairs
     try:
         raw = os.getenv("AGENTIC_COMPANY_A2A_PUBLICATIONS", "[]")
@@ -54,7 +54,11 @@ def _configuration(wid, gid):
             raise ValueError()
     except (ValueError, UnicodeError, RecursionError, TypeError):
         raise HTTPException(503, "A2A publication configuration unavailable") from None
-    item = index.get((wid, gid))
+    return index
+
+
+def _configuration(wid, gid):
+    item = _publications().get((wid, gid))
     if item is None:
         raise HTTPException(404, "A2A publication unavailable")
     return item
@@ -114,7 +118,7 @@ def _snapshot(task, grant, ref):
     # terminal successful delivery. Native active is admission, not proof
     # of execution. Preserve actual state as metadata instead of inventing it.
     state = {"pending": "submitted", "cancelled": "canceled",
-             "review_ready": "input-required", "needs_changes": "input-required",
+             "active": "submitted", "review_ready": "input-required", "needs_changes": "input-required",
              "human_reported_done": "input-required"}.get(task.state, "unknown")
     context_id = str(uuid5(NAMESPACE_URL, "agentic-company:a2a-context:" + grant.id))
     data = {"native_task_id": task.id, "native_state": task.state,
@@ -149,7 +153,7 @@ def _observe(security, request, wid, gid, request_id, method, params):
                         or message["taskId"] != task.id or message["parts"] != [{"kind": "text", "text": "status"}]
                         or not isinstance(message["messageId"], str)
                         or not 1 <= len(message["messageId"]) <= 128
-                        or not message["messageId"].isascii()):
+                        or not all(32 <= ord(ch) <= 126 for ch in message["messageId"])):
                     raise RpcError(-32602, "Only the exact granted Task status query is supported")
                 result = _snapshot(task, grant, ref)
             elif method == "tasks/cancel":

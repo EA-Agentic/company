@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import math
 import os
 from pathlib import PurePath
 import re
@@ -50,7 +51,82 @@ def no_constant(_):
 
 
 def decode(raw):
-    return json.loads(raw, object_pairs_hook=strict_pairs, parse_constant=no_constant)
+    value = json.loads(raw.decode("utf-8"), object_pairs_hook=strict_pairs, parse_constant=no_constant)
+    pending = [(value, 0)]
+    count = 0
+    while pending:
+        item, depth = pending.pop()
+        count += 1
+        if depth > 32 or count > 8192:
+            raise ValueError("JSON structure exceeds ACP limit")
+        if isinstance(item, str):
+            item.encode("utf-8")
+        elif isinstance(item, float) and not math.isfinite(item):
+            raise ValueError("Non-finite JSON number")
+        elif isinstance(item, dict):
+            for key, child in item.items():
+                key.encode("utf-8")
+                pending.append((child, depth + 1))
+        elif isinstance(item, list):
+            pending.extend((child, depth + 1) for child in item)
+    return value
+
+
+def valid_id(value):
+    return ((type(value) is int and -(2**53 - 1) <= value <= 2**53 - 1)
+            or (isinstance(value, str) and 1 <= len(value) <= 128
+                and all(32 <= ord(ch) <= 126 for ch in value)))
+
+
+def native_view(value, binding_sha, method):
+    """Project only the exact authorized native ACP status/admission shape."""
+    if (not isinstance(value, dict) or value.get("binding_sha256") != binding_sha
+            or value.get("completion_verified") is not False):
+        raise ValueError("Native binding identity changed")
+    task = value.get("task_id")
+    if not isinstance(task, str) or not re.fullmatch(r"[a-f0-9-]{36}", task):
+        raise ValueError("Invalid native Task")
+    if method == "POST":
+        if value.get("release_ready") is not False:
+            raise ValueError("Invalid admission claim")
+        keys = ("binding_sha256", "task_id", "patch_id", "patch_state", "delivery_state",
+                "release_ready", "completion_verified")
+        if (not isinstance(value.get("patch_id"), str) or not re.fullmatch(r"[a-f0-9-]{36}", value["patch_id"])
+                or any(not isinstance(value.get(key), str) or not 1 <= len(value[key]) <= 64
+                       for key in ("patch_state", "delivery_state"))):
+            raise ValueError("Invalid admission receipt")
+        return {key: value[key] for key in keys}
+    keys = ("binding_sha256", "task_id", "task_version", "task_state", "file_path",
+            "completion_verified")
+    if (type(value.get("task_version")) is not int or value["task_version"] < 1
+            or not isinstance(value.get("task_state"), str)
+            or not isinstance(value.get("file_path"), str)):
+        raise ValueError("Invalid status receipt")
+    out = {key: value[key] for key in keys}
+    proposal = value.get("proposal")
+    if proposal is not None:
+        if (not isinstance(proposal, dict) or proposal.get("release_ready") is not False
+                or type(proposal.get("diff_omitted")) is not bool
+                or type(proposal.get("reviewed_functional_evidence")) is not bool):
+            raise ValueError("Invalid proposal receipt")
+        diff = proposal.get("diff")
+        if (diff is not None and (not isinstance(diff, str) or len(diff.encode("utf-8")) > 32768)
+                or (diff is None) != proposal["diff_omitted"]):
+            raise ValueError("Invalid proposal diff")
+        props = ("id", "state", "delivery_state", "preimage_sha256", "replacement_sha256",
+                 "functional_tests", "reviewed_functional_evidence", "diff", "diff_omitted",
+                 "release_ready")
+        if (any(key not in proposal for key in props)
+                or not isinstance(proposal["id"], str) or not re.fullmatch(r"[a-f0-9-]{36}", proposal["id"])
+                or any(not isinstance(proposal.get(key), str) or not 1 <= len(proposal[key]) <= 64
+                       for key in ("state", "delivery_state", "functional_tests"))
+                or any(proposal[key] is not None and
+                       (not isinstance(proposal[key], str) or not re.fullmatch(r"[a-f0-9]{64}", proposal[key]))
+                       for key in ("preimage_sha256", "replacement_sha256"))):
+            raise ValueError("Incomplete proposal receipt")
+        proposal = {key: proposal[key] for key in props}
+    out["proposal"] = proposal
+    return out
 
 
 class Adapter:
@@ -100,10 +176,7 @@ class Adapter:
                 raw = response.read(MAX_RESPONSE + 1)
             if len(raw) > MAX_RESPONSE:
                 raise ValueError()
-            value = decode(raw)
-            if not isinstance(value, dict) or value.get("binding_sha256") != self.args.binding_sha:
-                raise ValueError()
-            return value
+            return native_view(decode(raw), self.args.binding_sha, method)
         except HTTPError as exc:
             code = -32000 if exc.code in (401, 403) else -32603
             raise RpcFailure(code, "Native authorization or binding unavailable; inspect the native UI") from None
@@ -111,7 +184,7 @@ class Adapter:
             raise RpcFailure(-32603, "Native exchange unavailable; a submitted proposal may already exist; inspect status") from None
 
     def initialize(self, params):
-        if type(params.get("protocolVersion")) is not int or params["protocolVersion"] < 1:
+        if self.initialized or type(params.get("protocolVersion")) is not int or params["protocolVersion"] < 1:
             raise RpcFailure(-32602, "ACP protocol version 1 required")
         self.initialized = True
         return {"protocolVersion": 1, "agentCapabilities": {"loadSession": False,
@@ -139,7 +212,7 @@ class Adapter:
                        for item in prompt)):
             raise RpcFailure(-32602, "Only bounded text prompts are supported")
         instruction = "\n".join(item["text"] for item in prompt).strip()
-        if len(instruction) > 1200 or "\x00" in instruction:
+        if len(instruction) > 1200 or len(instruction.encode("utf-8")) > 4800 or "\x00" in instruction:
             raise RpcFailure(-32602, "Instruction exceeds limit")
         if instruction != "status" and (len(instruction) < 10 or not self.args.confirm_send_source):
             raise RpcFailure(-32602, "Explicit launch consent and a clear instruction are required")
@@ -186,7 +259,8 @@ class Adapter:
     def receive(self, message):
         ident = message.get("id")
         if (message.get("jsonrpc") != "2.0" or not isinstance(message.get("method"), str)
-                or "id" in message and (ident is None or type(ident) not in (int, str))):
+                or set(message) - {"jsonrpc", "id", "method", "params"}
+                or "id" in message and not valid_id(ident)):
             raise RpcFailure(-32600, "Invalid JSON-RPC request")
         method, params = message["method"], message.get("params", {})
         if not isinstance(params, dict):
@@ -227,7 +301,7 @@ class Adapter:
                     ident = value.get("id")
                     self.receive(value)
                 except RpcFailure as exc:
-                    self.error(ident, exc)
+                    self.error(ident if valid_id(ident) else None, exc)
                 except (ValueError, UnicodeError, RecursionError):
                     self.error(None, RpcFailure(-32700, "Invalid JSON frame"))
         finally:

@@ -46,7 +46,16 @@ export default function ProtocolStudio({workspaceId,servers}:{workspaceId:string
         <strong>{item.protocol}{item.version?' · '+item.version:''}</strong>
         <p>{label(item.source_profile)} · {label(item.conformance)}</p>
         <small>{label(item.configuration_requirement)}</small>
+        {item.configuration_state&&<p>
+          Configuration: {item.configuration_state==='invalid'?'invalid configuration':item.configuration_state}
+          {item.configured_count!=null&&` · ${item.configured_count} workspace binding(s)`}
+        </p>}
       </li>)}</ul>
+      {snapshot.observations&&<p>
+        Quarantined A2A peer observations: {snapshot.observations.a2a_peer.quarantined_count}.
+        {snapshot.observations.a2a_peer.last_observed_at&&<> Latest observation: <time dateTime={snapshot.observations.a2a_peer.last_observed_at}>{snapshot.observations.a2a_peer.last_observed_at}</time>.</>}
+        {' '}Native completion remains unverified.
+      </p>}
     </>}
     <h4>Exact MCP read preview</h4>
     <label>Saved server <select value={selected} onChange={event=>{setSelected(event.target.value);setTool('');}}>

@@ -6,6 +6,7 @@ are supported. The action cannot approve, queue, dispatch or reconcile work.
 from __future__ import annotations
 
 import hashlib
+import re
 from datetime import datetime, timezone
 from typing import Literal
 from uuid import UUID
@@ -45,7 +46,8 @@ class Action(BaseModel):
     @field_validator("timestamp", mode="before")
     @classmethod
     def timestamp_text(cls, value):
-        if not isinstance(value, str) or not 1 <= len(value) <= 64:
+        if (not isinstance(value, str) or not 1 <= len(value) <= 64
+                or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})", value)):
             raise ValueError("Bounded ISO timestamp required")
         return value
 
@@ -94,14 +96,16 @@ def review_snapshot(row):
             "proposed_value": row.label, "approved_or_dispatched": False}
 
 
-def surface_id(row, actor, reviewer_version):
+def surface_id(row, actor, reviewer_version, session_hash=None):
     data = {"workspace_id": row.workspace_id, "project_id": row.project_id,
             "actor": actor, "reviewer_version": reviewer_version, **review_context(row)}
+    if session_hash is not None:
+        data["browser_session"] = session_hash
     return "review-" + hashlib.sha256(canonical_json(data)).hexdigest()
 
 
-def surface(row, actor, reviewer_version):
-    sid = surface_id(row, actor, reviewer_version)
+def surface(row, actor, reviewer_version, session_hash=None):
+    sid = surface_id(row, actor, reviewer_version, session_hash)
     nodes = [
         {"id": "root", "component": "Column",
          "children": ["title", "target", "resource", "value", "digest", "prepare", "boundary"]},
@@ -134,9 +138,9 @@ def register_a2ui_routes(app, factory):
                 request: Request, response: Response):
         response.headers["Cache-Control"] = "no-store"
         with factory() as session:
-            row, actor, version, _ = current_review(session, request, workspace_id,
+            row, actor, version, session_hash = current_review(session, request, workspace_id,
                                                    str(project_id), str(operation_id))
-            return surface(row, actor, version)
+            return surface(row, actor, version, session_hash)
 
     @app.post(A2UI + "/action")
     def action(workspace_id: str, project_id: UUID, operation_id: UUID,
@@ -146,8 +150,8 @@ def register_a2ui_routes(app, factory):
         if when.tzinfo is None or abs((datetime.now(timezone.utc) - when).total_seconds()) > 300:
             raise HTTPException(409, "Review action timestamp expired")
         with factory() as session:
-            row, actor, version, _ = current_review(session, request, workspace_id,
+            row, actor, version, session_hash = current_review(session, request, workspace_id,
                                                    str(project_id), str(operation_id))
-            if payload.action.surfaceId != surface_id(row, actor, version):
+            if payload.action.surfaceId != surface_id(row, actor, version, session_hash):
                 raise HTTPException(409, "Review surface changed")
             return prepare(row, payload.action.context.model_dump(mode="json"))

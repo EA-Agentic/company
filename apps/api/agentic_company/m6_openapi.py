@@ -41,6 +41,8 @@ def _safe_tree(value):
 
 
 def preview_operation(raw, path):
+    if not isinstance(raw, (bytes, bytearray)) or len(raw) > MAX_DOCUMENT:
+        raise ValueError("Invalid bounded OpenAPI document")
     doc = strict_json(raw)
     _safe_tree(doc)
     if (not isinstance(doc, dict) or doc.get("openapi") not in {"3.1.0", "3.1.1"}
@@ -67,11 +69,19 @@ def preview_operation(raw, path):
     if (item.get("parameters", []) != [] or get.get("parameters", []) != []
             or "requestBody" in get or "servers" in get or "servers" in item
             or get.get("security", doc.get("security", [])) != []
-            or get.get("callbacks") or get.get("deprecated") is True):
+            or get.get("callbacks") or get.get("deprecated") is True
+            or "webhooks" in doc or "callbacks" in item):
         raise ValueError("Authenticated, parameterized or dynamic operations are unsupported")
     op_id = get.get("operationId")
     if not isinstance(op_id, str) or not OP_ID.fullmatch(op_id):
         raise ValueError("Stable operationId is required")
+    methods = {"get", "put", "post", "delete", "options", "head", "patch", "trace"}
+    if any(other.get("operationId") == op_id
+           for other_path, path_item in paths.items() if isinstance(path_item, dict)
+           for method, other in path_item.items()
+           if method in methods and isinstance(other, dict)
+           and (other_path, method) != (path, "get")):
+        raise ValueError("Ambiguous operationId")
     responses = get.get("responses")
     success = responses.get("200") if isinstance(responses, dict) else None
     media = success.get("content") if isinstance(success, dict) else None
