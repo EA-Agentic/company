@@ -104,6 +104,8 @@ Read the [source checkpoint and card boundaries](../acceptance/m5-m8-independent
 export PYTHONPATH=apps/api:scripts:apps/api/tests
 export AGENTIC_COMPANY_DB_BOOTSTRAP=true
 export CHROME_EXECUTABLE=/path/to/chromium
+export CONFIG_CONFLICT_CAPTURE_DIR=/tmp/config-conflict
+mkdir -p "$CONFIG_CONFLICT_CAPTURE_DIR"
 python scripts/smoke_configuration_conflict.py
 python scripts/smoke_m6_registry_browser.py --chrome "$CHROME_EXECUTABLE"
 python scripts/smoke_m6_protocol_studio.py --chrome "$CHROME_EXECUTABLE" --screenshots /tmp/protocol-studio

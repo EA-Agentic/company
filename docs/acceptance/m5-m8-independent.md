@@ -6,7 +6,7 @@ This checkpoint develops the original program's independent capabilities while t
 - Local combined production source checkpoint: `0418596f083d11c8b6ffa6f963fa252970c04ba0`, tree `593220cebeb8222448a51556ef2e750de8ac1cc2`.
 - Local browser regression checkpoint: `6506b368a181d1856146b3e9e5eb656e8d7dadb3`, tree `b2ad3675db74d130ad1c720d918ebe50f9bcb035`. Only test fixture wording and registry browser script changed after the production source checkpoint. The remote integration preserves these source contents, even if commit identities differ. The evidence-only documentation commit follows this checkpoint.
 - [Integrated Codex assignment](../plan/CODEX_M5_M8_INTEGRATED_HANDOFF.md).
-- Canonical acceptance stays at **100/171**. M5 6/18, M6 0/18, M7 1/12, M8 4/23. Their 56 unaccepted cards include gates and cards requiring additional source or independent evidence. Existing source starts are not acceptance.
+- Canonical acceptance stays at **100/171**. M5 6/18, M6 0/18, M7 1/12, M8 4/23. Their 60 unaccepted cards include gates and cards requiring additional source or independent evidence. Existing source starts are not acceptance.
 
 ## Integrated development checks
 
