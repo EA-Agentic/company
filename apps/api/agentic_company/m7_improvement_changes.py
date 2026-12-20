@@ -103,7 +103,10 @@ def requires_improvement_evaluation(session, change):
     its original evaluated change. An already merged revision can be reused
     as ordinary reviewed configuration history.
     """
-    before = read_tree(session, change.workspace_id, change.target_head)
+    # Retired shared content is irrelevant to the already pinned staged Skill
+    # identities. Allow only the internal historical proof for this check.
+    from agentic_company.config_repository import historical_tree
+    before, _ = historical_tree(session, change.workspace_id, change.target_head)
     after = _candidate(session, change)
     old_ids = {item["revision"]["revision_id"] for item in before["entries"]
                if item["revision"]["resource_kind"] == "skill"}

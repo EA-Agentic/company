@@ -45,7 +45,8 @@ class RevisionRef(BaseModel):
     model_config = ConfigDict(extra="forbid")
     schema_version: Literal[1]
     workspace_id: Identifier
-    resource_kind: Literal["agent", "skill", "routine", "blueprint"]
+    resource_kind: Literal["agent", "skill", "routine", "blueprint",
+                           "knowledge_source", "memory_note", "evaluation_suite"]
     resource_id: str = Field(min_length=1, max_length=64)
     revision_id: Identifier
     revision_number: int = Field(strict=True, ge=1)
@@ -212,6 +213,11 @@ def read_tree(session, wid, commit_id):
 
 
 def verified_tree(session, wid, raw, expected_sha):
+    return _verified_tree(session, wid, raw, expected_sha)[0]
+
+
+def _verified_tree(session, wid, raw, expected_sha, *, permit_retired=False):
+    """The recovery variant is internal; it never returns retired refs to the UI."""
     try:
         if (not isinstance(raw, str) or len(raw.encode("utf-8")) > MAX_TREE_BYTES
                 or hashlib.sha256(raw.encode("utf-8")).hexdigest() != expected_sha):
@@ -224,10 +230,59 @@ def verified_tree(session, wid, raw, expected_sha):
         refs = [RevisionRef.model_validate(entry["revision"]) for entry in stored["entries"]]
     except (ValueError, KeyError, TypeError, ValidationError):
         raise HTTPException(409, "Configuration tree schema unavailable") from None
+    retired = {}
+    if permit_retired:
+        from agentic_company.config_resource_adapters import CONTENT_KINDS, retired_shared_ref
+        active = []
+        for ref in refs:
+            if retired_shared_ref(session, wid, ref):
+                path = f"{CONTENT_KINDS[ref.resource_kind]}/{ref.resource_id}.json"
+                if path in retired:
+                    raise HTTPException(409, "Duplicate retired configuration resource")
+                retired[path] = ref.model_dump(mode="json")
+            else:
+                active.append(ref)
+        refs = active
     current = build_tree(session, wid, refs)
+    if retired:
+        entries = _entry_map(current)
+        if entries.keys() & retired.keys():
+            raise HTTPException(409, "Duplicate configuration resource")
+        entries.update(retired)
+        current["entries"] = [{"path": path, "revision": entries[path]} for path in sorted(entries)]
+        current.setdefault("resource_dependencies", [])
     if canonical_json(current).decode("utf-8") != raw:
         raise HTTPException(409, "Configuration tree or dependency lock integrity failed")
-    return current
+    return current, set(retired)
+
+
+def historical_tree(session, wid, commit_id):
+    """Validate historical identities with opaque tombstones for retired content.
+
+    Only server-owned recovery/diff code may use this result. The ordinary
+    inspection/export/release APIs use read_tree and fail closed.
+    """
+    if commit_id is None:
+        return build_tree(session, wid, []), set()
+    row = get_commit(session, wid, commit_id)
+    return _verified_tree(session, wid, row.tree_json, row.tree_sha256, permit_retired=True)
+
+
+def recovery_diff(before, after, retired):
+    """Show explicit removals of unavailable references without their identifiers."""
+    result = []
+    redacted = 0
+    for change in tree_diff(before, after):
+        if change["path"] in retired:
+            redacted += 1
+            if change["after"] is None:
+                result.append({"path": f"unavailable-reference/{redacted}",
+                               "before": None, "after": None, "unavailable": True})
+            else:
+                result.append({**change, "before": None, "unavailable": True})
+        else:
+            result.append(change)
+    return result
 
 
 def _utc_timestamp(value):
@@ -377,9 +432,10 @@ def preview_merge(session, wid, source_name, target_name):
     base_id = merge_base(session, wid, source.head_commit_id, target.head_commit_id)
     if base_id == source.head_commit_id:
         raise HTTPException(409, "Source commit is already in target history")
-    base_tree = read_tree(session, wid, base_id)
-    source_tree = read_tree(session, wid, source.head_commit_id)
-    target_tree = read_tree(session, wid, target.head_commit_id)
+    base_tree, base_retired = historical_tree(session, wid, base_id)
+    source_tree, source_retired = historical_tree(session, wid, source.head_commit_id)
+    target_tree, target_retired = historical_tree(session, wid, target.head_commit_id)
+    retired = base_retired | source_retired | target_retired
     original, incoming, current = map(_entry_map, (base_tree, source_tree, target_tree))
     conflicts, selected = [], []
     for path in sorted(original.keys() | incoming.keys() | current.keys()):
@@ -389,7 +445,13 @@ def preview_merge(session, wid, source_name, target_name):
         elif left == base:
             chosen = right
         else:
-            conflicts.append({"path": path, "base": base, "source": left, "target": right})
+            if path in retired:
+                # A retired identifier cannot escape in a conflict preview.
+                conflicts.append({"path": f"unavailable-reference/{len(conflicts)+1}",
+                                  "base": None, "source": None, "target": None,
+                                  "unavailable": True})
+            else:
+                conflicts.append({"path": path, "base": base, "source": left, "target": right})
             continue
         if chosen is not None:
             selected.append(RevisionRef.model_validate(chosen))
@@ -398,15 +460,18 @@ def preview_merge(session, wid, source_name, target_name):
         try:
             tree = build_tree(session, wid, selected)
         except HTTPException as exc:
-            if exc.status_code not in (409, 422):
+            if exc.status_code == 404 and retired:
+                blocker = "MERGE_UNAVAILABLE_REFERENCE"
+            elif exc.status_code in (409, 422):
+                blocker = "MERGE_DEPENDENCY_OR_LIMIT_CONFLICT"
+            else:
                 raise
-            blocker = "MERGE_DEPENDENCY_OR_LIMIT_CONFLICT"
     identity = {"schema_version": 1, "workspace_id": wid, "source": branch_view(source),
                 "target": branch_view(target), "base_commit_id": base_id,
                 "candidate_tree_sha256": digest(tree) if tree is not None else None,
                 "conflicts": conflicts, "blocker": blocker}
     return {**identity, "preview_sha256": digest(identity),
-            "candidate_tree": tree, "changes": tree_diff(target_tree, tree) if tree is not None else []}
+            "candidate_tree": tree, "changes": recovery_diff(target_tree, tree, target_retired) if tree is not None else []}
 
 
 def register_config_repository_routes(app: FastAPI, factory: sessionmaker):
@@ -457,7 +522,7 @@ def register_config_repository_routes(app: FastAPI, factory: sessionmaker):
                 raise HTTPException(409, "Configuration branch limit reached")
             source = branch_or_404(session, wid, payload.source)
             require_head(source, payload.expected_source_generation, payload.expected_source_head)
-            read_tree(session, wid, source.head_commit_id)
+            historical_tree(session, wid, source.head_commit_id)
             row = WorkspaceConfigBranchRow(workspace_id=wid, name=payload.name,
                 head_commit_id=source.head_commit_id, generation=1, protected=False, created_by=actor)
             session.add(row)
@@ -492,7 +557,7 @@ def register_config_repository_routes(app: FastAPI, factory: sessionmaker):
             if branch.protected:
                 raise HTTPException(403, "Protected configuration branch requires reviewed merge")
             require_head(branch, payload.expected_generation, payload.expected_head)
-            before = read_tree(session, wid, branch.head_commit_id)
+            before, _ = historical_tree(session, wid, branch.head_commit_id)
             tree = build_tree(session, wid, payload.entries)
             if canonical_json(before) == canonical_json(tree):
                 raise HTTPException(409, "No configuration tree change")
