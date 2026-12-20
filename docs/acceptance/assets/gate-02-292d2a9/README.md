@@ -90,6 +90,12 @@ CONFIG_JOURNEY_CAPTURE_DIR=<isolated-directory> python docs/acceptance/assets/co
 
 The real Local API journey records one authorized fixture mutation per intended action. The existing HTTP 409 scenario retains the draft and returns focus to Refresh actions in all six settings. [320 px light](assistant-320-light-focus.png) · [320 px dark](assistant-320-dark-focus.png). The [Chromium tab zoom receipt](browser-zoom.json) measures native 200% zoom in light and dark on Home and Assistant through the extension API. The browser cases also cover real synthetic form writes, stored sessions, exact intercepted document bytes, stale/revoked access and signed synthetic viewer denial. These browser receipts contain no actual paid request or human decision.
 
+## First live plan attempt after gateway upgrade
+
+The refreshed catalog advertised 50 models. The lowest priced eligible exact model match was GPT-4o mini. Its USD 0.15 input and USD 0.60 output rates per million tokens matched the [published model rate](https://developers.openai.com/api/docs/models/gpt-4o-mini) and the operator's dashboard row. The profile used provider-reported limits. The selected Researcher issued one native plan request, with a USD 0.019815 maximum reservation and a 1,024-token output bound.
+
+The resulting [app-side receipt](live-plan-attempt-01.json) records an invalid provider response, an unknown Run, a blocked Mission, one retained call fence and an HTTP 409 on a new readiness quote. No confirmed token counts or actual charges were returned. The native reservation was not released. The failed observation remains separate from the 14 passing controlled planning and transport checks. An authoritative gateway usage record is needed for reconciliation before the next model request. No final document or human decision exists.
+
 ## Authorized provider follow-up
 
 [PR #265's initial verification commit](https://github.com/EA-Agentic/company/commit/fb55a1d3fb944795c534b3ed646cbe8874c8cd71) finished all six [GitHub CI jobs](https://github.com/EA-Agentic/company/actions/runs/50581803201). This pricing follow-up adds evidence only.

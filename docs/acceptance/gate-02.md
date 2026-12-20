@@ -2,6 +2,12 @@
 
 **In progress.** [Individual prerequisite evidence](m2-delivery.md) covers the other 35 M2 cards. The final gate requires a separate integrated decision.
 
+## First live attempt after the gateway update
+
+The operator supplied the pricing screen and reported a gateway upgrade to 0.6.3. The refreshed catalog advertised 50 models. Both test Agents were bound to GPT-4o mini using the operator-provided rates cross-checked against the model's published input and output rates. The exact-source candidate admitted the native plan with a USD 0.019815 maximum reservation. [App-side live attempt receipt](assets/gate-02-292d2a9/live-plan-attempt-01.json).
+
+The single submitted Run became unknown with `RESPONSE_INVALID`. The Mission became blocked with `PLAN_MODEL_OUTCOME_UNKNOWN`, and readiness rejected a new quote with HTTP 409. The reservation remains held. Actual provider usage and actual charges are unknown. No delivery or human review occurred. This supersedes the earlier missing-price observation below. The original source candidate is unchanged. Current develop has advanced with M4 changes, so the existing acceptance PR needs a fresh integration check.
+
 ## Integrated verification on 292d2a9
 
 The [exact-source evidence](assets/gate-02-292d2a9/README.md) records all 28 direct prerequisites, seven passing offline gates, 255 browser checks including two native Chromium 200% zoom cases, and three isolated PostgreSQL worker exits. The latest candidate includes the integrated focus fix and M3 changes. Historical evidence below remains bound to its original tested sources.

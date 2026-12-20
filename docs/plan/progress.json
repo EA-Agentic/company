@@ -31731,9 +31731,113 @@
               }
             }
           ]
+        },
+        {
+          "schema_version": 1,
+          "id": "gate-02-292d2a9-live-plan-attempt-01",
+          "gate": "live-model",
+          "status": "FAIL",
+          "evidence_class": "live_model",
+          "commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+          "source_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064",
+          "tested_commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+          "tested_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/292d2a9e9eac27ce7a69250bceacc2bb8d990290"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "gate02-oidc-synthetic-release-brief",
+            "roles": [
+              "isolated-oidc-operator",
+              "isolated-oidc-reviewer-membership"
+            ]
+          },
+          "selected_checks": [
+            "resolve-authorized-agent-bindings-pricing-capacity-and-budget",
+            "confirm-and-complete-initial-live-plan",
+            "verify-first-immutable-live-revision",
+            "record-independent-human-change-request",
+            "verify-corrected-live-revision-and-stale-review-rejection",
+            "record-independent-human-exact-hash-acceptance"
+          ],
+          "checks": [
+            {
+              "id": "resolve-authorized-agent-bindings-pricing-capacity-and-budget",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/chat_admission.py",
+                "apps/api/agentic_company/model_discovery.py",
+                "apps/api/agentic_company/model_prices.py"
+              ]
+            },
+            {
+              "id": "confirm-and-complete-initial-live-plan",
+              "status": "FAIL",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/mission_plan_model.py",
+                "apps/api/agentic_company/mission_worker.py",
+                "apps/api/agentic_company/provider_egress.py"
+              ]
+            },
+            {
+              "id": "verify-first-immutable-live-revision",
+              "status": "BLOCKED",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/mission_documents.py"
+              ]
+            },
+            {
+              "id": "record-independent-human-change-request",
+              "status": "BLOCKED",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/mission_documents.py"
+              ]
+            },
+            {
+              "id": "verify-corrected-live-revision-and-stale-review-rejection",
+              "status": "BLOCKED",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/mission_documents.py"
+              ]
+            },
+            {
+              "id": "record-independent-human-exact-hash-acceptance",
+              "status": "BLOCKED",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/mission_documents.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 1,
+          "skipped": 0,
+          "not_run": 4,
+          "artifact": "docs/acceptance/assets/gate-02-292d2a9/live-plan-attempt-01.json",
+          "command": "Native profile, price, capacity and model binding APIs; GET Mission plan/readiness; POST Mission plan once; GET model-runs/unknown and plan/readiness",
+          "model": {
+            "kind": "native_inference",
+            "transport": "live_provider",
+            "provider_id": "authorized-9router-workspace-connection",
+            "model_id": "openai/gpt-4o-mini",
+            "configuration_sha256": "312950b21f9deef659820cf66baa7de5da65f7b8fb1b7e7b8b2406a7c0cb610e",
+            "run_ids": [
+              "sha256:9de90d984af67d552028a0f5ef0b7f7ce7a8f426f9c27f4f966ddb664ee7488f"
+            ],
+            "receipt_sha256": "8f978feb0139be37cc13d4c33352d87de76b09d2c6da7bd8162f393c7ba3cf0e"
+          },
+          "reason": "The receipt is app-side evidence of a single provider submission. The response was invalid and actual provider usage is unknown. The native reservation remains held."
         }
       ],
-      "notes": "Exact-source follow-up revalidated all 28 prerequisites. The integrated browser and isolated recovery evidence is recorded under docs/acceptance/assets/gate-02-292d2a9. Six live checks are blocked on unavailable authoritative USD pricing on the configured provider, live delivery, and genuine change-request and exact-hash decisions from the distinct authorized reviewer. The authorized read-only catalog returned 35 models and the pricing route returned 401. Historical evidence is retained."
+      "notes": "Exact-source offline evidence and all 28 prerequisites remain recorded. After the owner upgraded the gateway and supplied prices, the live catalog advertised 50 models and both agent bindings were configured. The first native plan was submitted once and returned an invalid response. The Mission blocks on provider reconciliation with USD 0.019815 reserved and real usage unknown. Four downstream checks remain blocked. Historical evidence is retained."
     },
     "RUN-01": {
       "status": "done",
