@@ -1,0 +1,6 @@
+{"width": 320, "theme": "light", "conflict_observed": true, "draft_only": true, "source_commit": true, "target_unchanged": true, "new_review_open": true, "approved": false}
+{"width": 320, "theme": "dark", "conflict_observed": true, "draft_only": true, "source_commit": true, "target_unchanged": true, "new_review_open": true, "approved": false}
+{"width": 390, "theme": "light", "conflict_observed": true, "draft_only": true, "source_commit": true, "target_unchanged": true, "new_review_open": true, "approved": false}
+{"width": 390, "theme": "dark", "conflict_observed": true, "draft_only": true, "source_commit": true, "target_unchanged": true, "new_review_open": true, "approved": false}
+{"width": 1280, "theme": "light", "conflict_observed": true, "draft_only": true, "source_commit": true, "target_unchanged": true, "new_review_open": true, "approved": false}
+{"width": 1280, "theme": "dark", "conflict_observed": true, "draft_only": true, "source_commit": true, "target_unchanged": true, "new_review_open": true, "approved": false}

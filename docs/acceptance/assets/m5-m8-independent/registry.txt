@@ -1,0 +1,4 @@
+Selected transitive install confirmed on native branch
+Raw ZIP quarantined, pending advisory native Skill imported
+Exact advisory archive exported without script member
+Viewport bounds + permission refresh clearing passed

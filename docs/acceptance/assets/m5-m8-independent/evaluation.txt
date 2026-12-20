@@ -1,0 +1,6 @@
+{"width": 320, "theme": "light", "status": "PASS", "external_check": "not_run", "provider_calls": 0, "new_receipts": 0}
+{"width": 320, "theme": "dark", "status": "PASS", "external_check": "not_run", "provider_calls": 0, "new_receipts": 0}
+{"width": 390, "theme": "light", "status": "PASS", "external_check": "not_run", "provider_calls": 0, "new_receipts": 0}
+{"width": 390, "theme": "dark", "status": "PASS", "external_check": "not_run", "provider_calls": 0, "new_receipts": 0}
+{"width": 1366, "theme": "light", "status": "PASS", "external_check": "not_run", "provider_calls": 0, "new_receipts": 0}
+{"width": 1366, "theme": "dark", "status": "PASS", "external_check": "not_run", "provider_calls": 0, "new_receipts": 0}

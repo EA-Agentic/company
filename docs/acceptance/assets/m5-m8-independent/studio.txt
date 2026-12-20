@@ -1,0 +1,3 @@
+Protocol Studio 1366 light: PASS
+Protocol Studio 390 dark: PASS
+Protocol Studio 320 light: PASS

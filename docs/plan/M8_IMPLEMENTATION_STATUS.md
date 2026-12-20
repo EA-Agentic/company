@@ -1,5 +1,7 @@
 # M8 — Production Readiness: development checkpoint
 
+[20 December M5–M8 source checkpoint](../acceptance/m5-m8-independent.md) · [Integrated Local verification assignment](CODEX_M5_M8_INTEGRATED_HANDOFF.md). Source extends the earlier records below. Canonical acceptance is unchanged.
+
 Date: 2026-12-05. Integration: [PR #94](https://github.com/ehsanasadi72/agentic-company/pull/94) into `develop`. Base `b23e899ad8fd0a714b2c3d7d85d062f0333bf4bd`.
 
 ## Ownership and evidence

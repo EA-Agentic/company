@@ -96,6 +96,23 @@ make check
 
 For PostgreSQL process roles, use `python scripts/ci_postgres_roles.py --report <disposable-report>` and the existing rehearsal `python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py <junit-output> <exact-relevant-test-files>`. Select applicable role-specific tests; a skipped SQLite-only case does not establish restricted PostgreSQL proof. For Docker, clean Local installation, backup/recovery, private server, production React browser and docs, follow the current `.github/workflows/ci.yml` and documentation workflow commands on the isolated candidate. Record actual image and package identities. Run [configuration browser journey](../acceptance/CONFIGURATION_JOURNEYS.md) and the additional `scripts/smoke_configuration_conflict.py` with `CHROME_EXECUTABLE` and disposable `CONFIG_CONFLICT_CAPTURE_DIR`; capture and inspect not just render. Supply actual host conditions for capacity. Do not use a mock or green optional-skipped job for a required real service gate.
 
+### Current integrated source and repeatable browser checks
+
+Read the [source checkpoint and card boundaries](../acceptance/m5-m8-independent.md) before assigning acceptance. The checkpoint lists unfinished source requirements separately from external evidence. Implement or request a reviewed source fix for those requirements rather than treating test execution as completion. Re-run the existing tests, then these tracked native browser scenarios after a production web build and an isolated API setup (substitute the actual installed Chromium executable and disposable capture paths):
+
+```bash
+export PYTHONPATH=apps/api:scripts:apps/api/tests
+export AGENTIC_COMPANY_DB_BOOTSTRAP=true
+export CHROME_EXECUTABLE=/path/to/chromium
+python scripts/smoke_configuration_conflict.py
+python scripts/smoke_m6_registry_browser.py --chrome "$CHROME_EXECUTABLE"
+python scripts/smoke_m6_protocol_studio.py --chrome "$CHROME_EXECUTABLE" --screenshots /tmp/protocol-studio
+python scripts/smoke_m7_evaluation.py --chrome "$CHROME_EXECUTABLE" --output /tmp/evaluation
+python scripts/smoke_m7_memory.py --chrome "$CHROME_EXECUTABLE" --output /tmp/memory-review
+```
+
+Include the new native M5, M6, M7 and M8 API/script regressions in the full selection. For the PostgreSQL key rotation fixture set `AGENTIC_COMPANY_TEST_ROTATION_DB_URL` only to a fresh, disposable empty isolated PostgreSQL database and follow the test's explicit safeguards. Never aim it at the application's live database.
+
 ## 5. Finish gates and hand back one evidence PR
 
 Once prerequisites are accepted, close GATE-05 on the supported private installation with measured recovery/capacity, live model and scoped service evidence. If all canonical prerequisites are satisfied, execute applicable M9 candidate, upgrade, documentation and integrated evidence (REL-03, REL-04, GATE-06, E-GATE-05, A-17). No publication/promotion or production access is requested.

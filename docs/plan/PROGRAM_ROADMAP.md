@@ -1,5 +1,7 @@
 # Unified product roadmap
 
+[20 December M5–M8 source checkpoint](../acceptance/m5-m8-independent.md) · [Integrated Local verification assignment](CODEX_M5_M8_INTEGRATED_HANDOFF.md). Source extends the earlier records below. Canonical acceptance is unchanged.
+
 [20 December verification checkpoint](master/FINAL_COMPLETION_REPORT.md) · M1 accepted · [M2 has 35 of 36 accepted](../acceptance/m2-delivery.md) · [M4 has 12 of 15 accepted](../acceptance/m4-results.md) · 100 of 171 accepted.
 
 The [development closure matrix](FINAL_DEVELOPMENT_COMPLETION_REPORT.md) maps the 171 canonical cards to implementation evidence and open checks.
