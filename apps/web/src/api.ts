@@ -782,16 +782,18 @@ export type ConfigChange = {id:string;source:string;target:string;state:string;v
 export type NativeEvaluationDefinition = {mode:'isolated_preview'|'synthetic_shadow';optional_cases:string[];
   required_external:string[];cohort_percent:number;max_checks:number};
 export type NativeEvaluationDecision = {decision:'accepted'|'changes_required';authority:string;note:string;created_at:string};
-export type NativeEvaluationSuite = {id:string;name:string;version:number;definition_sha256:string;definition:NativeEvaluationDefinition;
+export type NativeEvaluationSuite = {id:string;name:string;version:number;definition_sha256:string;definition:NativeEvaluationDefinition;engine:string;
   review:NativeEvaluationDecision|null;stopped:boolean;available_for_preview:boolean;created_at:string};
 export type NativeEvaluationCheck = {id:string;state:'passed'|'failed'|'not_run';required:boolean;details:Record<string,unknown>};
 export type NativeEvaluationSide = {tree_sha256:string;cases:NativeEvaluationCheck[];duration_ms:number;provider_calls:number;external_effects:number};
 export type NativeEvaluationRun = {id:string;change_id:string;suite_id:string;receipt_sha256:string;review:NativeEvaluationDecision|null;
-  current_evaluation_ready:boolean;created_at:string;runtime_activated:false;receipt:{candidate_tree_sha256:string;preview_sha256:string;
+  current_evaluation_ready:boolean;created_at:string;runtime_activated:false;receipt:{engine:string;candidate_tree_sha256:string;preview_sha256:string;
     baseline_tree_sha256:string;definition_sha256:string;comparison:{impact:{changed_paths:string[];affected_paths:string[];affected_kinds:string[];
       edges:{source:string;before:string[];after:string[]}[]};selection:{required:string[];cases:string[];excluded_optional:string[];cohort_percent:number};
       results:{baseline:NativeEvaluationSide;candidate:NativeEvaluationSide};required_blockers:string[];regressions:string[];failed_checks:string[];
       gate_passed:boolean;model_quality_measured:false;runtime_conformance_verified:false}}};
+export type NativeEvaluationRecheck = {run_id:string;receipt_sha256:string;matches_recorded:boolean;
+  comparison:NativeEvaluationRun['receipt']['comparison'];recorded_review_changed:false;runtime_activated:false};
 export type ConfigChangeDetail = ConfigChange & {candidate_tree:ConfigTree;changes:ConfigDelta[];review:{decision:string;authority:string;note:string}|null;activated:false};
 export type AgentProfileRevision = ResourceRevisionRef & {recorded_at: string; reason: string; current: boolean};
 export type SkillHistoryRevision = (ResourceRevisionRef & {available: true; active: boolean; evaluation_state: string})
@@ -1539,6 +1541,9 @@ export const api = {
     request<NativeEvaluationRun>(`/workspaces/${encodeURIComponent(wid)}/evaluation/runs`,{method:'POST',body:JSON.stringify(body)}),
   reviewEvaluation: (wid:string,rid:string,body:{request_id:string;receipt_sha256:string;decision:'accepted'|'changes_required';note:string}) =>
     request<NativeEvaluationDecision>(`/workspaces/${encodeURIComponent(wid)}/evaluation/runs/${encodeURIComponent(rid)}/review`,{method:'POST',body:JSON.stringify(body)}),
+  recheckEvaluation: (wid:string,rid:string,body:{receipt_sha256:string;expected_version:number;expected_preview_sha256:string;
+    expected_candidate_tree_sha256:string;confirm_isolated_preview:true}) =>
+    request<NativeEvaluationRecheck>(`/workspaces/${encodeURIComponent(wid)}/evaluation/runs/${encodeURIComponent(rid)}/recheck`,{method:'POST',body:JSON.stringify(body)}),
   evaluationHistory: (wid:string,after?:string) => request<{items:NativeEvaluationRun[];next_cursor:string|null}>(
     `/workspaces/${encodeURIComponent(wid)}/evaluation/runs${after?'?after='+encodeURIComponent(after):''}`),
   configChanges: (wid:string,before?:string) => request<{items:ConfigChange[];next_before:string|null}>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes${before?'?before='+encodeURIComponent(before):''}`),

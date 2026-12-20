@@ -109,7 +109,7 @@ def run_turn(client, root, turn, db_url, model_id, answer, *, output_tokens=None
 
 
 @pytest.mark.parametrize("case", ["accept", "same_quality", "unequal_quote", "stale_source", "stale_skill"])
-def test_improvement_compares_exact_versions_before_promotion(improvement, case):
+def test_improvement_compares_exact_versions_before_promotion(improvement, case, monkeypatch):
     client, factory, db_url, root, revision, payload, owner, evaluator, model_id = improvement
     route = root + "/skill-improvements"
     created = client.post(route, json=payload)
@@ -223,6 +223,48 @@ def test_improvement_compares_exact_versions_before_promotion(improvement, case)
     assert client.get(current).json()["revision_id"] == revision["id"]
     assert client.get(repo + "/changes/" + link["change_id"]).json()["state"] == "open"
     assert client.post(endpoint + "/apply", json=request).status_code == 409
+
+    # A staged proposal has not activated the Skill. Bind the independent
+    # native structural comparison to the exact candidate before merge.
+    from test_m7_native_evaluation import accept_suite, binding, evaluation_body, ok, post, recheck, run_review, suite
+    native_path = repo + "/changes/" + link["change_id"]
+    native = ok(client.get(native_path))
+    definition = suite(client, root)
+    ok(accept_suite(client, root, definition))
+    run = ok(client.post(root + "/evaluation/runs", json=evaluation_body(native, definition)))
+    assert run["receipt"]["comparison"]["gate_passed"] and run["review"] is None
+    from agentic_company import m7_improvement_changes
+    from fastapi import HTTPException
+
+    def stale_private_source(*args):
+        raise HTTPException(409, "Improvement provenance changed")
+
+    with monkeypatch.context() as revoked:
+        revoked.setattr(m7_improvement_changes, "_verify_link", stale_private_source)
+        assert recheck(client, root, native, run).status_code == 409
+        assert run_review(client, root, run).status_code == 409
+    ok(post(client, native_path + "/review", **binding(native), decision="accepted",
+            note="Reviewed the exact Skill configuration candidate"))
+    approved = ok(client.get(native_path))
+    assert post(client, native_path + "/merge", **binding(approved), confirm=True).status_code == 409
+    assert client.get(current).json()["revision_id"] == revision["id"]
+    staged_revision = {"id": link["revision_id"], "slug": MANIFEST["slug"],
+                       "content_sha256": link["content_sha256"]}
+    ok(evaluate(client, root + "/skills", staged_revision))
+    assert activate(client, root + "/skills", staged_revision, generation=1).status_code == 409
+    ok(run_review(client, root, run))
+    ok(post(client, native_path + "/merge", **binding(approved), confirm=True))
+    assert client.get(current).json()["revision_id"] == revision["id"]
+    # Merge never activates a Skill. The ordinary activation route still
+    # requires its exact independently evaluated revision and current approval.
+    ok(activate(client, root + "/skills", staged_revision, generation=1))
+    assert client.get(current).json()["revision_id"] == link["revision_id"]
+    ok(client.get(repo + "/changes/" + link["change_id"]))
+    ok(post(client, root + f"/evaluation/suites/{definition['id']}/stop",
+            definition_sha256=definition["definition_sha256"], reason="Stop this candidate evaluation profile",
+            confirm=True))
+    assert not ok(client.get(root + "/evaluation/changes/" + link["change_id"]))["evaluation"]["current_evaluation_ready"]
+    assert activate(client, root + "/skills", staged_revision, generation=2).status_code == 409
     with factory() as session:
         budget = session.get(ModelBudgetRow, root.rsplit("/", 1)[1])
         assert budget.reserved_microusd == 0 and budget.spent_microusd == 21

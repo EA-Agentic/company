@@ -7,7 +7,7 @@ from typing import Literal
 from uuid import uuid4
 
 from fastapi import HTTPException, Request, Response
-from pydantic import Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import func, select
 
 from agentic_company.agent_revision_codec import canonical_json
@@ -17,7 +17,9 @@ from agentic_company.m7_evaluation_models import (
     EvaluationSuiteRow, EvaluationSuiteReviewRow, EvaluationSuiteStopRow,
     EvaluationRunRow, EvaluationRunReviewRow,
 )
-from agentic_company.m7_evaluation_engine import SuiteDefinition, canonical_definition, run_comparison, impact, selection, ENGINE
+from agentic_company.m7_evaluation_engine import (
+    ENGINES, SuiteDefinition, canonical_definition, deterministic_comparison, run_comparison,
+)
 from agentic_company.security_models import WorkspaceMemberRow
 from agentic_company.workspace_invitations import principal_for
 
@@ -54,6 +56,15 @@ class RunCreate(Initialize):
     confirm_isolated_preview: Literal[True]
 
 
+class RunRecheck(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    receipt_sha256: Digest
+    expected_version: int = Field(strict=True, ge=1)
+    expected_preview_sha256: Digest
+    expected_candidate_tree_sha256: Digest
+    confirm_isolated_preview: Literal[True]
+
+
 class RunReview(Initialize):
     receipt_sha256: Digest
     decision: Literal["accepted", "changes_required"]
@@ -73,11 +84,18 @@ def _suite(session, wid, sid):
     try:
         value = json.loads(row.definition_json)
         definition = SuiteDefinition.model_validate(value["definition"])
-        if value != canonical_definition(definition) or digest(value) != row.definition_sha256:
+        if (value != canonical_definition(definition, value["engine"])
+                or canonical_json(value).decode() != row.definition_json
+                or digest(value) != row.definition_sha256):
             raise ValueError()
     except (ValueError, KeyError, TypeError, UnicodeError):
         raise HTTPException(409, "Evaluation suite identity unavailable") from None
     return row, definition
+
+
+def _suite_engine(row):
+    # The caller has already checked the complete canonical suite identity.
+    return json.loads(row.definition_json)["engine"]
 
 
 def _live_reviewer(session, security, decision):
@@ -119,7 +137,8 @@ def _suite_view(session, security, row):
     except HTTPException:
         available = False
     return {"id": row.id, "name": row.name, "version": row.version, "definition_sha256": row.definition_sha256,
-            "definition": definition.model_dump(mode="json"), "review": _review_view(decision),
+            "definition": definition.model_dump(mode="json"), "engine": _suite_engine(row),
+            "review": _review_view(decision),
             "stopped": stop is not None, "available_for_preview": available, "created_at": row.created_at}
 
 
@@ -136,7 +155,8 @@ def _receipt(row):
         if (canonical_json(value).decode() != row.receipt_json or digest(value) != row.receipt_sha256
                 or value["workspace_id"] != row.workspace_id or value["run_id"] != row.id
                 or value["change_id"] != row.change_id or value["suite_id"] != row.suite_id
-                or value["engine"] != ENGINE or value["runtime_activated"] is not False):
+                or type(value["schema_version"]) is not int or value["schema_version"] != 1
+                or value["engine"] not in ENGINES or value["runtime_activated"] is not False):
             raise ValueError()
         return value
     except (ValueError, KeyError, TypeError, UnicodeError):
@@ -155,58 +175,61 @@ def _required():
     return value == "true"
 
 
-def require_evaluation_ready(session, security, change, *, force_required=False):
-    """Native protected merge/release fence. No evaluator can authorize activation."""
+def _verified_comparison(session, security, change, row):
+    """Reconstruct exact source, suite and result before accepting a receipt.
+
+    A digest alone establishes byte identity, not that required observations
+    really pass. The local deterministic engine is bounded and side-effect-free,
+    so compare its current result to the original except for measured timing.
+    This also keeps external checks not_run even if stored JSON is malformed.
+    """
+    from agentic_company.config_changes import _candidate
     from agentic_company.m7_improvement_changes import requires_improvement_evaluation
-    improvement_required = requires_improvement_evaluation(session, change)
-    row = _bound_run(session, change.workspace_id, change.id)
-    if row is None:
-        if force_required or improvement_required or _required():
-            raise HTTPException(409, "An exact reviewed evaluation is required")
-        return
+
+    # Private improvement inputs can disappear independently of the immutable
+    # published revision. Recheck their current provenance without exposing it.
+    requires_improvement_evaluation(session, change)
     receipt = _receipt(row)
     suite, definition = _suite(session, change.workspace_id, row.suite_id)
     _approved_suite(session, security, suite)
-    from agentic_company.config_changes import _candidate
-    candidate = _candidate(session, change)
-    before = read_tree(session, change.workspace_id, change.target_head)
     try:
-        comp = receipt["comparison"]
-        effects = impact(before, candidate)
-        plan = selection(definition, suite.definition_sha256, effects)
-        baseline = comp["results"]["baseline"]
-        proposed = comp["results"]["candidate"]
-        if (comp["impact"] != effects or comp["selection"] != plan
-                or baseline["tree_sha256"] != digest(before) or proposed["tree_sha256"] != digest(candidate)
-                or receipt["baseline_tree_sha256"] != digest(before)):
+        candidate = _candidate(session, change)
+        before = read_tree(session, change.workspace_id, change.target_head)
+        engine = _suite_engine(suite)
+        if (row.change_id != change.id or receipt["engine"] != engine
+                or receipt["definition_sha256"] != suite.definition_sha256
+                or receipt["candidate_tree_sha256"] != change.candidate_tree_sha256
+                or receipt["preview_sha256"] != change.preview_sha256
+                or receipt["baseline_tree_sha256"] != digest(before)
+                or digest(candidate) != change.candidate_tree_sha256):
             raise ValueError()
-        for side in (baseline, proposed):
-            if ([case["id"] for case in side["cases"]] != plan["cases"]
-                    or any(case["required"] != (case["id"] in plan["required"])
-                           or case["state"] not in ("passed", "failed", "not_run") for case in side["cases"])
-                    or side["provider_calls"] != 0 or side["external_effects"] != 0):
-                raise ValueError()
-        left = {case["id"]: case["state"] for case in baseline["cases"]}
-        right = {case["id"]: case["state"] for case in proposed["cases"]}
-        blockers = sorted(key for key in plan["required"] if right[key] != "passed")
-        regressions = sorted(key for key, state in left.items() if state == "passed" and right[key] != "passed")
-        failed = sorted(key for key, state in right.items() if state == "failed")
-        if (blockers or regressions or failed or comp["required_blockers"] != blockers
-                or comp["regressions"] != regressions or comp["failed_checks"] != failed):
-            raise ValueError()
-    except (ValueError, KeyError, TypeError, RecursionError):
-        raise HTTPException(409, "Current exact evaluation case matrix does not pass") from None
+        fresh = run_comparison(session, change.workspace_id, before, candidate,
+                               definition, suite.definition_sha256, engine)
+        matches = deterministic_comparison(fresh) == deterministic_comparison(receipt["comparison"])
+        return receipt, matches, fresh
+    except (ValueError, KeyError, TypeError, RecursionError, UnicodeError, OverflowError):
+        raise HTTPException(409, "Current exact evaluation case matrix unavailable") from None
+
+
+def require_evaluation_ready(session, security, change, *, force_required=False):
+    """Native protected merge/release fence. No evaluator can authorize activation."""
+    from agentic_company.m7_improvement_changes import requires_improvement_evaluation
+    row = _bound_run(session, change.workspace_id, change.id)
+    if row is None:
+        improvement_required = requires_improvement_evaluation(session, change)
+        if force_required or improvement_required or _required():
+            raise HTTPException(409, "An exact reviewed evaluation is required")
+        return
     review = session.get(EvaluationRunReviewRow, row.id, populate_existing=True)
-    if (receipt["definition_sha256"] != suite.definition_sha256
-            or receipt["candidate_tree_sha256"] != change.candidate_tree_sha256
-            or receipt["preview_sha256"] != change.preview_sha256
-            or receipt["comparison"]["gate_passed"] is not True
-            or not review or review.workspace_id != change.workspace_id
+    if (not review or review.workspace_id != change.workspace_id
             or review.receipt_sha256 != row.receipt_sha256 or review.decision != "accepted"
             or not _live_reviewer(session, security, review)
             or security.enabled and review.reviewer in (row.actor, change.created_by,
                          get_commit(session, change.workspace_id, change.source_head).author)):
         raise HTTPException(409, "Exact evaluation or independent review is not current and passing")
+    _, matches, fresh = _verified_comparison(session, security, change, row)
+    if not matches or fresh["gate_passed"] is not True:
+        raise HTTPException(409, "Required, failed or regressed checks block acceptance")
 
 
 def _run_view(session, security, row):
@@ -329,6 +352,7 @@ def register_native_evaluation_routes(app, factory):
     @app.post(BASE + "/runs", status_code=201)
     def evaluate(wid: Identifier, payload: RunCreate, request: Request):
         from agentic_company.config_changes import get_change, _current_candidate
+        from agentic_company.m7_improvement_changes import requires_improvement_evaluation
         with factory.begin() as session:
             actor = write_actor(session, request, wid, "edit")
             security = request.app.state.security
@@ -350,13 +374,14 @@ def register_native_evaluation_routes(app, factory):
             if count >= MAX_RUNS:
                 raise HTTPException(409, "Evaluation capacity reached")
             candidate = _current_candidate(session, change, payload)
+            requires_improvement_evaluation(session, change)
             before = read_tree(session, wid, change.target_head)
             try:
-                comparison = run_comparison(session, wid, before, candidate, definition, suite.definition_sha256)
+                comparison = run_comparison(session, wid, before, candidate, definition, suite.definition_sha256, _suite_engine(suite))
             except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):
                 raise HTTPException(409, "Candidate evaluation contract failed closed") from None
             rid = str(uuid4())
-            receipt = {"schema_version": 1, "engine": ENGINE, "workspace_id": wid, "run_id": rid,
+            receipt = {"schema_version": 1, "engine": _suite_engine(suite), "workspace_id": wid, "run_id": rid,
                 "change_id": change.id, "suite_id": suite.id, "definition_sha256": suite.definition_sha256,
                 "preview_sha256": change.preview_sha256, "candidate_tree_sha256": change.candidate_tree_sha256,
                 "baseline_tree_sha256": digest(before), "comparison": comparison,
@@ -397,7 +422,7 @@ def register_native_evaluation_routes(app, factory):
         with factory.begin() as session:
             actor = write_actor(session, request, wid, "review")
             row = _run(session, wid, rid)
-            receipt = _receipt(row)
+            _receipt(row)
             change = get_change(session, wid, row.change_id)
             security = request.app.state.security
             if payload.receipt_sha256 != row.receipt_sha256 or _stale(session, change):
@@ -409,8 +434,10 @@ def register_native_evaluation_routes(app, factory):
             _approved_suite(session, security, suite)
             if security.enabled and actor in (row.actor, change.created_by, get_commit(session, wid, change.source_head).author):
                 raise HTTPException(403, "Independent reviewer required")
-            if payload.decision == "accepted" and receipt["comparison"]["gate_passed"] is not True:
-                raise HTTPException(409, "Required, failed or regressed checks block acceptance")
+            if payload.decision == "accepted":
+                _, matches, fresh = _verified_comparison(session, security, change, row)
+                if not matches or fresh["gate_passed"] is not True:
+                    raise HTTPException(409, "Required, failed or regressed checks block acceptance")
             conflict = session.scalar(select(EvaluationRunReviewRow.run_id).where(
                 EvaluationRunReviewRow.workspace_id == wid, EvaluationRunReviewRow.request_id == payload.request_id))
             if conflict:
@@ -421,3 +448,38 @@ def register_native_evaluation_routes(app, factory):
             session.add(review)
             session.flush()
             return _review_view(review)
+
+
+    @app.post(BASE + "/runs/{rid}/recheck")
+    def recheck_run(wid: Identifier, rid: Identifier, payload: RunRecheck, request: Request,
+                    response: Response):
+        """Compare a recorded candidate again without writing or promoting it."""
+        from agentic_company.config_changes import get_change, _current_candidate
+        from agentic_company.config_repository import branch_or_404
+
+        response.headers["Cache-Control"] = "no-store"
+        with factory.begin() as session:
+            write_actor(session, request, wid, "edit")
+            row = _run(session, wid, rid)
+            change = get_change(session, wid, row.change_id)
+            if (payload.receipt_sha256 != row.receipt_sha256 or change.version != payload.expected_version
+                    or change.preview_sha256 != payload.expected_preview_sha256
+                    or change.candidate_tree_sha256 != payload.expected_candidate_tree_sha256):
+                raise HTTPException(409, "Inspect the exact evaluation receipt and candidate")
+            if change.state in ("open", "approved", "changes_required"):
+                _current_candidate(session, change, payload)
+            elif change.state == "merged":
+                target = branch_or_404(session, wid, change.target_name)
+                if (target.head_commit_id != change.merge_commit_id
+                        or digest(read_tree(session, wid, target.head_commit_id)) != change.candidate_tree_sha256):
+                    raise HTTPException(409, "Merged candidate is historical; inspect its original receipt")
+            else:
+                raise HTTPException(409, "Current configuration candidate required")
+            security = request.app.state.security
+            previous_review = session.get(EvaluationRunReviewRow, rid, populate_existing=True)
+            if previous_review is not None and not _live_reviewer(session, security, previous_review):
+                raise HTTPException(409, "Evaluation reviewer authority is no longer current")
+            _, matches, fresh = _verified_comparison(session, security, change, row)
+            return {"run_id": rid, "receipt_sha256": row.receipt_sha256,
+                    "matches_recorded": matches, "comparison": fresh,
+                    "recorded_review_changed": False, "runtime_activated": False}

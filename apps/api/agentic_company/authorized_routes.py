@@ -38,6 +38,7 @@ WORKSPACE_ROUTE_POLICY = {
     ("GET", "/api/workspaces/{}/evaluation/runs"): "read",
     ("GET", "/api/workspaces/{}/evaluation/changes/{}"): "read",
     ("POST", "/api/workspaces/{}/evaluation/runs/{}/review"): "review",
+    ("POST", "/api/workspaces/{}/evaluation/runs/{}/recheck"): "edit",
     ("POST", "/api/workspaces/{}/interop/openapi/operations"): "admin",
     ("GET", "/api/workspaces/{}/interop/openapi/operations"): "admin",
     ("GET", "/api/workspaces/{}/interop/cloudevents/outbox"): "admin",

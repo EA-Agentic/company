@@ -1,0 +1,15 @@
+.resource-history-evaluation dl { display:grid; gap:4px; min-width:0; margin:4px 0; }
+.resource-history-evaluation dt { color:var(--ux-muted); }
+.resource-history-evaluation dd { margin:0 0 8px; min-width:0; overflow-wrap:anywhere; }
+.resource-history-evaluation label,
+.resource-history-evaluation select,
+.resource-history-evaluation input,
+.resource-history-evaluation textarea { min-width:0; max-width:100%; box-sizing:border-box; }
+.resource-history-evaluation table { width:100%; table-layout:fixed; }
+.resource-history-evaluation thead th:first-child { width:46%; }
+.resource-history-evaluation thead th:not(:first-child) { width:27%; }
+.resource-history-evaluation td { overflow-wrap:normal; }
+@media (max-width:480px) {
+  .resource-history-evaluation table th,
+  .resource-history-evaluation table td { padding-inline:4px; font-size:12px; }
+}
