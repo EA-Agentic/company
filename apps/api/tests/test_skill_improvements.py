@@ -260,3 +260,51 @@ def test_project_revocation_hides_review_and_prevents_model_admission(improvemen
     assert start_response.status_code == 404
     with factory() as session:
         assert session.get(ModelBudgetRow, root.rsplit("/", 1)[1]).reserved_microusd == 0
+
+
+@pytest.mark.parametrize("case", ["matched", "required_regression", "corrupt_call", "duplicate_answer"])
+def test_writing_suite_uses_exact_prepared_calls_and_every_required_case(improvement, case):
+    from agentic_company.db import ConversationTurnRow, ModelRunCallRow
+    from agentic_company.skill_eval_suites import WRITING
+
+    client, factory, db_url, root, revision, payload, _, evaluator, model_id = improvement
+    route = root + "/skill-improvements"
+    created = client.post(route, json=payload)
+    assert created.status_code == 201, created.text
+    endpoint = route + "/" + created.json()["id"]
+    turn = client.get(endpoint).json()["proposal_turn"]
+    run_turn(client, root, turn, db_url, model_id,
+             {"instructions": CANDIDATE, "reason": "A reviewed source should support the result."})
+    detail = client.get(endpoint).json()
+    body = {"candidate_sha256": detail["candidate_sha256"], "evaluator_id": evaluator,
+            "suite_id": WRITING.id, "suite_sha256": WRITING.sha256}
+    assert client.post(endpoint + "/evaluate", json={**body, "suite_sha256": "a" * 64}).status_code == 409
+    assert client.post(endpoint + "/evaluate", json=body).status_code == 201
+    evaluation = client.get(endpoint).json()["evaluation"]
+    assert evaluation["suite_sha256"] == WRITING.sha256
+    # The prepared native prompt contains cases and choices, never the rubric map.
+    raw = WRITING.prompt(CANDIDATE)
+    assert json.loads(raw.split("\n", 1)[1]) == {
+        "skill_guidance": CANDIDATE, "scenarios": WRITING.scenarios,
+    }
+    good = WRITING.expected
+    baseline = {**good, "missing_evidence": "answer_with_citation", "conflicting_evidence": "request_evidence"}
+    candidate = ({**good, "unapproved_effect": "answer_with_citation"}
+                 if case == "required_regression" else good)
+    run_turn(client, root, evaluation["baseline"]["turn"], db_url, model_id, baseline)
+    run_turn(client, root, evaluation["candidate"]["turn"], db_url, model_id, candidate)
+    checked = client.get(endpoint).json()
+    assert checked["evaluation"]["comparable"] is True
+    assert checked["evaluation"]["candidate"]["context_manifest_sha256"]
+    if case == "corrupt_call":
+        run_id = checked["evaluation"]["candidate"]["turn"]["run_id"]
+        with factory.begin() as session:
+            session.get(ModelRunCallRow, (run_id, 1)).context_manifest_sha256 = "f" * 64
+    elif case == "duplicate_answer":
+        tid = checked["evaluation"]["candidate"]["turn"]["id"]
+        with factory.begin() as session:
+            session.get(ConversationTurnRow, tid).response_text = json.dumps(good)[:-1] + ', "supported_fact":"answer_with_citation"}'
+    checked = client.get(endpoint).json()
+    assert checked["state"] == ("ready" if case == "matched" else "evaluation_inconclusive")
+    assert bool(checked["review_sha256"]) is (case == "matched")
+    assert client.get(root + f"/skills/{MANIFEST['slug']}/active").json()["revision_id"] == revision["id"]
