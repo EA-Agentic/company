@@ -1461,6 +1461,11 @@ export const api = {
   skillResourceDiff: (wid:string, slug:string, from:string, to:string) => request<ResourceDiff>(
     `/workspaces/${encodeURIComponent(wid)}/version-control/skills/${encodeURIComponent(slug)}/revision-diff?${new URLSearchParams({from_revision:from,to_revision:to})}`),
   routines: (wid:string,before?:string) => request<{items:RoutineRecord[];next_before:string|null}>(`/workspaces/${encodeURIComponent(wid)}/routines${before?'?before='+encodeURIComponent(before):''}`),
+  routinePreferences: (wid:string) => request<{generation:number;show_optional:boolean}>(
+    `/workspaces/${encodeURIComponent(wid)}/attention-preferences`),
+  saveRoutinePreferences: (wid:string,expected_generation:number,show_optional:boolean) =>
+    request<{generation:number;show_optional:boolean}>(`/workspaces/${encodeURIComponent(wid)}/attention-preferences`,
+      {method:'PUT',body:JSON.stringify({expected_generation,show_optional})}),
   routineAttention: (wid:string,after?:string) => request<RoutineCuePage>(
     `/workspaces/${encodeURIComponent(wid)}/routine-attention?limit=20${after?'&after='+encodeURIComponent(after):''}`),
   readRoutineCue: (wid:string,rid:string,cue:string) => request<{cue:string;read:boolean}>(

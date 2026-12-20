@@ -3,7 +3,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class RoutineSchedule(BaseModel):
@@ -13,6 +13,15 @@ class RoutineSchedule(BaseModel):
     start_on: date
     local_time: str = Field(pattern=r"^(?:[01][0-9]|2[0-3]):[0-5][0-9]$")
     weekday: int | None = Field(default=None, ge=0, le=6, strict=True)
+
+    @field_validator("start_on", mode="before")
+    @classmethod
+    def calendar_date(cls, value):
+        if type(value) is date:
+            return value
+        if not isinstance(value, str) or len(value) != 10 or value[4] != "-" or value[7] != "-":
+            raise ValueError("Use a local calendar date in YYYY-MM-DD format")
+        return value
 
     @model_validator(mode="after")
     def check_schedule(self):
@@ -44,15 +53,18 @@ def due_slot(schedule: RoutineSchedule, now: datetime):
     """The one live five-minute slot, including a local-midnight boundary."""
     if now.tzinfo is None:
         raise ValueError("Timezone-aware scheduler time required")
-    current = now.astimezone(ZoneInfo(schedule.zone)).date()
-    # Check yesterday as well: 23:59 remains due at 00:01, not an old backlog.
-    for day in (current, current - timedelta(days=1)):
+    now = now.astimezone(timezone.utc)
+    zone = ZoneInfo(schedule.zone)
+    # A midnight offset change can skip a whole date. Use the actual UTC
+    # window endpoints, not calendar subtraction, to locate the prior slot.
+    window_start = now - timedelta(minutes=5)
+    for day in dict.fromkeys((now.astimezone(zone).date(), window_start.astimezone(zone).date())):
         if not schedule.start_on <= day <= date(2100, 12, 31):
             continue
         if schedule.cadence == "weekly" and day.weekday() != schedule.weekday:
             continue
         slot = resolve_slot(day, schedule)
-        if slot is not None and slot <= now <= slot + timedelta(minutes=5):
+        if slot is not None and window_start <= slot <= now:
             return slot
     return None
 

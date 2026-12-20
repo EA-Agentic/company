@@ -13,7 +13,7 @@ import re
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy import and_, or_, select, update, text
 from sqlalchemy.orm import sessionmaker
 
@@ -53,6 +53,13 @@ class RoutineDefinition(BaseModel):
     execution_profile: Literal["review_only", "owner_admitted_native_v1", "automatic_schedule_native_v1"] = "review_only"
     confirm_automatic_provider_send: bool = Field(default=False, strict=True)
 
+    @field_validator("confirm_workspace_visibility", mode="before")
+    @classmethod
+    def explicit_visibility(cls, value):
+        if value is not True:
+            raise ValueError("Confirm workspace visibility explicitly")
+        return value
+
     @model_validator(mode="after")
     def validate_bounds(self):
         for value, minimum in ((self.title, 3), (self.objective, 10), (self.output_contract, 10)):
@@ -69,6 +76,15 @@ class RoutineCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     request_id: Identifier
     definition: RoutineDefinition
+
+    @field_validator("definition")
+    @classmethod
+    def portable_zone(cls, value):
+        # Apply on writes so older reviewed records are still inspectable.
+        zone = value.schedule.zone
+        if zone in ("localtime", "posixrules") or zone.startswith(("posix/", "right/")):
+            raise ValueError("Use an explicit IANA time zone")
+        return value
 
 
 class RoutineRevise(RoutineCreate):
@@ -94,6 +110,8 @@ def lock_routine_state(session, wid, rid):
     PostgreSQL workers only need read privileges on the routine tables. A
     transaction advisory lock avoids granting them routine mutation rights.
     """
+    if not re.fullmatch(ID_PATTERN, rid):
+        raise HTTPException(404, "Routine unavailable")
     if session.get_bind().dialect.name == "postgresql":
         raw = hashlib.sha256(("agentic-company:routine-state:" + wid + ":" + rid).encode("ascii")).digest()
         key = int.from_bytes(raw[:8], "big", signed=True)
@@ -173,8 +191,8 @@ def _version(session, row, number):
                 or value["routine_id"] != row.id or value["version"] != number):
             raise ValueError("Scope")
         definition = RoutineDefinition.model_validate(value["definition"])
-        if definition.agent_id != v.agent_id:
-            raise ValueError("Agent")
+        if definition.agent_id != v.agent_id or v.author != row.owner:
+            raise ValueError("Agent or author mismatch")
     except (ValueError, TypeError, KeyError, AttributeError):
         raise HTTPException(409, "Routine version integrity failed") from None
     return v, value, definition
