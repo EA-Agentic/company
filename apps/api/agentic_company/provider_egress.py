@@ -7,6 +7,8 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 import http.client
 import ipaddress
 import json
+import logging
+import math
 import socket
 import ssl
 from threading import BoundedSemaphore, Timer
@@ -20,15 +22,18 @@ _DNS_CAPACITY = BoundedSemaphore(4)
 _MAX_DNS_WAIT_SECONDS = 12
 _MAX_REQUEST = 1_000_000
 _MAX_RESPONSE = 2_000_000
+_LOG = logging.getLogger(__name__)
 _TRANSLATION_NETWORKS = tuple(ipaddress.ip_network(network) for network in (
     "64:ff9b::/96", "64:ff9b:1::/48", "2002::/16", "2001::/32", "192.88.99.0/24"))
 
 
 class ProviderEgressError(Exception):
-    def __init__(self, code: str, *, outcome_unknown: bool = False, http_status: int | None = None):
+    def __init__(self, code: str, *, outcome_unknown: bool = False, http_status: int | None = None,
+                 response_diagnostic: str | None = None):
         self.code = code
         self.outcome_unknown = outcome_unknown
         self.http_status = http_status
+        self.response_diagnostic = response_diagnostic
         super().__init__(code)
 
 
@@ -108,6 +113,61 @@ def read_public_https(url: str, *, timeout_seconds: int = 5) -> tuple[bytes, str
     }))
 
 
+class _InvalidProviderJson(ValueError):
+    """Fixed diagnostic codes only; never carry provider-controlled content."""
+
+
+def _unique_provider_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise _InvalidProviderJson("duplicate_member")
+        result[key] = value
+    return result
+
+
+def _finite_provider_number(value):
+    number = float(value)
+    if not math.isfinite(number):
+        raise _InvalidProviderJson("nonfinite_number")
+    return number
+
+
+def _invalid_provider_constant(_value):
+    raise _InvalidProviderJson("nonfinite_number")
+
+
+def _media_class(content_type):
+    """Classify a header without recording the header or arbitrary string."""
+    value = (content_type or "").split(";", 1)[0].strip().lower()
+    if not value:
+        return "missing"
+    if value == "application/json" or value.endswith("+json"):
+        return "json"
+    if value == "text/event-stream":
+        return "event_stream"
+    if value == "text/html":
+        return "html"
+    if value == "text/plain":
+        return "plain_text"
+    return "other"
+
+
+def _invalid_json_response(method, metadata, size, diagnostic):
+    status = metadata.get("status")
+    if type(status) is not int or not 100 <= status <= 599:
+        status = None
+    media = metadata.get("media_class", "missing")
+    if media not in {"missing", "json", "event_stream", "html", "plain_text", "other"}:
+        media = "other"
+    # Local operator diagnostics, not provider evidence or permission to retry.
+    # No URL, model, key, response text, header values, or upstream identifier.
+    _LOG.warning("Provider JSON rejected: method=%s status=%s media=%s bytes=%d reason=%s",
+                 method, status, media, size, diagnostic)
+    return ProviderEgressError("RESPONSE_INVALID", outcome_unknown=True, http_status=status,
+                               response_diagnostic=diagnostic)
+
+
 def _request_provider_json(base_url: str, api_key: str, payload: dict | None,
                            method: str, suffix: str, timeout_seconds: int, *, max_request_bytes: int = _MAX_REQUEST) -> dict:
     if type(timeout_seconds) is not int or not 5 <= timeout_seconds <= 300:
@@ -128,16 +188,22 @@ def _request_provider_json(base_url: str, api_key: str, payload: dict | None,
             raise ValueError("Request too large")
     except (ValueError, UnicodeError, TypeError, OverflowError):
         raise ProviderEgressError("REQUEST_INVALID") from None
+    metadata = {}
     data, _ = _request_https(hostname, (parts.path or "") + suffix, method, body, {
         "Authorization": "Bearer " + api_key, "Content-Type": "application/json",
         "Accept": "application/json", "Accept-Encoding": "identity",
-    }, timeout_seconds, _MAX_RESPONSE)
+    }, timeout_seconds, _MAX_RESPONSE, metadata=metadata)
     try:
-        result = json.loads(data)
-    except (ValueError, UnicodeError):
-        raise ProviderEgressError("RESPONSE_INVALID", outcome_unknown=True) from None
+        result = json.loads(data, object_pairs_hook=_unique_provider_object,
+                            parse_constant=_invalid_provider_constant, parse_float=_finite_provider_number)
+    except _InvalidProviderJson as exc:
+        raise _invalid_json_response(method, metadata, len(data), str(exc)) from None
+    except UnicodeError:
+        raise _invalid_json_response(method, metadata, len(data), "invalid_encoding") from None
+    except (ValueError, RecursionError, OverflowError):
+        raise _invalid_json_response(method, metadata, len(data), "invalid_json" if data else "empty_body") from None
     if not isinstance(result, dict):
-        raise ProviderEgressError("RESPONSE_INVALID", outcome_unknown=True)
+        raise _invalid_json_response(method, metadata, len(data), "non_object")
     return result
 
 
@@ -184,7 +250,8 @@ def _request_https(hostname: str, path: str, method: str, body: bytes | None, he
         wrapped.settimeout(max(0.001, deadline - monotonic()))
         response = connection.getresponse()
         if metadata is not None:
-            metadata.update(status=response.status, session_id=response.getheader("Mcp-Session-Id"))
+            metadata.update(status=response.status, session_id=response.getheader("Mcp-Session-Id", None),
+                            media_class=_media_class(response.getheader("Content-Type", "")))
         if 300 <= response.status < 400:
             raise ProviderEgressError("REDIRECT_BLOCKED", outcome_unknown=True, http_status=response.status)
         if not 200 <= response.status < 300:
