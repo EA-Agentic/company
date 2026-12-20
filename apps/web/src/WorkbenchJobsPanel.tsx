@@ -1,3 +1,4 @@
+import './WorkbenchJobsPanel.css';
 import { useEffect, useRef, useState } from 'react';
 import {api,type WorkbenchJobList} from './api';
 import {ActionButton,useAccess} from './Access';
@@ -57,7 +58,7 @@ function Jobs({workspaceId,conversationId,turnId,runId,editable}:{workspaceId:st
     });
   }
   const jobPath=(id:string)=>'/api/workspaces/'+encodeURIComponent(workspaceId)+'/workbench-jobs/'+encodeURIComponent(id);
-  return <details>
+  return <details className="workbench-jobs">
     <summary>Offline Workbench jobs</summary>
     <p>Choose an approved text inspection, outline, document export or static screenshot. An operator transfers the exact bundle to an offline runner. A screenshot records a view and cannot establish functional correctness.</p>
     <button type="button" disabled={busy} onClick={()=>void act(async live=>{setData(null);await load(live);})}>Load current jobs and eligible grants</button>
