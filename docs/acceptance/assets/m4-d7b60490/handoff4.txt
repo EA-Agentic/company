@@ -1,0 +1,1 @@
+PYTHONPATH=apps/api:apps/api/tests:scripts M4_SNAPSHOT_CHROME=/tmp/chromium M4_SNAPSHOT_DIR=/tmp/m4proof/handoff python -m pytest -q --tb=short /tmp/test_m4_handoff.py >/tmp/handofflog 2>&1

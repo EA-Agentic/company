@@ -1,0 +1,33 @@
+set -eu
+out=/tmp/m4proof
+git rev-parse HEAD HEAD^{tree} >$out/revision
+test -z "$(git status --porcelain)"
+export PYTHONPATH=apps/api:apps/api/tests:scripts
+pytest_case(){
+  local name=$1;shift
+  python -m pytest -q --junitxml="$out/$name.xml" "$@" >"$out/$name.log" 2>&1 || tail -10 "$out/$name.log"
+  tail -1 "$out/$name.log"
+}
+case "$1" in
+unit)
+pytest_case auto apps/api/tests/test_{routine_version_contract,goal_schedules,m4_routine_boundaries,routine_occurrence_history,routine_attention,m4_recovery}.py
+pytest_case patch apps/api/tests/test_{m4_manifest,patch_proposals,delivery,qa_worker,qa_evidence}.py
+M4_SNAPSHOT_DIR=$out/snap M4_SNAPSHOT_CHROME=/tmp/chromium pytest_case workbench apps/api/tests/test_{m4_exports,workbench_jobs,m4_browser_snapshot,provider_egress}.py
+pytest_case tools apps/api/tests/test_{mcp_registry,mcp_read_invocation,external_operations}.py
+;;
+pg)
+bash /tmp/pg4 $out/pgauto.xml apps/api/tests/test_{routine_version_contract,m4_routine_boundaries,external_operations}.py >$out/pgauto.log 2>&1
+bash /tmp/pg4 $out/pgrecovery.xml apps/api/tests/test_m4_recovery.py >$out/pgrecovery.log 2>&1
+bash /tmp/pg4 $out/pgmanifest.xml apps/api/tests/test_m4_manifest.py::test_manifest_roles >$out/pgmanifest.log 2>&1
+;;
+web)
+npm --prefix apps/web run build >$out/build.log 2>&1
+npm --prefix apps/web test >$out/web.txt 2>&1
+python /tmp/m4serve.py >$out/server.log 2>&1 & server=$!
+trap 'kill $server' EXIT
+python scripts/smoke_m4_routines.py --base-url http://127.0.0.1:5194 --output $out/routines --chrome /tmp/chromium >$out/routines.log 2>&1
+python scripts/smoke_m4_output.py --chrome /tmp/chromium --dist apps/web/dist --output $out/output >$out/output.log 2>&1
+python scripts/smoke_m4_manifest.py --chrome /tmp/chromium --dist apps/web/dist --output $out/manifest >$out/manifest.log 2>&1
+;;
+esac
+echo "$1 complete"

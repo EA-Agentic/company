@@ -1,0 +1,3 @@
+export PYTHONPATH=apps/api:apps/api/tests:scripts
+export PATH=/tmp/m4node/node_modules/@embedded-postgres/linux-x64/native/bin:/tmp/m4/lib/python3.12/site-packages/pgserver/pginstall/bin:$PATH
+python /tmp/pg4.py "$@"

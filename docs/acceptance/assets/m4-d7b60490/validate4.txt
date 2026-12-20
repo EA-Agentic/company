@@ -1,0 +1,12 @@
+from pathlib import Path
+import re, json, ast
+p=Path("docs/acceptance/m4-automation.md")
+s=p.read_text()
+ids=json.load(open('docs/plan/program.json'))['milestones'][4]['tasks']
+assert all(i in s for i in ids)
+for link in re.findall(r'\]\(([^)]+)\)',s):
+ assert (p.parent/link).is_file()
+for f in set(re.findall(r'(?:scripts/|test_)\w+\.py',s)):
+ path=Path(f) if '/' in f else Path("apps/api/tests")/f
+ ast.parse(path.read_text())
+print('PASS: M4 card references, document links, test paths and Python syntax')
