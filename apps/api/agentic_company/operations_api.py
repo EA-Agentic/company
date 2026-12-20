@@ -1,5 +1,6 @@
 """Workspace-scoped summaries of durable model run state and diagnostics."""
 from datetime import datetime, timedelta, timezone
+from uuid import UUID
 
 from fastapi import HTTPException, Query, Request, Response
 from sqlalchemy import func, select
@@ -7,7 +8,7 @@ from sqlalchemy import func, select
 from agentic_company.db import ModelRunRow, WorkspaceRow
 from agentic_company.run_events import ModelRunStateEventRow
 from agentic_company.conversations import principal
-from agentic_company.retention_policy import retention_preview
+from agentic_company.retention_policy import MAX_ARCHIVE_ITEMS, retention_preview
 from agentic_company.workload_quotas import model_quota_summary
 
 
@@ -43,10 +44,11 @@ def register_operations_routes(app, factory):
 
     @app.get('/api/workspaces/{workspace_id}/operations/retention-preview')
     def preview_retention(workspace_id: str, request: Request, response: Response,
-                          older_than_days: int = Query(default=90, ge=1, le=3650)):
+                          older_than_days: int = Query(default=90, ge=1, le=3650),
+                          artifact_id: list[UUID] | None = Query(default=None, max_length=MAX_ARCHIVE_ITEMS)):
         actor = principal(request)
         with factory() as session:
             if not session.get(WorkspaceRow, workspace_id):
                 raise HTTPException(404, 'Workspace not found')
             response.headers['Cache-Control'] = 'no-store'
-            return retention_preview(session, workspace_id, actor, older_than_days)
+            return retention_preview(session, workspace_id, actor, older_than_days, artifact_id or ())
