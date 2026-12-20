@@ -22,6 +22,7 @@ from agentic_company import provider_egress
 from agentic_company.db import make_session_factory
 from agentic_company.draft_label_target import DraftTarget, sha256
 from agentic_company.external_operation_models import utcnow
+from agentic_company.external_target_contract import DraftSummaryTarget
 from agentic_company.external_operation_worker import process_one
 from agentic_company.main import create_app
 from test_security import grant, secured, signing_key  # noqa: F401
@@ -33,7 +34,8 @@ TOKEN = "fixture-" + "x" * 32
 
 
 @contextmanager
-def target_service(tmp_path, monkeypatch, resource_id, *, mode):
+def target_service(tmp_path, monkeypatch, resource_id, *, mode, field="label"):
+    namespace = "summary-operations" if field == "summary" else "operations"
     key = ec.generate_private_key(ec.SECP256R1())
     name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, HOST)])
     now = datetime.now(timezone.utc)
@@ -48,10 +50,10 @@ def target_service(tmp_path, monkeypatch, resource_id, *, mode):
         serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
     secret.chmod(0o600)
     persisted = tmp_path / "target.json"
-    persisted.write_text(json.dumps({"draft":{"resource_id":resource_id, "revision":7, "label":"Original"},
+    persisted.write_text(json.dumps({"draft":{"resource_id":resource_id, "revision":7, field:"Original"},
                                      "receipts":{}}))
     calls = []
-    base = f"/agentic_company/v1/drafts/{resource_id}/label"
+    base = f"/agentic_company/v1/drafts/{resource_id}/{field}"
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_args):
@@ -79,7 +81,7 @@ def target_service(tmp_path, monkeypatch, resource_id, *, mode):
             if self.path == base:
                 self.answer(200, data["draft"])
             else:
-                operation = self.path.removeprefix("/agentic_company/v1/operations/")
+                operation = self.path.removeprefix(f"/agentic_company/v1/{namespace}/")
                 receipt = data["receipts"].get(operation)
                 self.answer(200 if receipt else 404, receipt or {})
 
@@ -98,10 +100,12 @@ def target_service(tmp_path, monkeypatch, resource_id, *, mode):
             if self.headers.get("If-Match") != f'"{revision}"' or mode == "conflict":
                 self.answer(412, {})
                 return
-            label = json.loads(self.rfile.read(int(self.headers["Content-Length"])))["label"]
-            data["draft"].update(revision=revision+1, label=label)
+            label = json.loads(self.rfile.read(int(self.headers["Content-Length"])))[field]
+            data["draft"].update({"revision": revision+1, field: label})
             data["receipts"][operation] = {"operation_id":operation, "resource_id":resource_id,
-                "previous_revision":revision, "revision":revision+1, "label_sha256":sha256(label)}
+                "previous_revision":revision, "revision":revision+1, field + "_sha256":sha256(label)}
+            if field == "summary":
+                data["receipts"][operation]["operation_kind"] = "draft.summary.set"
             persisted.write_text(json.dumps(data))
             if mode == "disconnect":
                 self.connection.shutdown(socket.SHUT_RDWR)
@@ -158,7 +162,8 @@ def decision(row):
 
 
 @pytest.mark.parametrize("scenario", ["success", "crash", "disconnect", "conflict", "stale", "unconfigured"])
-def test_durable_operation_at_most_once_with_readback(tmp_path, monkeypatch, scenario):
+@pytest.mark.parametrize("field", ["label", "summary"])
+def test_durable_operation_at_most_once_with_readback(tmp_path, monkeypatch, scenario, field):
     api_url = os.getenv("AGENTIC_COMPANY_TEST_DB_API_URL")
     worker_url = os.getenv("AGENTIC_COMPANY_TEST_DB_EXECUTOR_URL")
     assert bool(api_url) == bool(worker_url)
@@ -177,10 +182,19 @@ def test_durable_operation_at_most_once_with_readback(tmp_path, monkeypatch, sce
             root = "/api/workspaces/" + response.json()["id"]
             route, env, body = project_target(client, root)
             vault_file = tmp_path / (root.rsplit("/",1)[1] + "." + body["environment_id"] + ".json")
+            binding = {}
+            target = DraftTarget
+            namespace = "operations"
+            if field == "summary":
+                target = DraftSummaryTarget
+                namespace = "summary-operations"
+                body["tool_key"] = "draft.summary.set"
+                binding["operation_kind"] = body["tool_key"]
+                vault_file = vault_file.with_suffix(".summary.json")
             if scenario != "unconfigured":
-                vault_file.write_text(json.dumps({"origin":ORIGIN, "resource_id":body["resource_id"], "token":TOKEN}))
+                vault_file.write_text(json.dumps({"origin":ORIGIN, "resource_id":body["resource_id"], "token":TOKEN, **binding}))
                 vault_file.chmod(0o600)
-            with target_service(tmp_path, monkeypatch, body["resource_id"], mode=scenario) as (calls, remote):
+            with target_service(tmp_path, monkeypatch, body["resource_id"], mode=scenario, field=field) as (calls, remote):
                 pending = client.post(route, json=body)
                 assert pending.status_code == 201, pending.text
                 proposal = pending.json()
@@ -196,13 +210,13 @@ def test_durable_operation_at_most_once_with_readback(tmp_path, monkeypatch, sce
                     assert client.patch(env, json={"expected_version":1, "status":"active",
                         "platform_version":"changed"}).status_code == 200
                 if scenario == "crash":
-                    apply = DraftTarget.apply
+                    apply = target.apply
 
                     def crash_after_write(*args):
                         apply(*args)
                         raise SystemExit("lost executor after write")
 
-                    monkeypatch.setattr(DraftTarget, "apply", crash_after_write)
+                    monkeypatch.setattr(target, "apply", crash_after_write)
                     with pytest.raises(SystemExit):
                         process_one(factory, secured=False)
                     assert client.get(endpoint).json()["state"] == "dispatching"
@@ -227,9 +241,9 @@ def test_durable_operation_at_most_once_with_readback(tmp_path, monkeypatch, sce
                     assert row["state"] == "verified" and row["applied_revision"] == row["observed_revision"] == 8
                     assert row["receipt_sha256"] and writes == 1
                     assert list(remote_data["receipts"]) == [proposal["id"]]
-                    assert remote_data["draft"]["label"] == body["label"]
-                    assert calls[-2][1].endswith("/operations/" + proposal["id"])
-                    assert calls[-1][1].endswith("/label")
+                    assert remote_data["draft"][field] == body["label"]
+                    assert calls[-2][1].endswith(f"/{namespace}/" + proposal["id"])
+                    assert calls[-1][1].endswith(f"/{field}")
                 assert not process_one(factory, secured=False, now=future)
                 if worker_url:
                     with engine.connect() as connection, pytest.raises(ProgrammingError):
@@ -238,7 +252,8 @@ def test_durable_operation_at_most_once_with_readback(tmp_path, monkeypatch, sce
         engine.dispose()
 
 
-def test_independent_reviewer_and_project_target_are_required(secured):
+@pytest.mark.parametrize("tool", ["draft.label.set", "draft.summary.set"])
+def test_independent_reviewer_and_project_target_are_required(secured, tool):
     client, _, token, _ = secured
     client.headers["Authorization"] = "Bearer " + token()
     response = client.post("/api/workspaces", json={"blueprint_id":"blank", "name":"External review"})
@@ -248,6 +263,7 @@ def test_independent_reviewer_and_project_target_are_required(secured):
     reviewer = grant(client, token, wid, "reviewer", "reviewer")
     outsider = grant(client, token, wid, "outsider", "reviewer")
     route, _, body = project_target(client, root, actors=(admin_id, reviewer))
+    body["tool_key"] = tool
     production = create_environment(client, root + "/sites/" + body["site_id"],
                                     kind="production", origin="https://production.example.com", slug="production")
     client.headers["Authorization"] = "Bearer " + token("operator")
