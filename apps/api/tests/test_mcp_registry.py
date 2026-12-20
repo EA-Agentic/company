@@ -25,6 +25,7 @@ def test_mcp_catalog_requires_operator_approval_and_workspace_admin(monkeypatch,
         assert 'Authorization' not in headers
         payload = json.loads(body)
         requests.append(payload['method'])
+        metadata['status'] = 200
         if payload['method'] == 'notifications/initialized':
             assert 'id' not in payload
             metadata['status'] = 202

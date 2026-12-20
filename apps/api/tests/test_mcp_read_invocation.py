@@ -33,6 +33,7 @@ def test_native_worker_uses_one_operator_classified_catalog_read(tmp_path, maste
         assert "Authorization" not in headers
         request = json.loads(body)
         method = request["method"]
+        metadata["status"] = 200
         if method == "notifications/initialized":
             metadata["status"] = 202
             return b"", ""

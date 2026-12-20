@@ -781,6 +781,27 @@ export type ConfigCommit = {id:string;commit_sha256:string;tree_sha256:string;pa
 export type ConfigEvent = {id:string;branch_name:string;generation:number;head_commit_id:string|null;previous_commit_id:string|null;kind:string;created_at:string};
 export type ConfigDelta = {path:string;before:ResourceRevisionRef|null;after:ResourceRevisionRef|null;unavailable?:boolean};
 export type ConfigPreview = {source:ConfigBranch;target:ConfigBranch;preview_sha256:string;candidate_tree_sha256:string|null;candidate_tree:ConfigTree|null;conflicts:{path:string;base:ResourceRevisionRef|null;source:ResourceRevisionRef|null;target:ResourceRevisionRef|null;unavailable?:boolean}[];blocker:string|null;changes:ConfigDelta[]};
+export type RegistryRelease = {id:string;tag:string;manifest_sha256:string;purpose:'validation_candidate'};
+export type RegistryCatalogItem = {ref:{kind:string;namespace:string;name:string;version:string;sha256:string};
+  revision:ResourceRevisionRef;path:string;title:string;description:string;dependency_paths:string[];visibility:'workspace_private'};
+export type RegistryCatalog = {release_id:string;manifest_sha256:string;items:RegistryCatalogItem[];
+  execution_authority:false;runtime_activated:false};
+export type RegistryInstallPreview = {workspace_id:string;branch:ConfigBranch;release_id:string;release_manifest_sha256:string;
+  previous_tree_sha256:string;proposed_tree_sha256:string;preview_sha256:string;resource_paths?:string[];dependency_paths?:string[];
+  installable:boolean;runtime_activated:false;changes:ConfigDelta[];affected_paths:string[];
+  dependency_changes:{path:string;before:string[];after:string[]}[]};
+export type RegistryPackageFormat = 'native'|'agent_skills';
+export type RegistrySkillMapping = {archive_sha256:string;manifest_sha256:string;title:string;description:string;
+  scope:SkillManifest['scope']};
+export type RegistrySkillImport = {slug:string;revision_id:string;revision_version:number;
+  native_sha256:string;initial_evaluation_state:'pending';authority:string;runtime_activated:false};
+export type RegistrySkillPackage = {id:string;workspace_id:string;archive_sha256:string;manifest_sha256:string;
+  size_bytes:number;package_format:RegistryPackageFormat;signer_key_id:string|null;detached_signature_present:boolean;
+  execution_authority:false;import?:RegistrySkillImport|null;created_at:string};
+export type RegistrySkillPackageDetail = RegistrySkillPackage & {name:string;version:string;license:string;provenance:string;
+  files:{path:string;size_bytes:number;sha256:string}[];signature_policy_satisfied:boolean;trusted_signature:boolean};
+export type RegistrySkillPreview = {package_id:string;archive_sha256:string;manifest_sha256:string;native_manifest:SkillManifest;
+  native_sha256:string;ignored_members:string[];runtime_activated:false;trusted_signature:boolean};
 export type ConfigChange = {id:string;source:string;target:string;state:string;version:number;stale:boolean;reason:string;preview_sha256:string;candidate_tree_sha256:string;merge_commit_id:string|null};
 export type NativeEvaluationDefinition = {mode:'isolated_preview'|'synthetic_shadow';optional_cases:string[];
   required_external:string[];cohort_percent:number;max_checks:number};
@@ -870,7 +891,7 @@ export function setCSRFToken(value: string | null) { csrfToken = value; sessionP
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); this.name = 'ApiError'; }
 }
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function request<T>(path: string, init?: RequestInit, binary = false): Promise<T> {
   if (sessionPaused && path !== '/auth/session') throw new ApiError(401, 'Requests are paused until you sign in again. No action was retried.');
   const mutating = !['GET', 'HEAD', 'OPTIONS'].includes(init?.method ?? 'GET');
   if (mutating && typeof window !== 'undefined') window.dispatchEvent(new Event('agentic_company:action-readiness-invalidated'));
@@ -900,8 +921,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   if (response.status === 204) return undefined as T;
-  const value = await response.json() as T;
-  if (!mutating && contextVersion !== readContextVersion()) {
+  const value = (binary ? await response.blob() : await response.json()) as T;
+  if ((!mutating || binary) && contextVersion !== readContextVersion()) {
     throw new ApiError(0, 'Access context changed. Refresh to retrieve current state.');
   }
   return value;
@@ -1519,6 +1540,40 @@ export const api = {
   configPortable: (wid:string,id:string) => request<{manifest:ConfigPortableManifest;manifest_sha256:string}>(`/workspaces/${encodeURIComponent(wid)}/version-control/commits/${encodeURIComponent(id)}/portable`),
   configImportPreview: (wid:string,name:string,manifest:ConfigPortableManifest) => request<ConfigImportPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/import-preview`,{method:'POST',body:JSON.stringify(manifest)}),
   configImport: (wid:string,name:string,body:{request_id:string;manifest:ConfigPortableManifest;expected_manifest_sha256:string;expected_generation:number;expected_head:string|null;message:string}) => request<ConfigEvent>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/import`,{method:'POST',body:JSON.stringify(body)}),
+  registryReleases: (wid:string,after?:string) => request<{items:RegistryRelease[];next_cursor:string|null;execution_authority:false}>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/releases${after?'?after='+encodeURIComponent(after):''}`),
+  registryCatalog: (wid:string,release:string) => request<RegistryCatalog>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/releases/${encodeURIComponent(release)}`),
+  registryInstallPreview: (wid:string,branch:string,release:string,paths:string[]) => {
+    const params=new URLSearchParams({release_id:release});
+    paths.forEach(path=>params.append('resource_paths',path));
+    return request<RegistryInstallPreview>(`/workspaces/${encodeURIComponent(wid)}/registry/branches/${encodeURIComponent(branch)}/install-preview?${params}`);
+  },
+  registryInstall: (wid:string,preview:RegistryInstallPreview,requestId:string) => request<{event:ConfigEvent;runtime_activated:false}>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/branches/${encodeURIComponent(preview.branch.name)}/install`,
+    {method:'POST',body:JSON.stringify({request_id:requestId,release_id:preview.release_id,
+      expected_preview_sha256:preview.preview_sha256,expected_generation:preview.branch.generation,
+      expected_head:preview.branch.head_commit_id,resource_paths:preview.resource_paths,confirm:true})}),
+  registryPackages: (wid:string,after?:string) => request<{items:RegistrySkillPackage[];next_cursor:string|null}>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/skill-packages${after?'?after='+encodeURIComponent(after):''}`),
+  registryPackage: (wid:string,id:string) => request<RegistrySkillPackageDetail>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/skill-packages/${encodeURIComponent(id)}`),
+  registryUpload: (wid:string,file:Blob,format:RegistryPackageFormat,sha:string,requestId:string,signature?:{key:string;value:string}) =>
+    request<RegistrySkillPackage>(`/workspaces/${encodeURIComponent(wid)}/registry/skill-packages?${new URLSearchParams({
+      request_id:requestId,package_format:format,expected_sha256:sha})}`,
+      {method:'POST',body:file,headers:{'Content-Type':'application/zip',
+        ...(signature?{'X-Skill-Signer-Key-Id':signature.key,'X-Skill-Detached-Signature':signature.value}:{})}}),
+  registrySkillPreview: (wid:string,id:string,body:RegistrySkillMapping) => request<RegistrySkillPreview>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/skill-packages/${encodeURIComponent(id)}/preview`,
+    {method:'POST',body:JSON.stringify(body)}),
+  registrySkillImport: (wid:string,id:string,body:RegistrySkillMapping,sha:string,previousVersion:number,requestId:string) =>
+    request<RegistrySkillImport>(`/workspaces/${encodeURIComponent(wid)}/registry/skill-packages/${encodeURIComponent(id)}/import`,
+      {method:'POST',body:JSON.stringify({...body,native_sha256:sha,request_id:requestId,expected_latest_version:previousVersion,
+        confirm_reviewed_advisory_only:true})}),
+  registrySkillExport: (wid:string,revision:SkillRevision,format:RegistryPackageFormat,license:string,provenance:string) =>
+    request<Blob>(`/workspaces/${encodeURIComponent(wid)}/registry/skill-packages/export`,
+      {method:'POST',body:JSON.stringify({slug:revision.slug,revision_id:revision.id,content_sha256:revision.content_sha256,
+        package_format:format,license,provenance,confirm_selected_content:true})},true),
   configReleases: (wid:string) => request<{items:ConfigReleaseSummary[];truncated:boolean}>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`),
   configRelease: (wid:string,id:string) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(id)}`),
   configPublish: (wid:string,body:{request_id:string;tag:string;change_id:string;commit_id:string;expected_commit_sha256:string;notes?:string;artifact_refs?:ConfigReleaseArtifactRef[]}) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`,{method:'POST',body:JSON.stringify(body)}),

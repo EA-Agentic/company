@@ -9,15 +9,15 @@ from __future__ import annotations
 
 from dataclasses import asdict
 import hashlib
-from typing import Literal
+from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from pydantic import Field
 from sqlalchemy import select
 
 from agentic_company.config_repository import (
-    BranchName, Digest, Identifier, Initialize, RevisionRef, _scope_ref,
-    add_event, branch_or_404, branch_view, create_commit, digest, move_head,
+    MAX_ENTRIES, BranchName, Digest, Identifier, Initialize, RevisionRef, _scope_ref,
+    add_event, branch_or_404, branch_view, build_tree, create_commit, digest, move_head,
     read_tree, replay_event, request_digest, require_head, tree_diff, write_actor,
 )
 from agentic_company.config_releases import _release
@@ -30,12 +30,27 @@ BASE = "/api/workspaces/{wid}/registry"
 MAX_RELEASES = 50
 
 
-class ReleaseInstall(Initialize):
+ResourcePath = Annotated[str, Field(min_length=1, max_length=160)]
+
+
+class FullReleaseInstall(Initialize):
     release_id: Identifier
     expected_preview_sha256: Digest
     expected_generation: int = Field(strict=True, ge=1)
     expected_head: Identifier | None
     confirm: Literal[True]
+
+
+class ReleaseInstall(FullReleaseInstall):
+    resource_paths: list[ResourcePath] | None = Field(default=None, min_length=1, max_length=MAX_ENTRIES)
+
+
+def _install_request_digest(payload, wid, name):
+    # Keep historical full-release request identity stable on replay. The
+    # selected resource profile binds its explicit roots as part of the body.
+    if payload.resource_paths is None:
+        payload = FullReleaseInstall.model_validate(payload.model_dump(exclude={"resource_paths"}))
+    return request_digest("registry-release-install", payload, workspace_id=wid, branch=name)
 
 
 def _active_workspace(session, wid):
@@ -145,15 +160,45 @@ def _metadata(session, wid, tree, kind):
     return items
 
 
-def _preview(session, security, wid, name, release_id):
+def _selected_install_tree(session, wid, before, release_tree, roots):
+    """Resolve selected exact release resources with their complete dependency closure.
+
+    Keep unselected branch resources. Native tree construction rechecks all
+    retained and incoming identities and catches incompatible dependency pins.
+    """
+    if not roots or len(roots) > MAX_ENTRIES or len(set(roots)) != len(roots):
+        raise HTTPException(422, "Choose distinct release resource paths")
+    selected = set(roots)
+    edges = _edges(release_tree)
+    if not selected <= edges.keys():
+        raise HTTPException(404, "Selected release resource unavailable")
+    pending = list(selected)
+    while pending:
+        for dependency in edges[pending.pop()]:
+            if dependency not in selected:
+                selected.add(dependency)
+                pending.append(dependency)
+    entries = {entry["path"]: entry["revision"] for entry in before["entries"]}
+    for entry in release_tree["entries"]:
+        if entry["path"] in selected:
+            entries[entry["path"]] = entry["revision"]
+    tree = build_tree(session, wid, [RevisionRef.model_validate(ref) for ref in entries.values()])
+    selection = {"resource_paths": sorted(roots), "dependency_paths": sorted(selected - set(roots))}
+    return tree, selection
+
+
+def _preview(session, security, wid, name, release_id, resource_paths=None):
     _active_workspace(session, wid)
     branch = branch_or_404(session, wid, name)
     row, release = _release(session, wid, release_id, security)
     before = read_tree(session, wid, branch.head_commit_id)
     after = release["tree"]
+    selection = {}
+    if resource_paths is not None:
+        after, selection = _selected_install_tree(session, wid, before, after, resource_paths)
     identity = {"schema_version": 1, "workspace_id": wid, "branch": branch_view(branch),
                 "release_id": row.id, "release_manifest_sha256": row.manifest_sha256,
-                "previous_tree_sha256": digest(before), "proposed_tree_sha256": digest(after)}
+                "previous_tree_sha256": digest(before), "proposed_tree_sha256": digest(after), **selection}
     return branch, after, {**identity, "preview_sha256": digest(identity),
                             **_impact(before, after), "runtime_activated": False,
                             "installable": not branch.protected and before != after}
@@ -198,22 +243,23 @@ def register_native_registry_routes(app: FastAPI, factory):
 
     @app.get(BASE + "/branches/{name}/install-preview")
     def preview(wid: Identifier, name: BranchName, release_id: Identifier,
-                request: Request, response: Response):
+                request: Request, response: Response,
+                resource_paths: Annotated[list[ResourcePath] | None, Query(min_length=1, max_length=MAX_ENTRIES)] = None):
         response.headers["Cache-Control"] = "no-store"
         with factory() as session:
-            _, _, view = _preview(session, request.app.state.security, wid, name, release_id)
+            _, _, view = _preview(session, request.app.state.security, wid, name, release_id, resource_paths)
             return view
 
     @app.post(BASE + "/branches/{name}/install", status_code=201)
     def install(wid: Identifier, name: BranchName, payload: ReleaseInstall, request: Request):
         with factory.begin() as session:
             actor = write_actor(session, request, wid, "edit")
-            sha = request_digest("registry-release-install", payload, workspace_id=wid, branch=name)
+            sha = _install_request_digest(payload, wid, name)
             prior = replay_event(session, wid, actor, payload.request_id, sha)
             if prior is not None:
                 # Replay is metadata only, not a second installation.
                 return {"event": prior, "runtime_activated": False}
-            branch, tree, view = _preview(session, request.app.state.security, wid, name, payload.release_id)
+            branch, tree, view = _preview(session, request.app.state.security, wid, name, payload.release_id, payload.resource_paths)
             require_head(branch, payload.expected_generation, payload.expected_head)
             if branch.protected:
                 raise HTTPException(403, "Registry install requires an unprotected configuration branch")
