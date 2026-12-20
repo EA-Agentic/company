@@ -372,13 +372,20 @@ export type MemoryProposalDecision = {request_id:string;proposal_sha256:string;d
   expires_at:string|null;confirm:true};
 export type MemoryStudioNode = {id:string;kind:'memory'|'knowledge';object_id:string;revision:number;
   content_sha256:string;snippet:string;title?:string;memory_kind?:MemoryRecord['kind'];
-  confidence_basis?:MemoryRecord['confidence_basis'];visibility?:MemoryRecord['visibility'];expires_at?:string|null};
+  confidence_basis?:MemoryRecord['confidence_basis'];visibility?:MemoryRecord['visibility'];expires_at?:string|null;
+  owner_is_current_user?:boolean;record_version?:number};
 export type MemoryStudioGraph = {nodes:MemoryStudioNode[];edges:{source:string;target:string;basis:string}[];
   truncated:boolean;basis:string;semantic_contradiction_inferred:false;execution_authority:false};
 export type MemoryStudioTimeline = {record_id:string;current_revision:number;
-  items:{revision:number;supersedes_revision:number|null;content_sha256:string;
+  items:{revision:number;supersedes_revision:number|null;content_sha256:string|null;
     confidence_basis:MemoryRecord['confidence_basis'];available:boolean;expires_at:string|null;created_at:string}[];
   next_before:number|null};
+export type MemoryConsolidationSelection = {keep_record_id:string;retire_record_id:string};
+export type MemoryConsolidationPreview = MemoryConsolidationSelection & {keep_version:number;retire_version:number;
+  keep_revision:number;retire_revision:number;content:string;content_sha256:string;kind:MemoryRecord['kind'];
+  visibility:'private';expires_at:string|null;confidence_basis:MemoryRecord['confidence_basis'];preview_sha256:string;
+  preserves_keeper:true;invalidates_retired_references:true;execution_authority:false};
+export type MemoryConsolidationResult = {keep_record_id:string;retired_record_id:string;retired:true;retired_references_invalidated:true};
 export type MemoryStudioDiff = {record_id:string;from_revision:number;to_revision:number;
   from_sha256:string;to_sha256:string;diff:string};
 export type MemoryHit = {record_id:string;kind:MemoryRecord['kind'];revision:number;
@@ -1254,6 +1261,10 @@ export const api = {
   decideMemoryProposal: (wid:string,id:string,body:MemoryProposalDecision) =>
     request<MemoryProposal>(`/workspaces/${encodeURIComponent(wid)}/memory-proposals/${encodeURIComponent(id)}/decision`,{method:'POST',body:JSON.stringify(body)}),
   memoryStudioGraph: (wid:string,query?:string) => request<MemoryStudioGraph>(`/workspaces/${encodeURIComponent(wid)}/memory-studio/graph${query?'?q='+encodeURIComponent(query):''}`),
+  previewMemoryConsolidation: (wid:string,body:MemoryConsolidationSelection) => request<MemoryConsolidationPreview>(
+    `/workspaces/${encodeURIComponent(wid)}/memory-studio/consolidation/preview`,{method:'POST',body:JSON.stringify(body)}),
+  confirmMemoryConsolidation: (wid:string,body:MemoryConsolidationSelection & {expected_preview_sha256:string;confirm_forget_duplicate:true}) => request<MemoryConsolidationResult>(
+    `/workspaces/${encodeURIComponent(wid)}/memory-studio/consolidation/confirm`,{method:'POST',body:JSON.stringify(body)}),
   memoryStudioTimeline: (wid:string,id:string,before?:number) => request<MemoryStudioTimeline>(`/workspaces/${encodeURIComponent(wid)}/memory-studio/${encodeURIComponent(id)}/timeline${before?'?before='+before:''}`),
   memoryStudioDiff: (wid:string,id:string,from:number,to:number) => request<MemoryStudioDiff>(`/workspaces/${encodeURIComponent(wid)}/memory-studio/${encodeURIComponent(id)}/diff?from_revision=${from}&to_revision=${to}`),
   memoryRecords: (wid:string,after?:string) => request<{items:MemoryRecord[];next_cursor:string|null}>(`/workspaces/${encodeURIComponent(wid)}/memory${after?'?after='+encodeURIComponent(after):''}`),

@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {ActionButton,useAccess} from './Access';
 import {api,type MemoryNoteKind,type MemoryProposal,type MemoryProposalDecision,type MemoryRecord,
-  type MemoryStudioGraph,type MemoryStudioTimeline,type MemoryStudioDiff} from './api';
+  type MemoryStudioGraph,type MemoryStudioTimeline,type MemoryStudioDiff,type MemoryConsolidationPreview} from './api';
 
 function message(cause:unknown){return cause instanceof Error?cause.message:'Request could not be completed.';}
 
@@ -106,6 +106,56 @@ function ProposalReview({workspaceId,proposal,onDecision}:{workspaceId:string;pr
   </li>;
 }
 
+function DuplicateReview({workspaceId,graph,onSaved}:{workspaceId:string;graph:MemoryStudioGraph;onSaved:(id:string)=>void}){
+  const access=useAccess();
+  const [keeper,setKeeper]=useState(''),[duplicate,setDuplicate]=useState('');
+  const [preview,setPreview]=useState<MemoryConsolidationPreview|null>(null),[confirm,setConfirm]=useState(false);
+  const [busy,setBusy]=useState(false),[error,setError]=useState('');
+  const {sequence}=useRequestGuard();
+  const available=graph.nodes.filter(node=>node.kind==='memory'&&node.owner_is_current_user&&node.visibility==='private');
+  const candidatesFor=(id:string)=>available.filter(node=>node.object_id!==id&&node.record_version===1&&
+    available.some(left=>left.object_id===id&&left.content_sha256===node.content_sha256&&left.memory_kind===node.memory_kind));
+  const candidates=available.filter(node=>candidatesFor(node.object_id).length>0);
+  if(!access?.edit||!candidates.length)return null;
+  const invalidate=()=>{setPreview(null);setConfirm(false);setError('');};
+  async function review(){
+    if(busy||!keeper||!duplicate)return;
+    const ticket=++sequence.current;setBusy(true);invalidate();
+    try{
+      const value=await api.previewMemoryConsolidation(workspaceId,{keep_record_id:keeper,retire_record_id:duplicate});
+      if(ticket===sequence.current)setPreview(value);
+    }catch(cause){if(ticket===sequence.current)setError(message(cause));}
+    finally{if(ticket===sequence.current)setBusy(false);}
+  }
+  async function retire(){
+    if(busy||!preview||!confirm)return;
+    const ticket=++sequence.current;setBusy(true);setError('');
+    try{
+      const value=await api.confirmMemoryConsolidation(workspaceId,{keep_record_id:preview.keep_record_id,
+        retire_record_id:preview.retire_record_id,expected_preview_sha256:preview.preview_sha256,confirm_forget_duplicate:true});
+      if(ticket===sequence.current)onSaved(value.keep_record_id);
+    }catch(cause){if(ticket===sequence.current){setError(message(cause));setPreview(null);setConfirm(false);}}
+    finally{if(ticket===sequence.current)setBusy(false);}
+  }
+  return <details><summary>Review identical private memories</summary>
+    <p>Retire only an exact duplicate that has no earlier revisions. The retained memory and its sources stay unchanged.</p>
+    <label>Memory to retain<select value={keeper} disabled={busy} onChange={event=>{setKeeper(event.target.value);setDuplicate('');invalidate();}}>
+      <option value="">Choose memory</option>{candidates.map(node=><option key={node.id} value={node.object_id}>{node.snippet.slice(0,65)} · {node.object_id.slice(0,8)}</option>)}
+    </select></label>
+    <label>Duplicate to forget<select value={duplicate} disabled={busy||!keeper} onChange={event=>{setDuplicate(event.target.value);invalidate();}}>
+      <option value="">Choose duplicate</option>{candidatesFor(keeper).map(node=><option key={node.id} value={node.object_id}>{node.snippet.slice(0,65)} · {node.object_id.slice(0,8)}</option>)}
+    </select></label>
+    <button type="button" disabled={!keeper||!duplicate||busy} onClick={()=>void review()}>Preview exact duplicate</button>
+    {preview&&<><pre dir="auto" style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{preview.content}</pre>
+      <p>Retain revision {preview.keep_revision} of {preview.keep_record_id.slice(0,8)}. Forget {preview.retire_record_id.slice(0,8)}.</p>
+      <label><input type="checkbox" checked={confirm} disabled={busy} onChange={event=>setConfirm(event.target.checked)}/>
+        I reviewed these identical memories. Forgetting the duplicate will invalidate references to it.</label>
+      <ActionButton type="button" disabled={busy||!confirm} onClick={()=>void retire()}>Forget exact duplicate</ActionButton>
+    </>}
+    {busy&&<p role="status">Checking exact memory revisions…</p>}{error&&<p role="alert">{error}</p>}
+  </details>;
+}
+
 export function MemoryStudioPanel({workspaceId,onOpen,onSaved}:{workspaceId:string;onOpen:(id:string)=>void;onSaved:(id:string)=>void}){
   const access=useAccess();
   const {reset}=useRequestGuard();
@@ -150,7 +200,8 @@ function Studio({workspaceId,onOpen,onSaved}:{workspaceId:string;onOpen:(id:stri
       <ul>{graph.nodes.map(node=><li key={node.id}><strong>{node.kind==='memory'?(node.memory_kind??'Memory'):(node.title??'Knowledge')}</strong> · revision {node.revision}
         <p dir="auto">{node.snippet}</p>{node.kind==='memory'&&<button type="button" onClick={()=>onOpen(node.object_id)}>Open memory</button>}</li>)}</ul>
       <ul>{graph.edges.map((edge,index)=><li key={index}>{nodes.get(edge.source)?.snippet??edge.source} ↔ {nodes.get(edge.target)?.snippet??edge.target}
-        <p>{edge.basis.replaceAll('_',' ')}</p></li>)}</ul></>}
+        <p>{edge.basis==='same_private_source_review_difference'?'Review different wording from the same source; no contradiction is inferred.':edge.basis.replaceAll('_',' ')}</p></li>)}</ul>
+      <DuplicateReview workspaceId={workspaceId} graph={graph} onSaved={id=>{setGraph(null);onSaved(id);}}/></>}
   </details>;
 }
 

@@ -26,6 +26,8 @@ WORKSPACE_ROUTE_POLICY = {
     ("POST", "/api/workspaces/{}/memory-proposals"): "edit",
     ("POST", "/api/workspaces/{}/memory-proposals/{}/decision"): "edit",
     ("GET", "/api/workspaces/{}/memory-studio/graph"): "read",
+    ("POST", "/api/workspaces/{}/memory-studio/consolidation/preview"): "read",
+    ("POST", "/api/workspaces/{}/memory-studio/consolidation/confirm"): "edit",
     ("GET", "/api/workspaces/{}/memory-studio/{}/timeline"): "read",
     ("GET", "/api/workspaces/{}/memory-studio/{}/diff"): "read",
     ("GET", "/api/workspaces/{}/evaluation/suites"): "read",
