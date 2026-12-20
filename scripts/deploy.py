@@ -527,8 +527,10 @@ class Deployment:
                 raise ValueError("Lease observation missing or in-progress work has an expired/missing lease")
         def reservation_integrity():
             health = work.get("reservation_health")
-            if (not isinstance(health, dict) or health.get("active_missing_reservation") != 0
-                    or health.get("terminal_with_reservation") != 0):
+            required = ("active_missing_reservation", "active_invalid_reservation", "terminal_with_reservation",
+                        "workspace_counter_drift", "project_counter_drift")
+            if (not isinstance(health, dict) or any(type(health.get(key)) is not int
+                                                    or health[key] != 0 for key in required)):
                 raise ValueError("Reservation accounting observation unavailable or inconsistent")
         check("workspace_disk_headroom", workspace_capacity)
         if check("local_docker_context", self.require_local_context):

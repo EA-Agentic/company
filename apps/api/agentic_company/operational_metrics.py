@@ -1,21 +1,58 @@
 """Identifier-free operational counts; no external metrics dependency."""
-from sqlalchemy import and_, func, select
+from sqlalchemy import and_, func, or_, select
 
-from agentic_company.db import ModelBudgetReservationRow, ModelRunRow
+from agentic_company.db import ModelBudgetReservationRow, ModelBudgetRow, ModelRunRow
+from agentic_company.project_scope_models import ProjectBudgetRow, ProjectConversationRow, ProjectRunRow
+
+
+def _counter_drift(session, budget, totals, scope_columns):
+    """Count mismatched scopes and reservations with no matching budget row."""
+    join = and_(*(getattr(budget, key) == getattr(totals.c, key) for key in scope_columns))
+    dollars = func.coalesce(totals.c.dollars, 0)
+    credits = func.coalesce(totals.c.credits, 0)
+    mismatched = session.scalar(select(func.count()).select_from(budget)
+        .outerjoin(totals, join).where(or_(budget.reserved_microusd != dollars,
+                                          budget.reserved_microcredits != credits,
+                                          and_(credits > 0, budget.limit_microcredits.is_(None)))))
+    missing = session.scalar(select(func.count()).select_from(totals)
+        .outerjoin(budget, join).where(budget.workspace_id.is_(None)))
+    return int(mismatched or 0) + int(missing or 0)
 
 
 def reservation_health(session) -> dict:
     run = ModelRunRow
     reservation = ModelBudgetReservationRow
     scope = and_(reservation.workspace_id == run.workspace_id, reservation.run_id == run.id)
-    # A missing reservation is distinct from an unsettled reservation.
+    active = run.state.in_(("queued", "dispatching", "unknown"))
+    # Missing, finalized or mismatched reservations are different from unknown
+    # provider results that still own a valid outstanding reservation.
     missing = session.scalar(select(func.count()).select_from(run)
-        .outerjoin(reservation, scope).where(run.state.in_(("queued", "dispatching", "unknown")),
-                                           reservation.id.is_(None)))
+        .outerjoin(reservation, scope).where(active, reservation.id.is_(None)))
+    invalid = session.scalar(select(func.count()).select_from(run)
+        .join(reservation, scope).where(active, or_(
+            reservation.state != "reserved",
+            reservation.reserved_microusd.is_distinct_from(run.budget_microusd),
+            reservation.reserved_microcredits.is_distinct_from(run.budget_microcredits),
+            reservation.actual_microusd.is_not(None),
+            reservation.actual_microcredits.is_not(None))))
     reserved = session.scalar(select(func.count()).select_from(reservation)
         .where(reservation.state == "reserved"))
     terminal_reserved = session.scalar(select(func.count()).select_from(run)
         .join(reservation, scope).where(run.state.in_(("completed", "cancelled", "paused")),
                                       reservation.state == "reserved"))
+    amounts = (func.sum(reservation.reserved_microusd).label("dollars"),
+               func.sum(reservation.reserved_microcredits).label("credits"))
+    workspace_totals = select(reservation.workspace_id, *amounts).where(
+        reservation.state == "reserved").group_by(reservation.workspace_id).subquery()
+    project_id = func.coalesce(ProjectRunRow.advisory_project_id, ProjectConversationRow.project_id)
+    project_totals = (select(reservation.workspace_id, project_id.label("project_id"), *amounts)
+        .join(ProjectRunRow, and_(ProjectRunRow.workspace_id == reservation.workspace_id,
+                                  ProjectRunRow.run_id == reservation.run_id))
+        .outerjoin(ProjectConversationRow, and_(ProjectConversationRow.workspace_id == ProjectRunRow.workspace_id,
+                                               ProjectConversationRow.conversation_id == ProjectRunRow.conversation_id))
+        .where(reservation.state == "reserved").group_by(reservation.workspace_id, project_id).subquery())
     return {"outstanding": int(reserved or 0), "active_missing_reservation": int(missing or 0),
-            "terminal_with_reservation": int(terminal_reserved or 0)}
+            "active_invalid_reservation": int(invalid or 0), "terminal_with_reservation": int(terminal_reserved or 0),
+            "workspace_counter_drift": _counter_drift(session, ModelBudgetRow, workspace_totals, ("workspace_id",)),
+            "project_counter_drift": _counter_drift(session, ProjectBudgetRow, project_totals,
+                                                   ("workspace_id", "project_id"))}
