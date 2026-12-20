@@ -258,9 +258,9 @@ export type RunInspection = {test_model_id?:string;id:string;state:string;turn_s
       {kind:'repository';revision_sha:string}|{kind:'knowledge';revision:number}|
       {kind:'catalog';sku:string;status:'found'|'not_found';environment_id:string;report_sha256:string}}[];
   tool_calls_truncated:boolean};
-export type WorkbenchTarget = {capability:'terminal.inspect'|'browser.screenshot';artifact_id:string;source_sha256:string;image_id:string};
-export type WorkbenchJob = {id:string;state:string;run_id?:string;capability?:WorkbenchTarget['capability'];manifest_sha256?:string;source_sha256?:string;receipt_sha256?:string|null;receipt?:{error_code:string|null;artifact:{name:string;sha256:string;size_bytes:number}|null}|null;model_tool_invocation:false};
-export type WorkbenchJobList = {run_id:string;items:WorkbenchJob[];truncated:boolean;eligible_grants:{id:string;version:number;target:WorkbenchTarget;remaining_calls:number}[];blocker:string|null};
+export type WorkbenchTarget = {capability:'terminal.inspect'|'browser.screenshot'|'document.pdf'|'document.docx'|'document.outline';artifact_id:string;source_sha256:string;image_id:string};
+export type WorkbenchJob = {id:string;browser_snapshot_href?:string;delivery?:{document_id:string;revision:number};state:string;run_id?:string;capability?:WorkbenchTarget['capability'];manifest_sha256?:string;source_sha256?:string;receipt_sha256?:string|null;receipt?:{error_code:string|null;artifact:{name:string;sha256:string;size_bytes:number}|null}|null;model_tool_invocation:false};
+export type WorkbenchJobList = {run_id:string;items:WorkbenchJob[];truncated:boolean;eligible_grants:{id:string;version:number;target:WorkbenchTarget;browser_read?:{id:string;observed_at:string};delivery?:{document_id:string;revision:number};remaining_calls:number}[];blocker:string|null};
 export type RunHistoryAttempt = {recording?:{
   input_sha256:string|null;output_sha256:string|null;release_pin_sha256:string|null;
   reproduction_blockers:string[];fork_available:false;
@@ -1233,7 +1233,7 @@ export const api = {
   conversationTurns: (wid: string, cid: string, after?: string, signal?: AbortSignal) => request<{items: ConversationTurn[]; next_cursor: string | null}>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns${after ? '?after=' + encodeURIComponent(after) : ''}`, {signal}),
   inspectConversationRun: (wid:string,cid:string,tid:string) => request<RunInspection>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run`),
   workbenchJobs: (wid:string,cid:string,tid:string) => request<WorkbenchJobList>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`),
-  workbenchQueue: (wid:string,cid:string,tid:string,body:{request_id:string;grant_id:string;expected_grant_version:number;expected_run_id:string;confirm_offline_runner_transfer:true}) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`,{method:'POST',body:JSON.stringify(body)}),
+  workbenchQueue: (wid:string,cid:string,tid:string,body:{request_id:string;grant_id:string;expected_grant_version:number;expected_run_id:string;expected_browser_invocation_id?:string;confirm_offline_runner_transfer:true}) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`,{method:'POST',body:JSON.stringify(body)}),
   workbenchResult: (wid:string,id:string,body:unknown) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/workbench-jobs/${encodeURIComponent(id)}/result`,{method:'POST',body:JSON.stringify(body)}),
   cancelConversationRun: (wid:string,cid:string,tid:string) => request<ConversationTurn>(
     `/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/cancel`,

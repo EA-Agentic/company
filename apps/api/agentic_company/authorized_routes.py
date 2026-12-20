@@ -243,6 +243,7 @@ WORKSPACE_ROUTE_POLICY = {
     ("GET", "/api/workspaces/{}/workbench-jobs/{}/bundle"): "edit",
     ("POST", "/api/workspaces/{}/workbench-jobs/{}/result"): "edit",
     ("GET", "/api/workspaces/{}/workbench-jobs/{}/artifact"): "read",
+    ("GET", "/api/workspaces/{}/workbench-jobs/{}/browser-snapshot"): "read",
     ("GET", "/api/workspaces/{}/routines/{}/occurrences"): "read",
     ("POST", "/api/workspaces/{}/routines/{}/occurrences/materialize"): "edit",
     ("POST", "/api/workspaces/{}/routines/{}/occurrences/{}/admit"): "edit",

@@ -36,6 +36,7 @@ class QueueJob(BaseModel):
     expected_grant_version: int = Field(strict=True, ge=1)
     expected_run_id: UUID
     confirm_offline_runner_transfer: Literal[True]
+    expected_browser_invocation_id: UUID | None = None
 
 
 def _grant(session, wid, run, gid, version, actor, *, lock=False):
@@ -74,12 +75,25 @@ def _run(session, wid, cid, tid, actor):
     return run
 
 
-def _manifest(row, target, key_sha):
+def _manifest(session, row, target, key_sha, source, browser_read_id):
     sandbox = {"version": 1, "workspace_id": row.workspace_id, "run_id": row.id,
                "capability": target.capability,
                "source_path": "source.html" if target.capability == "browser.screenshot" else "source.txt",
                "source_sha256": target.source_sha256, "image_id": target.image_id}
-    return {"version": 1, "workspace_id": row.workspace_id, "job_id": row.id,
+    delivery = {}
+    if browser_read_id is not None:
+        from agentic_company.live_browser_jobs import observation
+        if target.capability != "browser.screenshot":
+            raise HTTPException(409, "BROWSER_SCREENSHOT_REQUIRED")
+        read = observation(session, row, source)
+        if read["invocation_id"] != browser_read_id:
+            raise HTTPException(409, "BROWSER_SNAPSHOT_STALE")
+        # Transfer only the read identity and digest. No URL, headers or page text in the pin.
+        delivery["browser_observation"] = {"id": browser_read_id, "sha256": sha(canonical_json(read))}
+    if target.capability in ("document.pdf", "document.docx"):
+        from agentic_company.delivery_exports import delivery_pin
+        delivery["delivery"] = delivery_pin(session, row.workspace_id, row.artifact_id, row.owner, run_id=row.run_id)
+    return {**delivery, "version": 1, "workspace_id": row.workspace_id, "job_id": row.id,
             "native_run_id": row.run_id, "grant_id": row.grant_id, "grant_version": row.grant_version,
             "artifact_id": row.artifact_id, "runner_key_sha256": key_sha,
             "sandbox_manifest": sandbox, "sandbox_manifest_sha256": sha(canonical_json(sandbox))}
@@ -96,7 +110,11 @@ def _current(session, wid, jid, actor, *, lock=False):
         raise HTTPException(409, "WORKBENCH_RUN_CHANGED")
     _, target, public_key, key_sha, source = _grant(
         session, wid, run, row.grant_id, row.grant_version, actor, lock=lock)
-    manifest = _manifest(row, target, key_sha)
+    try:
+        read_id = json.loads(row.manifest_json).get("browser_observation", {}).get("id")
+    except (ValueError, AttributeError, RecursionError):
+        raise HTTPException(409, "WORKBENCH_JOB_PINS_CHANGED") from None
+    manifest = _manifest(session, row, target, key_sha, source, read_id)
     raw = canonical_json(manifest)
     if (str(target.artifact_id) != row.artifact_id or raw.decode() != row.manifest_json
             or sha(raw) != row.manifest_sha256):
@@ -120,12 +138,15 @@ def _result(session, row, manifest, public_key, source):
 
 
 def _view(row, manifest, result):
-    return {"id": row.id, "run_id": row.run_id, "capability": manifest["sandbox_manifest"]["capability"],
+    provenance = {"delivery": manifest["delivery"]} if "delivery" in manifest else {}
+    return {**provenance, "id": row.id, "run_id": row.run_id, "capability": manifest["sandbox_manifest"]["capability"],
             "manifest_sha256": row.manifest_sha256, "source_sha256": manifest["sandbox_manifest"]["source_sha256"],
             "created_at": row.created_at, "runner_mode": "operator_transfer",
             "state": "awaiting_operator_runner" if not result else json.loads(result.receipt_json)["status"],
             "receipt": json.loads(result.receipt_json) if result else None,
             "receipt_sha256": result.receipt_sha256 if result else None,
+            **({"browser_snapshot_href": f"/api/workspaces/{row.workspace_id}/workbench-jobs/{row.id}/browser-snapshot"}
+               if "browser_observation" in manifest else {}),
             "model_tool_invocation": False, "functional_qa": False}
 
 
@@ -145,6 +166,8 @@ def register_workbench_routes(app, factory):
     root = "/api/workspaces/{workspace_id}"
     run_path = root + "/conversations/{conversation_id}/turns/{turn_id}/run/workbench-jobs"
     job_path = root + "/workbench-jobs/{job_id}"
+    from agentic_company.live_browser_jobs import register_browser_snapshot
+    register_browser_snapshot(app, factory, job_path, _current, _result)
 
     @app.get(root + "/workbench-readiness")
     def readiness(workspace_id: str, response: Response):
@@ -166,11 +189,14 @@ def register_workbench_routes(app, factory):
                 payload.expected_grant_version, actor, lock=True)
             existing = session.scalar(select(WorkbenchJobRow).where(
                 WorkbenchJobRow.workspace_id == wid, WorkbenchJobRow.request_id == str(payload.request_id)))
+            read_id = str(payload.expected_browser_invocation_id) if payload.expected_browser_invocation_id else None
             if existing:
                 if (existing.owner, existing.run_id, existing.grant_id, existing.grant_version) != (
                         actor, run.id, grant.id, grant.version):
                     raise HTTPException(409, "WORKBENCH_JOB_REQUEST_CONFLICT")
                 row, manifest, key, data = _current(session, wid, existing.id, actor, lock=True)
+                if manifest.get("browser_observation", {}).get("id") != read_id:
+                    raise HTTPException(409, "WORKBENCH_JOB_REQUEST_CONFLICT")
                 return _view(row, manifest, _result(session, row, manifest, key, data))
             if grant.used_calls >= grant.max_calls:
                 raise HTTPException(409, "WORKBENCH_GRANT_EXHAUSTED")
@@ -178,7 +204,7 @@ def register_workbench_routes(app, factory):
                 conversation_id=conversation_id, turn_id=turn_id, owner=actor, request_id=str(payload.request_id),
                 grant_id=grant.id, grant_version=grant.version, artifact_id=str(target.artifact_id),
                 manifest_json="", manifest_sha256="")
-            manifest = _manifest(row, target, key_sha)
+            manifest = _manifest(session, row, target, key_sha, source, read_id)
             raw = canonical_json(manifest)
             row.manifest_json, row.manifest_sha256 = raw.decode(), sha(raw)
             grant.used_calls += 1
@@ -220,8 +246,25 @@ def register_workbench_routes(app, factory):
                     ).order_by(ToolGrantRow.created_at.desc()).limit(20)).all()
                     for grant in grants:
                         try:
-                            _, target, _, _, _ = _grant(session, workspace_id, current_run, grant.id, grant.version, actor)
-                            eligible.append({"id": grant.id, "version": grant.version,
+                            _, target, _, _, source = _grant(session, workspace_id, current_run, grant.id, grant.version, actor)
+                            extra = {}
+                            if target.capability in ("document.pdf", "document.docx"):
+                                from agentic_company.delivery_exports import delivery_pin
+                                extra["delivery"] = delivery_pin(session, workspace_id, str(target.artifact_id),
+                                                                 actor, run_id=current_run.id)
+                            if target.capability == "browser.screenshot":
+                                from agentic_company.live_browser_jobs import observation
+                                try:
+                                    pending = WorkbenchJobRow(workspace_id=workspace_id, run_id=current_run.id,
+                                                              grant_id=grant.id)
+                                    read = observation(session, pending, source)
+                                    extra["browser_read"] = {"id": read["invocation_id"],
+                                                             "observed_at": read["observed_at"]}
+                                except HTTPException as error:
+                                    if error.status_code != 409:
+                                        raise
+                                    # Legacy standalone offline rendering remains available.
+                            eligible.append({**extra, "id": grant.id, "version": grant.version,
                                              "target": target.model_dump(mode="json"),
                                              "remaining_calls": grant.max_calls - grant.used_calls})
                         except HTTPException as error:
@@ -282,6 +325,8 @@ def register_workbench_routes(app, factory):
             receipt = json.loads(result.receipt_json)
             if receipt["status"] != "completed":
                 raise HTTPException(404, "Workbench artifact unavailable")
-            return Response(content=result.artifact, media_type="application/octet-stream",
+            from agentic_company.delivery_exports import MEDIA_TYPES
+            media_type = MEDIA_TYPES.get(receipt["capability"], "application/octet-stream")
+            return Response(content=result.artifact, media_type=media_type,
                 headers={"Content-Disposition": 'attachment; filename="' + receipt["artifact"]["name"] + '"',
                          "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store"})
