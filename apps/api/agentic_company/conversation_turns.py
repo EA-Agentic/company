@@ -78,6 +78,11 @@ def view(row, *, session=None, actor: str | None = None):
             return result
     if row.state != 'completed':
         return result
+    from agentic_company.conversation_compaction import derived_reply_is_current
+    if not derived_reply_is_current(session, row, run, actor):
+        result.update(response_available=False, response_text=None, response_evidence=[],
+                      grounding_state=None, blocked_reason="COMPACTION_SOURCE_CHANGED")
+        return result
     decision_row = session.get(NativeDecisionRow, (row.workspace_id, row.id))
     if decision_row is None:
         return result
@@ -217,6 +222,8 @@ def register_conversation_turn_routes(app: FastAPI, factory: sessionmaker):
                         context_summary = {'history_state': 'unavailable'}
                         if error.code == 'PRIOR_TURN_UNRESOLVED' or error.code.startswith("COMPACTION_"):
                             context_summary['history_blocker'] = error.code
+                        if error.code.startswith("COMPACTION_"):
+                            admission = None
                     if context_summary.get('history_state') == 'available' and (not turn.run_id or resume_ready):
                         try:
                             image_quote = quote_assistant_images(session, conv, turn)

@@ -66,6 +66,15 @@ def _transcript_digest(workspace_id: str, conversation_id: str, through_message_
 def _build_raw_transcript(session: Session, workspace_id: str, conversation_id: str,
                           owner_principal_id: str, through_message_id: str, *, allow_completed_turn=False,
                           expanded=False) -> ChatTranscript:
+    from agentic_company.conversation_compaction import scoped_reply_validation
+    with scoped_reply_validation():
+        return _build_raw_transcript_inner(session, workspace_id, conversation_id,
+            owner_principal_id, through_message_id, allow_completed_turn=allow_completed_turn, expanded=expanded)
+
+
+def _build_raw_transcript_inner(session: Session, workspace_id: str, conversation_id: str,
+                          owner_principal_id: str, through_message_id: str, *, allow_completed_turn=False,
+                          expanded=False) -> ChatTranscript:
     """Include only responses with a completed run and settled budget reservation.
 
     An earlier unknown or queued turn blocks the next response; skipping one
@@ -179,6 +188,30 @@ def _build_raw_transcript(session: Session, workspace_id: str, conversation_id: 
             history_changed = True
             omitted_assistant_count += 1
             continue
+        from agentic_company.conversation_compaction import derived_reply_is_current
+        if not derived_reply_is_current(session, turn, run, owner_principal_id):
+            history_changed = True
+            omitted_assistant_count += 1
+            continue
+        if expanded:
+            # Compaction requires provenance for all included prior replies,
+            # including sources outside the excerpts that will be discarded.
+            from agentic_company.model_budgets import reservation_matches
+            from agentic_company.project_scope import validate_project_run, ProjectScopeError
+            from fastapi import HTTPException
+            try:
+                if (not reservation_matches(run, reservation) or run.agent_id != conversation.agent_id
+                        or run.request_key != turn.request_key):
+                    raise ValueError("Run identity changed")
+                validate_project_run(session, workspace_id, run.id, conversation_id, owner_principal_id)
+                if run.attachment_manifest_sha256:
+                    from agentic_company.context_manifest import _image_items
+                    if not _image_items(session, run, conversation, turn):
+                        raise ValueError("Attachment provenance missing")
+            except (ProjectScopeError, ModelRunError, HTTPException, ValueError, UnicodeError):
+                history_changed = True
+                omitted_assistant_count += 1
+                continue
         if turn.grounding_state == "conflicting_sources":
             response = "The previous model reply reported conflicting references:\n" + response
         items.append(ChatItem("assistant", response))
