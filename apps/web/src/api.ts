@@ -764,7 +764,8 @@ export type RoutineBinding = {request_id:string;expected_generation:number;expec
 export type ConfigPortableManifest = {format:'agentic-company/config-refs-v1';workspace_id:string;tree:ConfigTree;tree_sha256:string};
 export type ConfigImportPreview = {manifest_sha256:string;generation:number;head_commit_id:string|null;protected:boolean;changes:ConfigDelta[]};
 export type ConfigReleaseSummary = {id:string;tag:string;manifest_sha256:string;commit_id:string};
-export type ConfigRelease = {id:string;tag:string;manifest_sha256:string;manifest:{commit_id:string;commit_sha256:string;change_id:string;reviewer:string;review_authority:string;tree:ConfigTree;purpose:string;notes?:string};runtime_activated:false;created_at:string};
+export type ConfigReleaseArtifactRef = {artifact_id:string;content_sha256:string};
+export type ConfigRelease = {id:string;tag:string;manifest_sha256:string;manifest:{commit_id:string;commit_sha256:string;change_id:string;reviewer:string;review_authority:string;tree:ConfigTree;purpose:string;notes?:string;artifact_refs?:ConfigReleaseArtifactRef[]};runtime_activated:false;created_at:string};
 export type RuntimeActivationPreview = {
   preview_sha256: string;
   preview: {
@@ -1520,7 +1521,7 @@ export const api = {
   configImport: (wid:string,name:string,body:{request_id:string;manifest:ConfigPortableManifest;expected_manifest_sha256:string;expected_generation:number;expected_head:string|null;message:string}) => request<ConfigEvent>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/import`,{method:'POST',body:JSON.stringify(body)}),
   configReleases: (wid:string) => request<{items:ConfigReleaseSummary[];truncated:boolean}>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`),
   configRelease: (wid:string,id:string) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(id)}`),
-  configPublish: (wid:string,body:{request_id:string;tag:string;change_id:string;commit_id:string;expected_commit_sha256:string;notes?:string}) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`,{method:'POST',body:JSON.stringify(body)}),
+  configPublish: (wid:string,body:{request_id:string;tag:string;change_id:string;commit_id:string;expected_commit_sha256:string;notes?:string;artifact_refs?:ConfigReleaseArtifactRef[]}) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`,{method:'POST',body:JSON.stringify(body)}),
   configChannel: (wid:string,channel:'sandbox'|'staging') => request<ConfigChannel>(`/workspaces/${encodeURIComponent(wid)}/version-control/channels/${channel}`),
   configRuntimePreview: (wid:string, rid:string) =>
     request<RuntimeActivationPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(rid)}/activation-preview`),
