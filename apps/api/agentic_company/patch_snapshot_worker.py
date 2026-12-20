@@ -2,7 +2,7 @@
 
 Only this worker mounts repository files; it cannot call an LLM and cannot
 modify source code. Symlink-safe, directory-descriptor-relative file reads
-limit a request to one approved, regular UTF-8 source file.
+limit each read to an approved, regular UTF-8 source file.
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ from agentic_company.db import (
     RepositoryCheckoutRow, make_session_factory,
 )
 from agentic_company.git_workspace import worktree_location
+from agentic_company.patch_manifests import MANIFEST_PREFIX, Selection, Scope, canonical, capture_snapshot
 from agentic_company.mission_delivery import validate_target, digest
 
 LOG = logging.getLogger("agentic_company.patch_snapshot")
@@ -54,7 +55,7 @@ def read_scoped_file(root: Path, wid: str, source_id: str, worktree_id: str, rel
                 next_fd = os.open(name, flags, dir_fd=directory)
                 os.close(directory)
                 directory = next_fd
-            file_fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW, dir_fd=directory)
+            file_fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
             try:
                 info = os.fstat(file_fd)
                 if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_SOURCE_BYTES:
@@ -131,7 +132,21 @@ def claim(factory: sessionmaker, *, current=None):
             row.claim_token = None
             row.lease_until = None
             return None
-        return mid, token, row.workspace_id, checkout.source_id, row.worktree_id, row.file_path
+        target = row.file_path
+        if target.startswith(MANIFEST_PREFIX):
+            try:
+                target = Selection.model_validate_json(row.snapshot_text)
+                if target.target != row.file_path or target.scope != Scope(
+                    workspace_id=row.workspace_id, source_id=checkout.source_id,
+                    worktree_id=tree.id, checkout_id=checkout.id, revision=tree.revision_sha,
+                ):
+                    raise ValueError("Selection changed")
+            except ValueError:
+                row.state = "invalid"
+                row.error_code = "SNAPSHOT_SELECTION_CHANGED"
+                row.claim_token = row.lease_until = None
+                return None
+        return mid, token, row.workspace_id, checkout.source_id, row.worktree_id, target
 
 
 def finish(factory: sessionmaker, mid: str, token: str, *,
@@ -176,10 +191,16 @@ def process_one(factory: sessionmaker, root: Path) -> bool:
         return False
     mid, token, wid, source_id, tree_id, path = item
     try:
-        text, sha = read_scoped_file(root, wid, source_id, tree_id, path)
+        if isinstance(path, Selection):
+            snapshot = capture_snapshot(root, path.scope, list(path.paths))
+            text, sha = canonical(snapshot).decode(), snapshot.digest
+        else:
+            text, sha = read_scoped_file(root, wid, source_id, tree_id, path)
         finish(factory, mid, token, text=text, sha=sha)
     except SnapshotError as exc:
         finish(factory, mid, token, text=None, sha=None, error=str(exc))
+    except ValueError:
+        finish(factory, mid, token, text=None, sha=None, error="MANIFEST_SNAPSHOT_INVALID")
     except Exception:
         LOG.exception("Snapshot failed, private exception not written to business state")
         finish(factory, mid, token, text=None, sha=None, error="SNAPSHOT_FAILED")

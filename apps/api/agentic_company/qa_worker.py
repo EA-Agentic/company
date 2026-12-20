@@ -11,7 +11,7 @@ from agentic_company.secrets import database_url as resolve_database_url
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi import HTTPException
 from sqlalchemy import select, update
@@ -22,7 +22,9 @@ from agentic_company.db import (
     RepositoryCheckoutRow, make_session_factory,
 )
 from agentic_company.git_workspace import worktree_location
-from agentic_company.qa_evidence import ArtifactBinding, QAReport, verify_artifact
+from agentic_company.qa_evidence import ArtifactBinding, Check, QAReport, _report, _syntax_check, verify_artifact
+from agentic_company.manifest_executor import candidate_root, inspect_overlay
+from agentic_company.patch_manifests import MANIFEST_PREFIX, reviewed_draft
 from agentic_company.qa_routes import valid_execution, verified_proposal
 
 LOG = logging.getLogger("agentic_company.static_qa")
@@ -146,6 +148,28 @@ def finish(factory: sessionmaker, execution_id: str, token: str, *,
         return True
 
 
+def _verify_manifest(factory, root, artifact, source_id):
+    """Independently read back all bytes in the selected execution slot."""
+    with factory() as session:
+        execution = valid_execution(session, artifact.workspace_id, artifact.mission_id)
+        patch = verified_proposal(session, execution)
+        if patch is None or execution.id != artifact.execution_id:
+            raise ValueError("Missing or stale model manifest")
+        tree = session.get(GitWorktreeRow, artifact.worktree_id)
+        snapshot, proposal = reviewed_draft(patch, source_id=source_id, checkout_id=tree.checkout_id, revision=tree.revision_sha)
+        receipt = inspect_overlay(candidate_root=candidate_root(root), claim_id=UUID(execution.id),
+                                  snapshot=snapshot, proposal=proposal)
+        if json.loads(execution.evidence_json).get("manifest") != receipt:
+            raise ValueError("Published manifest receipt changed")
+    checks = [Check("manifest_sha256", "pass", "ALL_POSTIMAGES_MATCH"),
+              Check("revision", "pass", snapshot.scope.revision)]
+    for item in proposal.files:
+        syntax = _syntax_check(item.path, item.replacement.encode())
+        checks.append(Check("source_syntax:" + item.path, syntax.status, syntax.code))
+    checks.append(Check("functional_tests", "not_run", "SANDBOX_TESTS_REQUIRED"))
+    return _report(artifact, tuple(checks))
+
+
 def process_one(factory: sessionmaker, root: Path) -> bool:
     recover_expired(factory)
     job = claim(factory)
@@ -158,7 +182,10 @@ def process_one(factory: sessionmaker, root: Path) -> bool:
         tree = worktree_location(root, artifact.workspace_id, source_id, artifact.worktree_id)
         if tree.is_symlink() or not tree.is_dir() or not tree.resolve().is_relative_to(root):
             raise ValueError("Unsafe worktree")
-        report = verify_artifact(tree, artifact)
+        if artifact.file_path.startswith(MANIFEST_PREFIX):
+            report = _verify_manifest(factory, root, artifact, source_id)
+        else:
+            report = verify_artifact(tree, artifact)
         if not finish(factory, execution_id, token, report=report):
             LOG.warning("Ignored stale QA result for %s", execution_id)
     except Exception:

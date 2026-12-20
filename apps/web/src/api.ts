@@ -508,12 +508,20 @@ export type MissionExecution = {
     functional_tests: string;
     after_sha256?: string;
     file_path: string;
-    recovered_prior_write: boolean;
+    recovered_prior_write?: boolean;
+    manifest?: { files: { path: string; after_sha256: string }[] };
     human_review?: { decision: string; note: string };
   } | null;
 };
 
 export type PatchProposal = {
+  file_paths?: string[] | null;
+  manifest?: {
+    proposal_sha256: string;
+    snapshot_sha256: string;
+    scope: {revision: string; workspace_id: string; worktree_id: string};
+    changes: {path: string; diff: string; before_sha256: string; after_sha256: string}[];
+  } | null;
   id: string;
   mission_id: string;
   workspace_id: string;
@@ -1734,11 +1742,12 @@ export const api = {
   patchStatus: (wid: string, mid: string) => request<PatchProposal | null>(
     `/workspaces/${encodeURIComponent(wid)}/missions/${encodeURIComponent(mid)}/patch-draft`,
   ),
-  requestPatch: (wid: string, mid: string, worktree_id: string, file_path: string, instruction: string) =>
+  requestPatch: (wid: string, mid: string, worktree_id: string, files: string[], instruction: string) =>
     request<PatchProposal>(
       `/workspaces/${encodeURIComponent(wid)}/missions/${encodeURIComponent(mid)}/patch-draft`,
       { method: 'POST', body: JSON.stringify({
-        worktree_id, file_path, instruction, consent_send_source_to_model: true,
+        worktree_id, ...(files.length === 1 ? {file_path: files[0]} : {file_paths: files}),
+        instruction, consent_send_source_to_model: true,
       }) },
     ),
   acceptPatch: (wid: string, mid: string, proposal_id: string, expected_proposal_sha256: string) =>
