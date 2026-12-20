@@ -111,7 +111,7 @@ def exercise(browser, width, theme, captures):
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 recorded=checked(client.get(repository+"/changes"))["items"][0]
                 assert recorded["state"]=="open"
-                exact_candidate=page.get_by_text(recorded["candidate_tree_sha256"],exact=True)
+                exact_candidate=page.get_by_text(recorded["candidate_tree_sha256"],exact=True).first
                 exact_candidate.wait_for()
                 exact_candidate.scroll_into_view_if_needed()
                 page.screenshot(path=str(captures/f"review-{width}-{theme}.png"))

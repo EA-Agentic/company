@@ -41,7 +41,7 @@ export function adoptTargetRevision(
     throw Error('Conflict preview changed. Refresh the branch and preview again.');
   }
   const conflict = preview.conflicts.find(item => item.path === conflictPath);
-  if (!conflict) throw Error('Conflict unavailable.');
+  if (!conflict || conflict.unavailable) throw Error('Conflict unavailable.');
   const anchor = conflict.source ?? conflict.target ?? conflict.base;
   if (!anchor || [conflict.base, conflict.source, conflict.target].some(ref => ref &&
       (ref.workspace_id !== workspaceId || key(ref) !== key(anchor)))) {

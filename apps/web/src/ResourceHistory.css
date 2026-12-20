@@ -21,3 +21,4 @@
 .resource-history button{white-space:normal;height:auto}
 .resource-history-conflicts{display:grid;min-width:0;gap:8px}
 .resource-history-conflicts .resource-history-change>div{display:grid;min-width:0;gap:4px}
+.configuration-release-notes{white-space:pre-wrap;overflow-wrap:anywhere}
