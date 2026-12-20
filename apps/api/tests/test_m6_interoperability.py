@@ -3,7 +3,7 @@ import hashlib
 import hmac
 import json
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -19,6 +19,8 @@ from agentic_company.m6_cloudevents import strict_json
 from agentic_company.m6_review_app import APP_HTML, APP_SHA256, MIME, PROTOCOL
 from agentic_company.main import create_app
 from agentic_company.model_runs import claim_model_dispatch, mark_model_outcome_unknown, prepare_model_run
+from agentic_company.project_scope_models import ProjectExecutorRow
+from agentic_company.security import SESSION_COOKIE
 from agentic_company.security_models import SecurityAuditRow
 from test_external_operations import project_target
 from test_m4_routine_boundaries import reviewed  # noqa: F401
@@ -115,8 +117,13 @@ def test_signed_cloudevent_dedup_and_exact_outbox_ack(reviewed, monkeypatch):
 def test_ag_ui_committed_events_reconnect_exact_cursor_and_revoke(tmp_path, master_key, monkeypatch):
     with TestClient(create_app(f"sqlite:///{tmp_path / 'events.db'}")) as c:
         wid, agent, _, _, _ = setup(c)
-        root = f"/api/workspaces/{wid}/conversations"
-        conv = checked(c.post(root, json={"request_id":str(uuid4()), "title":"Private stream", "agent_id":agent}))
+        workspace = f"/api/workspaces/{wid}"
+        project = checked(c.post(workspace + "/projects", json={"request_id":str(uuid4()), "name":"Stream fixture"}))
+        executor = f"{workspace}/projects/{project['id']}/execution/executors/local-operator"
+        checked(c.put(executor, json={"enabled":True, "expected_version":0}))
+        root = workspace + "/conversations"
+        conv = checked(c.post(root, json={"request_id":str(uuid4()), "title":"Private stream",
+            "agent_id":agent, "project_id":project["id"]}))
         route = f"{root}/{conv['id']}"
         message = checked(c.post(route + "/messages", json={"request_id":str(uuid4()), "content":"DO_NOT_EXPORT"}))
         turn = checked(c.post(route + "/turns", json={"request_id":str(uuid4()), "message_id":message["id"]}))
@@ -152,16 +159,24 @@ def test_ag_ui_committed_events_reconnect_exact_cursor_and_revoke(tmp_path, mast
             nonlocal calls
             calls += 1
             if calls == 3:
-                from fastapi import HTTPException
-                raise HTTPException(403, "Fixture revoked")
+                # A revoke/regrant committed between frames must end this
+                # lease even though the actor again has access. Preserve the
+                # native policy check rather than mocking its result.
+                with factory.begin() as session:
+                    membership = session.get(ProjectExecutorRow, (wid, project["id"], "local-operator"))
+                    membership.version += 2
             return real_access(*args, **kwargs)
 
         monkeypatch.setattr(m6_ag_ui, "_access", guard)
         assert frames(c.get(path)) == all_frames[:1]
+        monkeypatch.setattr(m6_ag_ui, "_access", real_access)
+        assert frames(c.get(path, headers={"Last-Event-ID":all_frames[0][0]})) == all_frames[1:]
+        checked(c.put(executor, json={"enabled":False, "expected_version":3}))
+        assert c.get(path).status_code == 404
 
 
 def test_a2ui_and_mcp_app_exact_surface_is_prepare_only(secured):
-    c, app, token, _ = secured
+    c, app, token, state = secured
     c.headers["Authorization"] = "Bearer " + token()
     wid = checked(c.post("/api/workspaces", json={"name":"Review fixture","blueprint_id":"blank"}))["id"]
     root = f"/api/workspaces/{wid}"
@@ -183,6 +198,13 @@ def test_a2ui_and_mcp_app_exact_surface_is_prepare_only(secured):
         "timestamp":str(time.time())}}).status_code == 422
     denied = {**action, "action":{**action["action"],"surfaceId":"review-"+"0"*64}}
     assert c.post(base+"/a2ui/action", json=denied).status_code == 409
+    for changes in ({"expected_version":rendered["snapshot"]["expected_version"] + 1},
+                    {"proposal_sha256":"0"*64}, {"operation_id":str(uuid4())}):
+        stale = {**action, "action":{**action["action"], "context":{**action["action"]["context"], **changes}}}
+        assert c.post(base+"/a2ui/action", json=stale).status_code == 409
+    expired = {**action, "action":{**action["action"],
+        "timestamp":(datetime.now(timezone.utc) - timedelta(minutes=6)).isoformat()}}
+    assert c.post(base+"/a2ui/action", json=expired).status_code == 409
     resource = checked(c.get(base+"/review-app-resource"))
     assert resource["sha256"] == APP_SHA256 == hashlib.sha256(APP_HTML.encode()).hexdigest()
     assert resource["surface_id"] == surface and "connect-src 'none'" in APP_HTML
@@ -212,6 +234,40 @@ def test_a2ui_and_mcp_app_exact_surface_is_prepare_only(secured):
     assert result["native_confirmation_required"] and not result["approved_or_dispatched"]
     assert c.delete(url,headers={**headers,"Mcp-Session-Id":session}).status_code == 204
     assert rpc("tools/list",session=session).status_code == 404
+    assert checked(c.get(base))["state"] == "proposed"
+
+    # Two real native browser sessions for the same synthetic OIDC reviewer.
+    # A surface from one must not authorize even prepare in another.
+    c.headers.pop("Authorization")
+    def browser_session():
+        c.cookies.clear()
+        state["subject"] = "reviewer"
+        flow = login(c, state)
+        assert c.get("/api/auth/callback", params={"state":flow, "code":"trusted-code"}).status_code == 302
+        cookie = c.cookies.get(SESSION_COOKIE)
+        csrf = checked(c.get("/api/auth/session"))["csrf_token"]
+        return cookie, {"Origin":app.state.security.settings.public_url, "X-CSRF-Token":csrf}
+
+    first_cookie, first_headers = browser_session()
+    first = checked(c.get(base+"/a2ui"))
+    first_surface = first["messages"][0]["createSurface"]["surfaceId"]
+    first_action = {**action, "action":{**action["action"], "surfaceId":first_surface}}
+    assert checked(c.post(base+"/a2ui/action", json=first_action, headers=first_headers))["review_ready"]
+    second_cookie, second_headers = browser_session()
+    second_surface = checked(c.get(base+"/a2ui"))["messages"][0]["createSurface"]["surfaceId"]
+    assert first_cookie != second_cookie and first_surface != second_surface
+    assert c.post(base+"/a2ui/action", json=first_action, headers=second_headers).status_code == 409
+    second_action = {**action, "action":{**action["action"], "surfaceId":second_surface}}
+    assert checked(c.post(base+"/a2ui/action", json=second_action, headers=second_headers))["review_ready"]
+    c.cookies.clear()
+    c.headers["Authorization"] = "Bearer " + token()
+    executor = route.removesuffix("/external-operations") + "/execution/executors/" + reviewer
+    checked(c.put(executor, json={"enabled":False, "expected_version":1}))
+    c.headers.pop("Authorization")
+    c.cookies.set(SESSION_COOKIE, second_cookie)
+    assert c.post(base+"/a2ui/action", json=second_action, headers=second_headers).status_code == 403
+    c.cookies.clear()
+    c.headers["Authorization"] = "Bearer " + token("operator")
     assert checked(c.get(base))["state"] == "proposed"
 
 
