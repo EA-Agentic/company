@@ -2,7 +2,7 @@
 
 The 2025-11-25 stateless JSON contract is preserved. An explicit operator
 allowlist enables isolated one-use sessions for selected approved endpoints.
-Annotations do not establish read safety; no SSE, credential forwarding or
+Annotations do not establish read safety; no credential forwarding or
 remote business mutation is enabled.
 """
 import hashlib
@@ -12,7 +12,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 from agentic_company.db import McpServerRow
-from agentic_company.mcp_registry import approved_endpoints, discover_catalog, mcp_request
+from agentic_company.mcp_registry import approved_endpoints, discover_catalog, mcp_request, sse_endpoint
 from agentic_company.provider_egress import ProviderEgressError
 from agentic_company.m6_mcp_session import stateful_endpoint, stateful_catalog
 
@@ -78,13 +78,14 @@ def call_mcp_read(session, wid, target):
     if not row:
         raise McpReadError("MCP_READ_APPROVAL_CHANGED")
     endpoint = row.endpoint
-    stateful = stateful_endpoint(endpoint)
+    stateful, allow_sse = stateful_endpoint(endpoint), sse_endpoint(endpoint)
     try:
         def check_catalog(fresh):
             if hashlib.sha256(fresh.encode()).hexdigest() != target.catalog_sha256:
                 raise McpReadError("MCP_CATALOG_CHANGED")
             current = current_mcp_target(session, wid, target)
-            if not current or current.endpoint != endpoint or stateful_endpoint(endpoint) != stateful:
+            if (not current or current.endpoint != endpoint or stateful_endpoint(endpoint) != stateful
+                    or sse_endpoint(endpoint) != allow_sse):
                 raise McpReadError("MCP_READ_APPROVAL_CHANGED")
 
         if stateful:
@@ -96,7 +97,8 @@ def call_mcp_read(session, wid, target):
             check_catalog(fresh)
             result = mcp_request(endpoint, "tools/call", {"name": target.tool_name, "arguments": {}}, 3, initialized=True)
         current = current_mcp_target(session, wid, target)
-        if not current or current.endpoint != endpoint or stateful_endpoint(endpoint) != stateful:
+        if (not current or current.endpoint != endpoint or stateful_endpoint(endpoint) != stateful
+                    or sse_endpoint(endpoint) != allow_sse):
             raise McpReadError("MCP_READ_APPROVAL_CHANGED")
         if result.get("isError", False) is not False or set(result) - {"content", "isError", "_meta"}:
             raise McpReadError("MCP_READ_RESULT_UNSUPPORTED")

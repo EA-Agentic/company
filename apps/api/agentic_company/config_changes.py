@@ -1,7 +1,6 @@
 """Review and merge exact native configuration candidates; never activate them."""
 from __future__ import annotations
 
-import hashlib
 import re
 import unicodedata
 from typing import Literal
@@ -14,8 +13,9 @@ from sqlalchemy.orm import sessionmaker
 from agentic_company.agent_revision_codec import canonical_json
 from agentic_company.config_repository import (
     BranchName, Digest, Identifier, Initialize, ID_PATTERN, add_event, branch_or_404,
-    create_commit, digest, get_commit, move_head, preview_merge, read_tree,
+    create_commit, digest, get_commit, move_head, preview_merge, historical_tree, recovery_diff,
     replay_event, request_digest, require_workspace, tree_diff, verified_tree, write_actor,
+    _ancestor_graph, _utc_timestamp,
 )
 from agentic_company.security_models import WorkspaceMemberRow
 from agentic_company.version_control_models import WorkspaceConfigChangeRow, WorkspaceConfigReviewRow
@@ -88,7 +88,7 @@ def _stale(session, row):
 def _review_view(row):
     return {"change_id": row.change_id, "decision": row.decision, "authority": row.authority,
             "reviewer": row.reviewer, "note": row.note, "preview_sha256": row.preview_sha256,
-            "candidate_tree_sha256": row.candidate_tree_sha256, "created_at": row.created_at}
+            "candidate_tree_sha256": row.candidate_tree_sha256, "created_at": _utc_timestamp(row.created_at)}
 
 
 def _summary(session, row):
@@ -99,7 +99,7 @@ def _summary(session, row):
             "candidate_tree_sha256": row.candidate_tree_sha256, "state": row.state,
             "version": row.version, "stale": _stale(session, row),
             "reason": row.reason, "merge_commit_id": row.merge_commit_id,
-            "created_by": row.created_by, "created_at": row.created_at}
+            "created_by": row.created_by, "created_at": _utc_timestamp(row.created_at)}
 
 
 def change_view(session, row):
@@ -108,8 +108,9 @@ def change_view(session, row):
     if review and (review.workspace_id != row.workspace_id or review.preview_sha256 != row.preview_sha256
             or review.candidate_tree_sha256 != row.candidate_tree_sha256):
         raise HTTPException(409, "Configuration review binding invalid")
+    before, retired = historical_tree(session, row.workspace_id, row.target_head)
     return {**_summary(session, row), "candidate_tree": candidate,
-            "changes": tree_diff(read_tree(session, row.workspace_id, row.target_head), candidate),
+            "changes": recovery_diff(before, candidate, retired),
             "review": _review_view(review) if review else None,
             "activated": False}
 
@@ -138,6 +139,52 @@ def _reviewer_live(session, security, row):
     platform_admin = any(principal_for(security.settings.issuer, subject) == row.reviewer
                          for subject in security.settings.admin_subjects)
     return bool(platform_admin or member and member.role in ("reviewer", "admin"))
+
+
+def change_contributors(session, change, candidate=None):
+    """Bounded set of authors introduced by this exact change.
+
+    A co-author cannot become independent merely because another contributor
+    creates the final source commit. Include changed resource authors where
+    the existing owner records them; do not infer missing legacy authors.
+    """
+    from agentic_company.version_control_models import AgentProfileRevisionRow
+    from agentic_company.routine_models import RoutineVersionRow
+    from agentic_company.m7_evaluation_models import EvaluationSuiteRow
+    from agentic_company.db import KnowledgeSourceRow, MemoryRecordRow
+
+    wid = change.workspace_id
+    source = _ancestor_graph(session, wid, change.source_head)
+    target = _ancestor_graph(session, wid, change.target_head)
+    authors = {change.created_by} | {
+        get_commit(session, wid, cid).author for cid in source.keys() - target.keys()
+    }
+    candidate = _candidate(session, change) if candidate is None else candidate
+    before, _ = historical_tree(session, wid, change.target_head)
+    for item in tree_diff(before, candidate):
+        ref = item["after"]
+        if not ref:
+            continue
+        kind = ref["resource_kind"]
+        owner = None
+        if kind == "agent":
+            row = session.get(AgentProfileRevisionRow, ref["revision_id"], populate_existing=True)
+            owner = row.created_by if row else None
+        elif kind == "routine":
+            row = session.get(RoutineVersionRow, (wid, ref["resource_id"], ref["revision_number"]),
+                              populate_existing=True)
+            owner = row.author if row else None
+        elif kind == "evaluation_suite":
+            row = session.get(EvaluationSuiteRow, ref["revision_id"], populate_existing=True)
+            owner = row.author if row else None
+        elif kind in ("knowledge_source", "memory_note"):
+            row = session.get(KnowledgeSourceRow if kind == "knowledge_source" else MemoryRecordRow,
+                              ref["resource_id"], populate_existing=True)
+            owner = row.owner_principal_id if row else None
+        if owner is not None:
+            authors.add(owner)
+    return authors
+
 
 
 def _move_change(session, row, expected_version, **values):
@@ -218,9 +265,9 @@ def register_config_change_routes(app: FastAPI, factory: sessionmaker):
                 return _review_view(existing)
             if row.state != "open" or session.get(WorkspaceConfigReviewRow, row.id):
                 raise HTTPException(409, "Configuration candidate already has a decision")
-            _current_candidate(session, row, payload)
+            candidate = _current_candidate(session, row, payload)
             secured = request.app.state.security.enabled
-            if secured and actor in (row.created_by, get_commit(session, wid, row.source_head).author):
+            if secured and actor in change_contributors(session, row, candidate):
                 raise HTTPException(403, "Independent human reviewer required")
             decision = WorkspaceConfigReviewRow(change_id=row.id, workspace_id=wid, reviewer=actor,
                 authority="human_reviewer" if secured else "local_confirmation", decision=payload.decision,
@@ -250,7 +297,7 @@ def register_config_change_routes(app: FastAPI, factory: sessionmaker):
                     or review.preview_sha256 != row.preview_sha256
                     or review.candidate_tree_sha256 != row.candidate_tree_sha256
                     or not _reviewer_live(session, security, review)
-                    or security.enabled and review.reviewer in (row.created_by, get_commit(session, wid, row.source_head).author)):
+                    or security.enabled and review.reviewer in change_contributors(session, row, candidate)):
                 raise HTTPException(409, "Current independent review is unavailable")
             target = branch_or_404(session, wid, row.target_name)
             from agentic_company.m7_evaluation_pipeline import require_evaluation_ready

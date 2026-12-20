@@ -239,7 +239,9 @@ def _dispatch(factory, request, wid, pid, oid, key, request_id, method, params):
                 if (key is not None or request_id is None or not _bounded_info(params["protocolVersion"])
                         or not isinstance(info, dict) or not _bounded_info(info.get("name"))
                         or not _bounded_info(info.get("version")) or not isinstance(types, list)
-                        or MIME not in types):
+                        or not 1 <= len(types) <= 16
+                        or any(not _bounded_info(item) for item in types)
+                        or len(set(types)) != len(types) or MIME not in types):
                     raise RpcError(-32602, "MCP Apps MIME negotiation required on this endpoint")
                 key = _create(session, scope)
                 response = _result(request_id, {"protocolVersion": PROTOCOL,
@@ -314,10 +316,10 @@ def register_review_app_routes(app, factory):
                  request: Request, response: Response):
         response.headers["Cache-Control"] = "no-store"
         with factory.begin() as session:
-            row, actor, version, _ = _app_access(session, request, workspace_id,
+            row, actor, version, session_hash = _app_access(session, request, workspace_id,
                                                 str(project_id), str(operation_id))
             return {"uri": UI_URI, "mime_type": MIME, "html": APP_HTML, "sha256": APP_SHA256,
-                    "surface_id": surface_id(row, actor, version), "snapshot": review_snapshot(row)}
+                    "surface_id": surface_id(row, actor, version, session_hash), "snapshot": review_snapshot(row)}
 
     @app.get(ROUTE)
     def no_stream(workspace_id: str, project_id: UUID, operation_id: UUID, request: Request):

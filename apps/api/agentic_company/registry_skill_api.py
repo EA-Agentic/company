@@ -16,7 +16,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import defer
 from starlette.concurrency import run_in_threadpool
 
-from agentic_company.config_repository import Digest, Identifier, request_digest, write_actor
+from agentic_company.config_repository import Digest, Identifier, _utc_timestamp, request_digest, write_actor
 from agentic_company.m6_native_registry import _active_workspace
 from agentic_company.m6_skill_archive import (
     MAX_ARCHIVE, SKILL, SkillArchiveError, export_skill_archive, import_skill_archive,
@@ -77,14 +77,14 @@ def _summary(row):
             "manifest_sha256": row.manifest_sha256, "size_bytes": row.size_bytes,
             "package_format": row.package_format, "signer_key_id": row.signer_key_id,
             "detached_signature_present": row.detached_signature is not None,
-            "created_at": row.created_at, "execution_authority": False}
+            "created_at": _utc_timestamp(row.created_at), "execution_authority": False}
 
 
 def _receipt(row):
     return {"package_id": row.package_id, "archive_sha256": row.archive_sha256,
             "manifest_sha256": row.manifest_sha256, "slug": row.slug, "revision_id": row.revision_id,
             "revision_version": row.revision_version, "native_sha256": row.native_sha256,
-            "authority": row.authority, "created_at": row.created_at,
+            "authority": row.authority, "created_at": _utc_timestamp(row.created_at),
             "initial_evaluation_state": "pending", "runtime_activated": False}
 
 
@@ -189,8 +189,12 @@ def register_registry_skill_routes(app: FastAPI, factory):
             if len(chunk) > MAX_ARCHIVE - len(data):
                 raise HTTPException(413, "Archive exceeds quarantine limit")
             data.extend(chunk)
-        signer = request.headers.get("x-skill-signer-key-id")
-        signature = request.headers.get("x-skill-detached-signature")
+        signer_headers = request.headers.getlist("x-skill-signer-key-id")
+        signature_headers = request.headers.getlist("x-skill-detached-signature")
+        if len(signer_headers) > 1 or len(signature_headers) > 1:
+            raise HTTPException(422, "Ambiguous detached signature headers")
+        signer = signer_headers[0] if signer_headers else None
+        signature = signature_headers[0] if signature_headers else None
         if ((signer is None) != (signature is None) or
                 (signer is not None and (len(signer) != 64 or len(signature) != 88))):
             raise HTTPException(422, "Send both bounded detached signature headers")

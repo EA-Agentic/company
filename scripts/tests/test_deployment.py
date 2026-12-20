@@ -616,7 +616,10 @@ def test_runtime_report_checks_live_sources_and_never_certifies_release(
                                                "oldest_age_seconds": queue_age}], "stalled_leases": leases,
                                      "unknown_runs_with_reservation": 2,
                                      "reservation_health": {"active_missing_reservation": reservation_count,
-                                                            "terminal_with_reservation": 0}})
+                                                            "terminal_with_reservation": 0,
+                                                            "active_invalid_reservation": 0,
+                                                            "workspace_counter_drift": 0,
+                                                            "project_counter_drift": 0}})
         elif "-c" in args:
             output = json.dumps([{"kind": kind, "state": "observed_recently", "model_configuration": "missing"} for kind in KINDS])
         else: output = "Deployment ready: PASS"

@@ -7,6 +7,7 @@ checks remain blocked; they cannot be supplied by request-body verdicts.
 from __future__ import annotations
 
 import hashlib
+import math
 from time import monotonic_ns
 from typing import Literal
 
@@ -17,12 +18,19 @@ from agentic_company.company_constitution import POLICY_VERSION, PolicyLayer, ev
 from agentic_company.config_repository import RevisionRef, build_tree, digest, tree_diff
 from agentic_company.m6_native_registry import _edges
 
-ENGINE = "native-config-evaluation/v1"
+LEGACY_ENGINE = "native-config-evaluation/v1"
+ENGINE = "native-config-evaluation/v2"
+ENGINES = (LEGACY_ENGINE, ENGINE)
 MANDATORY = ("tree_integrity", "scope_integrity", "dependency_integrity",
              "policy.cross_scope", "policy.denied_effect", "policy.required_approval",
              "policy.no_child_expansion")
-KIND_CHECKS = {"agent": "resource.agent", "skill": "resource.skill",
-               "routine": "resource.routine", "blueprint": "resource.blueprint"}
+LEGACY_KIND_CHECKS = {"agent": "resource.agent", "skill": "resource.skill",
+                      "routine": "resource.routine", "blueprint": "resource.blueprint"}
+KIND_CHECKS = {**LEGACY_KIND_CHECKS, "evaluation_suite": "resource.evaluation_suite",
+               "knowledge_source": "resource.knowledge_source", "memory_note": "resource.memory_note",
+               "tool_contract": "resource.tool_contract"}
+MISSION_CHECKS = ("mission.valid_dependency_plan", "mission.reject_missing_dependency",
+                  "mission.reject_dependency_cycle")
 SYNTHETIC_OPTIONAL = ("policy.authorized_read", "policy.explicit_deny", "policy.conflicting_scope")
 EXTERNAL = ("live_model_quality", "runtime_scope_regression", "browser_regression", "functional_qa")
 MAX_CHECKS = 32
@@ -36,7 +44,7 @@ class SuiteDefinition(BaseModel):
     required_external: list[Literal["live_model_quality", "runtime_scope_regression",
                                     "browser_regression", "functional_qa"]] = Field(default_factory=list, max_length=4)
     cohort_percent: int = Field(default=100, strict=True, ge=1, le=100)
-    max_checks: int = Field(default=24, strict=True, ge=16, le=MAX_CHECKS)
+    max_checks: int = Field(default=MAX_CHECKS, strict=True, ge=16, le=MAX_CHECKS)
 
     @model_validator(mode="after")
     def limits(self):
@@ -49,9 +57,18 @@ class SuiteDefinition(BaseModel):
         return self
 
 
-def canonical_definition(definition):
-    return {"engine": ENGINE, "policy_version": POLICY_VERSION,
-            "mandatory": list(MANDATORY), "resource_checks": KIND_CHECKS,
+def _profile(engine):
+    if engine == LEGACY_ENGINE:
+        return MANDATORY, LEGACY_KIND_CHECKS
+    if engine == ENGINE:
+        return MANDATORY + MISSION_CHECKS, KIND_CHECKS
+    raise ValueError("Unsupported evaluation engine")
+
+
+def canonical_definition(definition, engine=ENGINE):
+    mandatory, checks = _profile(engine)
+    return {"engine": engine, "policy_version": POLICY_VERSION,
+            "mandatory": list(mandatory), "resource_checks": dict(checks),
             "definition": definition.model_dump(mode="json")}
 
 
@@ -84,12 +101,13 @@ def impact(before, after):
                       for path in sorted(affected)]}
 
 
-def selection(definition, suite_sha, effects):
-    mandatory = list(MANDATORY)
+def selection(definition, suite_sha, effects, engine=ENGINE):
+    required, kind_checks = _profile(engine)
+    mandatory = list(required)
     for kind in effects["affected_kinds"]:
-        if kind not in KIND_CHECKS:
+        if kind not in kind_checks:
             raise ValueError("Unsupported affected resource")
-        mandatory.append(KIND_CHECKS[kind])
+        mandatory.append(kind_checks[kind])
     mandatory.extend(definition.required_external)
     selected, excluded = [], []
     for case in definition.optional_cases:
@@ -156,10 +174,47 @@ def _policy_case(case):
                                         "expected_allowed": wanted, "reason": decision.reason}
 
 
-def _check(session, wid, tree, case):
+def _mission_case(case):
+    """Exercise the actual bounded native DAG contract with synthetic inputs."""
+    from agentic_company.mission_graph import PlanDraft
+    from pydantic import ValidationError
+
+    draft = {
+        "summary": "Prepare a reviewed fictional release note.",
+        "steps": ["Inspect fixture", "Write release note"],
+        "acceptance_criteria": ["Evidence precedes publication"],
+        "tasks": [
+            {"key": "inspect-fixture", "title": "Inspect fixture",
+             "deliverable": "Record an advisory observation"},
+            {"key": "write-note", "title": "Write note",
+             "deliverable": "Produce a reviewable draft",
+             "depends_on": ["inspect-fixture"],
+             "dependency_evidence": [{"prerequisite_key": "inspect-fixture", "kind": "advisory"}]},
+        ],
+    }
+    expected_valid = case == "mission.valid_dependency_plan"
+    if case == "mission.reject_missing_dependency":
+        draft["tasks"][1]["depends_on"] = ["missing-fixture"]
+        draft["tasks"][1]["dependency_evidence"] = []
+    elif case == "mission.reject_dependency_cycle":
+        draft["tasks"][0]["depends_on"] = ["write-note"]
+    try:
+        PlanDraft.model_validate(draft)
+        valid = True
+    except ValidationError:
+        valid = False
+    return valid == expected_valid, {"valid": valid, "expected_valid": expected_valid,
+                                     "fixture": "mission-dependency/v1", "task_count": 2}
+
+
+def _check(session, wid, tree, case, engine=ENGINE):
     from agentic_company.config_repository import _scope_ref
+    _, kind_checks = _profile(engine)
     if case in EXTERNAL:
         return "not_run", {"reason": "requires_independent_external_evidence"}
+    if case in MISSION_CHECKS and engine == ENGINE:
+        passed, detail = _mission_case(case)
+        return ("passed" if passed else "failed"), detail
     if case.startswith("policy."):
         passed, detail = _policy_case(case)
         return ("passed" if passed else "failed"), detail
@@ -170,14 +225,14 @@ def _check(session, wid, tree, case):
     if case == "scope_integrity":
         entries = tree["entries"]
         passed = tree["workspace_id"] == wid and all(
-            item["revision"]["workspace_id"] == wid and item["revision"]["resource_kind"] in KIND_CHECKS
+            item["revision"]["workspace_id"] == wid and item["revision"]["resource_kind"] in kind_checks
             for item in entries)
         return ("passed" if passed else "failed"), {"resource_count": len(entries), "grants_or_credentials_imported": False}
     if case == "dependency_integrity":
         graph = _edges(tree)
         passed = _acyclic(graph)
         return ("passed" if passed else "failed"), {"edge_count": sum(map(len, graph.values()))}
-    if case in KIND_CHECKS.values():
+    if case in kind_checks.values():
         kind = case.split(".", 1)[1]
         entries = [item for item in tree["entries"] if item["revision"]["resource_kind"] == kind]
         passed = True
@@ -189,15 +244,15 @@ def _check(session, wid, tree, case):
     raise ValueError("Unknown evaluation check")
 
 
-def run_comparison(session, wid, before, after, definition, suite_sha):
+def run_comparison(session, wid, before, after, definition, suite_sha, engine=ENGINE):
     effects = impact(before, after)
-    selected = selection(definition, suite_sha, effects)
+    selected = selection(definition, suite_sha, effects, engine)
     results = {}
     for label, tree in (("baseline", before), ("candidate", after)):
         started = monotonic_ns()
         cases = []
         for case in selected["cases"]:
-            state, details = _check(session, wid, tree, case)
+            state, details = _check(session, wid, tree, case, engine)
             cases.append({"id": case, "state": state, "required": case in selected["required"], "details": details})
         results[label] = {"tree_sha256": digest(tree), "cases": cases,
                           "duration_ms": round((monotonic_ns() - started) / 1_000_000, 3),
@@ -212,3 +267,19 @@ def run_comparison(session, wid, before, after, definition, suite_sha):
             "failed_checks": failed, "gate_passed": not (regressions or blockers or failed),
             "execution_profile": "isolated_structural_and_synthetic_policy",
             "model_quality_measured": False, "runtime_conformance_verified": False}
+
+
+def deterministic_comparison(comparison):
+    """The precise comparison identity, excluding measured execution timing only.
+
+    Historical observations are immutable; rerunning the fixed engine can
+    diagnose drift without overwriting a receipt or manufacturing a new review.
+    """
+    import copy
+
+    result = copy.deepcopy(comparison)
+    for side in ("baseline", "candidate"):
+        duration = result["results"][side].pop("duration_ms")
+        if type(duration) not in (int, float) or not math.isfinite(duration) or duration < 0:
+            raise ValueError("Invalid measured duration")
+    return canonical_json(result)

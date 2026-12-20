@@ -36,8 +36,10 @@ def redacted_event(row):
             "created_at": row.created_at}
 
 
-def seal_export(payload):
-    value = {"schema_version": 1, "redaction_profile": "security_audit_metadata_v1", **payload}
+def seal_export(payload, *, cursor_bound=False):
+    """Seal the original v1 page or the cursor-bound v2 export contract."""
+    version = 2 if cursor_bound else 1
+    value = {**payload, "schema_version": version, "redaction_profile": "security_audit_metadata_v1"}
     raw = canonical(value)
     if len(raw) > MAX_EXPORT_BYTES:
         raise ValueError("Audit export exceeds its bounded envelope")
@@ -61,9 +63,15 @@ def verify_export(envelope, expected_workspace):
     if not isinstance(envelope, dict) or set(envelope) != {"export", "export_sha256"}:
         raise ValueError("Invalid audit export envelope")
     value = envelope["export"]
-    if (not isinstance(value, dict) or set(value) != {"schema_version", "redaction_profile", "workspace_id",
-            "request_id", "exported_at", "action", "limit", "truncated", "items"}
-            or value["schema_version"] != 1 or value["redaction_profile"] != "security_audit_metadata_v1"
+    fields = {"schema_version", "redaction_profile", "workspace_id",
+              "request_id", "exported_at", "action", "limit", "truncated", "items"}
+    if not isinstance(value, dict) or type(value.get("schema_version")) is not int:
+        raise ValueError("Invalid audit export version")
+    version = value["schema_version"]
+    if version == 2:
+        fields |= {"after", "next_cursor"}
+    if (set(value) != fields
+            or version not in (1, 2) or value["redaction_profile"] != "security_audit_metadata_v1"
             or _safe(expected_workspace, UUID) is None or value["workspace_id"] != expected_workspace
             or _safe(value["request_id"], UUID) is None or type(value["exported_at"]) is not int
             or value["exported_at"] < 0 or (value["action"] is not None and _safe(value["action"], ACTION) is None)
@@ -73,6 +81,15 @@ def verify_export(envelope, expected_workspace):
             or len({x["id"] for x in value["items"]}) != len(value["items"])
             or (value["action"] is not None and any(x["action"] != value["action"] for x in value["items"]))):
         raise ValueError("Audit export scope or schema mismatch")
+    if version == 2:
+        ids = [item["id"] for item in value["items"]]
+        ordering = [(-item["created_at"], item["id"]) for item in value["items"]]
+        if ((value["after"] is not None and _safe(value["after"], UUID) is None)
+                or value["after"] in ids
+                or ordering != sorted(ordering)
+                or (value["truncated"] and len(ids) != value["limit"])
+                or value["next_cursor"] != (ids[-1] if value["truncated"] else None)):
+            raise ValueError("Audit page cursor mismatch")
     raw = canonical(value)
     digest = hashlib.sha256(raw).hexdigest()
     if len(raw) > MAX_EXPORT_BYTES or envelope["export_sha256"] != digest:

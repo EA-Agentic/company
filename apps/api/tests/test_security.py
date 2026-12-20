@@ -504,6 +504,12 @@ def test_audit_export_is_bounded_filtered_scoped_and_recorded(secured, monkeypat
     from agentic_company.audit_sink import verify_export
     assert verify_export(older.json(), first) == older.json()["export_sha256"]
     page = older.json()["export"]
+    assert page["schema_version"] == 2 and page["after"] == cursor
+    assert page["next_cursor"] is None
+    redacted = client.post(path, headers=headers, json={"action": "access_denied", "redacted": True}).json()
+    assert verify_export(redacted, first) == redacted["export_sha256"]
+    assert redacted["export"]["after"] is None
+    assert redacted["export"]["next_cursor"] == redacted["export"]["items"][-1]["id"]
     assert page["truncated"] is False
     assert [item["created_at"] for item in page["items"]] == [1, 0]
     assert client.post(path, headers=headers, json={"after": cursor, "action": "membership_revoke"}).status_code == 422

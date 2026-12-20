@@ -36,7 +36,7 @@ MAX_PAGE = 50
 CONSUMER_NAME = re.compile(r"^[a-z][a-z0-9_-]{0,63}$")
 
 
-def require_consumer(wid, name):
+def configured_consumers():
     try:
         raw = os.getenv("AGENTIC_COMPANY_CLOUDEVENT_CONSUMERS", "[]")
         if len(raw.encode("utf-8")) > 16384:
@@ -55,7 +55,11 @@ def require_consumer(wid, name):
             keys.add(key)
     except (ValueError, KeyError, TypeError, AttributeError, RecursionError, UnicodeError):
         raise HTTPException(503, "Outbox consumer configuration unavailable") from None
-    if (wid, name) not in keys:
+    return frozenset(keys)
+
+
+def require_consumer(wid, name):
+    if (wid, name) not in configured_consumers():
         raise HTTPException(404, "Outbox consumer unavailable")
 
 
@@ -124,10 +128,14 @@ def grant_provenance(session, grant):
             "document_sha256": value["document_sha256"]}
 
 
+def _utc(stamp):
+    return stamp.replace(tzinfo=timezone.utc) if stamp.tzinfo is None else stamp.astimezone(timezone.utc)
+
+
 def _import_view(row):
     value = _preview_value(row)
     return {"id": row.id, "preview": value, "current_url_approved": value["url"] in approved_http_urls(),
-            "created_at": row.created_at, "execution_authority": False}
+            "created_at": _utc(row.created_at), "execution_authority": False}
 
 
 def persist_occurrence_event(session, occurrence):
@@ -161,7 +169,7 @@ def _event_view(row):
             raise ValueError()
     except (ValueError, KeyError, TypeError, UnicodeError):
         raise HTTPException(409, "Outbox integrity failed") from None
-    return {"event": value, "event_sha256": row.event_sha256, "created_at": row.created_at,
+    return {"event": value, "event_sha256": row.event_sha256, "created_at": _utc(row.created_at),
             "delivery_proven": False}
 
 
@@ -248,7 +256,8 @@ def register_interop_provenance_routes(app, factory):
             rows = session.scalars(query.order_by(CloudEventOutboxRow.id).limit(MAX_PAGE + 1)).all()
             return {"items": [_event_view(row) for row in rows[:MAX_PAGE]],
                     "next_cursor": rows[MAX_PAGE - 1].id if len(rows) > MAX_PAGE else None,
-                    "transport": "operator_pull", "external_delivery_proven": False}
+                    "transport": "operator_pull", "scan_cursor_only": True,
+                    "external_delivery_proven": False}
 
     @app.post(OUTBOX + "/{event_id}/ack")
     def acknowledge(workspace_id: str, event_id: UUID, payload: Ack, request: Request):

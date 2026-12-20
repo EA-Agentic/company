@@ -1,5 +1,7 @@
 # Master program checkpoint · 20 December 2026
 
+[20 December M5–M8 source checkpoint](../../acceptance/m5-m8-independent.md) · [Integrated Local verification assignment](../CODEX_M5_M8_INTEGRATED_HANDOFF.md). Source extends the earlier records below. Canonical acceptance is unchanged.
+
 **P00 remains active.** The application is on develop. Release qualification, promotion and independent visual approval remain open.
 
 M1 passed on [b38fbaa6](../../acceptance/gate-01.md) with all eleven cards accepted. M2 has [35 of 36 accepted](../../acceptance/m2-delivery.md). GATE-02 needs a real model delivery and review on a single qualified revision.
@@ -45,7 +47,7 @@ No API, schema, role, SDK, execution, migration or application contract change. 
 
 ## Progress and dependencies
 
-The [core matrix](../FINAL_DEVELOPMENT_COMPLETION_REPORT.md) and [milestones](../PRODUCT_READINESS_P0.md#product-readiness-canonical-p00) retain the original card mapping. AUTO-06 verification brings starts to 160/171. The 154/154 source starts do not establish implementation completion. M1 has 11/11 accepted. Of 88 outstanding cards, 75 are in progress and 13 have no recorded start. The planner currently offers no new eligible card. Continue active work.
+The [core matrix](../FINAL_DEVELOPMENT_COMPLETION_REPORT.md) and [milestones](../PRODUCT_READINESS_P0.md#product-readiness-canonical-p00) retain the original card mapping. AUTO-06 verification brings starts to 160/171. The 154/154 source starts do not establish implementation completion. M1 has 11/11 accepted. Of 71 outstanding cards, 60 are in progress and 11 have no recorded start. The planner currently offers no new eligible card. Continue active work.
 
 | Phase | Scope | Source completion | Acceptance |
 | --- | --- | --- | --- |

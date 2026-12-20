@@ -189,3 +189,46 @@ def test_artifact_migration_scope_and_downgrade_guard(tmp_path, monkeypatch):
         assert_legacy_and_current_downgrade_guards(
             config, 'managed_text_artifacts', 'memory_records', 'managed artifacts')
     engine.dispose()
+
+
+def test_retention_archive_requires_current_owner_and_exact_selected_old_content(secured):
+    from datetime import datetime, timedelta, timezone
+    from agentic_company.config_repository import digest
+    client, app, token, _ = secured
+    first = workspace(client, token)
+    second = workspace(client, token, "Other archive workspace")
+    grant(client, token, first, "archive-admin", "admin")
+    grant(client, token, first, "archive-editor", "editor")
+    admin = {"Authorization": "Bearer " + token()}
+    peer = {"Authorization": "Bearer " + token("archive-admin")}
+    editor = {"Authorization": "Bearer " + token("archive-editor")}
+    owned = upload(client, first, b"old evidence", name="old.txt", headers=admin).json()
+    shared = upload(client, first, b"peer evidence", visibility="workspace", headers=peer).json()
+    foreign = upload(client, second, b"other workspace", headers=admin).json()
+    fresh = upload(client, first, b"new evidence", headers=admin).json()
+    with app.state.security.factory.begin() as session:
+        for item in (owned, shared, foreign):
+            session.get(ManagedArtifactRow, item["id"]).created_at = datetime.now(timezone.utc) - timedelta(days=120)
+    route = f"/api/workspaces/{first}/operations/retention-preview"
+    summary = client.get(route, headers=admin).json()
+    assert summary["artifacts"]["active"]["count"] == 1
+    assert "archive" not in summary and owned["id"] not in str(summary)
+    selected = client.get(route, params={"artifact_id": owned["id"]}, headers=admin)
+    assert selected.status_code == 200, selected.text
+    archive = selected.json()["archive"]
+    manifest = archive["manifest"]
+    assert archive["manifest_sha256"] == digest(manifest)
+    assert archive["contains_content"] is False
+    assert manifest["items"][0]["sha256"] == owned["sha256"]
+    assert manifest["size_bytes"] == owned["size_bytes"]
+    assert client.get(manifest["items"][0]["download_href"], headers=admin).content == b"old evidence"
+    for artifact, code in ((shared, 404), (foreign, 404), (fresh, 409)):
+        assert client.get(route, params={"artifact_id": artifact["id"]}, headers=admin).status_code == code
+    assert client.get(route, params={"artifact_id": owned["id"]}, headers=editor).status_code == 403
+    assert client.get(route, params=[("artifact_id", owned["id"])] * 2, headers=admin).status_code == 422
+    assert client.get(route, params=[("artifact_id", owned["id"])] * 17, headers=admin).status_code == 422
+    assert client.delete(f"/api/workspaces/{first}/artifacts/{owned['id']}", headers=admin).status_code == 204
+    assert client.get(manifest["items"][0]["download_href"], headers=admin).status_code == 404
+    assert client.get(route, params={"artifact_id": owned["id"]}, headers=admin).status_code == 404
+    with app.state.security.factory() as session:
+        assert session.get(ManagedArtifactRow, owned["id"]).content == b"old evidence"

@@ -5,7 +5,7 @@ from typing import Literal
 from uuid import UUID, uuid4
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import sessionmaker
@@ -20,7 +20,7 @@ from agentic_company.db import (
     SkillImprovementRow, SkillRevisionRow,
 )
 from agentic_company.mission_tasks import task_or_404
-from agentic_company.model_budgets import ModelBudgetError
+from agentic_company.model_budgets import ModelBudgetError, reservation_matches
 from agentic_company.model_runs import ModelRunError
 from agentic_company.model_runtime_config import ModelResolutionError
 from agentic_company.project_advisory import advisory_projects
@@ -195,16 +195,19 @@ def model_reply(session, turn, row):
         return None
     reservation = session.scalar(select(ModelBudgetReservationRow).where(
         ModelBudgetReservationRow.workspace_id == row.workspace_id, ModelBudgetReservationRow.run_id == run.id))
-    return run if reservation and reservation.state == "settled" else None
+    return run if reservation_matches(run, reservation) and reservation.state == "settled" else None
 
 
 def parse_reply(schema, value):
     text = (value or "").strip()
     if text.startswith("```json\n") and text.endswith("\n```"):
         text = text[8:-4]
+    from agentic_company.m6_cloudevents import strict_json
     try:
-        return schema.model_validate_json(text) if len(text) <= 8000 else None
-    except ValidationError:
+        if len(text.encode("utf-8")) > 8000:
+            return None
+        return schema.model_validate(strict_json(text))
+    except (ValueError, TypeError, UnicodeError, RecursionError):
         return None
 
 
@@ -227,6 +230,41 @@ def _comparison_pin(run):
             run.prompt_skill_pins_json, run.model_call_limit, run.dispatch_protocol)
 
 
+def _verified_comparison_call(session, run, message, conversation, expected_prompt):
+    """Require one settled native provider fence with exact prepared input.
+
+    Compare complete pinned execution conditions, not just model name or
+    another response that happens to match the expected output schema.
+    """
+    from agentic_company.call_context import checked_call_context
+    from agentic_company.chat_transcript import ChatItem, _transcript_digest
+    from agentic_company.model_run_calls import CALL_PROTOCOL, call_rows, run_call_limit
+
+    expected_context = _transcript_digest(run.workspace_id, conversation.id, message.id,
+                                          [ChatItem("user", expected_prompt)])
+    if (run.dispatch_protocol != CALL_PROTOCOL or run_call_limit(run) != 1
+            or run.context_sha256 != expected_context or run.native_policy_json is not None
+            or run.resume_from_run_id is not None or not run.price_revision_id or not run.capacity_revision_id
+            or not run.input_token_bound or not run.output_token_bound
+            or type(run.input_tokens_used) is not int or type(run.output_tokens_used) is not int
+            or not 0 <= run.input_tokens_used <= run.input_token_bound
+            or not 0 <= run.output_tokens_used <= run.output_token_bound):
+        return None
+    calls = call_rows(session, run)
+    if (len(calls) != 1 or calls[0].state != "recorded" or calls[0].sequence != 1
+            or calls[0].tool_call_id is not None or calls[0].tool_invocation_id is not None
+            or (calls[0].input_tokens, calls[0].output_tokens) != (run.input_tokens_used, run.output_tokens_used)):
+        return None
+    try:
+        manifest = checked_call_context(run, calls[0])
+    except (ValueError, TypeError, AttributeError, UnicodeError):
+        return None
+    if (manifest is None or manifest.kind != "conversation" or manifest.tool_count != 0
+            or manifest.reference_preview_sha256 is not None or manifest.attachment_manifest_sha256 is not None):
+        return None
+    return calls[0].context_manifest_sha256
+
+
 def comparison(session, row, base, candidate):
     suite = pinned_suite(row)
     result, runs = {}, []
@@ -241,28 +279,26 @@ def comparison(session, row, base, candidate):
         run = model_reply(session, turn, row)
         message = session.get(ConversationMessageRow, turn.message_id)
         conversation = session.get(ConversationRow, turn.conversation_id)
+        expected_prompt = evaluation_prompt(instructions, suite)
         if (not run or not message or not conversation or message.sequence != 1
                 or conversation.workspace_id != row.workspace_id or conversation.owner_principal_id != row.requested_by
-                or conversation.agent_id != run.agent_id or message.content != evaluation_prompt(instructions, suite)):
+                or message.workspace_id != row.workspace_id or message.conversation_id != conversation.id
+                or message.author_principal_id != row.requested_by or run.request_key != turn.request_key
+                or conversation.agent_id != run.agent_id or message.content != expected_prompt):
             continue
-        if row.evaluation_suite_id is not None and (run.native_policy_json is not None
-                or run.resume_from_run_id is not None or not run.price_revision_id
-                or not run.capacity_revision_id or run.model_call_limit not in (None, 1)
-                or run.input_tokens_used is None or run.output_tokens_used is None):
-            continue
+        # All newly generated pinned suites use the native send-fence protocol.
+        # Legacy unpinned comparisons retain their historical scoring and digest.
+        if row.evaluation_suite_id is not None:
+            manifest_sha = _verified_comparison_call(session, run, message, conversation, expected_prompt)
+            if manifest_sha is None:
+                continue
         runs.append(run)
         if row.evaluation_suite_id is None:
             answer = parse_reply(answer_model(suite), turn.response_text)
         else:
-            from agentic_company.m6_cloudevents import strict_json
-            raw = (turn.response_text or "").strip()
-            if raw.startswith("```json\n") and raw.endswith("\n```"):
-                raw = raw[8:-4]
-            try:
-                answer = answer_model(suite).model_validate(strict_json(raw)) if len(raw) <= 8000 else None
-            except (ValueError, TypeError, UnicodeError, RecursionError):
-                answer = None
+            answer = parse_reply(answer_model(suite), turn.response_text)
             result[label]["run_pin_sha256"] = hash_data(_comparison_pin(run))
+            result[label]["context_manifest_sha256"] = manifest_sha
             result[label]["response_sha256"] = hash_data(turn.response_text)
             result[label]["token_usage"] = {"input": run.input_tokens_used, "output": run.output_tokens_used}
         if answer:

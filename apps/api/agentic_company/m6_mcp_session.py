@@ -1,6 +1,6 @@
 """Opt-in, one-use outbound MCP session lifecycle for approved read endpoints.
 
-Only the pinned JSON response subset is supported. Session IDs are memory-only,
+Only the pinned JSON and approved finite POST SSE subset is supported. Session IDs are memory-only,
 never sent to another endpoint, and never enter model or receipt payloads.
 A failure does not retry, renegotiate, or fall back to another transport.
 """
@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 from agentic_company.mcp_registry import (
     PROTOCOL, RESPONSE_LIMIT, approved_endpoints, read_catalog_pages,
+    parse_rpc_response, response_types, sse_endpoint,
 )
 from agentic_company.provider_egress import ProviderEgressError, _request_https
 from agentic_company.release import API_VERSION
@@ -35,31 +36,20 @@ def _valid_session_id(value):
             and all(33 <= ord(ch) <= 126 and ch != "," for ch in value))
 
 
-def _pairs(pairs):
-    value = {}
-    for key, item in pairs:
-        if key in value:
-            raise ValueError("MCP_RESPONSE_DUPLICATE_KEY")
-        value[key] = item
-    return value
-
-
-def _constant(_value):
-    raise ValueError("MCP_RESPONSE_INVALID_CONSTANT")
-
 
 class ScopedMcpSession:
     def __init__(self, endpoint):
         if not stateful_endpoint(endpoint):
             raise ValueError("MCP_STATEFUL_ENDPOINT_UNAPPROVED")
         self.endpoint = endpoint
+        self._allow_sse = sse_endpoint(endpoint)
         self._session_id = None
         self._ready = False
         self._closed = False
         self._called = False
 
     def _headers(self):
-        if not stateful_endpoint(self.endpoint):
+        if not stateful_endpoint(self.endpoint) or sse_endpoint(self.endpoint) != self._allow_sse:
             raise ValueError("MCP_STATEFUL_APPROVAL_CHANGED")
         headers = {"Accept": "application/json, text/event-stream",
                    "Content-Type": "application/json", "Accept-Encoding": "identity"}
@@ -79,10 +69,12 @@ class ScopedMcpSession:
             payload["id"] = request_id
         endpoint = urlsplit(self.endpoint)
         metadata = {}
-        raw, _ = _request_https(endpoint.hostname, endpoint.path or "/", "POST",
+        raw, media_type = _request_https(endpoint.hostname, endpoint.path or "/", "POST",
             json.dumps(payload, ensure_ascii=True, allow_nan=False).encode("utf-8"),
             self._headers(), 5, RESPONSE_LIMIT,
-            None if request_id is None else frozenset({"application/json"}), metadata=metadata)
+            None if request_id is None else response_types(self._allow_sse), metadata=metadata)
+        if not stateful_endpoint(self.endpoint) or sse_endpoint(self.endpoint) != self._allow_sse:
+            raise ValueError("MCP_TRANSPORT_APPROVAL_CHANGED")
         returned_id = metadata.get("session_id")
         if initial:
             if not _valid_session_id(returned_id):
@@ -94,15 +86,8 @@ class ScopedMcpSession:
             if raw or metadata.get("status") != 202:
                 raise ValueError("MCP_NOTIFICATION_REJECTED")
             return None
-        if metadata.get("status") != 200:
-            raise ValueError("MCP_RESPONSE_STATUS_INVALID")
-        response = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs,
-                              parse_constant=_constant)
-        if (not isinstance(response, dict) or response.get("jsonrpc") != "2.0"
-                or type(response.get("id")) is not int or response["id"] != request_id
-                or not isinstance(response.get("result"), dict) or "error" in response):
-            raise ValueError("MCP_RESPONSE_INVALID")
-        return response["result"]
+        return parse_rpc_response(raw, media_type, metadata.get("status"), request_id,
+                                  allow_sse=self._allow_sse)
 
     def initialize_catalog(self):
         if self._session_id is not None or self._ready or self._closed:
