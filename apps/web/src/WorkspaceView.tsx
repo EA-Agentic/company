@@ -25,6 +25,7 @@ const ModelConnections = lazy(() => import('./ModelConnections'));
 const WorkspaceOperations = lazy(() => import('./WorkspaceAdministration').then(module => ({default: module.WorkspaceOperations})));
 const WorkspaceAdministration = lazy(() => import('./WorkspaceAdministration'));
 const WorkspaceVersionControl = lazy(() => import('./WorkspaceVersionControl'));
+const WorkspaceRegistry = lazy(() => import('./WorkspaceRegistry'));
 const McpServers = lazy(() => import('./McpServers'));
 const KnowledgePanel = lazy(() => import('./KnowledgePanel'));
 const ProjectsPanel = lazy(() => import('./ProjectsPanel'));
@@ -175,6 +176,7 @@ function SettingsHub({workspace,identityId,onWorkspaceChange}:{
   const access=useAccess();
   const configure=access?.manage && !workspace.archived_at;
   const [repositories,setRepositories]=useState(false);
+  const [registryOpen,setRegistryOpen]=useState(false);
   const stack=useRef<HTMLDivElement>(null);
   const picker=useRef<HTMLElement>(null);
 
@@ -242,6 +244,12 @@ function SettingsHub({workspace,identityId,onWorkspaceChange}:{
       <details className="settings-disclosure" id="version-control" tabIndex={-1}>
         <summary>Native configuration version control</summary>
         <WorkspaceVersionControl workspaceId={workspace.id} archived={!!workspace.archived_at}/>
+        <details className="settings-disclosure" onToggle={event=>setRegistryOpen(event.currentTarget.open)}>
+          <summary>Private registry</summary>
+          {registryOpen&&<Suspense fallback={<p role="status">Loading private registry…</p>}>
+            <WorkspaceRegistry workspaceId={workspace.id} archived={!!workspace.archived_at}/>
+          </Suspense>}
+        </details>
       </details>
       {access?.manage && workspace.version!==undefined && <section id="workspace-lifecycle">
         <WorkspaceLifecycle workspace={workspace} onChange={onWorkspaceChange}/>
