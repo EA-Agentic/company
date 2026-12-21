@@ -21,3 +21,7 @@ Use the current Workspace-admin audit export with `redacted: true` for the optio
 The operator may recover the exact checkpoint from a durable version 2 page using
 `python3 scripts/store_audit_export.py --resume-digest <stored-sha256> --destination /private/audit-spool --workspace-id <workspace-uuid>`.
 This verifies the digest, private permissions and workspace again. The sink reports the filter and next cursor only after atomic publication and flushing; the source page remains available to retry if the spool is unavailable or locked. A crashed writer may leave a private staging file but cannot leave a published page permanently tied to that staging file. The digest does not prove provider delivery or authenticate an untrusted export. No remote delivery or automatic retention deletion is enabled.
+
+### Verify an offline copy
+
+Save just the reviewed `archive.manifest` object as `manifest.json` in a private directory. Preserve the separately reviewed `archive.manifest_sha256`. Download each approved item through its current authorized route into the same directory using its canonical artifact UUID as the filename. Use mode 0600 for files. Run `python3 scripts/verify_retention_archive.py --directory /private/archive --workspace-id <workspace-uuid> --expected-sha256 <reviewed-digest>`. The tool reads only listed UUIDs, checks byte counts and SHA-256 and reports aggregate totals. It ignores unrelated directory contents and never visits download links. The offline result cannot establish current permission, backup recovery, or authority to purge.
