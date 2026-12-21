@@ -20,38 +20,23 @@ python3 scripts/program_plan.py coverage
 python3 scripts/implementation_plan.py validate
 ```
 
-The program's milestone names are reporting groups. The actual dependency graph controls acceptance. Discover pending active cards (including in-progress cards) from both ledgers:
+Run `python3 scripts/program_plan.py pending --json` before testing and after each accepted batch. Include cards already in progress. Only rows with empty `blocked_by` have all dependencies accepted. The later wave numbers show a possible order after new evidence. They never grant acceptance. Continue independent checks even when a live gate is blocked. Distinguish GATE-02/03/04 from E-GATE-02/03/04.
 
-```python
-import sys
-sys.path.insert(0, "scripts")
-from program_plan import load
-program, cards, states = load()
-done = {k for k, v in states.items() if v["status"] == "done"}
-pending = set(cards) - done
-while pending:
-    ready = sorted(k for k in pending if set(cards[k]["depends_on"]) <= done)
-    if not ready:
-        raise RuntimeError("Dependency graph cannot be scheduled")
-    for k in ready:
-        print(cards[k]["milestone"], k, cards[k]["title"], cards[k]["gates"])
-    # Preview order only. This process must never change persisted status.
-    pending -= set(ready)
-    done.update(ready)
-```
-
-This preview is a topological ordering, not a completion claim. In the actual execution, mark dependencies complete only when their required evidence passes. Continue all independent cards if a gate blocks. Explicitly distinguish original `GATE-02/03/04` from ecosystem `E-GATE-02/03/04`.
+Read the [post-270 checkpoint](../acceptance/post-270-independent.md). Confirm that the candidate contains [PR #270](https://github.com/EA-Agentic/company/pull/270) and the independent follow-up. Never use a mixed tree for final acceptance.
 
 ## 2. Resolve GATE-02 without duplicating an unknown paid request
 
 [Local GATE-02 handoff](GATE_02_LOCAL_CODEX.md), [previous evidence](https://github.com/EA-Agentic/company/blob/7964cbd54027d4b42e535e85845a55332661fb8c/docs/acceptance/assets/gate-02-292d2a9/live-plan-attempt-01.json).
 
-The reported attempt used source `292d2a9e9eac27ce7a69250bceacc2bb8d990290`. At 2026-12-20 05:42:12 UTC (09:12:12 Tehran), the app submitted one model request, then recorded `RESPONSE_INVALID`, unknown outcome, no recorded usage, and 19,815 reserved USD microunits. The reported initial cap was 1 USD for the isolated synthetic Mission. Gateway pricing was an estimate; provider billing and usage remain unknown. Do not treat the known zero recorded spend as zero actual charge. Do not blindly retry, release the reservation, fabricate a receipt or enable an automatic alternate model to escape that fence.
+[Issue 269](https://github.com/EA-Agentic/company/issues/269) supersedes the original reservation instructions. Read [attempt two](https://github.com/EA-Agentic/company/blob/54f23c54e3a18b6fc78f319bbf7f73850752b777/docs/acceptance/assets/gate-02-c531232/live-plan-attempt-02.json) and the [synthetic contract verification](../acceptance/gate-02-269-provider-contract.md).
 
-- Operator: obtain the existing 9Router Usage row near the observed time, exact catalog ID `openai/gpt-4o-mini` for that historical request, any upstream request correlation ID, status and token counts. Correlate with the exact native Run/call (use private logs/records). If the match is ambiguous, retain unknown outcome and reservation.
-- Take advantage of the current transport's bounded invalid-response diagnostics from local worker logs when available: exact status, coarse content-type class, byte count and fixed JSON rejection reason. Old logs cannot retroactively provide new diagnostics. Do not use a raw body or key as evidence. Verify configured endpoint compatibility, non-streaming response format, catalog, capacity and actual response through the normal permission and accounting path. Use offline mocked invalid JSON / media / duplicate-field tests first. No speculative coercion of SSE/HTML/error pages into valid completions.
+1. Preserve both call fences. The first unknown attempt on 292d2a9 was conservatively closed with operator authorization. Never settle it twice. The second attempt on c531232 returned HTTP 200 with 2,139 bytes of SSE despite an explicit non-streaming request. Its reported 19,815 USD microunits remain reserved. Check the live ledger for subsequent changes. Never assume zero usage or duplicate a send.
+2. Start offline. Reproduce default JSON success, unlisted SSE rejection, opted-in complete SSE with exact usage, missing or malformed usage, model or call identity mismatch, truncated and duplicate events, timeout and restart. Run the affected API selection, PostgreSQL and recovery cases in the verification record. Verify one request and correct settlement or retention through Mission. Return synthetic evidence for owner approval before any live call.
+3. Prefer a verified JSON route. For an approved connection requiring SSE, use [the worker configuration](../MODEL_CONNECTIONS.md#opt-in-to-sse-responses-for-one-connection) with only its authorized connection UUID. Recreate the isolated chat-model-worker to pick up the environment. Keep other connections on JSON. A successful synthetic result cannot explain the gateway's internal behavior.
+4. Match the second attempt by its own timestamp, call, provider request identity and authoritative usage. Never use the first attempt's timestamp. Without a matching receipt or separate explicit conservative closure approval, keep the second reservation unchanged. Wait for explicit owner authorization of the distinct live attempt and remaining ceiling after reconciliation. Continue offline work during this wait.
+
 - Model selection stays dynamic. Use current authorized configured connection, discovered model ID, pinned role bindings, compatible text/capacity profile, confirmed price revision and remaining reservation-aware ceiling. The historical ID is a correlation key, not a hardcoded production default. If another authorized profile is chosen, requote and record it.
-- Reconcile the previous unknown outcome using the existing sanctioned reconciliation workflow with operator-observed evidence, or leave it unresolved. If a distinct clean synthetic test is authorized, account for the original unknown reservation in the total cap. Re-run the exact live plan, document delivery, independent authorized reviewer request-changes, corrected revision, stale review rejection and independent acceptance of its exact document hash. Record requests, observed token counts and settlements without credentials or raw provider bodies. No independent reviewer means human acceptance is BLOCKED.
+- Reconcile the previous unknown outcome using the existing sanctioned reconciliation workflow with operator-observed evidence, or leave it unresolved. Account for all previous charges and outstanding reserves in the total cap. Only after the approvals above, run the exact live plan, document delivery, independent authorized reviewer request-changes, corrected revision, stale review rejection and independent acceptance of its exact document hash. Record requests, observed token counts and settlements without credentials or raw provider bodies. No independent reviewer means human acceptance is BLOCKED.
 - Re-run all offline GATE-02 requirements against the new integrated candidate: plan, API, scoped API, restricted PostgreSQL, isolated Docker, Web, Browser; recheck 409 focus, manual task, Task recovery and no duplicate unknown effect. Keep earlier fail/blocked receipts. Complete the gate only when all required live and offline checks qualify on one source tree.
 
 ## 3. M3 and M4 acceptance
@@ -113,7 +98,7 @@ python scripts/smoke_m7_evaluation.py --chrome "$CHROME_EXECUTABLE" --output /tm
 python scripts/smoke_m7_memory.py --chrome "$CHROME_EXECUTABLE" --output /tmp/memory-review
 ```
 
-Include the new native M5, M6, M7 and M8 API/script regressions in the full selection. For the PostgreSQL key rotation fixture set `AGENTIC_COMPANY_TEST_ROTATION_DB_URL` only to a fresh, disposable empty isolated PostgreSQL database and follow the test's explicit safeguards. Never aim it at the application's live database.
+Include the new native M5, M6, M7 and M8 API/script regressions in the full selection. For the PostgreSQL key rotation fixture set `AGENTIC_COMPANY_TEST_ROTATION_DB_URL` only to a fresh, migrated, disposable PostgreSQL database with no workspaces and follow the test's explicit safeguards. Never aim it at the application's live database.
 
 ## 5. Finish gates and hand back one evidence PR
 

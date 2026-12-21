@@ -75,6 +75,7 @@ SCOPE_FOREIGN_KEYS = (
      "mission_task_interactions", ("workspace_id", "mission_id", "task_id", "child_task_id", "collaboration_id")),
 )
 SCOPE_UNIQUES = (
+    ("model_run_state_events", ("run_id", "run_version")),
     ("model_budget_reservations", ("workspace_id", "run_id")),
     ("workspace_config_commits", ("workspace_id", "commit_sha256")),
     ("workspace_config_ref_events", ("workspace_id", "branch_name", "generation")),
@@ -90,11 +91,13 @@ SCOPE_UNIQUES = (
     ("mission_task_native_admissions", ("workspace_id", "conversation_id")),
 )
 SCOPE_INDEXES = (
+    ("model_run_state_events", ("workspace_id", "run_id", "id")),
     ("workspace_config_commits", ("workspace_id",)),
     ("registry_skill_packages", ("workspace_id",)),
     ("identity_managed_memberships", ("principal_id", "expires_at")),
 )
 REQUIRED_NONNULL = (
+    ("model_run_state_events", ("workspace_id", "run_id", "run_version", "state", "created_at")),
     ("model_budget_reservations", ("workspace_id", "run_id", "state")),
     ("workspace_config_branches", ("workspace_id", "generation", "protected")),
     ("registry_skill_packages", ("workspace_id", "archive_sha256", "manifest_sha256", "package_format")),

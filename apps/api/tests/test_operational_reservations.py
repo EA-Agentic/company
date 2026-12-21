@@ -28,10 +28,27 @@ def test_outstanding_unknown_is_not_a_ledger_error(tmp_path, master_key):
     with factory.begin() as session:
         mark_model_outcome_unknown(session, wid, run_id)
     with factory.begin() as session:
+        from agentic_company.telemetry import run_trace
+        from agentic_company.db import ModelRunRow
+        trace = run_trace(session, session.get(ModelRunRow, run_id))
+        assert trace["queue_wait_ms"] >= 0
+        assert trace["first_dispatch_event_id"] == next(
+            event["id"] for event in trace["state_events"] if event["state"] == "dispatching")
+        assert trace["provider_send_proven_by_fence"] is False
         before = reservation_health(session)
         assert before == {"outstanding": 1, "active_missing_reservation": 0, "active_invalid_reservation": 0,
                           "terminal_with_reservation": 0, "workspace_counter_drift": 0, "project_counter_drift": 0}
         reservation = session.scalar(select(ModelBudgetReservationRow).where(ModelBudgetReservationRow.run_id == run_id))
+        budget = session.get(ModelBudgetRow, wid)
+        original = budget.spent_microusd
+        budget.spent_microusd = budget.limit_microusd - budget.reserved_microusd
+        session.flush()
+        assert reservation_health(session)["workspace_counter_drift"] == 0
+        budget.spent_microusd += 1
+        session.flush()
+        assert reservation_health(session)["workspace_counter_drift"] == 1
+        assert reservation.state == "reserved"
+        budget.spent_microusd = original
         reservation.reserved_microusd += 1
         session.flush()
         after = reservation_health(session)

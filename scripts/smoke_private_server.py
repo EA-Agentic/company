@@ -537,6 +537,24 @@ def clean_source_tree():
     return subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip()
 
 
+def capacity_receipt(metrics):
+    """Validate the fixed HTTP workload before publishing aggregate numbers."""
+    counts = {"parallel_clients": 16, "durable_tasks": 25, "creation_events": 25}
+    if not isinstance(metrics, dict) or any(type(metrics.get(k)) is not int or metrics[k] != v
+                                            for k, v in counts.items()):
+        raise ValueError("Capacity inventory mismatch")
+    result = {**counts, "driver_cpu_count": os.cpu_count(), "workload": "manual-task-http-v1"}
+    for key, count in (("same_key_posts", 24), ("distinct_posts", 24), ("authenticated_reads", 96)):
+        sample = metrics.get(key)
+        fields = ("p50_ms", "p95_ms", "max_ms", "requests_per_second")
+        if (not isinstance(sample, dict) or type(sample.get("count")) is not int or sample["count"] != count
+                or any(type(sample.get(k)) not in (float, int) or not 0 <= sample[k] < math.inf for k in fields)
+                or not sample["p50_ms"] <= sample["p95_ms"] <= sample["max_ms"]):
+            raise ValueError("Invalid capacity sample")
+        result[key] = {"count": count, **{k: sample[k] for k in fields}}
+    return result
+
+
 def recovery_receipt(directory, revision, *, capacity):
     """Keep generated secrets, session records and backup bytes out of CI artifacts."""
     snapshot = validate_backup(directory / "snapshot")
@@ -571,10 +589,7 @@ def recovery_receipt(directory, revision, *, capacity):
     if capacity:
         report["checks"].extend(("watch_recovery", "expired_planner_claim", "bounded_http_concurrency"))
         metrics = json.loads((directory / "capacity.json").read_text())
-        report["capacity"] = {key: metrics[key] for key in ("parallel_clients", "durable_tasks", "creation_events")}
-        for key in ("same_key_posts", "distinct_posts", "authenticated_reads"):
-            report["capacity"][key] = {field: metrics[key][field] for field in
-                                       ("count", "p50_ms", "p95_ms", "max_ms", "requests_per_second")}
+        report["capacity"] = capacity_receipt(metrics)
     return report
 
 

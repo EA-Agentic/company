@@ -71,6 +71,18 @@ def exercise(browser, width, theme, captures):
                 page.get_by_text("Native configuration version control", exact=True).click()
                 branch_input=page.locator("label").filter(has_text="Branch").locator("select").first
                 branch_input.select_option("source")
+                page.get_by_role("button", name="Load additional versioned resources").click()
+                selector = page.locator("label").filter(has_text="Extended revision").locator("select")
+                option = selector.locator("option").filter(has_text="knowledge.search").first
+                selector.select_option(value=option.get_attribute("value"))
+                panel = page.get_by_role("region", name="Tool contract", exact=True)
+                panel.locator("summary").press("Enter")
+                assert "properties" in panel.locator("pre").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                captures.mkdir(parents=True, exist_ok=True)
+                panel.screenshot(path=str(captures / f"contract-{width}-{theme}.png"))
+                selector.select_option(value="")
+                assert panel.count() == 0
                 page.locator("label").filter(has_text="Merge target").locator("select").select_option("target")
                 page.get_by_role("button",name="Preview merge",exact=True).click()
                 conflict=page.get_by_role("region",name="Merge conflicts")

@@ -86,3 +86,17 @@ def test_copy_failure_does_not_publish_an_incomplete_directory(tmp_path, monkeyp
         prepare_runtime_copy(source, runtime)
     assert not runtime.exists()
     assert [path.name for path in tmp_path.iterdir()] == ["source"]
+
+
+def test_unexpected_role_is_rejected_before_mount(tmp_path, monkeypatch):
+    source = _source(tmp_path)
+    runtime = tmp_path / "roles"
+    runtime.mkdir()
+    runtime.chmod(0o711)
+    for name in DB_ROLE_FILES:
+        (runtime / name).touch(mode=0o600)
+    (runtime / ".retired-owner").touch(mode=0o600)
+    monkeypatch.setattr(local_db_role_secrets, "_ensure_helper_image",
+                        lambda **kwargs: pytest.fail("Unexpected helper invocation"))
+    with pytest.raises(ValueError, match="inventory differs"):
+        verify_runtime_copy(source, runtime)

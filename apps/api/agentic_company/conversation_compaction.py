@@ -170,7 +170,17 @@ def _derive(session, wid, cid, actor, target_id, selection, *, allow_completed_t
     transcript = replace(full, items=items, user_count=len(users), assistant_count=len(items)-len(users),
         utf8_bytes=size, sha256=_transcript_digest(wid, cid, target_id, list(items)),
         compaction_sha256=selection_sha)
+    # Give the reviewer an exact provenance receipt without changing stored
+    # selections, provider input, or either historical transcript codec.
+    producer = {"kind": "owner_reviewed_extract", "profile": profile,
+                "target_message_id": target_id, "first_recent_message_id": first.id,
+                "selection_sha256": selection_sha, "source_sha256": prefix.sha256,
+                "full_transcript_sha256": full.sha256, "context_sha256": transcript.sha256,
+                "excerpts": [{"index": item.index, "start": item.start, "end": item.end,
+                              "text_sha256": hashlib.sha256(quote["text"].encode("utf-8")).hexdigest()}
+                             for item, quote in zip(selection.excerpts, quoted, strict=True)]}
     view = {"profile": profile, "selection_sha256": selection_sha, "source_sha256": prefix.sha256,
+            "producer": producer, "producer_sha256": _sha(producer),
             "first_recent_sequence": first.sequence, "older_item_count": len(older),
             "selected_excerpt_count": len(quoted), "recent_item_count": len(tail),
             "original_utf8_bytes": full.utf8_bytes, "derived_utf8_bytes": size,

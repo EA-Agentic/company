@@ -53,6 +53,13 @@ def verify_runtime_copy(source: Path, runtime: Path) -> None:
     if (runtime.is_symlink() or not runtime.is_dir() or
             stat.S_IMODE(runtime.stat().st_mode) != 0o711):
         raise ValueError("Local DB role runtime directory is unavailable")
+    # A stale role copy or an accidentally staged owner URL must not travel
+    # with the worker secrets, even when every expected digest matches.
+    try:
+        if {entry.name for entry in runtime.iterdir()} != set(ROLE_NAMES):
+            raise ValueError("Local DB role runtime inventory differs from expected roles")
+    except OSError:
+        raise ValueError("Local DB role runtime inventory unavailable") from None
     _ensure_helper_image(pull=False)
     script = "set -eu; for name in " + " ".join(ROLE_NAMES) + "; do " + (
         "test ! -L /roles/$name; "

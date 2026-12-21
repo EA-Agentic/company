@@ -78,20 +78,25 @@ def valid_id(value):
                 and all(32 <= ord(ch) <= 126 for ch in value)))
 
 
+def native_id(value):
+    return isinstance(value, str) and re.fullmatch(
+        r"[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}", value) is not None
+
+
 def native_view(value, binding_sha, method):
     """Project only the exact authorized native ACP status/admission shape."""
     if (not isinstance(value, dict) or value.get("binding_sha256") != binding_sha
             or value.get("completion_verified") is not False):
         raise ValueError("Native binding identity changed")
     task = value.get("task_id")
-    if not isinstance(task, str) or not re.fullmatch(r"[a-f0-9-]{36}", task):
+    if not native_id(task):
         raise ValueError("Invalid native Task")
     if method == "POST":
         if value.get("release_ready") is not False:
             raise ValueError("Invalid admission claim")
         keys = ("binding_sha256", "task_id", "patch_id", "patch_state", "delivery_state",
                 "release_ready", "completion_verified")
-        if (not isinstance(value.get("patch_id"), str) or not re.fullmatch(r"[a-f0-9-]{36}", value["patch_id"])
+        if (not native_id(value.get("patch_id"))
                 or any(not isinstance(value.get(key), str) or not 1 <= len(value[key]) <= 64
                        for key in ("patch_state", "delivery_state"))):
             raise ValueError("Invalid admission receipt")
@@ -117,7 +122,7 @@ def native_view(value, binding_sha, method):
                  "functional_tests", "reviewed_functional_evidence", "diff", "diff_omitted",
                  "release_ready")
         if (any(key not in proposal for key in props)
-                or not isinstance(proposal["id"], str) or not re.fullmatch(r"[a-f0-9-]{36}", proposal["id"])
+                or not native_id(proposal["id"])
                 or any(not isinstance(proposal.get(key), str) or not 1 <= len(proposal[key]) <= 64
                        for key in ("state", "delivery_state", "functional_tests"))
                 or any(proposal[key] is not None and
@@ -197,7 +202,8 @@ class Adapter:
         if (params.get("cwd") != self.args.cwd or params.get("mcpServers", []) != []
                 or self.session is not None):
             raise RpcFailure(-32602, "One exact local directory label and no client MCP servers are supported")
-        self.request()
+        status = self.request()
+        self.bound_task_id = status["task_id"]
         self.session = str(uuid4())
         return {"sessionId": self.session}
 
@@ -223,6 +229,10 @@ class Adapter:
             self.pending = state
         self.executor.submit(self.prompt, ident, self.session, instruction, state)
 
+    def check_task(self, value):
+        if value.get("task_id") != self.bound_task_id:
+            raise RpcFailure(-32603, "Native Task changed. Inspect the native UI before continuing.")
+
     def prompt(self, ident, session, instruction, state):
         try:
             with self.lock:
@@ -234,11 +244,13 @@ class Adapter:
                 return
             if instruction == "status":
                 value = self.request()
+                self.check_task(value)
                 self.notify(session, "Native status (not a completion or release decision):\n" +
                             json.dumps(value, ensure_ascii=True, indent=2))
             else:
                 value = self.request("POST", {"expected_binding_sha256": self.args.binding_sha,
                     "instruction": instruction, "consent_send_source_to_model": True, "confirm": True})
+                self.check_task(value)
                 self.notify(session, "Native proposal admission only. Independent review, application and QA remain required.\n" +
                             json.dumps(value, ensure_ascii=True, indent=2))
             with self.lock:

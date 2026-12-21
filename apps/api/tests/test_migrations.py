@@ -57,6 +57,14 @@ def test_initial_migration_matches_application_metadata(tmp_path, monkeypatch) -
     try:
         tables = set(inspect(engine).get_table_names()) - {"alembic_version"}
         assert tables == set(Base.metadata.tables)
+        events = "model_run_state_events"
+        schema = inspect(engine)
+        assert ["run_id", "run_version"] in [
+            key["column_names"] for key in schema.get_unique_constraints(events)]
+        assert ["workspace_id", "run_id", "id"] in [
+            index["column_names"] for index in schema.get_indexes(events)]
+        assert {"workspace_id", "run_id", "state", "created_at", "run_version"} <= {
+            col["name"] for col in schema.get_columns(events) if not col["nullable"]}
     finally:
         engine.dispose()
 

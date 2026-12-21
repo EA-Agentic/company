@@ -1,0 +1,7 @@
+........................................................................ [ 45%]
+.......s................................................................ [ 90%]
+..........s....                                                       [100%]
+=========================== short test summary info ============================
+SKIPPED [1] apps/api/tests/test_mission_plan_model.py:155: Disposable API, Model and Planner PostgreSQL roles are required
+SKIPPED [1] scripts/tests/test_local_db_role_secrets.py:27: Run the Docker integration with AGENTIC_COMPANY_TEST_DOCKER=1 after Local install
+157 passed, 2 skipped, 3 subtests passed in 132.64s (0:02:12)

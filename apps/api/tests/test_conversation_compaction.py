@@ -65,6 +65,10 @@ def test_long_reviewed_history_dispatches_only_exact_bounded_context(tmp_path, m
         pin = preview.json()
         assert pin["profile"] == PROFILE and pin["recent_item_count"] == 3
         assert pin["original_utf8_bytes"] > pin["derived_utf8_bytes"]
+        assert pin["producer"]["target_message_id"] == target["id"]
+        assert pin["producer"]["context_sha256"] == pin["context_sha256"]
+        assert pin["producer"]["first_recent_message_id"] == selection["first_recent_message_id"]
+        assert len(pin["producer"]["excerpts"]) == len(selection["excerpts"])
         assert pin["model_summary_generated"] is False and pin["canonical_history_changed"] is False
         key = str(uuid4())
         confirmed = _confirm(client, endpoint, selection, pin, key=key)
@@ -126,6 +130,7 @@ def test_recent_tail_change_prevents_confirm_and_dispatch(tmp_path, master_key):
         updated = client.post(endpoint + "/preview", json=selection).json()
         assert updated["source_sha256"] == pin["source_sha256"]
         assert updated["selection_sha256"] != pin["selection_sha256"]
+        assert updated["producer_sha256"] != pin["producer_sha256"]
         assert _confirm(client, endpoint, selection, updated).status_code == 201
         readiness = client.get(path + "/readiness", params={"turn_id": turn["id"]}).json()
         assert readiness["ready"]

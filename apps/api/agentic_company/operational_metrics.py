@@ -10,8 +10,17 @@ def _counter_drift(session, budget, totals, scope_columns):
     join = and_(*(getattr(budget, key) == getattr(totals.c, key) for key in scope_columns))
     dollars = func.coalesce(totals.c.dollars, 0)
     credits = func.coalesce(totals.c.credits, 0)
+    # Subtraction avoids overflowing a signed bigint when both counters
+    # are large. A zero credit balance is valid without a credit ceiling.
+    invalid_balance = or_(
+        budget.limit_microusd < 0, budget.spent_microusd < 0, budget.reserved_microusd < 0,
+        budget.spent_microusd > budget.limit_microusd - budget.reserved_microusd,
+        budget.spent_microcredits < 0, budget.reserved_microcredits < 0,
+        and_(budget.limit_microcredits.is_(None),
+             or_(budget.spent_microcredits > 0, budget.reserved_microcredits > 0)),
+        budget.spent_microcredits > budget.limit_microcredits - budget.reserved_microcredits)
     mismatched = session.scalar(select(func.count()).select_from(budget)
-        .outerjoin(totals, join).where(or_(budget.reserved_microusd != dollars,
+        .outerjoin(totals, join).where(or_(invalid_balance, budget.reserved_microusd != dollars,
                                           budget.reserved_microcredits != credits,
                                           and_(credits > 0, budget.limit_microcredits.is_(None)))))
     missing = session.scalar(select(func.count()).select_from(totals)

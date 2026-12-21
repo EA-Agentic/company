@@ -79,7 +79,15 @@ def test_shareable_references_portable_review_and_retirement_recovery(tmp_path):
                     "expires_at": (datetime.now(timezone.utc)-timedelta(days=1)).isoformat()}), 201)
         suite = ok(post(client, root + "/evaluation/suites", name="release-verification",
                         expected_latest_version=0, definition={}), 201)
-        refs = ok(client.get(repo + "/extended-resources"))["items"]
+        catalog = ok(client.get(repo + "/extended-resources"))
+        refs = catalog["items"]
+        assert catalog["tool_contract_reviews"]
+        for contract_review in catalog["tool_contract_reviews"]:
+            assert contract_review["execution_authority"] is False and contract_review["revision"] in refs
+            pin = dict(contract_review["revision"])
+            sha = pin.pop("content_sha256")
+            assert contract_review["definition"]["spec"]["effect"] == "read"
+            assert digest({**pin, **contract_review["definition"]}) == sha
         assert {"knowledge.search", "knowledge.artifact_excerpt", "http.read", "repository.inspect",
                 "woocommerce.catalog_read", "mcp.read"} == {
                     ref["resource_id"] for ref in refs if ref["resource_kind"] == "tool_contract"}

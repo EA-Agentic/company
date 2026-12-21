@@ -59,7 +59,7 @@ class EvaluationRequest(BaseModel):
 
     evaluator_id: UUID
     candidate_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
-    suite_id: Literal["visual-intake-v1", "writing-research-v1"] = "visual-intake-v1"
+    suite_id: Literal["visual-intake-v1", "writing-research-v1", "incident-review-v1"] = "visual-intake-v1"
     suite_sha256: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
 
 
