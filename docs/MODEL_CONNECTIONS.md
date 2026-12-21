@@ -50,6 +50,28 @@ For a model with verified image support or an alternate response ID, see **Edit 
 If setup is incomplete, open the readiness details for the request and follow the missing model, limits, rate, or budget status. See [Operations and recovery](OPERATIONS.md) for worker diagnostics.
 
 
+## Opt in to SSE responses for one connection
+
+Leave the native chat worker on its JSON path when the provider honors non-streaming requests.
+For an OpenAI-compatible connection that returns `text/event-stream` to an explicit
+non-streaming request, set `AGENTIC_COMPANY_OPENAI_SSE_CONNECTION_IDS` to its exact
+connection UUID in the worker environment. The variable accepts a comma-separated
+list of UUIDs and defaults to empty. Restart the `chat-model-worker` for it to
+take effect. The Local and server Compose profiles pass through this variable.
+
+The worker still posts to the configured connection's Chat Completions endpoint
+with `stream: false` and `Accept: application/json`. For an opted-in connection
+it can also accept one complete OpenAI text completion framed as SSE. It accepts
+text deltas or a single full completion event, with a final `stop`, valid usage,
+and one `[DONE]` marker. The HTTP size and time limits still apply and parsing
+allows at most 4,096 event frames. Model identity, usage bounds, and settlement
+use the usual Run checks. Unsupported events, malformed or partial responses,
+and missing usage keep the Run outcome unknown for reconciliation. Model
+discovery and the advisory worker path continue to require JSON.
+
+[Issue #269](https://github.com/EA-Agentic/company/issues/269) documents the
+observed 9Router response and the synthetic verification boundary.
+
 ## Credential replacement and revocation
 
 Use the existing Workspace-admin connection replace (PUT), enable and disable operations with the exact current `expected_version`. Inspect the current version and enabled state after an uncertain response before issuing another operation. Replacement invalidates the old connection version and requires current model limits/pricing and binding review. Disable the connection to prevent new sends, then independently revoke the provider-side credential. An already dispatched request cannot be unsent; preserve unknown outcome and its reservation until authoritative evidence permits reconciliation. Never retry a paid unknown outcome merely because a key changed. Reject cross-Workspace, connection or endpoint envelope substitutions; do not export provider keys.

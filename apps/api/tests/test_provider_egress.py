@@ -1,3 +1,4 @@
+import json
 import socket
 import pytest
 from agentic_company import provider_egress as egress
@@ -50,17 +51,18 @@ class FakeSocket:
 
 
 class FakeResponse:
-    def __init__(self, status=200, content=b'{"choices":[]}'):
+    def __init__(self, status=200, content=b'{"choices":[]}', media=None):
         self.status, self.content = status, content
         self.length = None
-    def getheader(self, name, default): return default
+        self.media = media
+    def getheader(self, name, default=None): return self.media if name == "Content-Type" and self.media else default
     def isclosed(self): return not self.content
     def read1(self, size):
         chunk, self.content = self.content[:size], self.content[size:]
         return chunk
 
 
-def install_transport(monkeypatch, *, status=200, content=b'{"choices":[]}', connect_error=False, write_error=False):
+def install_transport(monkeypatch, *, status=200, content=b'{"choices":[]}', connect_error=False, write_error=False, media=None):
     calls = []
     monkeypatch.setattr(egress, '_resolve', lambda host, timeout: [(socket.AF_INET, '8.8.8.8')])
     monkeypatch.setattr(egress.socket, 'socket', lambda *args: FakeSocket(calls, connect_error))
@@ -73,7 +75,7 @@ def install_transport(monkeypatch, *, status=200, content=b'{"choices":[]}', con
         def request(self, method, path, body, headers):
             calls.append(('request',method,path,headers,body))
             if write_error: raise OSError('test-secret-123')
-        def getresponse(self): return FakeResponse(status, content)
+        def getresponse(self): return FakeResponse(status, content, media)
         def close(self): calls.append(('connection_close',))
     monkeypatch.setattr(egress.http.client, 'HTTPSConnection', Connection)
     return calls
@@ -255,3 +257,100 @@ def test_invalid_response_records_bounded_diagnostic_without_retry(monkeypatch, 
     assert f'media={media_class}' in caplog.text and f'reason={diagnostic}' in caplog.text
     for private in ('provider-private-body','test-secret-123','private-model','provider.example','private=secret'):
         assert private not in caplog.text and private not in str(error.value)
+
+
+def frame(value):
+    data = value if isinstance(value, bytes) else json.dumps(value).encode()
+    return b"data: " + data + b"\n\n"
+
+
+def text_chunks(model="fixture-model", content="Hello", *, usage=None):
+    base = {"id": "chatcmpl-fixture", "model": model, "object": "chat.completion.chunk"}
+    yield {**base, "choices": [{"index": 0, "delta": {"role": "assistant", "content": content},
+                               "finish_reason": None}]}
+    yield {**base, "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+    if usage is not None:
+        yield {**base, "choices": [], "usage": usage}
+
+
+COMPLETE_USAGE = {"prompt_tokens": 180, "completion_tokens": 120, "total_tokens": 300}
+DONE = frame(b"[DONE]")
+
+
+@pytest.mark.parametrize("kind", ["json", "chunked-sse", "full-sse"])
+def test_complete_response_preserves_identity_and_usage(monkeypatch, kind):
+    completion = {"id": "chatcmpl-fixture", "model": "fixture-model", "object": "chat.completion",
+                  "choices": [{"index": 0, "message": {"role": "assistant", "content": "Hello"},
+                               "finish_reason": "stop"}], "usage": COMPLETE_USAGE}
+    if kind == "json":
+        response, media = json.dumps(completion).encode(), "application/json"
+    else:
+        response, media = frame(completion), "text/event-stream; charset=utf-8"
+        if kind == "chunked-sse":
+            response = b"".join(frame(event) for event in text_chunks(usage=COMPLETE_USAGE))
+        response = (response + DONE).replace(b"\n", b"\r\n")
+    calls = install_transport(monkeypatch, content=response, media=media)
+    payload = {"model": "fixture-model", "messages": [{"role": "user", "content": "Test"}], "stream": False}
+    assert egress.post_provider_json("https://provider.example/v1", "fixture-key", payload,
+                                     timeout_seconds=5, allow_sse_response=(kind != "json")) == completion
+    request, = [call for call in calls if call[0] == "request"]
+    assert request[1:3] == ("POST", "/v1/chat/completions")
+    assert request[3]["Accept"] == "application/json"
+    assert json.loads(request[4]) == payload
+
+
+@pytest.mark.parametrize("problem", [
+    "disabled", "explicitly-streaming", "missing-usage", "invalid-usage", "malformed-json",
+    "missing-done", "missing-finish", "duplicate-finish", "duplicate-done", "conflicting-id",
+    "conflicting-model", "duplicate-usage", "trailing-frame", "truncated-frame", "invalid-media",
+    "invalid-encoding", "too-many-events",
+])
+def test_unusable_sse_is_unknown_after_one_request(monkeypatch, problem):
+    first, finish, usage = list(text_chunks(usage=COMPLETE_USAGE))
+    response = frame(first) + frame(finish) + frame(usage) + DONE
+    override = {
+        "missing-usage": frame(first) + frame(finish) + DONE,
+        "invalid-usage": frame(first) + frame(finish) + frame({**usage, "usage": {**COMPLETE_USAGE, "total_tokens": 0}}) + DONE,
+        "malformed-json": frame(b'{"choices":[],"choices":[]}') + DONE,
+        "missing-done": response[:-len(DONE)],
+        "missing-finish": frame(first) + frame(usage) + DONE,
+        "duplicate-finish": frame(first) + frame(finish) * 2 + frame(usage) + DONE,
+        "duplicate-done": response + DONE,
+        "conflicting-id": frame(first) + frame({**finish, "id": "different"}) + frame(usage) + DONE,
+        "conflicting-model": frame(first) + frame({**finish, "model": "different"}) + frame(usage) + DONE,
+        "duplicate-usage": frame(first) + frame(finish) + frame(usage) * 2 + DONE,
+        "trailing-frame": response + frame(first),
+        "truncated-frame": response[:-1],
+        "invalid-media": b'{"choices":[]}',
+        "invalid-encoding": frame(b"\xff") + DONE,
+        "too-many-events": b": heartbeat\n\n" * 4097 + response,
+    }
+    calls = install_transport(monkeypatch, content=override.get(problem, response),
+                              media="text/html" if problem == "invalid-media" else "text/event-stream")
+    with pytest.raises(egress.ProviderEgressError, match="RESPONSE_INVALID") as error:
+        egress.post_provider_json("https://provider.example/v1", "fixture-key",
+                                  {"stream": problem == "explicitly-streaming"}, timeout_seconds=5,
+                                  allow_sse_response=problem != "disabled")
+    assert error.value.outcome_unknown and error.value.http_status == 200
+    assert len([call for call in calls if call[0] == "request"]) == 1
+
+
+@pytest.mark.parametrize("failure, code", [("http", "PROVIDER_REJECTED"),
+    ("timeout", "PROVIDER_TIMEOUT"), ("truncated", "RESPONSE_INCOMPLETE")])
+def test_sse_mode_preserves_http_transport_failures(monkeypatch, failure, code):
+    calls = install_transport(monkeypatch)
+    class Response(FakeResponse):
+        def read1(self, size):
+            if failure == "timeout":
+                raise TimeoutError
+            return super().read1(size)
+
+    response = Response(502 if failure == "http" else 200, frame(b"{}"), "text/event-stream")
+    if failure == "truncated":
+        response.length = 5
+    monkeypatch.setattr(egress.http.client.HTTPSConnection, "getresponse", lambda self: response)
+    with pytest.raises(egress.ProviderEgressError, match=code) as error:
+        egress.post_provider_json("https://provider.example/v1", "fixture-key", {"stream": False},
+                                  timeout_seconds=5, allow_sse_response=True)
+    assert error.value.outcome_unknown
+    assert len([call for call in calls if call[0] == "request"]) == 1

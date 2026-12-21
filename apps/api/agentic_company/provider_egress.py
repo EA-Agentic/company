@@ -16,6 +16,7 @@ from time import monotonic
 from urllib.parse import urlsplit
 
 from agentic_company.model_connections import validate_url
+from agentic_company.provider_sse import parse_completion_stream
 
 _DNS_POOL = ThreadPoolExecutor(max_workers=4, thread_name_prefix="agentic-company-provider-dns")
 _DNS_CAPACITY = BoundedSemaphore(4)
@@ -80,14 +81,16 @@ def _resolve(host: str, timeout: float) -> list[tuple[int, str]]:
 
 
 def post_provider_json(base_url: str, api_key: str, payload: dict, *, timeout_seconds: int,
-                       image_input: bool = False) -> dict:
+                       image_input: bool = False, allow_sse_response: bool = False) -> dict:
     """Make one chat-completions request. Exceptions never include credential/body.
 
     outcome_unknown indicates that the request may have been sent; callers must
     reconcile rather than retry it.
     """
     return _request_provider_json(base_url, api_key, payload, 'POST', '/chat/completions', timeout_seconds,
-                                  max_request_bytes=6 * 1024 * 1024 if image_input else _MAX_REQUEST)
+                                  max_request_bytes=6 * 1024 * 1024 if image_input else _MAX_REQUEST,
+                                  allow_sse_response=allow_sse_response and isinstance(payload, dict)
+                                  and payload.get("stream") is False)
 
 
 def get_provider_models_json(base_url: str, api_key: str, *, timeout_seconds: int = 10) -> dict:
@@ -168,8 +171,14 @@ def _invalid_json_response(method, metadata, size, diagnostic):
                                response_diagnostic=diagnostic)
 
 
+def _load_provider_json(data):
+    return json.loads(data, object_pairs_hook=_unique_provider_object,
+                      parse_constant=_invalid_provider_constant, parse_float=_finite_provider_number)
+
+
 def _request_provider_json(base_url: str, api_key: str, payload: dict | None,
-                           method: str, suffix: str, timeout_seconds: int, *, max_request_bytes: int = _MAX_REQUEST) -> dict:
+                           method: str, suffix: str, timeout_seconds: int, *,
+                           max_request_bytes: int = _MAX_REQUEST, allow_sse_response: bool = False) -> dict:
     if type(timeout_seconds) is not int or not 5 <= timeout_seconds <= 300:
         raise ProviderEgressError("INVALID_TIMEOUT")
     try:
@@ -188,20 +197,31 @@ def _request_provider_json(base_url: str, api_key: str, payload: dict | None,
             raise ValueError("Request too large")
     except (ValueError, UnicodeError, TypeError, OverflowError):
         raise ProviderEgressError("REQUEST_INVALID") from None
+    deadline = monotonic() + timeout_seconds
     metadata = {}
     data, _ = _request_https(hostname, (parts.path or "") + suffix, method, body, {
         "Authorization": "Bearer " + api_key, "Content-Type": "application/json",
         "Accept": "application/json", "Accept-Encoding": "identity",
     }, timeout_seconds, _MAX_RESPONSE, metadata=metadata)
+    media = metadata.get("media_class", "missing")
+    if media == "event_stream" and allow_sse_response:
+        def check_deadline():
+            if monotonic() >= deadline:
+                raise ProviderEgressError("PROVIDER_TIMEOUT", outcome_unknown=True)
+        try:
+            return parse_completion_stream(data, _load_provider_json, check_deadline)
+        except (ValueError, RecursionError, OverflowError):
+            raise _invalid_json_response(method, metadata, len(data), "invalid_event_stream") from None
     try:
-        result = json.loads(data, object_pairs_hook=_unique_provider_object,
-                            parse_constant=_invalid_provider_constant, parse_float=_finite_provider_number)
+        result = _load_provider_json(data)
     except _InvalidProviderJson as exc:
         raise _invalid_json_response(method, metadata, len(data), str(exc)) from None
     except UnicodeError:
         raise _invalid_json_response(method, metadata, len(data), "invalid_encoding") from None
     except (ValueError, RecursionError, OverflowError):
         raise _invalid_json_response(method, metadata, len(data), "invalid_json" if data else "empty_body") from None
+    if media not in {"json", "missing"}:
+        raise _invalid_json_response(method, metadata, len(data), "unexpected_media")
     if not isinstance(result, dict):
         raise _invalid_json_response(method, metadata, len(data), "non_object")
     return result
@@ -279,6 +299,8 @@ def _request_https(hostname: str, path: str, method: str, body: bytes | None, he
             size += len(chunk)
             if size > max_response:
                 raise ProviderEgressError("RESPONSE_TOO_LARGE", outcome_unknown=True)
+        if monotonic() >= deadline:
+            raise ProviderEgressError("PROVIDER_TIMEOUT", outcome_unknown=True)
         if response.length is not None and response.length != 0:
             raise ProviderEgressError("RESPONSE_INCOMPLETE", outcome_unknown=True)
         return b"".join(chunks), media_type
