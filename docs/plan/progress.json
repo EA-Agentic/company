@@ -32361,9 +32361,113 @@
           "not_run": 0,
           "artifact": "docs/acceptance/assets/gate-02-c531232/follow-up.json",
           "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q -ra --junitxml=reconcile.xml apps/api/tests/test_model_unknown_close.py"
+        },
+        {
+          "schema_version": 1,
+          "id": "gate-02-c531232-live-plan-attempt-02",
+          "gate": "live-model",
+          "status": "FAIL",
+          "evidence_class": "live_model",
+          "commit": "c531232829863ba414f62041ea35c1e0439061c2",
+          "source_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+          "tested_commit": "c531232829863ba414f62041ea35c1e0439061c2",
+          "tested_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/c531232829863ba414f62041ea35c1e0439061c2"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "gate02-oidc-synthetic-release-brief",
+            "roles": [
+              "isolated-oidc-operator",
+              "isolated-oidc-reviewer-membership"
+            ]
+          },
+          "selected_checks": [
+            "resolve-authorized-agent-bindings-pricing-capacity-and-budget",
+            "confirm-and-complete-initial-live-plan",
+            "verify-first-immutable-live-revision",
+            "record-independent-human-change-request",
+            "verify-corrected-live-revision-and-stale-review-rejection",
+            "record-independent-human-exact-hash-acceptance"
+          ],
+          "checks": [
+            {
+              "id": "resolve-authorized-agent-bindings-pricing-capacity-and-budget",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/chat_admission.py",
+                "apps/api/agentic_company/mission_plan_model.py",
+                "apps/api/agentic_company/model_budget_policy.py"
+              ]
+            },
+            {
+              "id": "confirm-and-complete-initial-live-plan",
+              "status": "FAIL",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/chat_dispatch.py",
+                "apps/api/agentic_company/provider_egress.py",
+                "apps/api/agentic_company/mission_worker.py"
+              ]
+            },
+            {
+              "id": "verify-first-immutable-live-revision",
+              "status": "BLOCKED",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/mission_documents.py"
+              ]
+            },
+            {
+              "id": "record-independent-human-change-request",
+              "status": "BLOCKED",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/mission_documents.py"
+              ]
+            },
+            {
+              "id": "verify-corrected-live-revision-and-stale-review-rejection",
+              "status": "BLOCKED",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/mission_documents.py"
+              ]
+            },
+            {
+              "id": "record-independent-human-exact-hash-acceptance",
+              "status": "BLOCKED",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/mission_documents.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 1,
+          "skipped": 0,
+          "not_run": 4,
+          "artifact": "docs/acceptance/assets/gate-02-c531232/live-plan-attempt-02.json",
+          "command": "Native close-unknown with explicit conservative confirmation on the original Run. On c531232, GET Mission plan/readiness, POST Mission plan once with a fresh request key, read back Mission, budget, call fence and sanitized transport diagnostic.",
+          "model": {
+            "kind": "native_inference",
+            "transport": "live_provider",
+            "provider_id": "authorized-9router-workspace-connection",
+            "model_id": "openai/gpt-4o-mini",
+            "configuration_sha256": "312950b21f9deef659820cf66baa7de5da65f7b8fb1b7e7b8b2406a7c0cb610e",
+            "run_ids": [
+              "sha256:4fd3f25749a927c286ab80134f65e59b11e003323f94195dcd0c1dd3b99670b8"
+            ],
+            "receipt_sha256": "4e39dc230580ac10c85e61b690e11fb1b0f3d981fe79ec82e7d1111d6884bf3d"
+          },
+          "reason": "The new approved plan received HTTP 200 with an event-stream body despite explicitly requesting a non-streaming JSON response. Provider usage and actual charges remain unknown. The second reservation remains held."
         }
       ],
-      "notes": "Exact-source offline evidence and all 28 prerequisites remain recorded. After the owner upgraded the gateway and supplied prices, the live catalog advertised 50 models and both agent bindings were configured. The first native plan was submitted once and returned an invalid response. The Mission blocks on provider reconciliation with USD 0.019815 reserved and real usage unknown. Four downstream checks remain blocked. The follow-up on c531232 verifies response diagnostics, restricted-role recovery, and fixture reconciliation. An authenticated router lookup found no matching retained receipt. Current native discovery and structured rejection passed without inference. The original reservation remains held. Historical evidence is retained."
+      "notes": "All 28 direct prerequisites and historical evidence are retained. The owner approved conservative accounting of USD 0.019815 for the first unknown Run. A distinct authorized attempt on c531232 captured HTTP 200 event_stream in response to stream false and Accept application/json. It recorded one call and no usage, and retains USD 0.019815. Four downstream checks remain blocked. Issue #269 tracks the confirmed transport mismatch and retest."
     },
     "RUN-01": {
       "status": "done",

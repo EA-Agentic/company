@@ -2,6 +2,12 @@
 
 **In progress.** [Individual prerequisite evidence](m2-delivery.md) covers the other 35 M2 cards. The final gate requires a separate integrated decision.
 
+## Confirmed response format mismatch on the new live attempt
+
+The operator approved recording the original USD 0.019815 reservation as the conservative maximum in the disposable ledger. The original Run and provider outcome remain unknown. After redeploying the API, workers and web build from `c531232`, a new explicitly authorized plan used a distinct request key and the same USD 0.019815 quote under the original USD 1.00 ceiling.
+
+The native worker requested `stream: false` and `Accept: application/json`. The configured gateway returned HTTP 200 and a `text/event-stream` response with 2,139 bytes. JSON decoding rejected it. The new Run has one call fence, no settled usage, and a USD 0.019815 outstanding reservation. The gateway dashboard showed no matching Usage Details for the new window. The [sanitized exact-source receipt](assets/gate-02-c531232/live-plan-attempt-02.json) separates the conservative ledger amount from provider billing. [Issue #269](https://github.com/EA-Agentic/company/issues/269) tracks the confirmed mismatch and retest. Four downstream live checks remain blocked and M2 remains 35 of 36 (97.2%).
+
 ## Follow-up on develop c531232
 
 [PR #268](https://github.com/EA-Agentic/company/pull/268) integrated bounded provider-response diagnostics. The transport now records HTTP status, a fixed media class, response length and a parser reason for invalid JSON. It still keeps the model outcome unknown and prevents a resend. The new diagnostics do not identify the original response retrospectively. See the [validation and engineering handoff](assets/gate-02-c531232/README.md) and [exact case results](assets/gate-02-c531232/follow-up.json).
