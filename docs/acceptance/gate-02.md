@@ -6,7 +6,7 @@
 
 [PR #268](https://github.com/EA-Agentic/company/pull/268) integrated bounded provider-response diagnostics. The transport now records HTTP status, a fixed media class, response length and a parser reason for invalid JSON. It still keeps the model outcome unknown and prevents a resend. The new diagnostics do not identify the original response retrospectively. See the [validation and engineering handoff](assets/gate-02-c531232/README.md) and [exact case results](assets/gate-02-c531232/follow-up.json).
 
-The original isolated database still records one started call, an unknown Run, a blocked Mission and a USD 0.019815 reservation. The gateway Usage view required sign-in. No authoritative matching provider receipt was obtained and no additional provider call was made. GATE-02 remains in progress and M2 remains at 35 of 36 (97.2%).
+The original isolated database still records one started call, an unknown Run, a blocked Mission and a USD 0.019815 reservation. A subsequent authorized session found no matching receipt in the retained router Usage details. The current model catalog and structured rejection for intentionally malformed JSON were verified. No additional inference was sent. GATE-02 remains in progress and M2 remains at 35 of 36 (97.2%).
 
 ## First live attempt after the gateway update
 

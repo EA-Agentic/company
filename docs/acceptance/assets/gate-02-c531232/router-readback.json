@@ -1,0 +1,51 @@
+{
+  "observed_on": "2026-12-21",
+  "original_attempt_utc": "2026-12-20T05:42:12.183046+00:00",
+  "original_source_commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+  "dashboard": {
+    "authenticated": true,
+    "router_version": "0.6.3",
+    "detailed_request_search": {
+      "timezone": "Asia/Tehran",
+      "date": "2026-12-20",
+      "precise_window": "09:10 to 09:18",
+      "full_day_result": "no request details found",
+      "matching_receipt": false
+    },
+    "seven_day_aggregate_requests": 0,
+    "matching_console_entry_visible": false
+  },
+  "native_catalog": {
+    "http_status": 200,
+    "inference_attempts": 0,
+    "catalog_size": 50,
+    "prior_route_advertised": true
+  },
+  "authenticated_transport_probe": [
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "status": 400,
+      "media": "application/json",
+      "body_shape": "json_object",
+      "bytes_observed": 93,
+      "payload_class": "invalid_json_without_model",
+      "structured_error": true
+    }
+  ],
+  "unauthenticated_transport_probe": {
+    "models_http_status": 401,
+    "chat_get_http_status": 401,
+    "malformed_chat_post_http_status": 401,
+    "media_type": "application/json"
+  },
+  "interpretation": {
+    "new_inference_calls": 0,
+    "old_provider_outcome": "unknown",
+    "old_provider_usage": "unknown",
+    "old_provider_charge": "unknown",
+    "original_reservation_released": false,
+    "original_reserved_microusd": 19815,
+    "historical_response_root_cause": "unverified"
+  }
+}

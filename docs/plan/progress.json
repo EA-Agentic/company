@@ -32363,7 +32363,7 @@
           "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q -ra --junitxml=reconcile.xml apps/api/tests/test_model_unknown_close.py"
         }
       ],
-      "notes": "Exact-source offline evidence and all 28 prerequisites remain recorded. After the owner upgraded the gateway and supplied prices, the live catalog advertised 50 models and both agent bindings were configured. The first native plan was submitted once and returned an invalid response. The Mission blocks on provider reconciliation with USD 0.019815 reserved and real usage unknown. Four downstream checks remain blocked. The follow-up on c531232 verifies response diagnostics, restricted-role recovery, and fixture reconciliation. The original reservation remains held and the router Usage view requires sign-in. Historical evidence is retained."
+      "notes": "Exact-source offline evidence and all 28 prerequisites remain recorded. After the owner upgraded the gateway and supplied prices, the live catalog advertised 50 models and both agent bindings were configured. The first native plan was submitted once and returned an invalid response. The Mission blocks on provider reconciliation with USD 0.019815 reserved and real usage unknown. Four downstream checks remain blocked. The follow-up on c531232 verifies response diagnostics, restricted-role recovery, and fixture reconciliation. An authenticated router lookup found no matching retained receipt. Current native discovery and structured rejection passed without inference. The original reservation remains held. Historical evidence is retained."
     },
     "RUN-01": {
       "status": "done",

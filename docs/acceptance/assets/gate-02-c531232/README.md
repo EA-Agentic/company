@@ -12,6 +12,12 @@ The [original attempt receipt](../gate-02-292d2a9/live-plan-attempt-01.json) is 
 
 A read-only query joined the exact synthetic Mission, plan Run, reservation and call fence in the original disposable PostgreSQL database on December 21. It returned one started call, unknown Run, blocked Mission, USD 0.019815 reserved and null usage and actual charge. The browser check of the router Usage Details redirected to sign-in. The original Local OIDC API recheck stopped at the local entry point before authentication. The database readback was collected separately. No additional inference was sent.
 
+## Authenticated router follow-up
+
+With authorized dashboard access, Usage Details returned no records for the December 20 request window or full day in Asia/Tehran. The seven-day summary displayed zero recorded requests, and the visible Console Log contained no matching entry. This covers the router UI's retained data only. It does not settle the earlier provider outcome or charge.
+
+The original isolated API authenticated to the configured connection and discovered 50 advertised models, including the original route. An intentionally malformed JSON body with no model returned HTTP 400 with a structured JSON error under the bound test credential. The same malformed POST without authentication returned HTTP 401. These [read-only and invalid-input observations](router-readback.json) validate present access and response framing for a rejected request. The original model response remains unavailable. No additional inference was sent and the reservation was retained.
+
 ## Copyable assignment for ChatGPT
 
 > Review [PR #265](https://github.com/EA-Agentic/company/pull/265) and this receipt on the latest `develop`. [Commit `154f36a`](https://github.com/EA-Agentic/company/commit/154f36a17d9cc1768564f3829cafc4153933237a) already added redacted response diagnostics in `apps/api/agentic_company/provider_egress.py`. Existing regression cases exercise a successful HTTP status with HTML, an event stream, an empty body, a non-object response, duplicate JSON members and non-finite numbers. They verify an unknown outcome, one request, and no response text or credentials in logs. The original response predates these diagnostics. Its body class and cause are unverified.
