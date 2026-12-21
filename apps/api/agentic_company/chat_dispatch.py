@@ -79,7 +79,8 @@ def frame_chat_text_messages(session, run, messages, per_call_input, *, project_
 
 def dispatch_reserved_chat_run(factory: sessionmaker, settings: SecuritySettings,
                                workspace_id: str, run_id: str, *,
-                               send: Callable[..., dict] = post_provider_json) -> ChatDispatchOutcome:
+                               send: Callable[..., dict] = post_provider_json,
+                               sse_connection_ids: frozenset[str] = frozenset()) -> ChatDispatchOutcome:
     """Commit one claim before network I/O; never expose credential or content in output.
 
     Explicit admission pins operator-attested limits and an administrator-declared
@@ -243,6 +244,8 @@ def dispatch_reserved_chat_run(factory: sessionmaker, settings: SecuritySettings
         call_ids = set()
         while True:
             input_options = {"image_input": True} if image_input else {}
+            if config.connection_id in sse_connection_ids:
+                input_options["allow_sse_response"] = True
             if bundle_policy is not None:
                 remaining = min(deadline - time.monotonic(), bundle_policy.remaining_seconds())
                 if remaining < 5:

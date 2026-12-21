@@ -1,4 +1,5 @@
 """Exercise the priced Mission queue through separate model and planner workers."""
+import json
 import os
 from hashlib import sha256
 from datetime import datetime, timedelta, timezone
@@ -23,6 +24,7 @@ from test_context_manifest import canonical_bytes
 from test_model_connections import master_key  # noqa: F401
 from test_model_runs import setup
 from test_project_execution import enroll
+from test_provider_egress import COMPLETE_USAGE, DONE, frame, install_transport, text_chunks
 
 
 def plan():
@@ -307,3 +309,67 @@ def test_priced_revision_uses_exact_saved_answers_and_one_send(tmp_path, master_
         finally:
             worker.engine.dispose()
     engine.dispose()
+
+
+@pytest.mark.parametrize("route", ["json", "opted-in", "unlisted", "missing-usage"])
+def test_mission_provider_response_contract(tmp_path, master_key, monkeypatch, route):
+    url = f"sqlite:///{tmp_path / 'mission-provider.db'}"
+    engine, factory = make_session_factory(url)
+    try:
+        with TestClient(create_app(url)) as client:
+            root, agent, model, path = configure(client)
+            connection, = client.get(root + "/model-connections").json()
+            scope = connection["id"] if route in {"opted-in", "missing-usage"} else str(uuid4())
+            monkeypatch.setenv("AGENTIC_COMPANY_OPENAI_SSE_CONNECTION_IDS", scope)
+            request = confirmation_for(client, path, agent)
+            assert client.post(path + "/plan", json=request).status_code == 202
+            if route == "json":
+                reply = result(model["model_id"], input_tokens=180, output_tokens=120)
+                reply.update(id="chatcmpl-fixture", object="chat.completion")
+                reply["choices"][0]["message"]["content"] = plan().model_dump_json()
+                content, media = json.dumps(reply).encode(), "application/json"
+            else:
+                chunks = text_chunks(model["model_id"], plan().model_dump_json(),
+                                     usage=None if route == "missing-usage" else COMPLETE_USAGE)
+                content, media = b"".join(frame(event) for event in chunks) + DONE, "text/event-stream"
+            calls = install_transport(monkeypatch, content=content, media=media)
+            worker = ChatModelWorker(url, ConversationAuthoritySettings("local"))
+            try:
+                assert worker.run_once()
+                assert not worker.run_once()
+                assert process_one(factory, url, runner=no_legacy_calls)
+                assert client.post(path + "/plan", json=request).status_code == 202
+                assert not worker.run_once()
+            finally:
+                worker.engine.dispose()
+
+            mission = client.get(path).json()
+            assert mission["attempts"] == 1
+            outbound, = [item for item in calls if item[0] == "request"]
+            assert outbound[1:3] == ("POST", "/v1/chat/completions")
+            assert outbound[3]["Accept"] == "application/json"
+            payload = json.loads(outbound[4])
+            assert payload["stream"] is False
+            assert payload["model"] == model["model_id"]
+            completed = route in {"json", "opted-in"}
+            with factory() as session:
+                from agentic_company.call_context import checked_call_context
+                link = session.scalars(select(MissionPlanModelRunRow)).one()
+                run = session.get(ModelRunRow, link.run_id)
+                call = session.scalars(select(ModelRunCallRow)).one()
+                reservation = session.scalars(select(ModelBudgetReservationRow)).one()
+                assert link.request_key == request["request_key"]
+                assert call.run_id == reservation.run_id == run.id and call.sequence == 1
+                assert checked_call_context(run, call).payload_sha256 == sha256(canonical_bytes(payload)).hexdigest()
+                if completed:
+                    assert (run.state, call.state, reservation.state) == ("completed", "recorded", "settled")
+                    assert (call.input_tokens, call.output_tokens) == (180, 120)
+                    assert mission["state"] == "proposed" and mission["proposal"] == plan().model_dump()
+                else:
+                    assert (run.state, call.state, reservation.state) == ("unknown", "started", "reserved")
+                    assert call.input_tokens is None and call.output_tokens is None
+                    assert reservation.reserved_microusd == request["maximum_reservation"]
+                    assert mission["state"] == "blocked" and mission["error_code"] == "PLAN_MODEL_OUTCOME_UNKNOWN"
+                    assert client.get(path + "/plan/readiness", params={"agent_id": agent}).status_code == 409
+    finally:
+        engine.dispose()

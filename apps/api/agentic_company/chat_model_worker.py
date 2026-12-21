@@ -3,6 +3,7 @@ import logging
 import os
 import re
 import time
+from uuid import UUID
 
 from sqlalchemy import select
 
@@ -23,6 +24,12 @@ _LOCK_KEY = 68441032019
 class ChatModelWorker:
     def __init__(self, url: str, authority: ConversationAuthoritySettings, *, send=post_provider_json):
         authority.validate()
+        configured = os.getenv("AGENTIC_COMPANY_OPENAI_SSE_CONNECTION_IDS", "").strip()
+        try:
+            connection_ids = configured.split(",") if configured else []
+            self.sse_connection_ids = frozenset(str(UUID(value.strip())) for value in connection_ids)
+        except ValueError:
+            raise ValueError("Invalid AGENTIC_COMPANY_OPENAI_SSE_CONNECTION_IDS") from None
         self.engine, self.factory = make_session_factory(url, expected_role=os.getenv("AGENTIC_COMPANY_EXPECTED_DB_ROLE"))
         self.authority = authority
         self.send = send
@@ -68,7 +75,7 @@ class ChatModelWorker:
         self.last_workspace_id = workspace_id
         try:
             outcome = dispatch_reserved_chat_run(self.factory, self.authority, workspace_id, run_id,
-                                                 send=self.send)
+                                                 send=self.send, sse_connection_ids=self.sse_connection_ids)
             reason = outcome.reason if isinstance(outcome.reason, str) and re.fullmatch(
                 r"[A-Z][A-Z0-9_]{0,63}", outcome.reason) else "-"
             LOG.info("Chat run %s state %s reason %s HTTP %s", run_id, outcome.state, reason,
