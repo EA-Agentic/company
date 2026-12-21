@@ -1,0 +1,121 @@
+{
+  "source_commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+  "source_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064",
+  "gateway_release_owner_reported": "0.6.3",
+  "catalog_http_status": 200,
+  "catalog_models": 50,
+  "published_rate_reference": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+  "priced_compatible_pairs_ranked": 8,
+  "selection_rule": "lowest full-context plus bounded plan-output reservation among exact catalog model IDs with operator-shared rates and reported usable text capacity",
+  "profile": {
+    "id": "openai/gpt-4o-mini",
+    "pricing_basis": "operator-shared dashboard rate, cross-checked against the published direct model rate. Figures are application accounting rates.",
+    "input_usd_per_million": "0.15",
+    "output_usd_per_million": "0.6",
+    "binding_count": 2,
+    "price_revision": 1,
+    "capacity_revision": 1,
+    "configuration_sha256": "312950b21f9deef659820cf66baa7de5da65f7b8fb1b7e7b8b2406a7c0cb610e"
+  },
+  "mission": {
+    "state": "blocked",
+    "reason": "PLAN_MODEL_OUTCOME_UNKNOWN",
+    "first_quote_readiness": "PASS",
+    "admission_http_status": 202,
+    "new_quote_status": 409,
+    "new_quote_reason": "Previous plan model outcome requires reconciliation",
+    "live_documents": 0,
+    "human_review_decisions": 0
+  },
+  "native_run": {
+    "sha256": "9de90d984af67d552028a0f5ef0b7f7ce7a8f426f9c27f4f966ddb664ee7488f",
+    "state": "unknown",
+    "provider_response_result": "RESPONSE_INVALID",
+    "provider_http_status_class": "2xx inferred from transport reaching JSON decoding",
+    "exact_http_status": null,
+    "provider_submissions_observed": 1,
+    "upstream_dispatch_count": null,
+    "input_bound": 128000,
+    "output_bound": 1024,
+    "input_tokens": null,
+    "output_tokens": null,
+    "call_started_at": "2026-12-20T05:42:12.183046+00:00",
+    "call_records": 1,
+    "recorded_response_usage": false,
+    "reservation_state": "reserved",
+    "reserved_microusd": 19815,
+    "ledger_spend_microusd": 0,
+    "actual_charge_microusd": null,
+    "unreserved_authorization_microusd": 980185
+  },
+  "local_mock_controls": {
+    "pass": 14,
+    "fail": 0,
+    "skip": 0,
+    "selectors": [
+      "apps/api/tests/test_mission_plan_model.py::test_managed_plan_lifecycle[unknown]",
+      "apps/api/tests/test_provider_egress.py"
+    ]
+  },
+  "checks": [
+    {
+      "id": "resolve-authorized-agent-bindings-pricing-capacity-and-budget",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "apps/api/agentic_company/chat_admission.py",
+        "apps/api/agentic_company/model_discovery.py",
+        "apps/api/agentic_company/model_prices.py"
+      ]
+    },
+    {
+      "id": "confirm-and-complete-initial-live-plan",
+      "status": "FAIL",
+      "executed": true,
+      "source_paths": [
+        "apps/api/agentic_company/mission_plan_model.py",
+        "apps/api/agentic_company/mission_worker.py",
+        "apps/api/agentic_company/provider_egress.py"
+      ]
+    },
+    {
+      "id": "verify-first-immutable-live-revision",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "apps/api/agentic_company/mission_documents.py"
+      ]
+    },
+    {
+      "id": "record-independent-human-change-request",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "apps/api/agentic_company/mission_documents.py"
+      ]
+    },
+    {
+      "id": "verify-corrected-live-revision-and-stale-review-rejection",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "apps/api/agentic_company/mission_documents.py"
+      ]
+    },
+    {
+      "id": "record-independent-human-exact-hash-acceptance",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "apps/api/agentic_company/mission_documents.py"
+      ]
+    }
+  ],
+  "gate_counts": {
+    "pass": 1,
+    "fail": 1,
+    "skipped": 0,
+    "blocked": 4,
+    "not_run": 0
+  }
+}

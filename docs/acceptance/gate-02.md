@@ -2,6 +2,30 @@
 
 **In progress.** [Individual prerequisite evidence](m2-delivery.md) covers the other 35 M2 cards. The final gate requires a separate integrated decision.
 
+## Confirmed response format mismatch on the new live attempt
+
+The operator approved recording the original USD 0.019815 reservation as the conservative maximum in the disposable ledger. The original Run and provider outcome remain unknown. After redeploying the API, workers and web build from `c531232`, a new explicitly authorized plan used a distinct request key and the same USD 0.019815 quote under the original USD 1.00 ceiling.
+
+The native worker requested `stream: false` and `Accept: application/json`. The configured gateway returned HTTP 200 and a `text/event-stream` response with 2,139 bytes. JSON decoding rejected it. The new Run has one call fence, no settled usage, and a USD 0.019815 outstanding reservation. The gateway dashboard showed no matching Usage Details for the new window. The [sanitized exact-source receipt](assets/gate-02-c531232/live-plan-attempt-02.json) separates the conservative ledger amount from provider billing. [Issue #269](https://github.com/EA-Agentic/company/issues/269) tracks the confirmed mismatch and retest. Four downstream live checks remain blocked and M2 remains 35 of 36 (97.2%).
+
+## Follow-up on develop c531232
+
+[PR #268](https://github.com/EA-Agentic/company/pull/268) integrated bounded provider-response diagnostics. The transport now records HTTP status, a fixed media class, response length and a parser reason for invalid JSON. It still keeps the model outcome unknown and prevents a resend. The new diagnostics do not identify the original response retrospectively. See the [validation and engineering handoff](assets/gate-02-c531232/README.md) and [exact case results](assets/gate-02-c531232/follow-up.json).
+
+The original isolated database still records one started call, an unknown Run, a blocked Mission and a USD 0.019815 reservation. A subsequent authorized session found no matching receipt in the retained router Usage details. The current model catalog and structured rejection for intentionally malformed JSON were verified. No additional inference was sent. GATE-02 remains in progress and M2 remains at 35 of 36 (97.2%).
+
+## First live attempt after the gateway update
+
+The operator supplied the pricing screen and reported a gateway upgrade to 0.6.3. The refreshed catalog advertised 50 models. Both test Agents were bound to GPT-4o mini using the operator-provided rates cross-checked against the model's published input and output rates. The exact-source candidate admitted the native plan with a USD 0.019815 maximum reservation. [App-side live attempt receipt](assets/gate-02-292d2a9/live-plan-attempt-01.json).
+
+The single submitted Run became unknown with `RESPONSE_INVALID`. The Mission became blocked with `PLAN_MODEL_OUTCOME_UNKNOWN`, and readiness rejected a new quote with HTTP 409. The reservation remains held. Actual provider usage and actual charges are unknown. No delivery or human review occurred. This supersedes the earlier missing-price observation below. The original live evidence remains bound to its source candidate. See the latest follow-up above for checks on newer develop.
+
+## Integrated verification on 292d2a9
+
+The [exact-source evidence](assets/gate-02-292d2a9/README.md) records all 28 direct prerequisites, seven passing offline gates, 255 browser checks including two native Chromium 200% zoom cases, and three isolated PostgreSQL worker exits. The latest candidate includes the integrated focus fix and M3 changes. Historical evidence below remains bound to its original tested sources.
+
+The owner authorized the synthetic Mission up to USD 1.00. Researcher, Writer and the spending policy were set on the designated Local workspace. The exact candidate's isolated deployment has encrypted credential storage, a draft Mission, two synthetic source pins and distinct OIDC operator and reviewer memberships. The authorized connection then returned 35 models with capacity metadata. Its pricing route rejected the supplied bearer, so no rates or bounded model quote could be verified. Six live checks are blocked on price and model selection, live delivery, and the genuine independent decisions. [Provider follow-up](assets/gate-02-292d2a9/provider-pricing-preflight.json). No provider calls, tokens, cost or human decisions have been recorded. M2 remains 35 of 36 (97.2%).
+
 ## Integrated browser follow-up on 93b90ea
 
 [PR #261](https://github.com/EA-Agentic/company/pull/261) integrated the original evidence with [PR #259](https://github.com/EA-Agentic/company/pull/259). The application already restores focus after the React commit. The alternative implementation in #260 was closed without merging. The unchanged keyboard assertion passed for all six viewport and theme combinations after a simulated 409. See [320 px light](assets/gate-02-93b90ea/320-light.png), [320 px dark](assets/gate-02-93b90ea/320-dark.png) and the [sanitized local receipt](assets/gate-02-93b90ea/browser.json).

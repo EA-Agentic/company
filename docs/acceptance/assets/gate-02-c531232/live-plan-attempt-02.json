@@ -1,0 +1,128 @@
+{
+  "source_commit": "c531232829863ba414f62041ea35c1e0439061c2",
+  "source_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+  "issue": "https://github.com/EA-Agentic/company/issues/269",
+  "isolated_api_and_worker_image": "sha256:6eb38168b9cf7bba2c22324b4bafb14b38c85f1ce143150aeb0b49c952b638dc",
+  "served_web_index_sha256": "9dd31b70757a0cbecd170fc139c063fec9715ba5aec7074b1b8da1754adf138d",
+  "previous_conservative_closure": {
+    "run_sha256": "9de90d984af67d552028a0f5ef0b7f7ce7a8f426f9c27f4f966ddb664ee7488f",
+    "run_state": "unknown",
+    "one_original_call": true,
+    "charge_source": "conservative_declared_max",
+    "charged_microusd": 19815,
+    "budget_remaining_microusd": 980185,
+    "provider_usage_confirmed": false,
+    "creates_provider_charge": false,
+    "run_version_after_closure": 4
+  },
+  "native_attempt": {
+    "run_sha256": "4fd3f25749a927c286ab80134f65e59b11e003323f94195dcd0c1dd3b99670b8",
+    "configuration_sha256": "312950b21f9deef659820cf66baa7de5da65f7b8fb1b7e7b8b2406a7c0cb610e",
+    "context_manifest_sha256": "6226d95899bc00e977ded2fce8f819e8f919e529bbefcd5f4c23d09f0e92a999",
+    "model_id": "openai/gpt-4o-mini",
+    "provider_kind": "openai_compatible",
+    "method": "POST",
+    "endpoint_path": "/v1/chat/completions",
+    "stream": false,
+    "accept": "application/json",
+    "attempt": 2,
+    "application_call_count": 1,
+    "request_key_distinct_from_previous": true,
+    "call": {
+      "sequence": 1,
+      "state": "unknown",
+      "started_at": "2026-12-21T08:25:52.077129+00:00",
+      "finished_at": null,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    "run_state": "unknown",
+    "reason": "RESPONSE_INVALID",
+    "response_diagnostics": {
+      "status": 200,
+      "media_class": "event_stream",
+      "body_bytes": 2139,
+      "parser_reason": "invalid_json"
+    },
+    "input_bound": 128000,
+    "output_bound": 1024,
+    "reservation_state": "reserved",
+    "reserved_microusd": 19815,
+    "confirmed_actual_charge_microusd": null
+  },
+  "mission": {
+    "state": "blocked",
+    "error_code": "PLAN_MODEL_OUTCOME_UNKNOWN",
+    "proposal_recorded": false
+  },
+  "budget": {
+    "limit_microusd": 1000000,
+    "reserved_microusd": 19815,
+    "spent_microusd": 19815
+  },
+  "router_usage_lookup": {
+    "matching_authoritative_receipt": false,
+    "timezone": "Asia/Tehran",
+    "filter": "2026-12-21 11:53\u201311:59"
+  },
+  "checks": [
+    {
+      "id": "resolve-authorized-agent-bindings-pricing-capacity-and-budget",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "apps/api/agentic_company/chat_admission.py",
+        "apps/api/agentic_company/mission_plan_model.py",
+        "apps/api/agentic_company/model_budget_policy.py"
+      ]
+    },
+    {
+      "id": "confirm-and-complete-initial-live-plan",
+      "status": "FAIL",
+      "executed": true,
+      "source_paths": [
+        "apps/api/agentic_company/chat_dispatch.py",
+        "apps/api/agentic_company/provider_egress.py",
+        "apps/api/agentic_company/mission_worker.py"
+      ]
+    },
+    {
+      "id": "verify-first-immutable-live-revision",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "apps/api/agentic_company/mission_documents.py"
+      ]
+    },
+    {
+      "id": "record-independent-human-change-request",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "apps/api/agentic_company/mission_documents.py"
+      ]
+    },
+    {
+      "id": "verify-corrected-live-revision-and-stale-review-rejection",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "apps/api/agentic_company/mission_documents.py"
+      ]
+    },
+    {
+      "id": "record-independent-human-exact-hash-acceptance",
+      "status": "BLOCKED",
+      "executed": false,
+      "source_paths": [
+        "apps/api/agentic_company/mission_documents.py"
+      ]
+    }
+  ],
+  "gate_counts": {
+    "pass": 1,
+    "fail": 1,
+    "skipped": 0,
+    "blocked": 4
+  }
+}
