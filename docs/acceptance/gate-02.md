@@ -2,11 +2,17 @@
 
 **In progress.** [Individual prerequisite evidence](m2-delivery.md) covers the other 35 M2 cards. The final gate requires a separate integrated decision.
 
+## Follow-up on develop c531232
+
+[PR #268](https://github.com/EA-Agentic/company/pull/268) integrated bounded provider-response diagnostics. The transport now records HTTP status, a fixed media class, response length and a parser reason for invalid JSON. It still keeps the model outcome unknown and prevents a resend. The new diagnostics do not identify the original response retrospectively. See the [validation and engineering handoff](assets/gate-02-c531232/README.md) and [exact case results](assets/gate-02-c531232/follow-up.json).
+
+The original isolated database still records one started call, an unknown Run, a blocked Mission and a USD 0.019815 reservation. The gateway Usage view required sign-in. No authoritative matching provider receipt was obtained and no additional provider call was made. GATE-02 remains in progress and M2 remains at 35 of 36 (97.2%).
+
 ## First live attempt after the gateway update
 
 The operator supplied the pricing screen and reported a gateway upgrade to 0.6.3. The refreshed catalog advertised 50 models. Both test Agents were bound to GPT-4o mini using the operator-provided rates cross-checked against the model's published input and output rates. The exact-source candidate admitted the native plan with a USD 0.019815 maximum reservation. [App-side live attempt receipt](assets/gate-02-292d2a9/live-plan-attempt-01.json).
 
-The single submitted Run became unknown with `RESPONSE_INVALID`. The Mission became blocked with `PLAN_MODEL_OUTCOME_UNKNOWN`, and readiness rejected a new quote with HTTP 409. The reservation remains held. Actual provider usage and actual charges are unknown. No delivery or human review occurred. This supersedes the earlier missing-price observation below. The original source candidate is unchanged. Current develop has advanced with M4 changes, so the existing acceptance PR needs a fresh integration check.
+The single submitted Run became unknown with `RESPONSE_INVALID`. The Mission became blocked with `PLAN_MODEL_OUTCOME_UNKNOWN`, and readiness rejected a new quote with HTTP 409. The reservation remains held. Actual provider usage and actual charges are unknown. No delivery or human review occurred. This supersedes the earlier missing-price observation below. The original live evidence remains bound to its source candidate. See the latest follow-up above for checks on newer develop.
 
 ## Integrated verification on 292d2a9
 

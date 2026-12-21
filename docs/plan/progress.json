@@ -21398,7 +21398,7 @@
     "GATE-02": {
       "status": "in_progress",
       "branch": "acceptance/gate-02-final-20261220-292d2a9",
-      "pr": null,
+      "pr": "https://github.com/EA-Agentic/company/pull/265",
       "commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
       "local_reason": null,
       "evidence": [
@@ -31835,9 +31835,535 @@
             "receipt_sha256": "8f978feb0139be37cc13d4c33352d87de76b09d2c6da7bd8162f393c7ba3cf0e"
           },
           "reason": "The receipt is app-side evidence of a single provider submission. The response was invalid and actual provider usage is unknown. The native reservation remains held."
+        },
+        {
+          "schema_version": 1,
+          "id": "gate-02-c531232-api",
+          "gate": "api-unit",
+          "status": "PARTIAL",
+          "evidence_class": "unit_fixture",
+          "commit": "c531232829863ba414f62041ea35c1e0439061c2",
+          "source_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+          "tested_commit": "c531232829863ba414f62041ea35c1e0439061c2",
+          "tested_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/c531232829863ba414f62041ea35c1e0439061c2"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "gate-02-c531232-api",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_provider_egress.py::test_dns_requires_all_answers_to_be_public",
+            "apps/api/tests/test_provider_egress.py::test_dns_timeout_fails_closed",
+            "apps/api/tests/test_provider_egress.py::test_pinned_tls_single_post_and_no_proxy",
+            "apps/api/tests/test_provider_egress.py::test_pre_send_dns_wait_respects_request_budget[5-5]",
+            "apps/api/tests/test_provider_egress.py::test_pre_send_dns_wait_respects_request_budget[60-12]",
+            "apps/api/tests/test_provider_egress.py::test_model_listing_uses_single_get_without_request_body",
+            "apps/api/tests/test_provider_egress.py::test_redirect_is_not_followed_and_unknown_outcome_is_retained",
+            "apps/api/tests/test_provider_egress.py::test_rejected_status_is_observable_without_response_body_or_key",
+            "apps/api/tests/test_provider_egress.py::test_discovery_redirect_is_not_followed",
+            "apps/api/tests/test_provider_egress.py::test_network_failures_never_echo_credential_or_silently_retry",
+            "apps/api/tests/test_provider_egress.py::test_invalid_endpoints_and_oversized_or_bad_responses_are_rejected",
+            "apps/api/tests/test_provider_egress.py::test_truncated_response_is_not_accepted",
+            "apps/api/tests/test_provider_egress.py::test_transport_uses_real_tls_hostname_and_single_http_request",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[<html>provider-private-body</html>-text/html; private=secret-invalid_json-html]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[data: provider-private-body\\n\\n-text/event-stream-invalid_json-event_stream]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"choices\": [], \"choices\": [\"provider-private-body\"]}-application/json-duplicate_member-json]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"usage\": {\"cost\": NaN}}-application/json-nonfinite_number-json]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"usage\": {\"cost\": 1e9999}}-application/json-nonfinite_number-json]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[[\"provider-private-body\"]-application/json-non_object-json]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[-application/json-empty_body-json]",
+            "apps/api/tests/test_mission_plan_model.py::test_managed_plan_lifecycle[proposed]",
+            "apps/api/tests/test_mission_plan_model.py::test_managed_plan_lifecycle[unknown]",
+            "apps/api/tests/test_mission_plan_model.py::test_managed_plan_lifecycle[invalid]",
+            "apps/api/tests/test_mission_plan_model.py::test_managed_plan_lifecycle[recover]",
+            "apps/api/tests/test_mission_plan_model.py::test_budgeted_mission_under_separate_postgres_roles",
+            "apps/api/tests/test_mission_plan_model.py::test_priced_revision_uses_exact_saved_answers_and_one_send[recovered]",
+            "apps/api/tests/test_mission_plan_model.py::test_priced_revision_uses_exact_saved_answers_and_one_send[unchanged]",
+            "apps/api/tests/test_mission_plan_model.py::test_priced_revision_uses_exact_saved_answers_and_one_send[unknown]",
+            "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+            "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+            "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+            "apps/api/tests/test_model_budgets.py::test_budget_reservation_and_reconciliation_fail_closed",
+            "apps/api/tests/test_model_budgets.py::test_budget_updates_roll_back_with_run_transaction",
+            "apps/api/tests/test_model_budgets.py::test_budget_migration_downgrade_preserves_existing_ledger"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_dns_requires_all_answers_to_be_public",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_dns_timeout_fails_closed",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_pinned_tls_single_post_and_no_proxy",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_pre_send_dns_wait_respects_request_budget[5-5]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_pre_send_dns_wait_respects_request_budget[60-12]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_model_listing_uses_single_get_without_request_body",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_redirect_is_not_followed_and_unknown_outcome_is_retained",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_rejected_status_is_observable_without_response_body_or_key",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_discovery_redirect_is_not_followed",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_network_failures_never_echo_credential_or_silently_retry",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_endpoints_and_oversized_or_bad_responses_are_rejected",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_truncated_response_is_not_accepted",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_transport_uses_real_tls_hostname_and_single_http_request",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[<html>provider-private-body</html>-text/html; private=secret-invalid_json-html]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[data: provider-private-body\\n\\n-text/event-stream-invalid_json-event_stream]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"choices\": [], \"choices\": [\"provider-private-body\"]}-application/json-duplicate_member-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"usage\": {\"cost\": NaN}}-application/json-nonfinite_number-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"usage\": {\"cost\": 1e9999}}-application/json-nonfinite_number-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[[\"provider-private-body\"]-application/json-non_object-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[-application/json-empty_body-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_mission_plan_model.py::test_managed_plan_lifecycle[proposed]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_plan_model.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_mission_plan_model.py::test_managed_plan_lifecycle[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_plan_model.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_mission_plan_model.py::test_managed_plan_lifecycle[invalid]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_plan_model.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_mission_plan_model.py::test_managed_plan_lifecycle[recover]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_plan_model.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_mission_plan_model.py::test_budgeted_mission_under_separate_postgres_roles",
+              "status": "SKIPPED",
+              "executed": false,
+              "source_paths": [
+                "apps/api/tests/test_mission_plan_model.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_mission_plan_model.py::test_priced_revision_uses_exact_saved_answers_and_one_send[recovered]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_plan_model.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_mission_plan_model.py::test_priced_revision_uses_exact_saved_answers_and_one_send[unchanged]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_plan_model.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_mission_plan_model.py::test_priced_revision_uses_exact_saved_answers_and_one_send[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_plan_model.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_recovery_faults.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_recovery_faults.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_recovery_faults.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_model_budgets.py::test_budget_reservation_and_reconciliation_fail_closed",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_model_budgets.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_model_budgets.py::test_budget_updates_roll_back_with_run_transaction",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_model_budgets.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_model_budgets.py::test_budget_migration_downgrade_preserves_existing_ledger",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_model_budgets.py"
+              ]
+            }
+          ],
+          "executed": 33,
+          "failed": 0,
+          "skipped": 1,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/gate-02-c531232/follow-up.json",
+          "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q -ra --junitxml=api.xml apps/api/tests/test_provider_egress.py apps/api/tests/test_mission_plan_model.py apps/api/tests/test_native_recovery_faults.py apps/api/tests/test_model_budgets.py"
+        },
+        {
+          "schema_version": 1,
+          "id": "gate-02-c531232-faults",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "c531232829863ba414f62041ea35c1e0439061c2",
+          "source_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+          "tested_commit": "c531232829863ba414f62041ea35c1e0439061c2",
+          "tested_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/c531232829863ba414f62041ea35c1e0439061c2"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "gate-02-c531232-faults",
+            "roles": [
+              "agentic_company_api",
+              "agentic_company_model_worker"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+            "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+            "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_recovery_faults.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_recovery_faults.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_recovery_faults.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/gate-02-c531232/follow-up.json",
+          "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py postgres-faults.xml apps/api/tests/test_native_recovery_faults.py",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "gate-02-c531232-faults",
+            "configuration_sha256": "243072da3d13ca803110eeabbf48b00fb6413ae294e9083751b5fbde8ecca9af",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0148_native_dependency_inputs",
+            "image_digests": [
+              "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c"
+            ]
+          }
+        },
+        {
+          "schema_version": 1,
+          "id": "gate-02-c531232-planner",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "c531232829863ba414f62041ea35c1e0439061c2",
+          "source_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+          "tested_commit": "c531232829863ba414f62041ea35c1e0439061c2",
+          "tested_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/c531232829863ba414f62041ea35c1e0439061c2"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "gate-02-c531232-planner",
+            "roles": [
+              "agentic_company_api",
+              "agentic_company_model_worker",
+              "agentic_company_planner_worker"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_mission_plan_model.py::test_budgeted_mission_under_separate_postgres_roles"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_mission_plan_model.py::test_budgeted_mission_under_separate_postgres_roles",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_plan_model.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/gate-02-c531232/follow-up.json",
+          "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py postgres-planner.xml apps/api/tests/test_mission_plan_model.py -k postgres",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "gate-02-c531232-planner",
+            "configuration_sha256": "243072da3d13ca803110eeabbf48b00fb6413ae294e9083751b5fbde8ecca9af",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0148_native_dependency_inputs",
+            "image_digests": [
+              "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c"
+            ]
+          }
+        },
+        {
+          "schema_version": 1,
+          "id": "gate-02-c531232-reconcile",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "c531232829863ba414f62041ea35c1e0439061c2",
+          "source_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+          "tested_commit": "c531232829863ba414f62041ea35c1e0439061c2",
+          "tested_tree": "c392371baf6ef5c0d6dbd4127e4aac399308c052",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/c531232829863ba414f62041ea35c1e0439061c2"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "gate-02-c531232-reconcile",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_model_unknown_close.py::test_admin_full_charge_is_idempotent_and_run_remains_unknown",
+            "apps/api/tests/test_model_unknown_close.py::test_unknown_close_is_admin_only_and_workspace_scoped",
+            "apps/api/tests/test_model_unknown_close.py::test_reviewed_usage_prices_all_calls_without_completing_the_run"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_model_unknown_close.py::test_admin_full_charge_is_idempotent_and_run_remains_unknown",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_model_unknown_close.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_model_unknown_close.py::test_unknown_close_is_admin_only_and_workspace_scoped",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_model_unknown_close.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_model_unknown_close.py::test_reviewed_usage_prices_all_calls_without_completing_the_run",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_model_unknown_close.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/gate-02-c531232/follow-up.json",
+          "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q -ra --junitxml=reconcile.xml apps/api/tests/test_model_unknown_close.py"
         }
       ],
-      "notes": "Exact-source offline evidence and all 28 prerequisites remain recorded. After the owner upgraded the gateway and supplied prices, the live catalog advertised 50 models and both agent bindings were configured. The first native plan was submitted once and returned an invalid response. The Mission blocks on provider reconciliation with USD 0.019815 reserved and real usage unknown. Four downstream checks remain blocked. Historical evidence is retained."
+      "notes": "Exact-source offline evidence and all 28 prerequisites remain recorded. After the owner upgraded the gateway and supplied prices, the live catalog advertised 50 models and both agent bindings were configured. The first native plan was submitted once and returned an invalid response. The Mission blocks on provider reconciliation with USD 0.019815 reserved and real usage unknown. Four downstream checks remain blocked. The follow-up on c531232 verifies response diagnostics, restricted-role recovery, and fixture reconciliation. The original reservation remains held and the router Usage view requires sign-in. Historical evidence is retained."
     },
     "RUN-01": {
       "status": "done",
