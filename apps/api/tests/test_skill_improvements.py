@@ -350,3 +350,18 @@ def test_writing_suite_uses_exact_prepared_calls_and_every_required_case(improve
     assert checked["state"] == ("ready" if case == "matched" else "evaluation_inconclusive")
     assert bool(checked["review_sha256"]) is (case == "matched")
     assert client.get(root + f"/skills/{MANIFEST['slug']}/active").json()["revision_id"] == revision["id"]
+
+
+def test_incident_suite_requires_exact_cases_and_digest(improvement):
+    from agentic_company.skill_eval_suites import INCIDENT, answer_model
+    from agentic_company.skill_improvements import parse_reply
+
+    client, _, _, root, *_ = improvement
+    entries = client.get(root + "/skill-evaluation-suites").json()["items"]
+    assert INCIDENT.view() in entries
+    model = answer_model(INCIDENT)
+    assert parse_reply(model, json.dumps(INCIDENT.expected)).model_dump() == INCIDENT.expected
+    for case in INCIDENT.cases:
+        partial = dict(INCIDENT.expected)
+        partial.pop(case.id)
+        assert parse_reply(model, json.dumps(partial)) is None

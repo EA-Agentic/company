@@ -146,6 +146,15 @@ def test_model_worker_process_exit_preserves_call_and_budget(tmp_path, monkeypat
         finally:
             worker.engine.dispose()
 
+        trace = client.get(prefix + "/run/trace")
+        assert trace.status_code == 200
+        timeline = trace.json()
+        assert timeline["run_id"] == run_id and timeline["state"] == state
+        assert timeline["queue_wait_ms"] >= 0
+        assert timeline["first_dispatch_event_id"] in {
+            event["id"] for event in timeline["state_events"] if event["state"] == "dispatching"}
+        assert timeline["provider_send_proven_by_fence"] is False
+        assert timeline["business_acceptance_proven"] is False
         inspection = client.get(prefix + "/run")
         assert inspection.status_code == 200
         payload = inspection.json()

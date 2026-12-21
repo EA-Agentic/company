@@ -96,3 +96,16 @@ def test_recovery_receipt_keeps_only_the_synthetic_result_and_checks_source(monk
     (tmp_path / "runtime-restored.json").write_text(json.dumps(runtime))
     with pytest.raises(ValueError, match="Runtime snapshot did not pass"):
         rehearsal.recovery_receipt(tmp_path, revision, capacity=False)
+
+
+def test_capacity_receipt_rejects_partial_batches_and_misordered_percentiles():
+    sample = {"count": 24, "p50_ms": 1, "p95_ms": 2, "max_ms": 3,
+              "requests_per_second": 5, "private_path": "private-fixture"}
+    metrics = {"parallel_clients": 16, "durable_tasks": 25, "creation_events": 25,
+               "same_key_posts": sample, "distinct_posts": sample,
+               "authenticated_reads": {**sample, "count": 96}}
+    report = rehearsal.capacity_receipt(metrics)
+    assert "private-fixture" not in json.dumps(report)
+    for change in ({"count": 95}, {"max_ms": 1}, {"p50_ms": True}, {"p95_ms": float("nan")}):
+        with pytest.raises(ValueError):
+            rehearsal.capacity_receipt({**metrics, "authenticated_reads": {**metrics["authenticated_reads"], **change}})

@@ -98,7 +98,7 @@ def evaluation_ref(session, row):
 
 
 
-def tool_contract_ref(wid, key):
+def tool_contract_review(wid, key):
     """Pin only an existing versioned built-in read function definition.
 
     Scope, effect and the exact schema are code-owned. Endpoint availability,
@@ -112,8 +112,13 @@ def tool_contract_ref(wid, key):
     value = {"schema_version": 1, "workspace_id": wid, "resource_kind": "tool_contract",
              "resource_id": key, "revision_id": _identity(wid, "tool-contract-version", f"{key}:{spec.version}"),
              "revision_number": spec.version}
-    return {**value, "content_sha256": _content_digest({**value, "spec": asdict(spec),
-                                                         "function_schema": function_schema(key)})}
+    definition = {"spec": asdict(spec), "function_schema": function_schema(key)}
+    ref = {**value, "content_sha256": _content_digest({**value, **definition})}
+    return {"revision": ref, "definition": definition, "execution_authority": False}
+
+
+def tool_contract_ref(wid, key):
+    return tool_contract_review(wid, key)["revision"]
 
 
 def retired_shared_ref(session, wid, ref):
@@ -215,7 +220,8 @@ def extended_refs(session, wid):
              + [blueprint_ref(row)[0] for row in templates[:64]]
              + [evaluation_ref(session, row) for row in suites[:64]])
     from agentic_company.tool_registry import READ_TOOL_INPUTS
-    items.extend(tool_contract_ref(wid, key) for key in sorted(READ_TOOL_INPUTS))
+    reviews = [tool_contract_review(wid, key) for key in sorted(READ_TOOL_INPUTS)]
+    items.extend(review["revision"] for review in reviews)
     partial = len(routines) > 64 or len(templates) > 64 or len(suites) > 64
     for model, rev_model, key, kind in (
         (KnowledgeSourceRow, KnowledgeRevisionRow, KnowledgeRevisionRow.source_id, "knowledge_source"),
@@ -235,4 +241,4 @@ def extended_refs(session, wid):
         rows = session.execute(query.order_by(model.id).limit(65)).all()
         partial = partial or len(rows) > 64
         items.extend(_shared_ref(row, revision, kind) for row, revision in rows[:64])
-    return {"items": items, "truncated": partial}
+    return {"items": items, "truncated": partial, "tool_contract_reviews": reviews}

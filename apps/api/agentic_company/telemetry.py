@@ -59,7 +59,12 @@ def run_trace(session, run):
             else:
                 entry["tool_receipt_unavailable"] = True
         calls.append(entry)
+    admitted = rows[0] if rows and rows[0].run_version == 1 and rows[0].state == "queued" else None
+    dispatched = next((event for event in rows[:MAX_TRACE_EVENTS] if event.state == "dispatching"), None)
     return {"schema_version": 1, "run_id": run.id, "state": run.state,
+            "queue_wait_ms": elapsed_ms(admitted.created_at, dispatched.created_at)
+                             if admitted and dispatched else None,
+            "first_dispatch_event_id": dispatched.id if dispatched else None,
             "state_events": [{"id": row.id, "version": row.run_version, "state": row.state,
                               "reason": safe_reason(row.reason), "occurred_at": row.created_at}
                              for row in rows[:MAX_TRACE_EVENTS]],

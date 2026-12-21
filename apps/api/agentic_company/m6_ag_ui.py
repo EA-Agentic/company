@@ -80,7 +80,9 @@ def register_ag_ui_routes(app, factory):
             raise HTTPException(400, "Invalid event cursor")
         match = CURSOR.fullmatch(headers[0]) if headers else None
         cursor = int(match.group(2)) if match else 0
-        if cursor > 2**63 - 1:
+        # The native event PK is SQL INTEGER (int4 on PostgreSQL).
+        # Reject oversized values before binding a database parameter.
+        if cursor > 2**31 - 1:
             raise HTTPException(400, "Invalid event cursor")
         def initialize():
             with factory() as session:
@@ -117,6 +119,8 @@ def register_ag_ui_routes(app, factory):
                 except HTTPException:
                     # Do not emit private state or expose authorization details
                     # after a live revocation. A reconnect reauthorizes normally.
+                    return
+                if time.monotonic() >= deadline or await request.is_disconnected():
                     return
                 if frame is not None:
                     count += 1

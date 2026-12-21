@@ -248,9 +248,30 @@ def ready(program, tasks, states, limit):
     return rows[:limit]
 
 
+def pending_work(tasks, states):
+    """Order all unfinished work and retain real blockers across preview waves."""
+    accepted = {key for key in tasks if states.get(key, {}).get("status") == "done"}
+    pending = set(tasks) - accepted
+    rows = []
+    wave = 0
+    while pending:
+        wave += 1
+        ready_ids = sorted(key for key in pending if not pending.intersection(tasks[key]["depends_on"]))
+        if not ready_ids:
+            raise ValueError("Pending card dependency cycle")
+        for key in ready_ids:
+            card = tasks[key]
+            blockers = sorted(set(card["depends_on"]) - accepted)
+            rows.append({"id": key, "milestone": card["milestone"], "title": card["title"],
+                         "status": states.get(key, {}).get("status", "not_started"),
+                         "wave": wave, "blocked_by": blockers, "gates": card["gates"]})
+        pending.difference_update(ready_ids)
+    return rows
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("validate", "status", "next", "coverage"))
+    parser.add_argument("command", choices=("validate", "status", "next", "coverage", "pending"))
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--min-source-coverage", type=float, default=None,
@@ -279,6 +300,14 @@ def main(argv=None):
             for row in rows:
                 print(f"{row['id']} {row['title']}: {row['done']}/{row['total']} ({row['percent']}%)")
             print(f"Program: {done}/{len(tasks)} ({result['percent']}%)")
+    elif args.command == "pending":
+        rows = pending_work(tasks, states)
+        if args.json:
+            print(json.dumps(rows, indent=2))
+        else:
+            for row in rows:
+                reason = "blocked by " + ", ".join(row["blocked_by"]) if row["blocked_by"] else "dependencies met"
+                print(f"Wave {row['wave']} {row['milestone']} {row['id']} ({row['status']}, {reason}) {row['title']}")
     elif args.command == "coverage":
         try:
             result = development_coverage(program, tasks, states)

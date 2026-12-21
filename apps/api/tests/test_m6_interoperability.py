@@ -152,6 +152,11 @@ def test_ag_ui_committed_events_reconnect_exact_cursor_and_revoke(tmp_path, mast
         assert frames(c.get(path, headers={"Last-Event-ID":all_frames[0][0]})) == all_frames[1:]
         assert c.get(path, headers={"Last-Event-ID":"-"*36 + ":1"}).status_code == 400
         assert c.get(path, headers={"Last-Event-ID":str(uuid4()) + ":1"}).status_code == 409
+        terminal = c.get(path, headers={"Last-Event-ID": all_frames[-1][0]})
+        assert terminal.status_code == 200 and terminal.content == b""
+        assert c.get(path, headers={"Last-Event-ID": f"{run_id}:2147483648"}).status_code == 400
+        assert c.get(path, headers=[("Last-Event-ID", all_frames[0][0]),
+                                    ("Last-Event-ID", all_frames[1][0])]).status_code == 400
         real_access = m6_ag_ui._access
         calls = 0
 

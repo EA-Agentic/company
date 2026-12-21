@@ -359,15 +359,31 @@ def test_proven_pre_send_failure_releases_reservation(tmp_path, master_key):
         client.__exit__(None, None, None)
 
 
-def test_possible_send_failure_keeps_reservation(tmp_path, master_key):
-    client, engine, factory, wid, _, _, _, run_id = configured_run(tmp_path, master_key)
+@pytest.mark.parametrize("lifecycle", ["unchanged", "disable", "replace"])
+def test_possible_send_failure_keeps_reservation(tmp_path, master_key, lifecycle):
+    client, engine, factory, wid, model, _, _, run_id = configured_run(tmp_path, master_key)
+    endpoint = f"/api/workspaces/{wid}/model-connections/{model['connection_id']}"
+    sends = []
 
     def send(*args, **kwargs):
+        sends.append(1)
+        if lifecycle == "disable":
+            changed = client.post(endpoint + "/disable", json={"expected_version": 1})
+        elif lifecycle == "replace":
+            replacement = connection_body()
+            del replacement["request_id"]
+            replacement.update(expected_version=1, api_key="synthetic-new-key")
+            changed = client.put(endpoint, json=replacement)
+        if lifecycle != "unchanged":
+            assert changed.status_code == 200 and changed.json()["version"] == 2
+            assert "synthetic-new-key" not in changed.text and "test-secret-123" not in changed.text
         raise ProviderEgressError("PROVIDER_TIMEOUT", outcome_unknown=True)
 
     try:
         outcome = dispatch_reserved_chat_run(factory, SecuritySettings(), wid, run_id, send=send)
         assert outcome.state == "unknown" and outcome.reason == "PROVIDER_TIMEOUT"
+        assert dispatch_reserved_chat_run(factory, SecuritySettings(), wid, run_id, send=send).state == "not_claimed"
+        assert sends == [1]
         with factory() as session:
             assert session.get(ModelRunRow, run_id).state == "unknown"
             assert session.get(ModelBudgetRow, wid).reserved_microusd == RESERVATION

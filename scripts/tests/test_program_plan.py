@@ -9,6 +9,16 @@ import program_plan
 
 
 class ProgramPlanTests(unittest.TestCase):
+    def test_pending_keeps_started_cards_and_does_not_infer_acceptance(self):
+        tasks = {key: {"depends_on": deps, "title": key, "milestone": "M5", "gates": ["api"]}
+                 for key, deps in [("a", []), ("b", ["a"]), ("c", ["b"]), ("d", ["c", "b"])]}
+        states = {"a": {"status": "done"}, "b": {"status": "in_progress"}}
+        before = copy.deepcopy(states)
+        rows = program_plan.pending_work(tasks, states)
+        self.assertEqual([(r["id"], r["wave"], r["blocked_by"]) for r in rows],
+                         [("b", 1, []), ("c", 2, ["b"]), ("d", 3, ["b", "c"])])
+        self.assertEqual(states, before)
+
     def setUp(self):
         plan = program_plan.ROOT / "docs" / "plan"
         self.core = program_plan.read_json(plan / "backlog.json")

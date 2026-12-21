@@ -48,11 +48,12 @@ def test_rpc_cancel_no_duplicate_remote_request_or_false_cancellation(monkeypatc
     messages, calls = [], []
     adapter.send = messages.append
     adapter.session = str(uuid4())
+    adapter.bound_task_id = str(uuid4())
     state = {"cancelled":True,"network_started":False}
     def send(*args, **kwargs):
         calls.append(args)
         adapter.receive({"jsonrpc":"2.0","method":"session/cancel","params":{"sessionId":adapter.session}})
-        return {"proposal":"queued"}
+        return {"proposal":"queued", "task_id":adapter.bound_task_id}
     monkeypatch.setattr(adapter,"request",send)
     try:
         adapter.prompt("before",adapter.session,"Create fixture",state)
@@ -67,3 +68,19 @@ def test_rpc_cancel_no_duplicate_remote_request_or_false_cancellation(monkeypatc
             adapter.receive({"jsonrpc":"2.0","id":{"bad":1},"method":"initialize"})
     finally:
         adapter.executor.shutdown(wait=True)
+
+
+def test_session_rejects_changed_task_receipt(monkeypatch):
+    status = native_status()
+    adapter = acp.Adapter(SimpleNamespace(endpoint="https://fixture.example", binding_sha="a"*64,
+                                         cwd="/fixture", confirm_send_source=False))
+    try:
+        monkeypatch.setattr(adapter, "request", lambda: status)
+        adapter.new({"cwd": "/fixture"})
+        adapter.check_task(status)
+        with pytest.raises(acp.RpcFailure):
+            adapter.check_task({**status, "task_id": str(uuid4())})
+        with pytest.raises(ValueError):
+            acp.native_view({**status, "task_id": "-"*36}, "a"*64, "GET")
+    finally:
+        adapter.executor.shutdown()

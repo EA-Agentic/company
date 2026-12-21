@@ -1536,7 +1536,10 @@ export const api = {
   configHistory: (wid:string,name:string,before?:number) => request<{branch:ConfigBranch;items:ConfigEvent[];next_before:number|null}>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/history${before===undefined?'':'?before='+before}`),
   configCommit: (wid:string,name:string,body:{request_id:string;expected_generation:number;expected_head:string|null;message:string;entries:ResourceRevisionRef[]}) => request<ConfigEvent>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/commits`, {method:'POST',body:JSON.stringify(body)}),
   configCommitDetail: (wid:string,id:string) => request<ConfigCommit>(`/workspaces/${encodeURIComponent(wid)}/version-control/commits/${encodeURIComponent(id)}`),
-  configExtendedResources: (wid:string) => request<{items:ResourceRevisionRef[];truncated:boolean}>(`/workspaces/${encodeURIComponent(wid)}/version-control/extended-resources`),
+  configExtendedResources: (wid:string) => request<{items:ResourceRevisionRef[];truncated:boolean;
+    tool_contract_reviews?:{revision:ResourceRevisionRef;execution_authority:false;
+      definition:{spec:{key:string;scope:string;effect:'read';timeout_seconds:number;credential_required:boolean};
+        function_schema:{function:{description:string;parameters:unknown}}}}[]}>(`/workspaces/${encodeURIComponent(wid)}/version-control/extended-resources`),
   configPortable: (wid:string,id:string) => request<{manifest:ConfigPortableManifest;manifest_sha256:string}>(`/workspaces/${encodeURIComponent(wid)}/version-control/commits/${encodeURIComponent(id)}/portable`),
   configImportPreview: (wid:string,name:string,manifest:ConfigPortableManifest) => request<ConfigImportPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/import-preview`,{method:'POST',body:JSON.stringify(manifest)}),
   configImport: (wid:string,name:string,body:{request_id:string;manifest:ConfigPortableManifest;expected_manifest_sha256:string;expected_generation:number;expected_head:string|null;message:string}) => request<ConfigEvent>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/import`,{method:'POST',body:JSON.stringify(body)}),
@@ -1930,7 +1933,7 @@ export type ProcessEvaluation = {
   checks:{due_at:string;recorded_at:string;passed_tasks:number;failed_tasks:number;
     outcome:'review_needed'|'insufficient_evidence'|'no_recurrence_observed'|'sample_limit_reached'|'scope_changed'}[];
 };
-export type SkillEvaluationSuite = {suite_id:'visual-intake-v1'|'writing-research-v1';sha256:string;
+export type SkillEvaluationSuite = {suite_id:'visual-intake-v1'|'writing-research-v1'|'incident-review-v1';sha256:string;
   cases:{id:string;scenario:string;expected:string;required:boolean}[];choices:string[]};
 export type SkillComparisonResult = {
   turn: ConversationTurn; outcomes: Record<string,string> | null; score: number | null; checks?:Record<string,boolean>|null;
