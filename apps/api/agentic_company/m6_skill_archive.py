@@ -85,6 +85,7 @@ def _validate_files(files: Mapping[str, bytes]) -> None:
     if not 1 <= len(files) <= MAX_FILES or SKILL not in files:
         raise SkillArchiveError("Missing Skill instructions or file limit")
     names: set[str] = set()
+    casing: dict[str, str] = {}
     total = 0
     for path, content in files.items():
         _path(path)
@@ -92,6 +93,10 @@ def _validate_files(files: Mapping[str, bytes]) -> None:
         if folded in names:
             raise SkillArchiveError("Duplicate package path")
         names.add(folded)
+        for i in range(1, len(path.split("/")) + 1):
+            prefix = "/".join(path.split("/")[:i])
+            if casing.setdefault(prefix.lower(), prefix) != prefix:
+                raise SkillArchiveError("Case-colliding archive path")
         if not isinstance(content, bytes) or len(content) > MAX_FILE:
             raise SkillArchiveError("Package file limit")
         total += len(content)

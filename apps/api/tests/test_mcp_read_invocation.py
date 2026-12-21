@@ -20,7 +20,7 @@ from test_run_references import configured
 from test_tool_grants import grant_body
 
 
-@pytest.mark.parametrize("outcome", ["valid", "catalog_changed", "oversize", "timeout"])
+@pytest.mark.parametrize("outcome", ["valid", "catalog_changed", "oversize", "timeout", "revoked", "control", "blank", "session", "transport"])
 def test_native_worker_uses_one_operator_classified_catalog_read(tmp_path, master_key, monkeypatch, outcome):
     url = f"sqlite:///{tmp_path}/catalog.db"
     endpoint = "https://tools.example.invalid/mcp"
@@ -33,6 +33,7 @@ def test_native_worker_uses_one_operator_classified_catalog_read(tmp_path, maste
         assert "Authorization" not in headers
         request = json.loads(body)
         method = request["method"]
+        metadata["status"] = 200
         if method == "notifications/initialized":
             metadata["status"] = 202
             return b"", ""
@@ -45,9 +46,16 @@ def test_native_worker_uses_one_operator_classified_catalog_read(tmp_path, maste
             assert method == "tools/call"
             assert request["params"] == {"name": tool, "arguments": {}}
             calls.append(method)
+            if outcome == "revoked":
+                monkeypatch.delenv("AGENTIC_COMPANY_APPROVED_MCP_READ_TOOLS")
+            if outcome == "transport":
+                monkeypatch.setattr("agentic_company.mcp_read_invocation.stateful_endpoint", lambda url: True)
+            if outcome == "session":
+                metadata["session_id"] = "unexpected"
             if outcome == "timeout":
                 raise ProviderEgressError("TIMEOUT", outcome_unknown=True)
-            response = {"content": [{"type": "text", "text": "x" * 5001 if outcome == "oversize" else "Packed"}]}
+            payload = {"oversize": "x" * 5001, "control": "Packed\x1b[2J", "blank": "  \n"}.get(outcome, "Packed")
+            response = {"content": [{"type": "text", "text": payload}]}
         return json.dumps({"jsonrpc": "2.0", "id": request["id"], "result": response}).encode(), "application/json"
 
     monkeypatch.setattr("agentic_company.mcp_registry._request_https", transport)

@@ -227,7 +227,9 @@ export type McpServer = {id:string;name:string;endpoint:string;enabled:boolean;a
   catalog_sha256:string|null;tools:{name:string;description:string;input_schema:Record<string,unknown>}[]};
 export type ProtocolStudioSnapshot = {
   workspace_id:string;service_audience_configured:boolean;
-  profiles:{protocol:string;version:string|null;source_profile:string;configuration_requirement:string;conformance:string}[];
+  profiles:{protocol:string;version:string|null;source_profile:string;configuration_requirement:string;conformance:string;
+    configuration_state?:'configured'|'unconfigured'|'invalid';configured_count?:number|null}[];
+  observations?:{a2a_peer:{quarantined_count:number;last_observed_at:string|null;native_completion_verified:false}};
   mcp_servers:{id:string;version:number;enabled:boolean;operator_approved:boolean;transport:string;catalog_sha256:string|null}[];
   truncated:boolean;probe_mode:'non_executing';execution_authority:false;
 };
@@ -258,9 +260,9 @@ export type RunInspection = {test_model_id?:string;id:string;state:string;turn_s
       {kind:'repository';revision_sha:string}|{kind:'knowledge';revision:number}|
       {kind:'catalog';sku:string;status:'found'|'not_found';environment_id:string;report_sha256:string}}[];
   tool_calls_truncated:boolean};
-export type WorkbenchTarget = {capability:'terminal.inspect'|'browser.screenshot';artifact_id:string;source_sha256:string;image_id:string};
-export type WorkbenchJob = {id:string;state:string;run_id?:string;capability?:WorkbenchTarget['capability'];manifest_sha256?:string;source_sha256?:string;receipt_sha256?:string|null;receipt?:{error_code:string|null;artifact:{name:string;sha256:string;size_bytes:number}|null}|null;model_tool_invocation:false};
-export type WorkbenchJobList = {run_id:string;items:WorkbenchJob[];truncated:boolean;eligible_grants:{id:string;version:number;target:WorkbenchTarget;remaining_calls:number}[];blocker:string|null};
+export type WorkbenchTarget = {capability:'terminal.inspect'|'browser.screenshot'|'document.pdf'|'document.docx'|'document.outline';artifact_id:string;source_sha256:string;image_id:string};
+export type WorkbenchJob = {id:string;browser_snapshot_href?:string;delivery?:{document_id:string;revision:number};state:string;run_id?:string;capability?:WorkbenchTarget['capability'];manifest_sha256?:string;source_sha256?:string;receipt_sha256?:string|null;receipt?:{error_code:string|null;artifact:{name:string;sha256:string;size_bytes:number}|null}|null;model_tool_invocation:false};
+export type WorkbenchJobList = {run_id:string;items:WorkbenchJob[];truncated:boolean;eligible_grants:{id:string;version:number;target:WorkbenchTarget;browser_read?:{id:string;observed_at:string};delivery?:{document_id:string;revision:number};remaining_calls:number}[];blocker:string|null};
 export type RunHistoryAttempt = {recording?:{
   input_sha256:string|null;output_sha256:string|null;release_pin_sha256:string|null;
   reproduction_blockers:string[];fork_available:false;
@@ -372,13 +374,20 @@ export type MemoryProposalDecision = {request_id:string;proposal_sha256:string;d
   expires_at:string|null;confirm:true};
 export type MemoryStudioNode = {id:string;kind:'memory'|'knowledge';object_id:string;revision:number;
   content_sha256:string;snippet:string;title?:string;memory_kind?:MemoryRecord['kind'];
-  confidence_basis?:MemoryRecord['confidence_basis'];visibility?:MemoryRecord['visibility'];expires_at?:string|null};
+  confidence_basis?:MemoryRecord['confidence_basis'];visibility?:MemoryRecord['visibility'];expires_at?:string|null;
+  owner_is_current_user?:boolean;record_version?:number};
 export type MemoryStudioGraph = {nodes:MemoryStudioNode[];edges:{source:string;target:string;basis:string}[];
   truncated:boolean;basis:string;semantic_contradiction_inferred:false;execution_authority:false};
 export type MemoryStudioTimeline = {record_id:string;current_revision:number;
-  items:{revision:number;supersedes_revision:number|null;content_sha256:string;
+  items:{revision:number;supersedes_revision:number|null;content_sha256:string|null;
     confidence_basis:MemoryRecord['confidence_basis'];available:boolean;expires_at:string|null;created_at:string}[];
   next_before:number|null};
+export type MemoryConsolidationSelection = {keep_record_id:string;retire_record_id:string};
+export type MemoryConsolidationPreview = MemoryConsolidationSelection & {keep_version:number;retire_version:number;
+  keep_revision:number;retire_revision:number;content:string;content_sha256:string;kind:MemoryRecord['kind'];
+  visibility:'private';expires_at:string|null;confidence_basis:MemoryRecord['confidence_basis'];preview_sha256:string;
+  preserves_keeper:true;invalidates_retired_references:true;execution_authority:false};
+export type MemoryConsolidationResult = {keep_record_id:string;retired_record_id:string;retired:true;retired_references_invalidated:true};
 export type MemoryStudioDiff = {record_id:string;from_revision:number;to_revision:number;
   from_sha256:string;to_sha256:string;diff:string};
 export type MemoryHit = {record_id:string;kind:MemoryRecord['kind'];revision:number;
@@ -508,12 +517,20 @@ export type MissionExecution = {
     functional_tests: string;
     after_sha256?: string;
     file_path: string;
-    recovered_prior_write: boolean;
+    recovered_prior_write?: boolean;
+    manifest?: { files: { path: string; after_sha256: string }[] };
     human_review?: { decision: string; note: string };
   } | null;
 };
 
 export type PatchProposal = {
+  file_paths?: string[] | null;
+  manifest?: {
+    proposal_sha256: string;
+    snapshot_sha256: string;
+    scope: {revision: string; workspace_id: string; worktree_id: string};
+    changes: {path: string; diff: string; before_sha256: string; after_sha256: string}[];
+  } | null;
   id: string;
   mission_id: string;
   workspace_id: string;
@@ -731,7 +748,7 @@ export type OrgAgent = {
   enabled: boolean; version: number;
 };
 export type ResourceRevisionRef = {
-  schema_version: 1; workspace_id: string; resource_kind: 'agent' | 'skill' | 'routine' | 'blueprint';
+  schema_version: 1; workspace_id: string; resource_kind: 'agent' | 'skill' | 'routine' | 'blueprint' | 'evaluation_suite' | 'knowledge_source' | 'memory_note' | 'tool_contract';
   resource_id: string; revision_id: string; revision_number: number; content_sha256: string;
 };
 export type RoutineDefinition = {title:string;objective:string;output_contract:string;agent_id:string;model_preset:'default'|'economy'|'balanced'|'structured_output';schedule:{cadence:'daily'|'weekly';zone:string;start_on:string;local_time:string;weekday:number|null};input_tokens:number;output_tokens:number;budget_unit:'USD'|'codex_credit';per_occurrence_limit:number;aggregate_limit:number;max_occurrences:number;confirm_workspace_visibility:true;execution_profile?:'review_only'|'owner_admitted_native_v1'|'automatic_schedule_native_v1';confirm_automatic_provider_send?:boolean};
@@ -747,7 +764,8 @@ export type RoutineBinding = {request_id:string;expected_generation:number;expec
 export type ConfigPortableManifest = {format:'agentic-company/config-refs-v1';workspace_id:string;tree:ConfigTree;tree_sha256:string};
 export type ConfigImportPreview = {manifest_sha256:string;generation:number;head_commit_id:string|null;protected:boolean;changes:ConfigDelta[]};
 export type ConfigReleaseSummary = {id:string;tag:string;manifest_sha256:string;commit_id:string};
-export type ConfigRelease = {id:string;tag:string;manifest_sha256:string;manifest:{commit_id:string;commit_sha256:string;change_id:string;reviewer:string;review_authority:string;tree:ConfigTree;purpose:string};runtime_activated:false;created_at:string};
+export type ConfigReleaseArtifactRef = {artifact_id:string;content_sha256:string};
+export type ConfigRelease = {id:string;tag:string;manifest_sha256:string;manifest:{commit_id:string;commit_sha256:string;change_id:string;reviewer:string;review_authority:string;tree:ConfigTree;purpose:string;notes?:string;artifact_refs?:ConfigReleaseArtifactRef[]};runtime_activated:false;created_at:string};
 export type RuntimeActivationPreview = {
   preview_sha256: string;
   preview: {
@@ -761,22 +779,45 @@ export type ConfigBranch = {name:string;head_commit_id:string|null;generation:nu
 export type ConfigTree = {schema_version:1;workspace_id:string;entries:{path:string;revision:ResourceRevisionRef}[];dependency_lock:{agent_id:string;skill_revision:ResourceRevisionRef}[];resource_dependencies?:{path:string;revision:ResourceRevisionRef}[]};
 export type ConfigCommit = {id:string;commit_sha256:string;tree_sha256:string;parents:string[];message:string;tree:ConfigTree};
 export type ConfigEvent = {id:string;branch_name:string;generation:number;head_commit_id:string|null;previous_commit_id:string|null;kind:string;created_at:string};
-export type ConfigDelta = {path:string;before:ResourceRevisionRef|null;after:ResourceRevisionRef|null};
-export type ConfigPreview = {source:ConfigBranch;target:ConfigBranch;preview_sha256:string;candidate_tree_sha256:string|null;candidate_tree:ConfigTree|null;conflicts:{path:string;base:ResourceRevisionRef|null;source:ResourceRevisionRef|null;target:ResourceRevisionRef|null}[];blocker:string|null;changes:ConfigDelta[]};
+export type ConfigDelta = {path:string;before:ResourceRevisionRef|null;after:ResourceRevisionRef|null;unavailable?:boolean};
+export type ConfigPreview = {source:ConfigBranch;target:ConfigBranch;preview_sha256:string;candidate_tree_sha256:string|null;candidate_tree:ConfigTree|null;conflicts:{path:string;base:ResourceRevisionRef|null;source:ResourceRevisionRef|null;target:ResourceRevisionRef|null;unavailable?:boolean}[];blocker:string|null;changes:ConfigDelta[]};
+export type RegistryRelease = {id:string;tag:string;manifest_sha256:string;purpose:'validation_candidate'};
+export type RegistryCatalogItem = {ref:{kind:string;namespace:string;name:string;version:string;sha256:string};
+  revision:ResourceRevisionRef;path:string;title:string;description:string;dependency_paths:string[];visibility:'workspace_private'};
+export type RegistryCatalog = {release_id:string;manifest_sha256:string;items:RegistryCatalogItem[];
+  execution_authority:false;runtime_activated:false};
+export type RegistryInstallPreview = {workspace_id:string;branch:ConfigBranch;release_id:string;release_manifest_sha256:string;
+  previous_tree_sha256:string;proposed_tree_sha256:string;preview_sha256:string;resource_paths?:string[];dependency_paths?:string[];
+  installable:boolean;runtime_activated:false;changes:ConfigDelta[];affected_paths:string[];
+  dependency_changes:{path:string;before:string[];after:string[]}[]};
+export type RegistryPackageFormat = 'native'|'agent_skills';
+export type RegistrySkillMapping = {archive_sha256:string;manifest_sha256:string;title:string;description:string;
+  scope:SkillManifest['scope']};
+export type RegistrySkillImport = {slug:string;revision_id:string;revision_version:number;
+  native_sha256:string;initial_evaluation_state:'pending';authority:string;runtime_activated:false};
+export type RegistrySkillPackage = {id:string;workspace_id:string;archive_sha256:string;manifest_sha256:string;
+  size_bytes:number;package_format:RegistryPackageFormat;signer_key_id:string|null;detached_signature_present:boolean;
+  execution_authority:false;import?:RegistrySkillImport|null;created_at:string};
+export type RegistrySkillPackageDetail = RegistrySkillPackage & {name:string;version:string;license:string;provenance:string;
+  files:{path:string;size_bytes:number;sha256:string}[];signature_policy_satisfied:boolean;trusted_signature:boolean};
+export type RegistrySkillPreview = {package_id:string;archive_sha256:string;manifest_sha256:string;native_manifest:SkillManifest;
+  native_sha256:string;ignored_members:string[];runtime_activated:false;trusted_signature:boolean};
 export type ConfigChange = {id:string;source:string;target:string;state:string;version:number;stale:boolean;reason:string;preview_sha256:string;candidate_tree_sha256:string;merge_commit_id:string|null};
 export type NativeEvaluationDefinition = {mode:'isolated_preview'|'synthetic_shadow';optional_cases:string[];
   required_external:string[];cohort_percent:number;max_checks:number};
 export type NativeEvaluationDecision = {decision:'accepted'|'changes_required';authority:string;note:string;created_at:string};
-export type NativeEvaluationSuite = {id:string;name:string;version:number;definition_sha256:string;definition:NativeEvaluationDefinition;
+export type NativeEvaluationSuite = {id:string;name:string;version:number;definition_sha256:string;definition:NativeEvaluationDefinition;engine:string;
   review:NativeEvaluationDecision|null;stopped:boolean;available_for_preview:boolean;created_at:string};
 export type NativeEvaluationCheck = {id:string;state:'passed'|'failed'|'not_run';required:boolean;details:Record<string,unknown>};
 export type NativeEvaluationSide = {tree_sha256:string;cases:NativeEvaluationCheck[];duration_ms:number;provider_calls:number;external_effects:number};
 export type NativeEvaluationRun = {id:string;change_id:string;suite_id:string;receipt_sha256:string;review:NativeEvaluationDecision|null;
-  current_evaluation_ready:boolean;created_at:string;runtime_activated:false;receipt:{candidate_tree_sha256:string;preview_sha256:string;
+  current_evaluation_ready:boolean;created_at:string;runtime_activated:false;receipt:{engine:string;candidate_tree_sha256:string;preview_sha256:string;
     baseline_tree_sha256:string;definition_sha256:string;comparison:{impact:{changed_paths:string[];affected_paths:string[];affected_kinds:string[];
       edges:{source:string;before:string[];after:string[]}[]};selection:{required:string[];cases:string[];excluded_optional:string[];cohort_percent:number};
       results:{baseline:NativeEvaluationSide;candidate:NativeEvaluationSide};required_blockers:string[];regressions:string[];failed_checks:string[];
       gate_passed:boolean;model_quality_measured:false;runtime_conformance_verified:false}}};
+export type NativeEvaluationRecheck = {run_id:string;receipt_sha256:string;matches_recorded:boolean;
+  comparison:NativeEvaluationRun['receipt']['comparison'];recorded_review_changed:false;runtime_activated:false};
 export type ConfigChangeDetail = ConfigChange & {candidate_tree:ConfigTree;changes:ConfigDelta[];review:{decision:string;authority:string;note:string}|null;activated:false};
 export type AgentProfileRevision = ResourceRevisionRef & {recorded_at: string; reason: string; current: boolean};
 export type SkillHistoryRevision = (ResourceRevisionRef & {available: true; active: boolean; evaluation_state: string})
@@ -850,7 +891,7 @@ export function setCSRFToken(value: string | null) { csrfToken = value; sessionP
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); this.name = 'ApiError'; }
 }
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function request<T>(path: string, init?: RequestInit, binary = false): Promise<T> {
   if (sessionPaused && path !== '/auth/session') throw new ApiError(401, 'Requests are paused until you sign in again. No action was retried.');
   const mutating = !['GET', 'HEAD', 'OPTIONS'].includes(init?.method ?? 'GET');
   if (mutating && typeof window !== 'undefined') window.dispatchEvent(new Event('agentic_company:action-readiness-invalidated'));
@@ -880,8 +921,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   if (response.status === 204) return undefined as T;
-  const value = await response.json() as T;
-  if (!mutating && contextVersion !== readContextVersion()) {
+  const value = (binary ? await response.blob() : await response.json()) as T;
+  if ((!mutating || binary) && contextVersion !== readContextVersion()) {
     throw new ApiError(0, 'Access context changed. Refresh to retrieve current state.');
   }
   return value;
@@ -1225,7 +1266,7 @@ export const api = {
   conversationTurns: (wid: string, cid: string, after?: string, signal?: AbortSignal) => request<{items: ConversationTurn[]; next_cursor: string | null}>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns${after ? '?after=' + encodeURIComponent(after) : ''}`, {signal}),
   inspectConversationRun: (wid:string,cid:string,tid:string) => request<RunInspection>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run`),
   workbenchJobs: (wid:string,cid:string,tid:string) => request<WorkbenchJobList>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`),
-  workbenchQueue: (wid:string,cid:string,tid:string,body:{request_id:string;grant_id:string;expected_grant_version:number;expected_run_id:string;confirm_offline_runner_transfer:true}) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`,{method:'POST',body:JSON.stringify(body)}),
+  workbenchQueue: (wid:string,cid:string,tid:string,body:{request_id:string;grant_id:string;expected_grant_version:number;expected_run_id:string;expected_browser_invocation_id?:string;confirm_offline_runner_transfer:true}) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`,{method:'POST',body:JSON.stringify(body)}),
   workbenchResult: (wid:string,id:string,body:unknown) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/workbench-jobs/${encodeURIComponent(id)}/result`,{method:'POST',body:JSON.stringify(body)}),
   cancelConversationRun: (wid:string,cid:string,tid:string) => request<ConversationTurn>(
     `/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/cancel`,
@@ -1246,6 +1287,10 @@ export const api = {
   decideMemoryProposal: (wid:string,id:string,body:MemoryProposalDecision) =>
     request<MemoryProposal>(`/workspaces/${encodeURIComponent(wid)}/memory-proposals/${encodeURIComponent(id)}/decision`,{method:'POST',body:JSON.stringify(body)}),
   memoryStudioGraph: (wid:string,query?:string) => request<MemoryStudioGraph>(`/workspaces/${encodeURIComponent(wid)}/memory-studio/graph${query?'?q='+encodeURIComponent(query):''}`),
+  previewMemoryConsolidation: (wid:string,body:MemoryConsolidationSelection) => request<MemoryConsolidationPreview>(
+    `/workspaces/${encodeURIComponent(wid)}/memory-studio/consolidation/preview`,{method:'POST',body:JSON.stringify(body)}),
+  confirmMemoryConsolidation: (wid:string,body:MemoryConsolidationSelection & {expected_preview_sha256:string;confirm_forget_duplicate:true}) => request<MemoryConsolidationResult>(
+    `/workspaces/${encodeURIComponent(wid)}/memory-studio/consolidation/confirm`,{method:'POST',body:JSON.stringify(body)}),
   memoryStudioTimeline: (wid:string,id:string,before?:number) => request<MemoryStudioTimeline>(`/workspaces/${encodeURIComponent(wid)}/memory-studio/${encodeURIComponent(id)}/timeline${before?'?before='+before:''}`),
   memoryStudioDiff: (wid:string,id:string,from:number,to:number) => request<MemoryStudioDiff>(`/workspaces/${encodeURIComponent(wid)}/memory-studio/${encodeURIComponent(id)}/diff?from_revision=${from}&to_revision=${to}`),
   memoryRecords: (wid:string,after?:string) => request<{items:MemoryRecord[];next_cursor:string|null}>(`/workspaces/${encodeURIComponent(wid)}/memory${after?'?after='+encodeURIComponent(after):''}`),
@@ -1461,6 +1506,11 @@ export const api = {
   skillResourceDiff: (wid:string, slug:string, from:string, to:string) => request<ResourceDiff>(
     `/workspaces/${encodeURIComponent(wid)}/version-control/skills/${encodeURIComponent(slug)}/revision-diff?${new URLSearchParams({from_revision:from,to_revision:to})}`),
   routines: (wid:string,before?:string) => request<{items:RoutineRecord[];next_before:string|null}>(`/workspaces/${encodeURIComponent(wid)}/routines${before?'?before='+encodeURIComponent(before):''}`),
+  routinePreferences: (wid:string) => request<{generation:number;show_optional:boolean}>(
+    `/workspaces/${encodeURIComponent(wid)}/attention-preferences`),
+  saveRoutinePreferences: (wid:string,expected_generation:number,show_optional:boolean) =>
+    request<{generation:number;show_optional:boolean}>(`/workspaces/${encodeURIComponent(wid)}/attention-preferences`,
+      {method:'PUT',body:JSON.stringify({expected_generation,show_optional})}),
   routineAttention: (wid:string,after?:string) => request<RoutineCuePage>(
     `/workspaces/${encodeURIComponent(wid)}/routine-attention?limit=20${after?'&after='+encodeURIComponent(after):''}`),
   readRoutineCue: (wid:string,rid:string,cue:string) => request<{cue:string;read:boolean}>(
@@ -1490,9 +1540,43 @@ export const api = {
   configPortable: (wid:string,id:string) => request<{manifest:ConfigPortableManifest;manifest_sha256:string}>(`/workspaces/${encodeURIComponent(wid)}/version-control/commits/${encodeURIComponent(id)}/portable`),
   configImportPreview: (wid:string,name:string,manifest:ConfigPortableManifest) => request<ConfigImportPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/import-preview`,{method:'POST',body:JSON.stringify(manifest)}),
   configImport: (wid:string,name:string,body:{request_id:string;manifest:ConfigPortableManifest;expected_manifest_sha256:string;expected_generation:number;expected_head:string|null;message:string}) => request<ConfigEvent>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/import`,{method:'POST',body:JSON.stringify(body)}),
+  registryReleases: (wid:string,after?:string) => request<{items:RegistryRelease[];next_cursor:string|null;execution_authority:false}>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/releases${after?'?after='+encodeURIComponent(after):''}`),
+  registryCatalog: (wid:string,release:string) => request<RegistryCatalog>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/releases/${encodeURIComponent(release)}`),
+  registryInstallPreview: (wid:string,branch:string,release:string,paths:string[]) => {
+    const params=new URLSearchParams({release_id:release});
+    paths.forEach(path=>params.append('resource_paths',path));
+    return request<RegistryInstallPreview>(`/workspaces/${encodeURIComponent(wid)}/registry/branches/${encodeURIComponent(branch)}/install-preview?${params}`);
+  },
+  registryInstall: (wid:string,preview:RegistryInstallPreview,requestId:string) => request<{event:ConfigEvent;runtime_activated:false}>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/branches/${encodeURIComponent(preview.branch.name)}/install`,
+    {method:'POST',body:JSON.stringify({request_id:requestId,release_id:preview.release_id,
+      expected_preview_sha256:preview.preview_sha256,expected_generation:preview.branch.generation,
+      expected_head:preview.branch.head_commit_id,resource_paths:preview.resource_paths,confirm:true})}),
+  registryPackages: (wid:string,after?:string) => request<{items:RegistrySkillPackage[];next_cursor:string|null}>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/skill-packages${after?'?after='+encodeURIComponent(after):''}`),
+  registryPackage: (wid:string,id:string) => request<RegistrySkillPackageDetail>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/skill-packages/${encodeURIComponent(id)}`),
+  registryUpload: (wid:string,file:Blob,format:RegistryPackageFormat,sha:string,requestId:string,signature?:{key:string;value:string}) =>
+    request<RegistrySkillPackage>(`/workspaces/${encodeURIComponent(wid)}/registry/skill-packages?${new URLSearchParams({
+      request_id:requestId,package_format:format,expected_sha256:sha})}`,
+      {method:'POST',body:file,headers:{'Content-Type':'application/zip',
+        ...(signature?{'X-Skill-Signer-Key-Id':signature.key,'X-Skill-Detached-Signature':signature.value}:{})}}),
+  registrySkillPreview: (wid:string,id:string,body:RegistrySkillMapping) => request<RegistrySkillPreview>(
+    `/workspaces/${encodeURIComponent(wid)}/registry/skill-packages/${encodeURIComponent(id)}/preview`,
+    {method:'POST',body:JSON.stringify(body)}),
+  registrySkillImport: (wid:string,id:string,body:RegistrySkillMapping,sha:string,previousVersion:number,requestId:string) =>
+    request<RegistrySkillImport>(`/workspaces/${encodeURIComponent(wid)}/registry/skill-packages/${encodeURIComponent(id)}/import`,
+      {method:'POST',body:JSON.stringify({...body,native_sha256:sha,request_id:requestId,expected_latest_version:previousVersion,
+        confirm_reviewed_advisory_only:true})}),
+  registrySkillExport: (wid:string,revision:SkillRevision,format:RegistryPackageFormat,license:string,provenance:string) =>
+    request<Blob>(`/workspaces/${encodeURIComponent(wid)}/registry/skill-packages/export`,
+      {method:'POST',body:JSON.stringify({slug:revision.slug,revision_id:revision.id,content_sha256:revision.content_sha256,
+        package_format:format,license,provenance,confirm_selected_content:true})},true),
   configReleases: (wid:string) => request<{items:ConfigReleaseSummary[];truncated:boolean}>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`),
   configRelease: (wid:string,id:string) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(id)}`),
-  configPublish: (wid:string,body:{request_id:string;tag:string;change_id:string;commit_id:string;expected_commit_sha256:string}) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`,{method:'POST',body:JSON.stringify(body)}),
+  configPublish: (wid:string,body:{request_id:string;tag:string;change_id:string;commit_id:string;expected_commit_sha256:string;notes?:string;artifact_refs?:ConfigReleaseArtifactRef[]}) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`,{method:'POST',body:JSON.stringify(body)}),
   configChannel: (wid:string,channel:'sandbox'|'staging') => request<ConfigChannel>(`/workspaces/${encodeURIComponent(wid)}/version-control/channels/${channel}`),
   configRuntimePreview: (wid:string, rid:string) =>
     request<RuntimeActivationPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(rid)}/activation-preview`),
@@ -1515,6 +1599,9 @@ export const api = {
     request<NativeEvaluationRun>(`/workspaces/${encodeURIComponent(wid)}/evaluation/runs`,{method:'POST',body:JSON.stringify(body)}),
   reviewEvaluation: (wid:string,rid:string,body:{request_id:string;receipt_sha256:string;decision:'accepted'|'changes_required';note:string}) =>
     request<NativeEvaluationDecision>(`/workspaces/${encodeURIComponent(wid)}/evaluation/runs/${encodeURIComponent(rid)}/review`,{method:'POST',body:JSON.stringify(body)}),
+  recheckEvaluation: (wid:string,rid:string,body:{receipt_sha256:string;expected_version:number;expected_preview_sha256:string;
+    expected_candidate_tree_sha256:string;confirm_isolated_preview:true}) =>
+    request<NativeEvaluationRecheck>(`/workspaces/${encodeURIComponent(wid)}/evaluation/runs/${encodeURIComponent(rid)}/recheck`,{method:'POST',body:JSON.stringify(body)}),
   evaluationHistory: (wid:string,after?:string) => request<{items:NativeEvaluationRun[];next_cursor:string|null}>(
     `/workspaces/${encodeURIComponent(wid)}/evaluation/runs${after?'?after='+encodeURIComponent(after):''}`),
   configChanges: (wid:string,before?:string) => request<{items:ConfigChange[];next_before:string|null}>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes${before?'?before='+encodeURIComponent(before):''}`),
@@ -1729,11 +1816,12 @@ export const api = {
   patchStatus: (wid: string, mid: string) => request<PatchProposal | null>(
     `/workspaces/${encodeURIComponent(wid)}/missions/${encodeURIComponent(mid)}/patch-draft`,
   ),
-  requestPatch: (wid: string, mid: string, worktree_id: string, file_path: string, instruction: string) =>
+  requestPatch: (wid: string, mid: string, worktree_id: string, files: string[], instruction: string) =>
     request<PatchProposal>(
       `/workspaces/${encodeURIComponent(wid)}/missions/${encodeURIComponent(mid)}/patch-draft`,
       { method: 'POST', body: JSON.stringify({
-        worktree_id, file_path, instruction, consent_send_source_to_model: true,
+        worktree_id, ...(files.length === 1 ? {file_path: files[0]} : {file_paths: files}),
+        instruction, consent_send_source_to_model: true,
       }) },
     ),
   acceptPatch: (wid: string, mid: string, proposal_id: string, expected_proposal_sha256: string) =>

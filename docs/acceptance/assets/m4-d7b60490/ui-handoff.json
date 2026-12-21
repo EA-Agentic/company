@@ -1,0 +1,56 @@
+[
+  {
+    "width": 320,
+    "height": 740,
+    "theme": "light",
+    "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+    "evidence": "/api/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/workbench-jobs/b061c80e-bcbd-4b05-8ab1-f38c44490fcc/browser-snapshot",
+    "generation": "c39a15177a83aaee5394e2c4377e92d082cdff4272fcd1454f45341e016d6123",
+    "image": "handoff-320-light.png"
+  },
+  {
+    "width": 320,
+    "height": 740,
+    "theme": "dark",
+    "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+    "evidence": "/api/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/workbench-jobs/b061c80e-bcbd-4b05-8ab1-f38c44490fcc/browser-snapshot",
+    "generation": "c39a15177a83aaee5394e2c4377e92d082cdff4272fcd1454f45341e016d6123",
+    "image": "handoff-320-dark.png"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+    "evidence": "/api/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/workbench-jobs/b061c80e-bcbd-4b05-8ab1-f38c44490fcc/browser-snapshot",
+    "generation": "c39a15177a83aaee5394e2c4377e92d082cdff4272fcd1454f45341e016d6123",
+    "image": "handoff-390-light.png"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+    "evidence": "/api/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/workbench-jobs/b061c80e-bcbd-4b05-8ab1-f38c44490fcc/browser-snapshot",
+    "generation": "c39a15177a83aaee5394e2c4377e92d082cdff4272fcd1454f45341e016d6123",
+    "image": "handoff-390-dark.png"
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "light",
+    "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+    "evidence": "/api/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/workbench-jobs/b061c80e-bcbd-4b05-8ab1-f38c44490fcc/browser-snapshot",
+    "generation": "c39a15177a83aaee5394e2c4377e92d082cdff4272fcd1454f45341e016d6123",
+    "image": "handoff-1366-light.png"
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "dark",
+    "route": "/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/conversations/17bdf51f-fe2b-44d0-a412-3bc030e46faf",
+    "evidence": "/api/workspaces/826d62e9-ce40-4731-b924-7f843ac97d60/workbench-jobs/b061c80e-bcbd-4b05-8ab1-f38c44490fcc/browser-snapshot",
+    "generation": "c39a15177a83aaee5394e2c4377e92d082cdff4272fcd1454f45341e016d6123",
+    "image": "handoff-1366-dark.png"
+  }
+]

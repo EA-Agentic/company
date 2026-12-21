@@ -691,5 +691,12 @@ class Security:
             }
             if payload.redacted:
                 from agentic_company.audit_sink import seal_export
-                return seal_export(result)
+                # Bind the actual requested continuation and its result to the
+                # same immutable envelope as the events. Historical v1 pages
+                # remain verifiable by the local sink.
+                return seal_export({
+                    **result,
+                    "after": str(payload.after) if payload.after is not None else None,
+                    "next_cursor": items[-1]["id"] if result["truncated"] else None,
+                }, cursor_bound=True)
             return result

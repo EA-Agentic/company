@@ -40,5 +40,33 @@ def test_page_current_decisions_before_applying_limit_and_acknowledge_exact_cue(
         assert client.put(pref, json={"expected_generation": 0, "show_optional": False}).status_code == 200
         optional, required = client.get(base).json()["items"]
         assert not optional["present"] and required["present"] and required["read"]
+        with factory.begin() as session:
+            row = session.get(RoutineRow, ids[3])
+            row.generation += 1
+            row.state = "changes_required"
+            session.add(RoutineEventRow(workspace_id=wid, routine_id=row.id, routine_version=1,
+                generation=row.generation, version_sha256="b" * 64, kind="changes_required",
+                authority="local_confirmation", actor=row.owner, request_id=str(uuid4()), request_sha256="e" * 64))
+        assert client.put(ack, json={"cue": critical["cue"]}).status_code == 409
+        _, fresh = client.get(base).json()["items"]
+        assert fresh["cue"] != critical["cue"] and fresh["present"] and not fresh["read"]
+        assert client.put(ack, json={"cue": fresh["cue"]}).json()["read"]
+        assert client.get(base).json()["items"][-1]["read"]
+    finally:
+        close(client, engine)
+
+
+def test_routine_preferences_reject_stale_writes_and_ignore_unchanged_values(tmp_path):
+    client, engine, _, wid, *_ = setup(tmp_path)
+    try:
+        path = f"/api/workspaces/{wid}/attention-preferences"
+        assert client.get(path).json() == {"generation": 0, "show_optional": True}
+        muted = {"generation": 1, "show_optional": False}
+        assert client.put(path, json={"expected_generation": 0, "show_optional": False}).json() == muted
+        assert client.put(path, json={"expected_generation": 0, "show_optional": True}).status_code == 409
+        assert client.put(path, json={"expected_generation": 1, "show_optional": False}).json() == muted
+        assert client.get(path).json() == muted
+        assert client.put(path, json={"expected_generation": 1, "show_optional": True}).json() == {
+            "generation": 2, "show_optional": True}
     finally:
         close(client, engine)

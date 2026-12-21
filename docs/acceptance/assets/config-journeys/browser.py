@@ -105,7 +105,7 @@ def allowed(directory, browser, width):
             recorded = page.get_by_role("heading", name="Recorded evaluation")
             recorded.wait_for()
             assert page.get_by_role("region", name="Evaluation receipt").get_by_role("table").get_by_text(
-                "passed", exact=True).count() > 0
+                "Passed", exact=True).count() > 0
             capture(page, "pipeline", width, recorded)
             post("/branches/candidate/commits", entries=[], expected_generation=change_event["generation"],
                  expected_head=change_event["head_commit_id"], message="Withdraw the previous candidate")

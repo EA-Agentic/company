@@ -1,5 +1,7 @@
 # M7 implementation status — Evaluation & Memory
 
+[20 December M5–M8 source checkpoint](../acceptance/m5-m8-independent.md) · [Integrated Local verification assignment](CODEX_M5_M8_INTEGRATED_HANDOFF.md). Source extends the earlier records below. Canonical acceptance is unchanged.
+
 ## Supplemental memory plan — 2026-12-07
 
 The [Native Memory program](memory/README.md) now defines the remaining and expanded memory target through 14 phases, 80 development cards and 14 future Codex gates. It includes baseline/source mapping, current six-tool references, architecture, exact common contracts, scoped agent work packets and acceptance scenarios. This is planning only: new memory work remains planned / NOT_RUN and this document's original M7 source/acceptance counts are unchanged. Implementation starts in a later assignment. See [the original-card crosswalk](memory/BASELINE_AND_MAPPING.md) to avoid treating supplemental source work as automatic CTX/A-15/E-CI acceptance.

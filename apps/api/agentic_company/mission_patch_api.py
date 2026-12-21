@@ -10,7 +10,7 @@ import json
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import sessionmaker
@@ -20,6 +20,10 @@ from agentic_company.db import (
     MissionRow, RepositoryCheckoutRow, WorkspaceRow,
 )
 from agentic_company.mission_delivery import validate_target
+from agentic_company.patch_manifests import (
+    MANIFEST_PREFIX, MAX_FILES, MultiFileProposal, Scope, Selection, canonical,
+    checked_snapshot, review_proposal, reviewed_draft, validate_paths,
+)
 
 
 def hash_text(value: str) -> str:
@@ -28,14 +32,22 @@ def hash_text(value: str) -> str:
 
 class PatchRequest(BaseModel):
     worktree_id: str
-    file_path: str = Field(min_length=1, max_length=300)
+    file_path: str | None = Field(default=None, min_length=1, max_length=300)
+    file_paths: list[str] | None = Field(default=None, min_length=2, max_length=MAX_FILES)
     instruction: str = Field(min_length=10, max_length=1200)
     consent_send_source_to_model: Literal[True]
 
-    @field_validator("file_path")
-    @classmethod
-    def safe_path(cls, value: str) -> str:
-        return validate_target(value)
+    @model_validator(mode="after")
+    def safe_paths(self):
+        if (self.file_path is None) == (self.file_paths is None):
+            raise ValueError("Select one file or one bounded manifest")
+        if self.file_paths is not None:
+            validate_paths(sorted(self.file_paths))
+            for path in self.file_paths:
+                validate_target(path)
+        else:
+            validate_target(self.file_path)
+        return self
 
     @field_validator("instruction")
     @classmethod
@@ -69,10 +81,28 @@ class PatchRead(BaseModel):
     original: str | None
     rationale: str | None
     suggested_tests: list[str]
+    manifest: dict | None = None
+    file_paths: list[str] | None = None
 
     @classmethod
     def from_row(cls, row: MissionPatchDraftRow) -> "PatchRead":
+        manifest = paths = None
+        if row.file_path.startswith(MANIFEST_PREFIX):
+            try:
+                if row.snapshot_sha256:
+                    snapshot = checked_snapshot(row.file_path, row.snapshot_text, row.snapshot_sha256)
+                    paths = [item.path for item in snapshot.files]
+                    if row.state in {"proposed", "accepted"}:
+                        proposal = MultiFileProposal.model_validate_json(row.replacement)
+                        if proposal.digest != row.replacement_sha256:
+                            raise ValueError("Proposal digest changed")
+                        manifest = review_proposal(snapshot, proposal)
+                else:
+                    paths = list(Selection.model_validate_json(row.snapshot_text).paths)
+            except ValueError:
+                raise HTTPException(409, "Manifest identity changed") from None
         return cls(
+            manifest=manifest, file_paths=paths,
             id=row.id, mission_id=row.mission_id, workspace_id=row.workspace_id,
             worktree_id=row.worktree_id, file_path=row.file_path, instruction=row.instruction,
             state=row.state,
@@ -80,8 +110,8 @@ class PatchRead(BaseModel):
             attempts=row.snapshot_attempts + row.model_attempts,
             preimage_sha256=row.snapshot_sha256,
             proposed_sha256=row.replacement_sha256,
-            replacement=row.replacement if row.state == "proposed" else None,
-            original=row.snapshot_text if row.state == "proposed" else None,
+            replacement=row.replacement if row.state == "proposed" and not paths else None,
+            original=row.snapshot_text if row.state == "proposed" and not paths else None,
             rationale=row.rationale if row.state == "proposed" else None,
             suggested_tests=json.loads(row.suggested_tests_json)
             if row.state == "proposed" and row.suggested_tests_json else [],
@@ -124,17 +154,6 @@ def register_patch_routes(app: FastAPI, factory: sessionmaker) -> None:
             )):
                 raise HTTPException(409, "Mission execution already requested")
 
-            existing = session.scalar(select(MissionPatchDraftRow).where(
-                MissionPatchDraftRow.mission_id == mid
-            ))
-            if existing:
-                if existing.workspace_id != wid or existing.worktree_id != payload.worktree_id or (
-                    existing.file_path != payload.file_path or
-                    existing.instruction != payload.instruction.strip()
-                ):
-                    raise HTTPException(409, "Mission already has a different patch request")
-                return PatchRead.from_row(existing)
-
             worktree = session.get(GitWorktreeRow, payload.worktree_id)
             if not worktree or worktree.workspace_id != wid or worktree.state != "ready":
                 raise HTTPException(409, "Ready worktree in this workspace is required")
@@ -142,9 +161,32 @@ def register_patch_routes(app: FastAPI, factory: sessionmaker) -> None:
             if not checkout or checkout.workspace_id != wid or checkout.state != "ready":
                 raise HTTPException(409, "Source checkout is not ready")
 
+            target = payload.file_path
+            selection = None
+            if payload.file_paths:
+                try:
+                    scope = Scope(workspace_id=wid, worktree_id=worktree.id,
+                                  source_id=checkout.source_id, checkout_id=checkout.id, revision=worktree.revision_sha)
+                    selection = Selection(scope=scope, paths=sorted(payload.file_paths))
+                    target = selection.target
+                except ValueError:
+                    raise HTTPException(409, "Pinned worktree revision required") from None
+
+            existing = session.scalar(select(MissionPatchDraftRow).where(
+                MissionPatchDraftRow.mission_id == mid
+            ))
+            if existing:
+                if existing.workspace_id != wid or existing.worktree_id != payload.worktree_id or (
+                    existing.file_path != target or
+                    existing.instruction != payload.instruction.strip()
+                ):
+                    raise HTTPException(409, "Mission already has a different patch request")
+                return PatchRead.from_row(existing)
+
             row = MissionPatchDraftRow(
                 mission_id=mid, workspace_id=wid, worktree_id=worktree.id,
-                file_path=payload.file_path, instruction=payload.instruction.strip(),
+                file_path=target, instruction=payload.instruction.strip(),
+                snapshot_text=canonical(selection).decode() if selection else None,
                 plan_sha256=approval.plan_sha256,
                 requested_by_principal_id=getattr(getattr(request.state, "principal", None), "id", None),
                 state="queued", phase="snapshot",
@@ -188,6 +230,12 @@ def register_patch_routes(app: FastAPI, factory: sessionmaker) -> None:
             if (not worktree or worktree.workspace_id != wid or worktree.state != "ready" or
                     not checkout or checkout.workspace_id != wid or checkout.state != "ready"):
                 raise HTTPException(409, "A ready worktree in this workspace is required")
+
+            if draft.file_path.startswith(MANIFEST_PREFIX):
+                try:
+                    reviewed_draft(draft, source_id=checkout.source_id, checkout_id=checkout.id, revision=worktree.revision_sha)
+                except ValueError:
+                    raise HTTPException(409, "Manifest or pinned revision changed") from None
 
             existing = session.scalar(select(MissionExecutionRow).where(
                 MissionExecutionRow.mission_id == mid,
@@ -246,6 +294,8 @@ def register_patch_routes(app: FastAPI, factory: sessionmaker) -> None:
                     raise HTTPException(409, "Snapshot attempt budget exhausted")
                 row.state = "queued"
             else:
+                if row.file_path.startswith(MANIFEST_PREFIX) and row.state != "blocked":
+                    raise HTTPException(409, "Manifest model outcome requires review before another request")
                 if row.model_attempts >= 2 or row.snapshot_text is None:
                     raise HTTPException(409, "Model attempt budget exhausted or snapshot missing")
                 row.state = "ready_for_model"

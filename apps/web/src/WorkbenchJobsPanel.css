@@ -1,0 +1,17 @@
+.workbench-jobs {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.workbench-jobs :is(select, input[type="file"], button) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+.workbench-jobs select {
+  display: block;
+  inline-size: 100%;
+}
+.workbench-jobs code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

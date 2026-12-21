@@ -9,12 +9,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from collections import defaultdict, deque
 
 from sqlalchemy import create_engine, func, inspect, select, text
 from sqlalchemy.orm import Session
 
-from agentic_company.config_repository import get_commit, read_tree
+from agentic_company.config_repository import get_commit
 from agentic_company.config_releases import _release
+from agentic_company.config_runtime_activation import _receipt
 from agentic_company.db import ManagedArtifactRow, ModelConnectionRow, SkillRevisionRow
 from agentic_company.managed_identity_models import ManagedMembershipRow
 from agentic_company.model_connections import cipher, read_bound_envelope
@@ -26,11 +28,87 @@ from agentic_company.service_identity_models import ServiceGrantRow
 from agentic_company.signed_skill_packages import require_trust
 from agentic_company.skills_api import revision_integrity
 from agentic_company.version_control_models import (
-    WorkspaceConfigBranchRow, WorkspaceConfigChannelEventRow, WorkspaceConfigCommitRow,
+    WorkspaceConfigActivationRow, WorkspaceConfigBranchRow, WorkspaceConfigChannelEventRow, WorkspaceConfigCommitRow,
     WorkspaceConfigRefEventRow, WorkspaceConfigReleaseRow,
 )
 
 MAX_ROWS = 100000
+
+
+def repository_graph(rows):
+    """Check all commit parents and cycles in linear time within the scan bound."""
+    nodes = {(row.workspace_id, row.id): (row.parent_id, row.merge_parent_id) for row in rows}
+    pending = {}
+    children = defaultdict(list)
+    for key, parents in nodes.items():
+        parent, merge_parent = parents
+        if merge_parent is not None and (parent is None or merge_parent == parent):
+            raise ValueError("Invalid merge ancestry")
+        refs = [(key[0], parent_id) for parent_id in parents if parent_id is not None]
+        if any(ref not in nodes for ref in refs):
+            raise ValueError("Commit parent unavailable in workspace")
+        pending[key] = len(refs)
+        for ref in refs:
+            children[ref].append(key)
+    ready = deque(key for key, count in pending.items() if not count)
+    visited = 0
+    while ready:
+        key = ready.popleft()
+        visited += 1
+        for child in children[key]:
+            pending[child] -= 1
+            if not pending[child]:
+                ready.append(child)
+    if visited != len(nodes):
+        raise ValueError("Configuration ancestry cycle")
+    return nodes
+
+
+def verify_ref_history(graph, branches, events):
+    """Require the append-only generation chain, including earlier events."""
+    heads = {(row.workspace_id, row.name): (row.generation, row.head_commit_id) for row in branches}
+    current = {}
+    for row in events:
+        key = (row.workspace_id, row.branch_name)
+        if key not in heads:
+            raise ValueError("Configuration branch unavailable")
+        generation, previous = current.get(key, (0, None))
+        if row.generation != generation + 1 or row.previous_commit_id != previous:
+            raise ValueError("Configuration branch history discontinuity")
+        parents = graph.get((row.workspace_id, row.head_commit_id))
+        if row.head_commit_id is not None and parents is None:
+            raise ValueError("Configuration history commit unavailable")
+        if generation == 0:
+            expected = "initialize" if row.branch_name == "main" else "branch"
+            if row.kind != expected or (expected == "initialize" and row.head_commit_id is not None):
+                raise ValueError("Invalid configuration history origin")
+        elif row.kind == "commit":
+            if parents != (previous, None):
+                raise ValueError("Configuration history commit ancestry changed")
+        elif row.kind == "merge":
+            if (parents is None or (previous is not None and
+                    (parents[0] != previous or parents[1] is None))
+                    or (previous is None and (parents[0] is None or parents[1] is not None))):
+                raise ValueError("Configuration merge ancestry changed")
+        else:
+            raise ValueError("Unexpected configuration event")
+        current[key] = (row.generation, row.head_commit_id)
+    if current != heads:
+        raise ValueError("Configuration branch heads differ from history")
+
+
+def verify_selection_history(events, *, activation=False):
+    """Check channel/activation sequence and exact historical predecessor."""
+    current = {}
+    for row in events:
+        key = (row.workspace_id,) if activation else (row.workspace_id, row.channel)
+        generation, previous = current.get(key, (0, None))
+        if row.generation != generation + 1:
+            raise ValueError("Configuration selection history discontinuity")
+        if activation and _receipt(row)["preview"]["previous_release_id"] != previous:
+            raise ValueError("Activation predecessor changed")
+        current[key] = (row.generation, row.release_id)
+    return current
 
 
 def verify_restored(engine, expected_revision: str, *, row_limit: int = MAX_ROWS) -> dict:
@@ -38,6 +116,8 @@ def verify_restored(engine, expected_revision: str, *, row_limit: int = MAX_ROWS
         raise RuntimeError("Restore integrity inspection requires PostgreSQL")
     if not 1 <= row_limit <= MAX_ROWS:
         raise ValueError("Invalid inspection row limit")
+    from agentic_company.config_repository import historical_tree
+
     checks = {}
 
     with Session(engine, autoflush=False) as session, session.begin():
@@ -69,9 +149,58 @@ def verify_restored(engine, expected_revision: str, *, row_limit: int = MAX_ROWS
             if not ok:
                 raise ValueError("Integrity mismatch")
 
+        def bounded_rows(query, *, scalars=False):
+            rows = session.execute(query.limit(row_limit + 1).execution_options(yield_per=32))
+            if scalars:
+                rows = rows.scalars()
+            for index, row in enumerate(rows):
+                ensure(index < row_limit)
+                yield row
+
+        def chain_check(name, validate):
+            try:
+                validate()
+                checks[name] = {"pass": True}
+            except Exception:
+                checks[name] = {"pass": False, "error": "HISTORY_INTEGRITY_UNAVAILABLE"}
+
+        def ref_history():
+            model = WorkspaceConfigCommitRow
+            graph = repository_graph(bounded_rows(select(
+                model.workspace_id, model.id, model.parent_id, model.merge_parent_id
+            ).order_by(model.workspace_id, model.id)))
+            model = WorkspaceConfigBranchRow
+            branches = bounded_rows(select(
+                model.workspace_id, model.name, model.generation, model.head_commit_id
+            ).order_by(model.workspace_id, model.name))
+            model = WorkspaceConfigRefEventRow
+            events = bounded_rows(select(
+                model.workspace_id, model.branch_name, model.generation, model.previous_commit_id,
+                model.head_commit_id, model.kind,
+            ).order_by(model.workspace_id, model.branch_name, model.generation))
+            verify_ref_history(graph, branches, events)
+
+        def channel_history():
+            model = WorkspaceConfigChannelEventRow
+            current = verify_selection_history(bounded_rows(select(
+                model.workspace_id, model.channel, model.generation, model.release_id,
+            ).order_by(model.workspace_id, model.channel, model.generation)))
+            # The historical chain can contain an opaque retired resource.
+            # The current selection still needs a fully readable release.
+            for (wid, _channel), (_generation, release_id) in current.items():
+                _release(session, wid, release_id)
+
+        def activation_history():
+            model = WorkspaceConfigActivationRow
+            current = verify_selection_history(bounded_rows(
+                select(model).order_by(model.workspace_id, model.generation),
+                scalars=True), activation=True)
+            for (wid,), (_generation, release_id) in current.items():
+                _release(session, wid, release_id)
+
         def commit(row):
             get_commit(session, row.workspace_id, row.id)
-            read_tree(session, row.workspace_id, row.id)
+            historical_tree(session, row.workspace_id, row.id)
             for parent in (row.parent_id, row.merge_parent_id):
                 if parent is not None:
                     ensure(parent != row.id)
@@ -89,7 +218,12 @@ def verify_restored(engine, expected_revision: str, *, row_limit: int = MAX_ROWS
                    and event.head_commit_id == row.head_commit_id)
 
         def channel(row):
-            _release(session, row.workspace_id, row.release_id)
+            _release(session, row.workspace_id, row.release_id, historical=True)
+
+        def activation(row):
+            release, _ = _release(session, row.workspace_id, row.release_id, historical=True)
+            receipt = _receipt(row)["preview"]
+            ensure(receipt["manifest_sha256"] == release.manifest_sha256)
 
         def artifact(row):
             ensure(len(row.content) == row.size_bytes
@@ -114,8 +248,12 @@ def verify_restored(engine, expected_revision: str, *, row_limit: int = MAX_ROWS
         scan("commits", WorkspaceConfigCommitRow, commit)
         scan("branches", WorkspaceConfigBranchRow, branch)
         scan("releases", WorkspaceConfigReleaseRow,
-             lambda row: _release(session, row.workspace_id, row.id))
+             lambda row: _release(session, row.workspace_id, row.id, historical=True))
         scan("channels", WorkspaceConfigChannelEventRow, channel)
+        scan("activations", WorkspaceConfigActivationRow, activation)
+        chain_check("configuration_ref_history", ref_history)
+        chain_check("configuration_channel_history", channel_history)
+        chain_check("configuration_activation_history", activation_history)
         scan("artifacts", ManagedArtifactRow, artifact)
         scan("skills", SkillRevisionRow, lambda row: ensure(revision_integrity(row)))
         scan("packages", RegistrySkillPackageRow, package)

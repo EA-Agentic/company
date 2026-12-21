@@ -34,7 +34,7 @@
       "progress_authority": "../program.json + ../backlog.json + ../progress.json + ../program-progress.json",
       "activation_record": null,
       "blockers": [],
-      "notes": "M1 passed on the reviewed integration tree. M2 has 35/36 accepted on f8df078a25adb20bbeb402938414e50f88729360 in #257. M3 has 17/19 accepted after #263. UX-22 is in progress. The remaining GATE-02 needs live provider and integrated delivery evidence. See docs/acceptance/m2-delivery.md. See FINAL_COMPLETION_REPORT.md for the integrated source review and the original ledgers for acceptance. No phase transition."
+      "notes": "M1 passed on the reviewed integration tree. M2 has 35/36 accepted on f8df078a25adb20bbeb402938414e50f88729360 in #257. M3 has 17/19 accepted after #263. M4 has 12/15 (80.0%) accepted. See docs/acceptance/m4-results.md. UX-22 is in progress. The remaining GATE-02 needs live provider and integrated delivery evidence. See docs/acceptance/m2-delivery.md. See FINAL_COMPLETION_REPORT.md for the integrated source review and the original ledgers for acceptance. No phase transition."
     },
     {
       "id": "MASTER-P01",

@@ -11,7 +11,6 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from agentic_company.mission_delivery import validate_target
-from agentic_company.patch_snapshot_worker import read_scoped_file
 
 MAX_FILES = 8
 MAX_BYTES = 65536
@@ -30,8 +29,32 @@ class Scope(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     workspace_id: UUID
     source_id: UUID
+    checkout_id: UUID | None = None
     worktree_id: UUID
     revision: str = Field(pattern=r"^[a-f0-9]{40}([a-f0-9]{24})?$")
+
+
+# The existing patch and execution tables have one immutable target key. A
+# leading slash can never be a user-supplied validate_target() file path.
+MANIFEST_PREFIX = "/manifest-v1/"
+
+
+class Selection(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    scope: Scope
+    paths: tuple[str, ...] = Field(min_length=2, max_length=MAX_FILES)
+
+    @field_validator("paths")
+    @classmethod
+    def safe_paths(cls, value):
+        validate_paths(list(value))
+        for path in value:
+            validate_target(path)
+        return value
+
+    @property
+    def target(self):
+        return MANIFEST_PREFIX + sha(canonical(self))
 
 
 class SourceFile(BaseModel):
@@ -82,7 +105,7 @@ class Replacement(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     path: str
     expected_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
-    replacement: str = Field(max_length=20000)
+    replacement: str = Field(min_length=1, max_length=20000)
 
     @field_validator("path")
     @classmethod
@@ -118,14 +141,51 @@ class MultiFileProposal(BaseModel):
 
 def capture_snapshot(root: Path, scope: Scope, paths: list[str]) -> PatchSnapshot:
     """Caller must already hold the scoped revision authorization."""
-    validate_paths(paths)
+    from agentic_company.patch_snapshot_worker import read_scoped_file
+    Selection(scope=scope, paths=paths)
     files = []
+    remaining = MAX_BYTES
     for path in paths:
-        validate_target(path)
         original, digest = read_scoped_file(root, str(scope.workspace_id), str(scope.source_id),
                                             str(scope.worktree_id), path)
+        remaining -= len(original.encode("utf-8"))
+        if remaining < 0:
+            raise ValueError("Snapshot limit exceeded")
         files.append(SourceFile(path=path, original=original, source_sha256=digest))
+    for item in files:
+        _, current = read_scoped_file(root, str(scope.workspace_id), str(scope.source_id),
+                                      str(scope.worktree_id), item.path)
+        if current != item.source_sha256:
+            raise ValueError("Source changed during capture")
     return PatchSnapshot(scope=scope, files=tuple(files))
+
+
+def checked_snapshot(target: str, text: str, expected: str) -> PatchSnapshot:
+    snapshot = PatchSnapshot.model_validate_json(text)
+    selection = Selection(scope=snapshot.scope, paths=[f.path for f in snapshot.files])
+    if selection.target != target or snapshot.digest != expected or sha(text.encode()) != expected:
+        raise ValueError("Snapshot selection or identity changed")
+    return snapshot
+
+
+def reviewed_draft(row, *, source_id: str, checkout_id: str, revision: str):
+    snapshot = checked_snapshot(row.file_path, row.snapshot_text, row.snapshot_sha256)
+    if snapshot.scope != Scope(workspace_id=row.workspace_id, worktree_id=row.worktree_id,
+                               source_id=source_id, checkout_id=checkout_id, revision=revision):
+        raise ValueError("Source identity changed")
+    proposal = MultiFileProposal.model_validate_json(row.replacement)
+    if proposal.digest != row.replacement_sha256 or sha(row.replacement.encode()) != proposal.digest:
+        raise ValueError("Proposal digest changed")
+    review_proposal(snapshot, proposal)
+    return snapshot, proposal
+
+
+def _diff(source: SourceFile, replacement: Replacement) -> str:
+    lines = unified_diff(source.original.splitlines(keepends=True),
+                         replacement.replacement.splitlines(keepends=True),
+                         fromfile="a/" + source.path, tofile="b/" + source.path)
+    return "".join(line if line.endswith("\n") else line + "\n\\ No newline at end of file\n"
+                   for line in lines)
 
 
 def review_proposal(snapshot: PatchSnapshot, proposal: MultiFileProposal) -> dict:
@@ -137,11 +197,11 @@ def review_proposal(snapshot: PatchSnapshot, proposal: MultiFileProposal) -> dic
     changes = []
     for source, replacement in zip(snapshot.files, proposal.files):
         data = replacement.replacement.encode("utf-8")
+        if data == source.original.encode("utf-8"):
+            raise ValueError("Each selected file must change")
         changes.append({"path": source.path, "before_sha256": source.source_sha256,
                         "after_sha256": sha(data), "size_bytes": len(data),
-                        "diff": "".join(unified_diff(source.original.splitlines(keepends=True),
-                            replacement.replacement.splitlines(keepends=True),
-                            fromfile="a/" + source.path, tofile="b/" + source.path))})
+                        "diff": _diff(source, replacement)})
     return {"version": 1, "scope": snapshot.scope.model_dump(mode="json"),
             "snapshot_sha256": snapshot.digest, "proposal_sha256": proposal.digest,
             "changes": changes}

@@ -13,7 +13,15 @@ AGENTIC_COMPANY_APPROVED_MCP_READ_TOOLS='[{"endpoint":"https://tools.example.inv
 
 Discovery saves the catalog and its hash. The current native grant is pinned to server ID, registration version, catalog SHA-256 and one tool name. The selected tool must have a closed empty-object input schema (no properties or required fields and `additionalProperties: false`). The native capability is `mcp.read`; it sends empty arguments only. Use the existing scoped native read-admission path and reviewed Workspace grants; no automatic enablement follows catalog discovery.
 
-The JSON response subset for protocol 2025-11-25 permits the existing stateless request path. Explicitly allowlisted endpoints may use an isolated one-use session via `AGENTIC_COMPANY_MCP_STATEFUL_URLS`. Session IDs stay in memory, are endpoint-bound, and do not enter model or receipt payloads. There is no SSE, credential forwarding, automatic renegotiation, arbitrary argument support or remote business mutation in this path.
+The JSON response subset for protocol 2025-11-25 permits the existing stateless request path. Explicitly allowlisted endpoints may use an isolated one-use session via `AGENTIC_COMPANY_MCP_STATEFUL_URLS`. Session IDs stay in memory, are endpoint-bound, and do not enter model or receipt payloads. An explicitly approved finite POST SSE profile uses
+`AGENTIC_COMPANY_MCP_SSE_URLS`, also intersected with approved endpoint
+URLs, and may be used on both stateless and one-use session paths. Its
+single complete response event must match the request ID under the same byte
+and time limits. Long-lived GET streams, event resume, server-initiated work,
+automatic retry, credential forwarding, arbitrary arguments and remote
+business mutation remain unsupported. A changed transport approval before
+or after the response stops continuation. The four non-secret MCP allowlists
+are passed consistently to API and chat-model worker by the Docker profiles.
 
 ## Dispatch and failure
 

@@ -1,5 +1,7 @@
 # M6 development status — registry foundation
 
+[20 December M5–M8 source checkpoint](../acceptance/m5-m8-independent.md) · [Integrated Local verification assignment](CODEX_M5_M8_INTEGRATED_HANDOFF.md). Source extends the earlier records below. Canonical acceptance is unchanged.
+
 Date: 2026-12-04. Integration base: `e4f50b0e9b7ccb1ffe0f8174e73e1a514013c4f5`. Source preparation: offline commits `c5e1e97b6d81b869b9f28ac30bae715e28e57991` and `ac777dcb96809b54af26d3efff7d174123a51b85`. The two Python blobs are transferred unchanged, with matching Git object identities. The old recovery branch is not merged; no earlier develop files are replaced.
 
 ## Scope and implementation boundary

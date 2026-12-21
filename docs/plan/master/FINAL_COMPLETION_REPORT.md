@@ -1,10 +1,14 @@
-# Master program checkpoint · 19 December 2026
+# Master program checkpoint · 20 December 2026
+
+[20 December M5–M8 source checkpoint](../../acceptance/m5-m8-independent.md) · [Integrated Local verification assignment](../CODEX_M5_M8_INTEGRATED_HANDOFF.md). Source extends the earlier records below. Canonical acceptance is unchanged.
 
 **P00 remains active.** The application is on develop. Release qualification, promotion and independent visual approval remain open.
 
 M1 passed on [b38fbaa6](../../acceptance/gate-01.md) with all eleven cards accepted. M2 has [35 of 36 accepted](../../acceptance/m2-delivery.md). GATE-02 needs a real model delivery and review on a single qualified revision.
 
 M3 has [17 of 19 accepted](../../acceptance/m3-studio.md). UX-22 is in progress. GATE-03 requires UX-22 and GATE-02.
+
+M4 has [12/15 (80.0%) accepted](../../acceptance/m4-results.md). GATE-04 still depends on GATE-03. No release decision has been made.
 
 ## First M2 checkpoint
 
@@ -43,11 +47,11 @@ No API, schema, role, SDK, execution, migration or application contract change. 
 
 ## Progress and dependencies
 
-The [core matrix](../FINAL_DEVELOPMENT_COMPLETION_REPORT.md) and [milestones](../PRODUCT_READINESS_P0.md#product-readiness-canonical-p00) retain the original card mapping. UX-22 verification brings starts to 159/171. The 154/154 source starts do not establish implementation completion. M1 has 11/11 accepted. Of 88 outstanding cards, 75 are in progress and 13 have no recorded start. The planner currently offers no new eligible card. Continue active work.
+The [core matrix](../FINAL_DEVELOPMENT_COMPLETION_REPORT.md) and [milestones](../PRODUCT_READINESS_P0.md#product-readiness-canonical-p00) retain the original card mapping. AUTO-06 verification brings starts to 160/171. The 154/154 source starts do not establish implementation completion. M1 has 11/11 accepted. Of 71 outstanding cards, 60 are in progress and 11 have no recorded start. The planner currently offers no new eligible card. Continue active work.
 
 | Phase | Scope | Source completion | Acceptance |
 | --- | --- | --- | --- |
-| P00 · Original Agentic Company Core | 154 source cards | Unverified | 88/171 (51.5%) |
+| P00 · Original Agentic Company Core | 154 source cards | Unverified | 100/171 (58.5%) |
 | P01 · Native Memory Engine | 80 cards + 14 gates | Unverified | 0/94 |
 | P02 · SuperAgent Harness | 6 planned packages | Unverified | Child scope pending |
 | P03 · Advanced Multi-Agent Orchestration | 6 planned packages | Unverified | Child scope pending |

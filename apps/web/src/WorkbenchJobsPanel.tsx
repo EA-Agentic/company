@@ -1,3 +1,4 @@
+import './WorkbenchJobsPanel.css';
 import { useEffect, useRef, useState } from 'react';
 import {api,type WorkbenchJobList} from './api';
 import {ActionButton,useAccess} from './Access';
@@ -32,17 +33,17 @@ function Jobs({workspaceId,conversationId,turnId,runId,editable}:{workspaceId:st
     const value=await api.workbenchJobs(workspaceId,conversationId,turnId);
     if(!live())return;
     if(value.run_id!==runId){setData(null);throw Error('The current Run changed. Refresh Run details.');}
-    setData(value);
+    setConfirmed(false);setGrantId('');setData(value);
   }
   const grant=data?.eligible_grants.find(g=>g.id===grantId);
   const selected=data?.items.find(j=>j.id===jobId&&j.state==='awaiting_operator_runner');
   function queue(){
     if(!editable||!grant||!confirmed)return;
-    const identity=runId+':'+grant.id+':'+grant.version;
+    const identity=[runId,grant.id,grant.version,grant.browser_read?.id].join(':');
     if(!pending.current||pending.current.identity!==identity)pending.current={identity,id:crypto.randomUUID()};
     const requestId=pending.current.id;
     void act(async live=>{
-      await api.workbenchQueue(workspaceId,conversationId,turnId,{request_id:requestId,grant_id:grant.id,expected_grant_version:grant.version,expected_run_id:runId,confirm_offline_runner_transfer:true});
+      await api.workbenchQueue(workspaceId,conversationId,turnId,{request_id:requestId,grant_id:grant.id,expected_grant_version:grant.version,expected_run_id:runId,expected_browser_invocation_id:grant.browser_read?.id,confirm_offline_runner_transfer:true});
       if(!live())return;pending.current=null;setConfirmed(false);await load(live);if(live())setNotice('Job recorded. Awaiting a separately operated runner; nothing has executed here.');
     });
   }
@@ -57,15 +58,23 @@ function Jobs({workspaceId,conversationId,turnId,runId,editable}:{workspaceId:st
     });
   }
   const jobPath=(id:string)=>'/api/workspaces/'+encodeURIComponent(workspaceId)+'/workbench-jobs/'+encodeURIComponent(id);
-  return <details>
+  return <details className="workbench-jobs">
     <summary>Offline Workbench jobs</summary>
-    <p>Attach fixed text metadata or sanitized static HTML screenshot evidence to this Run. An operator must transfer the reviewed bundle to a separate runner. This does not execute shell commands, browse live pages, or prove QA.</p>
+    <p>Choose an approved text inspection, outline, document export or static screenshot. An operator transfers the exact bundle to an offline runner. A screenshot records a view and cannot establish functional correctness.</p>
     <button type="button" disabled={busy} onClick={()=>void act(async live=>{setData(null);await load(live);})}>Load current jobs and eligible grants</button>
     {busy&&<p role="status">Working…</p>}{error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
     {data&&<>{data.blocker&&<p role="status">{data.blocker}</p>}
       {editable&&!data.blocker&&<>{data.eligible_grants.length?<><label>Exact approved Workbench grant<select value={grantId} disabled={busy} onChange={e=>{setGrantId(e.target.value);setConfirmed(false);pending.current=null;}}><option value="">Select</option>{data.eligible_grants.map(g=><option key={g.id} value={g.id}>{g.target.capability} · {g.target.artifact_id} · {g.remaining_calls} remaining</option>)}</select></label>
-        {grant&&<><p>Source <code>{grant.target.source_sha256}</code></p><p>Image <code>{grant.target.image_id}</code></p><label><input type="checkbox" checked={confirmed} disabled={busy} onChange={e=>setConfirmed(e.target.checked)}/> Confirm transfer of the exact approved workspace-visible source to the trusted offline runner.</label><ActionButton disabled={busy||!confirmed} type="button" onClick={queue}>Record job</ActionButton></>}</>:<p>No current Workbench grant is available. A workspace administrator must approve an exact artifact, profile and image using the Workbench grant API.</p>}</>}
+        {grant&&<>
+          {grant.delivery&&<p>Document <code>{grant.delivery.document_id}</code> · revision {grant.delivery.revision}</p>}
+          {grant.target.capability==='browser.screenshot'&&<p>{grant.browser_read
+            ? 'Link this screenshot to the approved read recorded at '+grant.browser_read.observed_at+'.'
+            : 'Standalone HTML screenshot. No live observation is attached.'}</p>}
+          <p>Source <code>{grant.target.source_sha256}</code></p><p>Image <code>{grant.target.image_id}</code></p><label><input type="checkbox" checked={confirmed} disabled={busy} onChange={e=>setConfirmed(e.target.checked)}/> Confirm transfer of the exact approved workspace-visible source to the trusted offline runner.</label><ActionButton disabled={busy||!confirmed} type="button" onClick={queue}>Record job</ActionButton></>}</>:<p>No current Workbench grant is available. A workspace administrator must approve an exact artifact, profile and image using the Workbench grant API.</p>}</>}
       <ul>{data.items.map(j=><li key={j.id}><strong>{j.capability??'Workbench job'} · {j.state}</strong>
+        {j.delivery&&<p>Document <code>{j.delivery.document_id}</code> · revision {j.delivery.revision}</p>}
+        {j.state==='completed'&&j.browser_snapshot_href===jobPath(j.id)+'/browser-snapshot'&&
+          <p><a href={j.browser_snapshot_href} target="_blank" rel="noopener noreferrer">Inspect snapshot evidence (JSON)</a></p>}
         {j.manifest_sha256&&<p>Manifest <code>{j.manifest_sha256}</code></p>}
         {j.receipt_sha256&&<p>Receipt <code>{j.receipt_sha256}</code></p>}
         {j.receipt?.error_code&&<p>{j.receipt.error_code}</p>}

@@ -1,0 +1,8 @@
+.workspace-registry label:not(.registry-checkbox) { display:grid; gap:4px; min-width:0; max-width:100%; }
+.workspace-registry input:not([type="checkbox"]), .workspace-registry textarea, .workspace-registry select {
+  max-width:100%; min-width:0; width:100%; box-sizing:border-box;
+}
+.workspace-registry .resource-history-controls label { flex:1 1 200px; }
+.workspace-registry .registry-checkbox { display:flex; align-items:flex-start; gap:8px; overflow-wrap:anywhere; }
+.workspace-registry .registry-checkbox input { width:auto; flex:none; }
+.workspace-registry button { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; }

@@ -7,9 +7,14 @@ returned by this surface.
 from __future__ import annotations
 
 from fastapi import HTTPException, Request, Response
-from sqlalchemy import select
+from sqlalchemy import func, select
 
+from agentic_company.a2a_observation_models import A2AObservationRow
 from agentic_company.db import McpServerRow, WorkspaceRow
+from agentic_company.interop_provenance import configured_consumers
+from agentic_company.m6_a2a_client import _peers
+from agentic_company.m6_a2a_server import _publications
+from agentic_company.m6_acp_api import _bindings
 from agentic_company.mcp_registry import PROTOCOL, approved_endpoints
 from agentic_company.m6_mcp_session import stateful_endpoint
 from agentic_company.mcp_read_invocation import McpReadTarget, current_mcp_target
@@ -21,6 +26,17 @@ def _workspace(session, wid):
     row = session.get(WorkspaceRow, wid, populate_existing=True)
     if row is None or row.archived_at is not None:
         raise HTTPException(404, "Workspace unavailable")
+
+
+def _configured_count(loader, wid):
+    # Invalid deployment configuration is visible without returning the
+    # binding, peer endpoint, secret reference or credentials.
+    try:
+        count = sum(key[0] == wid for key in loader())
+    except HTTPException:
+        return {"configuration_state": "invalid", "configured_count": None}
+    return {"configuration_state": "configured" if count else "unconfigured",
+            "configured_count": count}
 
 
 def register_protocol_studio_routes(app, factory):
@@ -40,6 +56,16 @@ def register_protocol_studio_routes(app, factory):
                 "transport": "one_use_json_session" if stateful_endpoint(row.endpoint) else "stateless_json",
                 "catalog_sha256": row.catalog_sha256,
             } for row in rows[:50]]
+            observations = session.scalar(select(func.count()).select_from(A2AObservationRow).where(
+                A2AObservationRow.workspace_id == workspace_id))
+            last_observed = session.scalar(select(func.max(A2AObservationRow.created_at)).where(
+                A2AObservationRow.workspace_id == workspace_id))
+        configuration = {
+            "A2A server": _configured_count(_publications, workspace_id),
+            "A2A peer": _configured_count(_peers, workspace_id),
+            "ACP": _configured_count(_bindings, workspace_id),
+            "CloudEvents": _configured_count(configured_consumers, workspace_id),
+        }
         profiles = [
             ("MCP client", PROTOCOL, "bounded_json_read", "explicit_endpoint_and_read_grant"),
             ("MCP server", PROTOCOL, "exact_native_service_read_with_oauth_discovery", "service_audience_required"),
@@ -57,7 +83,11 @@ def register_protocol_studio_routes(app, factory):
         return {"workspace_id": workspace_id, "service_audience_configured": service_enabled,
                 "profiles": [{"protocol": name, "version": version, "source_profile": profile,
                               "configuration_requirement": requirement,
-                              "conformance": "not_verified"} for name, version, profile, requirement in profiles],
+                              "conformance": "not_verified", **configuration.get(name, {})}
+                             for name, version, profile, requirement in profiles],
+                "observations": {"a2a_peer": {"quarantined_count": observations,
+                                               "last_observed_at": last_observed,
+                                               "native_completion_verified": False}},
                 "mcp_servers": servers, "truncated": len(rows) > 50,
                 "probe_mode": "non_executing", "execution_authority": False}
 

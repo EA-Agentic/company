@@ -20,14 +20,18 @@ from agentic_company.agent_revision_codec import canonical_json
 
 MAX_SOURCE = 256 * 1024
 MAX_OUTPUT = 8 * 1024 * 1024
-CAPABILITIES = ("terminal.inspect", "browser.screenshot")
+CAPABILITIES = ("terminal.inspect", "browser.screenshot", "document.outline", "document.pdf", "document.docx")
 IMAGE_PATTERN = r"^sha256:[a-f0-9]{64}$"
 SHA_PATTERN = r"^[a-f0-9]{64}$"
 IMAGE_ENV = {
     "terminal.inspect": "AGENTIC_COMPANY_WORKBENCH_TERMINAL_IMAGE_ID",
     "browser.screenshot": "AGENTIC_COMPANY_WORKBENCH_BROWSER_IMAGE_ID",
+    "document.outline": "AGENTIC_COMPANY_WORKBENCH_OUTLINE_IMAGE_ID",
+    "document.pdf": "AGENTIC_COMPANY_WORKBENCH_EXPORT_IMAGE_ID",
+    "document.docx": "AGENTIC_COMPANY_WORKBENCH_EXPORT_IMAGE_ID",
 }
-ARTIFACT_NAMES = {"terminal.inspect": "command.json", "browser.screenshot": "screenshot.png"}
+ARTIFACT_NAMES = {"terminal.inspect": "command.json", "browser.screenshot": "screenshot.png",
+                  "document.outline": "outline.json", "document.pdf": "document.pdf", "document.docx": "document.docx"}
 
 
 def sha(data: bytes) -> str:
@@ -49,7 +53,7 @@ def unb64(value: str, limit: int) -> bytes:
 
 class WorkbenchTarget(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-    capability: Literal["terminal.inspect", "browser.screenshot"]
+    capability: Literal["terminal.inspect", "browser.screenshot", "document.outline", "document.pdf", "document.docx"]
     artifact_id: UUID
     source_sha256: str = Field(pattern=SHA_PATTERN)
     image_id: str = Field(pattern=IMAGE_PATTERN)
@@ -84,6 +88,9 @@ def checked_source(session, wid, actor, target, *, lock=False):
             or row.media_type not in media
             or (target.capability == "browser.screenshot" and row.media_type != "text/html")):
         raise HTTPException(409, "WORKBENCH_SOURCE_SCOPE_CHANGED")
+    if target.capability in ("document.pdf", "document.docx"):
+        from agentic_company.delivery_exports import delivery_pin
+        delivery_pin(session, wid, row.id, actor)
     data = verified_content(row)
     try:
         text = data.decode("utf-8")
@@ -96,7 +103,7 @@ def checked_source(session, wid, actor, target, *, lock=False):
 
 class ArtifactReceipt(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
-    name: Literal["command.json", "screenshot.png"]
+    name: Literal["command.json", "screenshot.png", "outline.json", "document.pdf", "document.docx"]
     sha256: str = Field(pattern=SHA_PATTERN)
     size_bytes: int = Field(ge=1, le=MAX_OUTPUT)
 
@@ -109,7 +116,7 @@ class RunnerReceipt(BaseModel):
     job_id: str = Field(pattern=r"^[a-f0-9-]{36}$")
     workspace_id: str = Field(pattern=r"^[a-f0-9-]{36}$")
     native_run_id: str = Field(pattern=r"^[a-f0-9-]{36}$")
-    capability: Literal["terminal.inspect", "browser.screenshot"]
+    capability: Literal["terminal.inspect", "browser.screenshot", "document.outline", "document.pdf", "document.docx"]
     source_sha256: str = Field(pattern=SHA_PATTERN)
     image_id: str = Field(pattern=IMAGE_PATTERN)
     runner_key_sha256: str = Field(pattern=SHA_PATTERN)
@@ -196,6 +203,29 @@ def verify_signed_result(payload, manifest, manifest_sha, source, public_key):
         if (observed != expected_metadata or type(observed["bytes"]) is not int
                 or type(observed["lines"]) is not int):
             raise ValueError("Text metadata mismatch")
+    elif receipt["capability"] in ("document.pdf", "document.docx"):
+        from agentic_company.delivery_exports import validate_export
+        validate_export(artifact, receipt["capability"])
+    elif receipt["capability"] == "document.outline":
+        # Reconstruct the bounded profile independently of the untrusted runner output.
+        text = source.decode("utf-8")
+        if any(ord(c) < 32 and c not in "\t\r\n" for c in text):
+            raise ValueError("Invalid outline input")
+        headings = []
+        fenced = False
+        for line_no, line in enumerate(text.replace("\r\n", "\n").replace("\r", "\n").split("\n"), 1):
+            if line.lstrip().startswith(chr(96) * 3):
+                fenced = not fenced
+                continue
+            match = re.fullmatch(r"(#{1,6})[ \t]+(.+?)\s*", line)
+            if match and not fenced:
+                headings.append({"line": line_no, "level": len(match[1]), "title": match[2][:256]})
+                if len(headings) > 512:
+                    raise ValueError("Too many headings")
+        expected = json.dumps({"source_sha256": sha(source), "headings": headings},
+                              sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+        if artifact != expected:
+            raise ValueError("Document outline mismatch")
     elif not validate_png(artifact):
         raise ValueError("Static screenshot integrity failed")
     return raw, artifact

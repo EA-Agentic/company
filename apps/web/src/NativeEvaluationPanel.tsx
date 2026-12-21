@@ -1,11 +1,13 @@
 import {useEffect,useRef,useState} from 'react';
-import {api,type ConfigChangeDetail,type NativeEvaluationSuite,type NativeEvaluationRun,type NativeEvaluationDefinition} from './api';
+import {api,type ConfigChangeDetail,type NativeEvaluationSuite,type NativeEvaluationRun,type NativeEvaluationDefinition,type NativeEvaluationRecheck} from './api';
 import {useAccess} from './Access';
 import {readContextVersion} from './pendingReads';
 import {UiButton} from './ui/Primitives';
+import './NativeEvaluationPanel.css';
 
 const optional=['policy.authorized_read','policy.explicit_deny','policy.conflicting_scope'];
 const external=['live_model_quality','runtime_scope_regression','browser_regression','functional_qa'];
+const resultLabel=(state:string|undefined)=>state==='passed'?'Passed':state==='failed'?'Failed':state==='not_run'?'Not run':'Unavailable';
 
 export default function NativeEvaluationPanel({workspaceId,change,archived}:{
   workspaceId:string;change:ConfigChangeDetail;archived:boolean;
@@ -22,6 +24,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
   const [selected,setSelected]=useState('');
   const [suiteCursor,setSuiteCursor]=useState<string|null>(null);
   const [run,setRun]=useState<NativeEvaluationRun|null>(null);
+  const [recheck,setRecheck]=useState<NativeEvaluationRecheck|null>(null);
   const [required,setRequired]=useState(false);
   const [loaded,setLoaded]=useState(false);
   const [history,setHistory]=useState<NativeEvaluationRun[]>([]);
@@ -42,7 +45,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
   const reviewable=!!access?.review&&!archived;
   const manageable=!!access?.manage&&!archived;
 
-  function clear(){++ticket.current;locked.current=false;setBusy(false);setLoaded(false);setRun(null);
+  function clear(){++ticket.current;locked.current=false;setBusy(false);setLoaded(false);setRun(null);setRecheck(null);
     setSuites([]);setSelected('');setHistory([]);setHistoryLoaded(false);setSuiteCursor(null);setHistoryCursor(null);setNote('');}
   async function action(fn:(current:()=>boolean)=>Promise<void>){
     if(locked.current)return;locked.current=true;
@@ -57,7 +60,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
     if(detail.evaluation&&(detail.evaluation.change_id!==change.id||
       detail.evaluation.receipt.candidate_tree_sha256!==change.candidate_tree_sha256))
       throw Error('Evaluation candidate changed.');
-    setSuites(page.items);setSuiteCursor(page.next_cursor);setRun(detail.evaluation);
+    setSuites(page.items);setSuiteCursor(page.next_cursor);setRun(detail.evaluation);setRecheck(null);
     setSelected(old=>page.items.some(item=>item.id===old)?old:page.items.find(item=>item.available_for_preview)?.id??'');
     setRequired(detail.evaluated_changes_required);setLoaded(true);
   }
@@ -75,7 +78,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
   return <section className="resource-history-evaluation" aria-label="Candidate evaluation">
     <h4>Candidate evaluation and isolated Arena</h4>
     <p>Compare the exact baseline and candidate using structural checks and fixed synthetic policy cases.
-      No provider, external tool, deployment or model-quality measurement runs here.</p>
+      Version 2 also exercises bounded synthetic Mission dependency validation. No provider, external tool, deployment or model-quality measurement runs here.</p>
     <UiButton disabled={busy} onClick={()=>void action(refresh)}>Refresh evaluation</UiButton>
     {busy&&<p role="status">Reading or recording evaluation…</p>}{error&&<p role="alert">{error}</p>}
     {loaded&&<p>{required?'Operator requires evaluated changes.':'Evaluation is optional until a candidate is bound.'}
@@ -99,7 +102,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
       <UiButton disabled={busy||!name||!Number.isInteger(version)||version<0||!Number.isInteger(cohort)||cohort<1||cohort>100}
         onClick={()=>update(()=>api.createEvaluationSuite(workspaceId,{request_id:crypto.randomUUID(),name,
           expected_latest_version:version,definition:{mode,optional_cases:checks,required_external:requiredChecks,
-            cohort_percent:mode==='isolated_preview'?100:cohort,max_checks:24}}))}>Record suite version</UiButton>
+            cohort_percent:mode==='isolated_preview'?100:cohort,max_checks:32}}))}>Record suite version</UiButton>
     </details>}
     {loaded&&<label>Suite version <select value={selected} disabled={busy} onChange={e=>{setSelected(e.target.value);setNote('');}}>
       <option value="">Select a recorded suite</option>{suites.map(item=><option key={item.id} value={item.id}>{item.name} v{item.version}
@@ -109,7 +112,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
       const page=await api.evaluationSuites(workspaceId,suiteCursor);if(current()){setSuites(old=>[...old,...page.items.filter(item=>!old.some(x=>x.id===item.id))]);setSuiteCursor(page.next_cursor);}
     })}>More suite versions</UiButton>}
     {suite&&<><code style={{overflowWrap:'anywhere'}}>{suite.definition_sha256}</code>
-      <p>{suite.definition.mode} · {suite.definition.cohort_percent}% optional cohort</p>
+      <p>{suite.engine} · {suite.definition.mode} · {suite.definition.cohort_percent}% optional cohort</p>
       {reviewable&&!suite.review&&!suite.stopped&&<><label>Suite review note<textarea value={note} maxLength={1000} disabled={busy} onChange={e=>setNote(e.target.value)}/></label>
         {(['accepted','changes_required'] as const).map(decision=><UiButton key={decision} disabled={busy||note.trim().length<10}
           onClick={()=>update(()=>api.reviewEvaluationSuite(workspaceId,suite.id,{request_id:crypto.randomUUID(),
@@ -127,14 +130,38 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
     {run&&comparison&&<section aria-label="Evaluation receipt">
       <h5>Recorded evaluation</h5><p>{run.current_evaluation_ready?'Current reviewed evaluation ready':
         comparison.gate_passed?'Structural checks passed; independent current review required':'Required checks or regressions block evaluation'}</p>
-      <code style={{overflowWrap:'anywhere'}}>{run.receipt_sha256}</code>
+      <p>{run.receipt.engine}</p>
+      <dl>
+        <dt>Baseline tree</dt><dd><code style={{overflowWrap:'anywhere'}}>{run.receipt.baseline_tree_sha256}</code></dd>
+        <dt>Candidate tree</dt><dd><code style={{overflowWrap:'anywhere'}}>{run.receipt.candidate_tree_sha256}</code></dd>
+        <dt>Suite definition</dt><dd><code style={{overflowWrap:'anywhere'}}>{run.receipt.definition_sha256}</code></dd>
+        <dt>Receipt</dt><dd><code style={{overflowWrap:'anywhere'}}>{run.receipt_sha256}</code></dd>
+      </dl>
       <p>Baseline {comparison.results.baseline.duration_ms} ms · Candidate {comparison.results.candidate.duration_ms} ms
         {' · '}No provider calls or external effects.</p>
       <table><thead><tr><th>Check</th><th>Baseline</th><th>Candidate</th></tr></thead><tbody>
         {comparison.results.candidate.cases.map(item=><tr key={item.id}><th scope="row">{item.id}{item.required?' (required)':''}</th>
-          <td>{baseline.get(item.id)??'unavailable'}</td><td>{item.state}</td></tr>)}</tbody></table>
+          <td>{resultLabel(baseline.get(item.id))}</td><td>{resultLabel(item.state)}</td></tr>)}</tbody></table>
       {!!comparison.required_blockers.length&&<p role="alert">Required blockers: {comparison.required_blockers.join(', ')}</p>}
       {!!comparison.regressions.length&&<p role="alert">Regressions: {comparison.regressions.join(', ')}</p>}
+      {!!comparison.failed_checks.length&&<p role="alert">Failed checks: {comparison.failed_checks.join(', ')}</p>}
+      {!!comparison.selection.excluded_optional.length&&<p>Outside the synthetic optional cohort: {comparison.selection.excluded_optional.join(', ')}</p>}
+      {editable&&!change.stale&&<UiButton disabled={busy} onClick={()=>void action(async current=>{
+        setRecheck(null);
+        const result=await api.recheckEvaluation(workspaceId,run.id,{
+          receipt_sha256:run.receipt_sha256,expected_version:change.version,
+          expected_preview_sha256:change.preview_sha256,expected_candidate_tree_sha256:change.candidate_tree_sha256,
+          confirm_isolated_preview:true});
+        if(current()){
+          if(result.run_id!==run.id||result.receipt_sha256!==run.receipt_sha256)throw Error('Evaluation recheck identity changed.');
+          setRecheck(result);
+        }
+      })}>Recheck recorded cases</UiButton>}
+      {recheck&&<p role={recheck.matches_recorded?'status':'alert'}>
+        {recheck.matches_recorded?'Recheck matched the recorded cases.':'Recheck differs from recorded cases. A new reviewable candidate may be needed.'}
+        {' '}{recheck.comparison.gate_passed?'Required structural and synthetic cases pass.':'Required checks or regressions still block acceptance.'}
+        {' '}No new review, receipt or activation was recorded.
+      </p>}
       <details><summary>Dependency impact ({comparison.impact.affected_paths.length} paths)</summary>
         <ul className="resource-history-list">{comparison.impact.edges.map(edge=><li key={edge.source}><strong>{edge.source}</strong>
           <span>Before: {edge.before.join(', ')||'none'} · After: {edge.after.join(', ')||'none'}</span></li>)}</ul></details>
@@ -142,7 +169,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
       {reviewable&&!run.review&&!change.stale&&change.state!=='merged'&&<>
         <label>Evaluation review note<textarea value={note} maxLength={1000} disabled={busy} onChange={e=>setNote(e.target.value)}/></label>
         {(['accepted','changes_required'] as const).map(decision=><UiButton key={decision}
-          disabled={busy||note.trim().length<10||decision==='accepted'&&!comparison.gate_passed}
+          disabled={busy||note.trim().length<10||decision==='accepted'&&(!comparison.gate_passed||recheck?.matches_recorded===false)}
           onClick={()=>update(()=>api.reviewEvaluation(workspaceId,run.id,{request_id:crypto.randomUUID(),
             receipt_sha256:run.receipt_sha256,decision,note}))}>{decision==='accepted'?'Review exact evaluation':'Request evaluation changes'}</UiButton>)}
       </>}

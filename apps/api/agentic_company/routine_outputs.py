@@ -30,7 +30,7 @@ from agentic_company.model_run_calls import CALL_PROTOCOL, call_rows
 from agentic_company.model_runs import ModelRunError
 from agentic_company.project_scope import ProjectScopeError, visible_project_scope
 from agentic_company.project_scope_models import ProjectRunRow
-from agentic_company.routine_admission import _occurrence, _run_matches, require_routine_run_current
+from agentic_company.routine_admission import RoutineConsent, _occurrence, _run_matches, require_routine_run_current
 from agentic_company.routine_admission_models import (
     RoutineOutputCandidateRow, RoutineOutputDecisionRow, RoutineRunAdmissionRow,
 )
@@ -45,13 +45,13 @@ MAX_OUTPUT_BYTES = 48000
 class PrepareOutput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     expected_candidate_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
-    confirm_review_share: Literal[True]
+    confirm_review_share: RoutineConsent
 
 
 class WithdrawOutput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     expected_candidate_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
-    confirm_withdrawal: Literal[True]
+    confirm_withdrawal: RoutineConsent
 
 
 class DecideOutput(BaseModel):

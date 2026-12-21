@@ -1,6 +1,6 @@
 # Development closure and independent review
 
-[19 December verification checkpoint](master/FINAL_COMPLETION_REPORT.md) · M1 accepted · 88 of 171 accepted.
+[20 December verification checkpoint](master/FINAL_COMPLETION_REPORT.md) · M1 accepted · [M4 has 12 of 15 accepted](../acceptance/m4-results.md) · 100 of 171 accepted.
 
 Status: reconciliation in progress. This report records the integration baseline. A release candidate has not been qualified.
 

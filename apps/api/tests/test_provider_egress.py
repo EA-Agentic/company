@@ -230,3 +230,28 @@ def test_transport_uses_real_tls_hostname_and_single_http_request(tmp_path, monk
     assert result == {'choices':[]}
     assert len(observed) == 1 and observed[0][1] == {'model':'fixture'}
     assert observed[0][0].startswith(b'POST /v1/chat/completions HTTP/1.1')
+
+
+@pytest.mark.parametrize(("data", "media", "diagnostic", "media_class"), [
+    (b'<html>provider-private-body</html>', 'text/html; private=secret', 'invalid_json', 'html'),
+    (b'data: provider-private-body\n\n', 'text/event-stream', 'invalid_json', 'event_stream'),
+    (b'{"choices": [], "choices": ["provider-private-body"]}', 'application/json', 'duplicate_member', 'json'),
+    (b'{"usage": {"cost": NaN}}', 'application/json', 'nonfinite_number', 'json'),
+    (b'{"usage": {"cost": 1e9999}}', 'application/json', 'nonfinite_number', 'json'),
+    (b'["provider-private-body"]', 'application/json', 'non_object', 'json'),
+    (b'', 'application/json', 'empty_body', 'json'),
+])
+def test_invalid_response_records_bounded_diagnostic_without_retry(monkeypatch, caplog, data, media, diagnostic, media_class):
+    calls = install_transport(monkeypatch)
+    class Response(FakeResponse):
+        def getheader(self, name, default=None):
+            return media if name == 'Content-Type' else default
+    monkeypatch.setattr(egress.http.client.HTTPSConnection, 'getresponse', lambda self: Response(200, data))
+    with pytest.raises(egress.ProviderEgressError, match='RESPONSE_INVALID') as error:
+        egress.post_provider_json('https://provider.example/v1','test-secret-123',{'model':'private-model'},timeout_seconds=5)
+    assert error.value.outcome_unknown and error.value.http_status == 200
+    assert error.value.response_diagnostic == diagnostic
+    assert len([call for call in calls if call[0]=='request']) == 1
+    assert f'media={media_class}' in caplog.text and f'reason={diagnostic}' in caplog.text
+    for private in ('provider-private-body','test-secret-123','private-model','provider.example','private=secret'):
+        assert private not in caplog.text and private not in str(error.value)

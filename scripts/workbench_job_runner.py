@@ -44,7 +44,7 @@ def checked_bundle(bundle, reviewed_sha, approved_image, key):
     if not isinstance(bundle, dict) or set(bundle) != {"manifest", "manifest_sha256", "source_b64"}:
         raise WorkbenchError("INVALID_JOB_BUNDLE")
     manifest = bundle["manifest"]
-    if (not isinstance(manifest, dict) or set(manifest) != {"version", "workspace_id", "job_id",
+    if (not isinstance(manifest, dict) or set(manifest) - {"delivery", "browser_observation"} != {"version", "workspace_id", "job_id",
             "native_run_id", "grant_id", "grant_version", "artifact_id", "runner_key_sha256",
             "sandbox_manifest", "sandbox_manifest_sha256"}
             or type(manifest["version"]) is not int or manifest["version"] != 1
@@ -62,6 +62,26 @@ def checked_bundle(bundle, reviewed_sha, approved_image, key):
             or sandbox.capability not in CAPABILITIES
             or sandbox.source_path != ("source.html" if sandbox.capability == "browser.screenshot" else "source.txt")):
         raise WorkbenchError("INVALID_FIXED_JOB_SCOPE")
+    if sandbox.capability in ("document.pdf", "document.docx"):
+        delivery = manifest.get("delivery")
+        if (not isinstance(delivery, dict) or set(delivery) != {
+                "profile", "document_id", "revision", "source_manifest_sha256"}
+                or delivery["profile"] != "workbench-export-v2"
+                or type(delivery["revision"]) is not int or delivery["revision"] < 1
+                or not isinstance(delivery["document_id"], str)
+                or str(UUID(delivery["document_id"])) != delivery["document_id"]
+                or not isinstance(delivery["source_manifest_sha256"], str)
+                or not re.fullmatch(r"[a-f0-9]{64}", delivery["source_manifest_sha256"])):
+            raise WorkbenchError("INVALID_DELIVERY_PIN")
+    elif "delivery" in manifest:
+        raise WorkbenchError("UNEXPECTED_DELIVERY_PIN")
+    if "browser_observation" in manifest:
+        pin = manifest["browser_observation"]
+        if (sandbox.capability != "browser.screenshot" or not isinstance(pin, dict)
+                or set(pin) != {"id", "sha256"} or not isinstance(pin["id"], str)
+                or not re.fullmatch(r"[a-f0-9-]{36}", pin["id"]) or str(UUID(pin["id"])) != pin["id"]
+                or not isinstance(pin["sha256"], str) or not re.fullmatch(r"[a-f0-9]{64}", pin["sha256"])):
+            raise WorkbenchError("INVALID_BROWSER_PIN")
     source = unb64(bundle["source_b64"], MAX_SOURCE)
     if not source or b"\0" in source or sha(source) != sandbox.source_sha256:
         raise WorkbenchError("SOURCE_REVIEW_MISMATCH")
@@ -103,6 +123,11 @@ def execute(bundle, *, reviewed_sha, approved_image, key, output_root, socket):
                 if state == "completed" else None)
     if state == "completed" and (not blob or artifact != observed.get("artifact")):
         raise WorkbenchError("ARTIFACT_READBACK_MISMATCH")
+    if state == "completed" and sandbox.capability in ("document.pdf", "document.docx"):
+        # Reconciliation must also reproduce bytes when no container was launched.
+        from workbench_payload import deterministic_result
+        if blob != deterministic_result(sandbox.capability, source):
+            raise WorkbenchError("EXPORT_REPRODUCTION_MISMATCH")
     receipt = RunnerReceipt(version=1, job_manifest_sha256=reviewed_sha,
         sandbox_manifest_sha256=manifest["sandbox_manifest_sha256"], job_id=sandbox.run_id,
         workspace_id=sandbox.workspace_id, native_run_id=manifest["native_run_id"],

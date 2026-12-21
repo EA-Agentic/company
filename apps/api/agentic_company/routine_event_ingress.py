@@ -94,7 +94,8 @@ def _authorize_review(session, security, row, version):
     else:
         member = session.get(WorkspaceMemberRow, (row.workspace_id, event.actor), populate_existing=True)
         admin = any(principal_id(security.settings.issuer, subject) == event.actor for subject in security.settings.admin_subjects)
-        valid = event.authority == "human_reviewer" and (admin or member and member.role in ("reviewer", "admin"))
+        valid = (event.authority == "human_reviewer" and event.actor not in (row.owner, version.author)
+                 and (admin or member and member.role in ("reviewer", "admin")))
     if not valid:
         raise HTTPException(409, "Routine reviewer authority changed")
 
@@ -151,6 +152,8 @@ def register_occurrence_routes(app, factory):
     async def signed_event(source: str, request: Request):
         binding, secret = _binding(source)
         security = request.app.state.security
+        if any(len(request.headers.getlist(key)) != 1 for key in ("X-Agentic-Timestamp", "X-Agentic-Signature")):
+            raise HTTPException(401, "Event authentication failed")
         timestamp = request.headers.get("X-Agentic-Timestamp", "")
         signature = request.headers.get("X-Agentic-Signature", "")
         if not re.fullmatch(r"[0-9]{10}", timestamp) or not re.fullmatch(r"[a-f0-9]{64}", signature):
@@ -162,6 +165,13 @@ def register_occurrence_routes(app, factory):
             if len(raw) + len(part) > MAX_BODY:
                 raise HTTPException(413, "Event body too large")
             raw.extend(part)
+        # A streamed upload may outlive its signature or source configuration.
+        # Reject in-flight rotation or rebinding before any admission lookup.
+        if abs(datetime.now(timezone.utc).timestamp() - int(timestamp)) > MAX_AGE:
+            raise HTTPException(401, "Event authentication expired")
+        current, current_secret = _binding(source)
+        if current != binding or not hmac.compare_digest(secret, current_secret):
+            raise HTTPException(401, "Event authentication changed")
         expected = hmac.new(secret, b"v1\n" + source.encode() + b"\n" + timestamp.encode() + b"\n" + bytes(raw), hashlib.sha256).hexdigest()
         if not hmac.compare_digest(expected, signature):
             raise HTTPException(401, "Event authentication failed")

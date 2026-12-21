@@ -1,0 +1,23 @@
+import os,tempfile,subprocess,secrets,socket,sys,runpy
+from contextlib import contextmanager
+import ci_postgres_roles as ci
+@contextmanager
+def localpg():
+ with tempfile.TemporaryDirectory() as tmp:
+    path=tmp+'/db'
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1',0))
+        port=sock.getsockname()[1]
+    pw=secrets.token_urlsafe(27)
+    open(tmp+'/pass','w').write(pw)
+    def run(*cmd):subprocess.run(cmd,check=True,stdout=subprocess.DEVNULL)
+    run('initdb','-D',path,'-U','postgres','--auth-local=trust','--auth-host=scram-sha-256','--pwfile='+tmp+'/pass','-E','UTF8','--locale=C')
+    try: run('pg_ctl','-D',path,'-l',tmp+'/log','-o',f'-c unix_socket_directories= -p {port} -h 127.0.0.1','-w','start')
+    except Exception:print(open(tmp+'/log').read());raise
+    try:
+        os.environ['PGPASSWORD']=pw;run('createdb','-U','postgres','-h','127.0.0.1','-p',str(port),'agentic_company')
+        yield f'postgresql+psycopg://postgres:{pw}@127.0.0.1:{port}/agentic_company',port
+    finally:run('pg_ctl','-D',path,'-m','fast','stop')
+ci.database=localpg
+try:runpy.run_path('docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py',run_name='__main__')
+except subprocess.CalledProcessError as e: print(str(e.stderr)[-800:]);sys.exit(1)

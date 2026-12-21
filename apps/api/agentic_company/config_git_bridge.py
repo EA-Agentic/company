@@ -66,6 +66,24 @@ def verify_git_proof(value: dict) -> tuple[bytes, dict]:
     if (not separator or not lines or lines[0] != b"tree " + proof.tree_sha.encode("ascii")
             or sum(line.startswith(b"tree ") for line in lines) != 1):
         raise ValueError("Commit tree mismatch")
+    # Require a normal Git commit object, not just self-consistent bytes with
+    # a tree-like first line. No signer or author is trusted by this proof.
+    index = 1
+    parents = set()
+    while index < len(lines) and lines[index].startswith(b"parent "):
+        parent = lines[index][7:]
+        if (len(parent) != width or re.fullmatch(rb"[0-9a-f]+", parent) is None
+                or parent in parents or len(parents) >= 16):
+            raise ValueError("Invalid commit ancestry header")
+        parents.add(parent)
+        index += 1
+    identity = rb"[^\x00<>\n]* <[^\x00<>\n]+> -?[0-9]+ [+-][0-9]{4}"
+    if (b"\x00" in header or index + 2 > len(lines)
+            or re.fullmatch(b"author " + identity, lines[index]) is None
+            or re.fullmatch(b"committer " + identity, lines[index + 1]) is None
+            or any(line.startswith((b"tree ", b"parent ", b"author ", b"committer "))
+                   for line in lines[index+2:])):
+        raise ValueError("Invalid commit identity headers")
     # Dedicated bridge branch: exactly one plain root file. No extra entries,
     # links, executable modes, submodules, tree recursion or archive extraction.
     expected_tree = b"100644 " + FILENAME.encode("ascii") + b"\0" + bytes.fromhex(proof.blob_sha)

@@ -40,7 +40,40 @@ jobs:
           export M2_WORKBENCH_TEST_IMAGE="$(docker image inspect --format '{{.Id}}' m2-workbench-test:local)"
           test -n "$M2_WORKBENCH_TEST_IMAGE"
           echo "Terminal image $M2_WORKBENCH_TEST_IMAGE"
-          python -m pytest -q apps/api/tests/test_workbench_jobs.py -k offline_transfer
+          docker build -q --target outline -f docker/workbench/Dockerfile --build-arg BASE_IMAGE="$image" -t m4-outline:local .
+          docker build -q --target export -f docker/workbench/Dockerfile --build-arg BASE_IMAGE="$image" -t m4-export:local .
+          export M4_OUTLINE_TEST_IMAGE="$(docker image inspect --format '{{.Id}}' m4-outline:local)"
+          export M4_EXPORT_TEST_IMAGE="$(docker image inspect --format '{{.Id}}' m4-export:local)"
+          test -n "$M4_OUTLINE_TEST_IMAGE" && test -n "$M4_EXPORT_TEST_IMAGE"
+          echo "Outline image $M4_OUTLINE_TEST_IMAGE"
+          echo "Export image $M4_EXPORT_TEST_IMAGE"
+          python -m pytest -q -vv apps/api/tests/test_workbench_jobs.py -k offline_transfer
+          python -m pytest -q -vv apps/api/tests/test_m4_exports.py -k offline_export
+      - name: Check optional isolated Chromium host capability and capture
+        run: |
+          image=$(sed -n 's/^ARG PYTHON_IMAGE=//p' apps/api/Dockerfile)
+          docker build -q --target browser-alpine -f docker/workbench/Dockerfile --build-arg BASE_IMAGE="$image" -t m4-browser:local .
+          export M4_BROWSER_TEST_IMAGE="$(docker image inspect --format '{{.Id}}' m4-browser:local)"
+          test -n "$M4_BROWSER_TEST_IMAGE"
+          echo "Browser image $M4_BROWSER_TEST_IMAGE"
+          # Chromium needs unprivileged user namespaces under this no-new-privileges profile.
+          # A denial is an explicit CAP-03 blocker. Never turn off the Chromium sandbox.
+          if docker run --rm -i --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges \
+            --security-opt=seccomp=builtin --entrypoint=/usr/local/bin/python "$M4_BROWSER_TEST_IMAGE" -IB - <<'PY'
+          import os
+          try:
+              os.unshare(os.CLONE_NEWUSER)
+          except PermissionError:
+              raise SystemExit(77)
+          PY
+          then
+            M4_SNAPSHOT_DIR="$RUNNER_TEMP/m4-browser" python -m pytest -vv apps/api/tests/test_m4_browser_snapshot.py
+          else
+            status=$?
+            test "$status" = 77 || exit "$status"
+            echo "::warning::CAP-03 BLOCKED - isolated Chromium requires an approved user-namespace host."
+            echo "CAP-03 BLOCKED. No Docker browser acceptance on this host." >> "$GITHUB_STEP_SUMMARY"
+          fi
   postgres-roles:
     name: Isolated PostgreSQL process roles
     runs-on: ubuntu-24.04
@@ -89,6 +122,22 @@ jobs:
           "$RUNNER_TEMP/m3-access.xml"
           apps/api/tests/test_service_identity.py
           apps/api/tests/test_work_discussions.py
+      - name: Verify native routines and Staging operations with restricted roles
+        env:
+          PYTHONPATH: apps/api:apps/api/tests:scripts
+        run: |
+          python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py \
+            "$RUNNER_TEMP/m4-routines.xml" apps/api/tests/test_routine_version_contract.py \
+            apps/api/tests/test_m4_routine_boundaries.py apps/api/tests/test_external_operations.py
+          python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py \
+            "$RUNNER_TEMP/m4-recovery.xml" apps/api/tests/test_m4_recovery.py
+      - name: Verify two-file publication across isolated process roles
+        env:
+          PYTHONPATH: apps/api:apps/api/tests:scripts
+        run: |
+          docker image inspect --format '{{.Id}}' "$(python -c 'from ci_postgres_roles import postgres_image; print(postgres_image())')"
+          python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py \
+            "$RUNNER_TEMP/m4-manifest.xml" apps/api/tests/test_m4_manifest.py::test_manifest_roles
       - name: Retain sanitized role evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

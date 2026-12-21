@@ -74,6 +74,9 @@ def current_source_reply(session, wid, owner, turn_id, *, require_owner_live=Fal
         )
         from agentic_company.model_runs import ModelRunError
         try:
+            from agentic_company.conversation_compaction import derived_reply_is_current
+            if not derived_reply_is_current(session, turn, run, owner):
+                raise ValueError("Compacted reply source changed")
             checked_preview(session, wid, owner, run.reference_claims_json, run.reference_preview_sha256,
                             agent_id=conversation.agent_id, project_id=None)
             if run.tool_grant_id and not completed_read_context_is_current(

@@ -1,0 +1,4 @@
+PASS 390px empty, candidate review, evaluated pipeline, stale, release, Agent diff
+PASS 390px non-member: denied API and unavailable route
+PASS 1280px empty, candidate review, evaluated pipeline, stale, release, Agent diff
+PASS 1280px non-member: denied API and unavailable route

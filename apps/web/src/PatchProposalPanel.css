@@ -15,3 +15,6 @@
 .patch-compare pre{padding:12px;border:1px solid light-dark(var(--ux-control),#435171);border-radius:8px;background:light-dark(var(--field),#0f1725);color:light-dark(var(--ux-muted),#d1e2f7);white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow-y:auto;font-size:11px;line-height:1.5}
 .patch-tests{border-left:2px solid light-dark(var(--ux-control),#9eacff);padding-left:11px}
 @media(max-width:750px){.patch-compare{grid-template-columns:1fr}}
+.patch-panel{min-width:0;overflow-wrap:anywhere}
+.patch-manifest pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;background:var(--field);color:var(--ink);border:1px solid var(--ux-control);padding:12px;border-radius:8px;font-size:12px;line-height:1.55}
+.patch-manifest .patch-check{margin-block:12px}

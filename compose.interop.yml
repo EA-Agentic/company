@@ -1,0 +1,10 @@
+# Optional configuration-only overlay for explicitly reviewed protocol bindings.
+# Combine with the supported OIDC deployment. Defaults expose no new binding.
+# A2A token files require a separate private, operator-owned API-only override.
+services:
+  api:
+    environment:
+      AGENTIC_COMPANY_A2A_PUBLICATIONS: ${AGENTIC_COMPANY_A2A_PUBLICATIONS:-[]}
+      AGENTIC_COMPANY_A2A_PEERS: ${AGENTIC_COMPANY_A2A_PEERS:-[]}
+      AGENTIC_COMPANY_ACP_BINDINGS: ${AGENTIC_COMPANY_ACP_BINDINGS:-[]}
+      AGENTIC_COMPANY_CLOUDEVENT_CONSUMERS: ${AGENTIC_COMPANY_CLOUDEVENT_CONSUMERS:-[]}

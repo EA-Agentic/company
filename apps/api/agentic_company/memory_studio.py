@@ -7,11 +7,16 @@ from __future__ import annotations
 
 import difflib
 import hashlib
+import json
 from datetime import datetime, timezone
 from uuid import UUID
+from typing import Literal
 
 from fastapi import HTTPException, Query, Request, Response
-from sqlalchemy import or_, select
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import delete, or_, select
+
+from agentic_company.config_repository import write_actor
 
 from agentic_company.conversations import principal
 from agentic_company.db import MemoryRecordRow, MemoryRevisionRow, WorkspaceRow
@@ -75,7 +80,8 @@ def _graph(session, wid, actor, query):
         (MemoryRevisionRow.record_id == MemoryRecordRow.id) &
         (MemoryRevisionRow.revision == MemoryRecordRow.current_revision)).where(
             MemoryRecordRow.workspace_id == wid, MemoryRecordRow.status == "active",
-            or_(MemoryRecordRow.owner_principal_id == actor, MemoryRecordRow.visibility == "workspace"))
+            or_(MemoryRecordRow.owner_principal_id == actor, MemoryRecordRow.visibility == "workspace"),
+            or_(MemoryRevisionRow.expires_at.is_(None), MemoryRevisionRow.expires_at > datetime.now(timezone.utc)))
     memory_ids, knowledge = None, []
     if query is not None:
         try:
@@ -95,7 +101,9 @@ def _graph(session, wid, actor, query):
         nodes.append({"id": key, "kind": "memory", "object_id": record.id, "revision": revision.revision,
                       "content_sha256": revision.content_sha256, "memory_kind": record.kind,
                       "confidence_basis": revision.confidence_basis, "visibility": record.visibility,
-                      "expires_at": revision.expires_at, "snippet": text[:180]})
+                      "expires_at": revision.expires_at, "snippet": text[:180],
+                      "owner_is_current_user": record.owner_principal_id == actor,
+                      "record_version": record.version})
         sources = set()
         # Never disclose or group by another person's private conversation IDs.
         if record.owner_principal_id == actor:
@@ -141,6 +149,57 @@ def _graph(session, wid, actor, query):
             "execution_authority": False}
 
 
+class ConsolidateSelection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    keep_record_id: UUID
+    retire_record_id: UUID
+
+
+class ConsolidateConfirmation(ConsolidateSelection):
+    expected_preview_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    confirm_forget_duplicate: Literal[True]
+
+
+def _provenance(row):
+    return (row.confidence_basis, row.source_turn_id, row.source_response_sha256,
+            row.message_excerpts_json, _utc(row.expires_at).isoformat() if row.expires_at else None)
+
+
+def _consolidate_preview(session, wid, actor, selection, *, lock=False):
+    keep_id, retire_id = str(selection.keep_record_id), str(selection.retire_record_id)
+    if keep_id == retire_id:
+        raise HTTPException(422, "Choose two distinct memories")
+    query = select(MemoryRecordRow).where(MemoryRecordRow.workspace_id == wid,
+        MemoryRecordRow.owner_principal_id == actor, MemoryRecordRow.id.in_((keep_id, retire_id)))
+    if lock:
+        query = query.order_by(MemoryRecordRow.id).with_for_update().execution_options(populate_existing=True)
+    records = {record.id: record for record in session.scalars(query)}
+    if len(records) != 2 or any(record.status != "active" for record in records.values()):
+        raise HTTPException(404, "Duplicate memory is unavailable")
+    keep, retire = records[keep_id], records[retire_id]
+    if (keep.visibility != "private" or retire.visibility != "private" or keep.kind != retire.kind
+            or retire.current_revision != 1 or retire.version != 1):
+        raise HTTPException(409, "Only an identical private duplicate with no previous revisions can be retired")
+    first, second = _revision(session, keep, keep.current_revision), _revision(session, retire, retire.current_revision)
+    first_text, second_text = _readable(session, keep, first, actor), _readable(session, retire, second, actor)
+    if (first_text is None or second_text is None or first_text != second_text
+            or first.content_sha256 != second.content_sha256 or _provenance(first) != _provenance(second)):
+        raise HTTPException(409, "Content, provenance or expiry differs; review the memories separately")
+    identity = {"profile": "private-exact-duplicate/v1", "workspace_id": wid, "owner": actor,
+        "keep_record_id": keep.id, "keep_version": keep.version, "keep_revision": first.revision,
+        "retire_record_id": retire.id, "retire_version": retire.version, "retire_revision": second.revision,
+        "kind": keep.kind, "visibility": "private", "content_sha256": first.content_sha256,
+        "provenance": _provenance(first)}
+    pin = hashlib.sha256(json.dumps(identity, ensure_ascii=False, sort_keys=True,
+                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+    return {"keep_record_id": keep.id, "keep_version": keep.version, "keep_revision": first.revision,
+        "retire_record_id": retire.id, "retire_version": retire.version, "retire_revision": second.revision,
+        "content": first_text, "content_sha256": first.content_sha256, "kind": keep.kind,
+        "visibility": "private", "expires_at": first.expires_at, "confidence_basis": first.confidence_basis,
+        "preview_sha256": pin, "preserves_keeper": True, "invalidates_retired_references": True,
+        "execution_authority": False}, retire
+
+
 def register_memory_studio_routes(app, factory):
     @app.get(BASE + "/graph")
     def graph(workspace_id: str, request: Request, response: Response,
@@ -149,6 +208,36 @@ def register_memory_studio_routes(app, factory):
         with factory() as session:
             _workspace(session, workspace_id)
             return _graph(session, workspace_id, principal(request), q)
+
+    @app.post(BASE + "/consolidation/preview")
+    def consolidation_preview(workspace_id: str, selection: ConsolidateSelection, request: Request,
+                              response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        with factory() as session:
+            _workspace(session, workspace_id)
+            view, _ = _consolidate_preview(session, workspace_id, principal(request), selection)
+            return view
+
+    @app.post(BASE + "/consolidation/confirm")
+    def consolidation_confirm(workspace_id: str, selection: ConsolidateConfirmation, request: Request,
+                              response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        with factory.begin() as session:
+            actor = write_actor(session, request, workspace_id, "edit")
+            preview, retire = _consolidate_preview(session, workspace_id, actor, selection, lock=True)
+            if preview["preview_sha256"] != selection.expected_preview_sha256:
+                raise HTTPException(409, "Review the current exact duplicate before retirement")
+            # Keep the original identity, version and provenance unchanged. The
+            # discarded duplicate has only one exact version; use the existing
+            # forget tombstone, without copying or retargeting any references.
+            session.execute(delete(MemoryRevisionRow).where(MemoryRevisionRow.workspace_id == workspace_id,
+                                                             MemoryRevisionRow.record_id == retire.id))
+            retire.status = "forgotten"
+            retire.current_revision = 0
+            retire.version += 1
+            session.flush()
+            return {"keep_record_id": preview["keep_record_id"], "retired_record_id": retire.id,
+                    "retired": True, "retired_references_invalidated": True}
 
     @app.get(BASE + "/{record_id}/timeline")
     def timeline(workspace_id: str, record_id: UUID, request: Request, response: Response,
@@ -163,10 +252,13 @@ def register_memory_studio_routes(app, factory):
             if before is not None:
                 query = query.where(MemoryRevisionRow.revision < before)
             rows = session.scalars(query.order_by(MemoryRevisionRow.revision.desc()).limit(MAX_TIMELINE+1)).all()
-            items = [{"revision": row.revision, "supersedes_revision": row.supersedes_revision,
-                      "content_sha256": row.content_sha256, "confidence_basis": row.confidence_basis,
-                      "available": _readable(session, record, row, actor) is not None,
-                      "expires_at": row.expires_at, "created_at": row.created_at} for row in rows[:MAX_TIMELINE]]
+            items = []
+            for row in rows[:MAX_TIMELINE]:
+                available = _readable(session, record, row, actor) is not None
+                items.append({"revision": row.revision, "supersedes_revision": row.supersedes_revision,
+                              "content_sha256": row.content_sha256 if available else None,
+                              "confidence_basis": row.confidence_basis, "available": available,
+                              "expires_at": row.expires_at, "created_at": row.created_at})
             return {"record_id": record.id, "current_revision": record.current_revision, "items": items,
                     "next_before": rows[MAX_TIMELINE-1].revision if len(rows)>MAX_TIMELINE else None}
 
@@ -182,8 +274,12 @@ def register_memory_studio_routes(app, factory):
             old, new = _readable(session, record, before, actor), _readable(session, record, after, actor)
             if old is None or new is None:
                 raise HTTPException(409, "A compared revision is expired or unavailable")
-            text = "".join(difflib.unified_diff(old.splitlines(keepends=True), new.splitlines(keepends=True),
-                fromfile="revision-"+str(from_revision), tofile="revision-"+str(to_revision)))
+            lines = difflib.unified_diff(old.splitlines(keepends=True), new.splitlines(keepends=True),
+                fromfile="revision-"+str(from_revision), tofile="revision-"+str(to_revision))
+            # Keep unterminated deletions and additions visually separate, with
+            # the standard marker showing their actual newline state.
+            text = "".join(line if line.endswith("\n") else line + "\n\\ No newline at end of file\n"
+                           for line in lines)
             if len(text.encode("utf-8")) > 24000:
                 raise HTTPException(413, "Diff exceeds display bound")
             return {"record_id": record.id, "from_revision": from_revision, "to_revision": to_revision,

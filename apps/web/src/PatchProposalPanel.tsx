@@ -18,10 +18,18 @@ export default function PatchProposalPanel({ workspaceId, missionId, onQueued }:
   const [reloadKey, setReloadKey] = useState(0);
   const [selectedTree, setSelectedTree] = useState('');
   const [filePath, setFilePath] = useState('');
+  const files = filePath.split('\n').map(path => path.trim()).filter(Boolean);
+  const invalidFiles = files.length > 8 || new Set(files).size !== files.length || files.some(path => path.length > 300);
   const [instruction, setInstruction] = useState('');
   const [consent, setConsent] = useState(false);
   const [reviewedIdentity, setReviewedIdentity] = useState<string|null>(null);
   const [proposal, setProposal] = useState<PatchProposal | null>(null);
+  const manifest = proposal?.manifest;
+  const validManifest = !!manifest && manifest.scope.workspace_id === workspaceId &&
+    manifest.scope.worktree_id === proposal.worktree_id && proposal.mission_id === missionId &&
+    manifest.snapshot_sha256 === proposal.preimage_sha256 && manifest.proposal_sha256 === proposal.proposed_sha256 &&
+    manifest.changes.length >= 2 && manifest.changes.length === proposal.file_paths?.length &&
+    manifest.changes.every((entry, index) => entry.path === proposal.file_paths?.[index] && !!entry.diff);
   const proposalIdentity = proposal ? JSON.stringify([proposal.id, proposal.proposed_sha256, proposal.preimage_sha256]) : '';
   const reviewed = !!proposalIdentity && reviewedIdentity === proposalIdentity;
   const [busy, setBusy] = useState(false);
@@ -31,7 +39,7 @@ export default function PatchProposalPanel({ workspaceId, missionId, onQueued }:
   useEffect(() => {
     let active = true;
     setLoaded(false); setLoadError(null); setError(null);
-    setProposal(null); setReviewedIdentity(null);
+    setProposal(null); setReviewedIdentity(null); setConsent(false);
     void Promise.all([api.patchStatus(workspaceId, missionId), api.checkouts(workspaceId)])
       .then(async ([patch, checkouts]) => {
         const groups = await Promise.all(checkouts.filter(c => c.state === 'ready')
@@ -62,11 +70,11 @@ export default function PatchProposalPanel({ workspaceId, missionId, onQueued }:
 
   async function request(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!consent || !selectedTree || !filePath.trim() || instruction.trim().length < 10 || busy) return;
+    if (!consent || !selectedTree || !files.length || invalidFiles || instruction.trim().length < 10 || busy) return;
     setBusy(true);
     setError(null);
     try {
-      const result = await api.requestPatch(workspaceId, missionId, selectedTree, filePath.trim(), instruction.trim());
+      const result = await api.requestPatch(workspaceId, missionId, selectedTree, files, instruction.trim());
       setProposal(result);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not request patch');
@@ -89,7 +97,7 @@ export default function PatchProposalPanel({ workspaceId, missionId, onQueued }:
   }
 
   async function apply() {
-    if (busy || !loaded || loadError || error || !reviewed || !proposal?.proposed_sha256 || proposal.replacement === null || !reviewRevisionMatches('patch',proposal.proposed_sha256)) return;
+    if (busy || !loaded || loadError || error || !reviewed || !proposal?.proposed_sha256 || (proposal.file_paths ? !validManifest : proposal.replacement === null) || !reviewRevisionMatches('patch',proposal.proposed_sha256)) return;
     setBusy(true);
     setError(null);
     try {
@@ -106,7 +114,7 @@ export default function PatchProposalPanel({ workspaceId, missionId, onQueued }:
   const readiness = codeReadiness(checkouts, allTrees);
   return <div className="patch-panel">
     <h3>Code change proposal</h3>
-    <p>Suggest a bounded change to one existing file. The model sees only that file and cannot edit it.</p>
+    <p>Select up to eight existing text files. The model can suggest changes but cannot edit the files.</p>
     {error && <p className="mission-error" role="alert">{error}</p>}
     {!loaded && <p>Loading patch options…</p>}
     {loadError && <p role="alert">Code options could not be loaded: {loadError}. No readiness is assumed.</p>}
@@ -119,24 +127,25 @@ export default function PatchProposalPanel({ workspaceId, missionId, onQueued }:
     {loaded && !loadError && !proposal && worktrees.length > 0 && (
       <ActionForm permission="edit" onSubmit={(event) => { void request(event); }} className="patch-form">
         <label>Worktree
-          <select aria-label="Patch worktree" value={selectedTree} onChange={e => setSelectedTree(e.target.value)}>
+          <select aria-label="Patch worktree" value={selectedTree} onChange={e => { setSelectedTree(e.target.value); setConsent(false); }}>
             {worktrees.map(t => <option key={t.id} value={t.id}>{t.task_label} · {t.branch}</option>)}
           </select>
         </label>
-        <label>Relative source file
-          <input aria-label="Patch file path" value={filePath} maxLength={300}
-            placeholder="src/example.py" onChange={e => setFilePath(e.target.value)} />
+        <label>Relative source files, one path per line
+          <textarea aria-label="Patch file path" value={filePath} maxLength={2407} rows={2}
+            placeholder="src/example.py" onChange={e => { setFilePath(e.target.value); setConsent(false); }} />
+          {invalidFiles && <span role="alert">Use up to eight different paths of 300 characters or fewer.</span>}
         </label>
         <label>Requested change
           <textarea aria-label="Patch instruction" value={instruction} rows={3} minLength={10} maxLength={1200}
-            placeholder="Describe the exact change this file needs and what to preserve."
+            placeholder="Describe the exact changes and what to preserve."
             onChange={e => setInstruction(e.target.value)} />
         </label>
         <label className="patch-check">
           <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} />
-          I agree to send the selected file's content to the configured model provider.
+          I agree to send the contents of the selected files to the configured model provider.
         </label>
-        <ActionButton permission="edit" disabled={busy || !consent || !selectedTree || !filePath.trim() || instruction.trim().length < 10}>
+        <ActionButton permission="edit" disabled={busy || !consent || !selectedTree || !files.length || invalidFiles || instruction.trim().length < 10}>
           {busy ? 'Queueing…' : 'Ask Agent for a patch'}
         </ActionButton>
       </ActionForm>
@@ -146,10 +155,34 @@ export default function PatchProposalPanel({ workspaceId, missionId, onQueued }:
       <p className="patch-status">State: <strong>{proposal.state.replaceAll('_', ' ')}</strong>
         {proposal.error_code ? ' · ' + proposal.error_code : ''}</p>
       {ACTIVE.has(proposal.state) && <small>Two independent workers process the snapshot and the draft. No file has been edited.</small>}
-      {['blocked', 'failed', 'interrupted'].includes(proposal.state) && (
+      {proposal.file_paths && <p>Selected files: {proposal.file_paths.join(' · ')}</p>}
+      {proposal.file_paths && proposal.phase === 'model' && ['failed', 'interrupted'].includes(proposal.state) &&
+        <p role="alert">The model outcome needs inspection. Do not send this request again.</p>}
+      {(!proposal.file_paths || proposal.phase === 'snapshot' || proposal.state === 'blocked') &&
+       ['blocked', 'failed', 'interrupted'].includes(proposal.state) && (
         <ActionButton permission="edit" type="button" disabled={busy} onClick={() => { void retry(); }}>Retry explicitly</ActionButton>
       )}
-      {proposal.state === 'proposed' && proposal.original !== null && proposal.replacement !== null && <>
+      {proposal.state === 'proposed' && proposal.file_paths && (!validManifest || !manifest ?
+        <p role="alert">The complete change set could not be verified. Refresh code options.</p> :
+        <section className="patch-manifest" aria-label="Complete change set">
+          <p dir="auto">{proposal.rationale}</p>
+          <p>Base revision: <code>{manifest.scope.revision}</code><br/>Proposed SHA: <code>{manifest.proposal_sha256}</code></p>
+          {manifest.changes.map(change => <section key={change.path}>
+            <h4 dir="ltr">{change.path}</h4>
+            <pre dir="ltr" tabIndex={0} aria-label={'Changes to ' + change.path}>{change.diff}</pre>
+            <details><summary>File hashes</summary>
+              <p>Original: <code>{change.before_sha256}</code><br/>Proposed: <code>{change.after_sha256}</code></p>
+            </details>
+          </section>)}
+          <p>Approval stages one private candidate. Source files stay unchanged. No tests or release will run.</p>
+          <label className="patch-check">
+            <input type="checkbox" checked={reviewed} onChange={e => setReviewedIdentity(e.target.checked ? proposalIdentity : null)} />
+            I reviewed all {manifest.changes.length} changes and approve this exact candidate.
+          </label>
+          <ActionButton permission="review" type="button" disabled={!reviewed || busy || !!error || !reviewRevisionMatches('patch', proposal.proposed_sha256)}
+            onClick={() => { void apply(); }}>{busy ? 'Queueing…' : 'Stage reviewed candidate'}</ActionButton>
+        </section>)}
+      {proposal.state === 'proposed' && !proposal.file_paths && proposal.original !== null && proposal.replacement !== null && <>
         <p className="patch-rationale">{proposal.rationale}</p>
         <p>Original SHA: <code>{proposal.preimage_sha256}</code><br/>Proposed SHA: <code>{proposal.proposed_sha256}</code></p>
         <CodeDiff key={proposal.id+proposal.proposed_sha256} original={proposal.original} replacement={proposal.replacement}/>
