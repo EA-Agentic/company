@@ -8,775 +8,903 @@
     "status": "authored",
     "runtime_implementation": "not_supplied_by_plan",
     "owner_new_visual_acceptance": "not_recorded",
-    "notes": "Skill source and planning documents are delivered; all future execution cards and gates remain planned/NOT_RUN."
+    "notes": "Original planning package retained. See the implementation record for subsequent early P07 work."
   },
   "entries": [
     {
       "id": "DSN-00-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "P07-IMPLEMENTATION.md · base, three observed screens and unresolved 500"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-00-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "P07-IMPLEMENTATION.md · screen and journey coverage in dependency order"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-00-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "p07/ · light, dark and narrow native reference captures for review"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-00-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "P07-IMPLEMENTATION.md · authorization and action boundaries"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-01-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/tokens.css · proposed color roles and legacy aliases"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-01-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/tokens.css · rem type, gutters, reading measure and control geometry"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-01-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/BrandWeave.tsx · non-semantic linework beside existing BrandMark and Icon. Inter and Vazirmatn retain public/font-licenses notices"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-01-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/AppearanceMenu.tsx · compact rows on desktop, system themes and reduced motion"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-01-05",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/Primitives.tsx · read errors, prior data and guarded retry labels"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-02-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/Primitives.tsx · destructive variant, disabled actions and invalid fields"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-02-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/Primitives.tsx · busy and scope-specific retry states"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-02-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/Primitives.tsx · filter hidden controls, restore a connected trigger"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-02-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkInbox.tsx · collection context and stable filter/page behavior"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-02-05",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/EntityInspector.css · insets and readable record metadata"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-02-06",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/RequestComposer.tsx · preserve multiline entry and native source selection"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-02-07",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ResponseEvidence.css · mark changed references and contain long excerpts"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-02-08",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "TaskDependencyMap.tsx · isolated keys in the non-graph stages view"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-03-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "shell/WorkspaceShell.css · expanded rail and active identity"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-03-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "shell/WorkspaceShell.css · compact rail, touch targets and drawer"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-03-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "App.tsx · current count and separate workspace category even without description"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-03-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkspaceFlow.css · role, sign-in and failure state wrapping"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-03-05",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/CommandMenu.css · selected option and scoped search labels"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-04-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkspaceDashboard.tsx · draft, authorization and cost guidance"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-04-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkspaceDashboard.tsx · pending decision precedes the request"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-04-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "AssistantDesk.css · centered reading column and send state"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-04-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "AssistantDesk.css · contain transcript content without hiding run inspection"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-04-05",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "AssistantDesk.css · distinct context panel and wrapping attachments"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-05-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkInbox.tsx · one visible queue heading and scoped owners"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-05-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkInbox.css · lane cues and keyboard scroll"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-05-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ManualTasks.css · reading order, optional fields and failure recovery"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-05-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "TaskDependencyMap.css · sequence and selected lens"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-05-05",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "MissionDocuments.css · reading measure, exact hashes and action wrap"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-05-06",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ReviewInbox.tsx · preserve queue order and label distinct decision groups"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-05-07",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ProjectsPanel.css + GoalsPanel.css · separate purpose from supporting work"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-06-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "OrganizationPanel.tsx · clear search and restore focus"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-06-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "OrganizationPanel.css · setup fields and exact template review"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-06-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "AgentDetail.css · profile, scoped configuration and status"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-06-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "SkillBuilderPanel.css · revision reading and active comparison"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-06-05",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "SkillImprovements.css · responsive side-by-side comparison"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-07-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "KnowledgePanel.tsx · scoped results and reset"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-07-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "KnowledgePanel.css · file containment and import actions"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-07-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "MemoryPanel.css · proposal, relationship and removal presentation"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-07-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "P07-IMPLEMENTATION.md · disabled future capability contract"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-08-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "RoutinePanel.css · separate allowance from cadence controls"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-08-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "RoutinePanel.tsx · isolate titles and distinguish record history"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-08-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkbenchJobsPanel.tsx · operator transfer and completed output"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-08-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "CodeDiff.tsx + PatchProposalPanel.css · LTR diff, static and functional evidence"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-09-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkspaceView.tsx · mark current purpose including nested anchors"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-09-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ModelConnections.css · endpoint, profiles and budget details"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-09-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "UnknownModelRuns.tsx · declared maximum distinct from actual usage"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-09-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkspaceAdministration.css · member actions and scoped audit records"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-09-05",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkspaceFlow.css · bound lifecycle and isolate repository references"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-10-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ProtocolStudio.tsx · distinguish source from conformance"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-10-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ResourceHistory.css · hash containment and history controls"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-10-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkspaceVersionControl.tsx · stale state, unsaved count and release identity"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-10-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "NativeEvaluationPanel.tsx · table semantics, changed checks without declaring success"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-10-05",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkspaceAdministration.tsx · unresolved metrics and existing recovery path"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-10-06",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/ActionReadiness.css · highlight already authorized remediation links"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-11-01",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkspaceDashboard.tsx · failed-read recovery, no automatic write replay"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-11-02",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/Primitives.tsx · keyboard restoration, focus and narrow reflow"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-11-03",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "ui/tokens.css · consolidate aliases and disabled action contrast"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-11-04",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "WorkspaceView.tsx · six optional panels loaded on demand"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-11-05",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "README.md · current journey guide and reference gallery"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-11-06",
       "kind": "source_development",
-      "state": "planned",
+      "state": "source_integrated",
       "owner": "ChatGPT",
-      "source_sha": null,
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": null,
-      "reference_decision": null,
+      "reference_decision": "P07-IMPLEMENTATION.md",
       "acceptance": "NOT_RUN",
-      "evidence": [],
+      "evidence": [
+        "P07-IMPLEMENTATION.md · replay, handoff and rollback boundaries"
+      ],
       "blockers": []
     },
     {
@@ -923,6 +1051,9 @@
       "evidence": [],
       "blockers": []
     }
-  ]
+  ],
+  "implementation_record": "P07-IMPLEMENTATION.md",
+  "implementation_base": "adf2059793aa4759e5912703dbc1a2c76ca8790a",
+  "implementation_tree": "0636cd0b88a34175c89857646cb01c891fc6ed3d",
+  "owner_visual_acceptance": "NOT_RUN"
 }
-

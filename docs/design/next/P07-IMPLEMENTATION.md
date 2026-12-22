@@ -84,3 +84,33 @@ For every row use the linked journey with its actual actor, state, populated fix
 ## DSN-07-04 · Future memory boundary
 
 Current Memory Studio shows only the existing authorized proposals, relationships and duplicates. Keep future recall, cross-project export and automatic injection absent until a scoped capability response authorizes that exact operation. Unknown, unsupported and revoked states must never render a preview. On revocation clear selections, abort requests and discard late results. If a capability is introduced, show the selected source revision, destination and removal action before explicit confirmation. A summary is derived context, never the source of record. Validate using J09 and the Memory program before enabling any new producer.
+
+## Interface walkthrough
+
+Open a workspace by its name. The second line identifies the type. The current workspace and selected area stay in the shell. Use Appearance for system, dark or light colors and optional compact desktop rows. A review needing attention can precede the request box. The review queue and task list load separately. A section retry refreshes reads and cannot send a model request.
+
+[Directory](p07/directory-dark-1366.png) · [Home on mobile](p07/home-dark-320x900.png) · [Assistant](p07/assistant-dark-1366.png) · [Assistant on mobile](p07/assistant-light-390.png)
+
+![Home with a pending decision and two active projects](p07/home-dark-1366x768.png)
+
+Draft on Home and continue in Assistant. Saving a request is distinct from approving a priced model response. Choose a manual Task for offline work. Use Work to switch List and Board views or narrow the current collection. Search workspace covers other records. A recorded outcome is not proof of QA. Open the decision in Inbox and inspect its revision, source and authority before approval.
+
+[Work on mobile](p07/work-dark-390x900.png) · [Inbox](p07/reviews-light-1366.png)
+
+![Work queue showing actual fixture owners and recorded states](p07/work-light-1366x768.png)
+
+## Candidate and limitations
+
+Application source `a69072027759a2873f8beea9c901958f6c94743a` has tree `0636cd0b88a34175c89857646cb01c891fc6ed3d`. Local commit aa7184c has the same tree. The subsequent commit adds documentation and evidence only. The [ledger](design-progress.json) records the source contribution for each card. Existing domain controls and authorization remain authoritative. Source integration means a change or an existing path carried into the new design. It does not mean every journey or criterion has passed. All twelve DSN gates remain separate. The owner has not signed off the visuals.
+
+- Node 24.24.0, Chromium 138.0.7204.0, Playwright 1.62.0, synthetic Local fixtures. Web tests passed 147/147 and the production build succeeded. The WorkspaceView bundle went from 314.66 kB on the earlier shell pass to 78.87 kB after route splitting. This measures a chunk, not end-to-end speed. Check cold navigation on a supported laptop.
+- [Workspace recovery](p07/recovery.json) passed 160/160 across both themes. [Accessibility checks](p07/axe.json) cover 32 axe views and five keyboard journeys at each of two widths. Three views have unresolved automated color contrast checks. Examine Knowledge labels and headings plus Mission graph nodes and Task links manually. Screen-reader use, true browser zoom and owner review are separate.
+- A separate [geometry probe](p07/geometry.py) rendered 17 read-only destinations in both themes at 320, 390, 1366 and 1853 CSS pixels. The initial incomplete fixture blocked three destinations per profile on missing native-run, routines or configuration reads. The repeat supplied the missing read responses from the repository accessibility fixture. These observations cannot establish backend health. The initial Knowledge build also caught a duplicate direction attribute, removed before the final build.
+- Validation handoff: run the existing [design checks](ACCESSIBILITY_AND_VALIDATION.md) against the merged tree in gate order. Start with populated Work, Assistant and Inbox. Exercise a changed target, revoked role, denied attachment, uncertain write, restored draft, narrow navigation and return to paged results. Record direct deep links separately. Keep the 500 diagnosis and live gates independent. Do not use any of the screenshots as proof of provider execution.
+- Roll back via a reviewed revert of the integration merge on develop. No schema or capability migration is required. The optional local density preference is inert on older builds. Preserve independent evidence and repeat normal navigation checks after a revert.
+
+## Local diagnostic assignment for the 500
+
+Preserve the current Test workspace. Record running image IDs, API/Web revisions and migration heads. Reproduce Home and Assistant through normal navigation. Correlate each failed read with a sanitized route, timestamp, request ID and first relevant server traceback frame. Compare same-scope direct API and proxy behavior. Inspect schema compatibility, scoped role grants, record shape and response validation. Never export secrets or user content. Do not assume the previous schema check caused the error.
+
+Reproduce on a disposable fixture, add a failing regression and fix the smallest confirmed cause on a separate branch from develop. Keep the original data and volumes. No replay of writes, resets, paid calls or reservation changes. Verify empty and populated data, authorized and denied roles, cross-workspace isolation and UI recovery. Retain the failure and report SHA, tree, test results and any remaining blockers in a PR to develop. Leave production and main alone.

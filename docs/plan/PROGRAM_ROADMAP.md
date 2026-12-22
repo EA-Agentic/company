@@ -1,5 +1,7 @@
 # Unified product roadmap
 
+[MASTER-P07 early interface migration](../design/next/P07-IMPLEMENTATION.md) · 64 source entries, 12 separate gates. No change to canonical acceptance.
+
 [Integrated d37498b verification and remaining dependency queue](../acceptance/post-272-d37498b.md). Canonical acceptance is 100/171 (58.5%), with every development-bearing card started. [Earlier 5a0db1a evidence](../acceptance/integrated-5a0db1a.md) remains available.
 
 [Independent M5–M8 changes after d37498b and targeted retest](POST_277_INDEPENDENT.md)

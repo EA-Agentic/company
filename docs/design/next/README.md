@@ -1,5 +1,7 @@
 # Product design program
 
+[Early P07 source, captures and remaining validation](P07-IMPLEMENTATION.md). The following describes the original planning baseline.
+
 Status: **owner-requested redesign planning, 2026-12-07**. The design skills and this specification are authored deliverables. The proposed product UI, reference compositions and future implementation cards are not deployed or accepted. Source baseline: `d204b06d15038c7e1f758fe3faacf9e3827002fd` on `develop`.
 
 The owner identifies understandable, simple, attractive and professional UI/UX as a top product and brand priority and remains dissatisfied with the previous overall result. This program turns that direction into implementable decisions for bounded agents. It refines the entire product experience, not only its colors or Home screen.
