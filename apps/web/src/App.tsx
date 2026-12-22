@@ -1,3 +1,4 @@
+import BrandWeave from './ui/BrandWeave';
 import { AccessProvider } from './Access';
 import SessionRecovery from './SessionRecovery';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
@@ -280,11 +281,7 @@ export default function App() {
         {!loading && auth?.authenticated && route.screen === 'home' && <>
           <div className="workspace-directory-page">
             <header className="directory-intro">
-              <svg className="directory-weave" aria-hidden="true" viewBox="0 0 480 184" fill="none">
-                {Array.from({length: 19}, (_, i) =>
-                  <path key={i} d={`M-8 ${54+i*5} C134 ${-94+i*13} 228 ${310-i*4} 488 ${14+i*6}`}
-                    stroke="currentColor" strokeWidth="1.25"/>)}
-              </svg>
+              <BrandWeave/>
               <div><h1>Your workspaces</h1><p>Choose a workspace to open its projects, team and knowledge.</p></div>
               {auth.platform_admin && !error && <button type="button" className="primary-button" onClick={() => startCreate()}>
                 <Icon name="add"/> {workspaces.length ? 'New workspace' : 'Create your first workspace'}</button>}

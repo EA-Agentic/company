@@ -1,6 +1,4 @@
-import ReviewInbox from './ReviewInbox';
-import SkillImprovements from './SkillImprovements';
-import ProcessImprovements from './ProcessImprovements';
+import BrandWeave from './ui/BrandWeave';
 import { ActionButton, ReadOnlyWorkspaceBoundary, useAccess, useWorkspaceAccessDenied } from './Access';
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { Blueprint, ProjectContext, Workspace } from './api';
@@ -8,9 +6,6 @@ import type { Route, WorkspaceTab } from './routes';
 import { conversationPath, inboxAttentionPath, manualTaskPath, taskAssistantPath, workspaceAssistantPath, workspacePath } from './routes';
 import { useMissions } from './useMissions';
 import { hasSpaNavigation } from './useRoute';
-import DirectorPanel from './DirectorPanel';
-import MissionsPanel from './MissionsPanel';
-import ManualTasks from './ManualTasks';
 import WorkspaceDashboard from './WorkspaceDashboard';
 import { workspaceSections } from './workspaceNavigation';
 import { Icon } from './ui/Icon';
@@ -18,6 +13,12 @@ import ChunkBoundary from './ui/ChunkBoundary';
 import {emptyAttachmentDraft} from './ConversationAttachments';
 import type { WorkPosition } from './WorkInbox';
 import {readContextVersion} from './pendingReads';
+const ReviewInbox = lazy(() => import('./ReviewInbox'));
+const SkillImprovements = lazy(() => import('./SkillImprovements'));
+const ProcessImprovements = lazy(() => import('./ProcessImprovements'));
+const DirectorPanel = lazy(() => import('./DirectorPanel'));
+const MissionsPanel = lazy(() => import('./MissionsPanel'));
+const ManualTasks = lazy(() => import('./ManualTasks'));
 const OrganizationPanel = lazy(() => import('./OrganizationPanel'));
 const AgentDetail = lazy(() => import('./AgentDetail'));
 const SourcesPanel = lazy(() => import('./SourcesPanel'));
@@ -99,9 +100,10 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
     <ChunkBoundary key={route.tab} message="This workspace section could not load. You can open another section or reload this page. Reloading may discard unsaved edits." actionLabel="Reload this page" onFallback={() => window.location.reload()}>
     <Suspense fallback={<p role="status">Loading workspace section…</p>}>
     {route.tab === 'overview' && <WorkspaceDashboard heading={subtitle => <header className="workspace-header">
-      <div><p className="workspace-home-kicker">Your workspace</p>
+      <div><p className="workspace-home-kicker"><bdi>{workspace.name}</bdi> · Workspace</p>
         <h1 ref={heading} tabIndex={-1}>Let’s move work forward.</h1>
         <p>{subtitle}</p></div>
+      <BrandWeave/>
     </header>} workspaceId={workspace.id} blueprintId={workspace.blueprint_id} operatingModel={blueprint?.operating_model ?? 'custom'} identityId={identityId} missions={store.missions} missionLoading={store.loading} missionError={store.error} onRefreshMissions={store.refresh} navigate={navigate} archived={!!workspace.archived_at} assistantDraft={assistantDraft} onAssistantDraftChange={setAssistantDraft}
       assistantProject={assistantProject} onAssistantProjectChange={setAssistantProject} draftFiles={draftFiles} onDraftFilesChange={setDraftFiles}/>}
     {route.tab === 'missions' && <>

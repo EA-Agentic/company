@@ -375,7 +375,7 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
   return <section className="knowledge-panel" aria-label="Workspace knowledge">
     <p className="knowledge-intro">Search saved sources in this workspace. Open a result to inspect the exact revision behind the quote.</p>
     <form role="search" aria-label="Workspace knowledge" className="knowledge-search" onSubmit={event=>{event.preventDefault();void search();}}>
-      <label>Search knowledge<input dir="auto" ref={searchField} required maxLength={120} value={query} onChange={event=>{clearResults();setSearchError('');setQuery(event.target.value);}} placeholder="Find a phrase in your sources" dir="auto"/></label>
+      <label>Search knowledge<input ref={searchField} required maxLength={120} value={query} onChange={event=>{clearResults();setSearchError('');setQuery(event.target.value);}} placeholder="Find a phrase in your sources" dir="auto"/></label>
       <button type="submit" disabled={searching||!query.trim()}>Search</button>
     </form>
     {searching&&<p role="status">Searching…</p>}{searchError&&<p role="alert">{searchError}</p>}

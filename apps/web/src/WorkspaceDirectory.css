@@ -6,14 +6,14 @@
 .directory-empty { display:flex; gap:16px; align-items:flex-start; padding:22px; border:1px solid var(--ux-line); background:var(--ux-surface); border-radius:var(--ux-radius-panel); color:var(--ux-accent); }
 .directory-empty h2 { font-size:16px; color:var(--ux-text); margin:0; }
 .directory-empty p { color:var(--ux-muted); margin:5px 0 0; }
-.directory-weave {position:absolute;inset:auto 0 auto auto;width:48%;color:var(--ux-accent);opacity:.2;z-index:-1;pointer-events:none}
+.directory-intro .brand-weave {position:absolute;inset:auto 0 auto auto;width:48%;color:var(--ux-accent);opacity:.2;z-index:-1;pointer-events:none}
 .directory-label {display:flex;align-items:center;gap:8px;font-size:var(--ux-type-body);margin:28px 0 12px}
 .directory-label span {color:var(--ux-muted);font-variant-numeric:tabular-nums}
 .workspace-directory-page .workspace-directory { margin-bottom:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)) }
 .directory-identity {display:grid;min-width:0;gap:4px;overflow-wrap:anywhere;text-align:start}
 .workspace-directory-page .workspace-directory-card:hover {border-color:var(--ux-accent);box-shadow:var(--ux-elevation)}
 .workspace-directory-page .workspace-directory-card .workspace-card-icon {margin:0;color:var(--ux-accent)}
-@media(max-width:760px){.directory-weave{display:none}.workspace-directory-page .directory-intro{flex-direction:column;align-items:start;gap:16px}}
+@media(max-width:760px){.directory-intro .brand-weave{display:none}.workspace-directory-page .directory-intro{flex-direction:column;align-items:start;gap:16px}}
 .workspace-directory-page .workspace-directory-card { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:16px; padding:17px; min-height:84px; }
 .workspace-card-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:10px; color:var(--ux-accent); background:var(--ux-selection); }
 .workspace-directory-page .workspace-directory-card p { margin:4px 0; }

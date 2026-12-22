@@ -32,7 +32,7 @@ export function UiDialog({returnFocusRef,shouldReturnFocus,className='',onClose,
         .filter(item=>item.tabIndex>=0 && !item.closest('[inert],[hidden]') && item.getClientRects().length>0 && getComputedStyle(item).visibility==='visible');
       if(!focusable.length){event.preventDefault();event.currentTarget.focus();return;}
       const first=focusable[0],last=focusable[focusable.length-1],active=document.activeElement;
-      if(event.shiftKey&&(active===first||!event.currentTarget.contains(active))){event.preventDefault();last.focus();}
+      if(event.shiftKey&&(active===first||active===event.currentTarget||!event.currentTarget.contains(active))){event.preventDefault();last.focus();}
       else if(!event.shiftKey&&(active===last||!event.currentTarget.contains(active))){event.preventDefault();first.focus();}
     }}/>
 }

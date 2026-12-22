@@ -194,7 +194,8 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
             setProjectSnapshot(previous => {
                 if (!current()) return previous;
                 const existing = currentWorkSnapshot(previous, scope)?.items ?? [];
-                return {scope, value: {items: after ? [...existing, ...page.items.filter(item => !existing.some(old => old.id === item.id))] : page.items, cursor: page.next_cursor}};
+                const loadedIds = new Set(existing.map(old => old.id));
+                return {scope, value: {items: after ? [...existing, ...page.items.filter(item => !loadedIds.has(item.id))] : page.items, cursor: page.next_cursor}};
             });
         } catch (cause) {
             if (current()) {

@@ -148,7 +148,7 @@
 }
 @media(prefers-reduced-motion:reduce){.agentic-company-ui *, .agentic-company-ui *::before,.agentic-company-ui *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .agentic-company-ui .ux-button{min-height:var(--ux-control-height);line-height:1.35;overflow-wrap:anywhere;padding:8px 14px;border:1px solid var(--ux-control);border-radius:var(--ux-radius-control);font-size:13px;font-weight:650}
-.agentic-company-ui .ux-button-primary{background:var(--ux-action);color:#fff;border-color:var(--ux-action)}
+.agentic-company-ui .ux-button-primary{background:var(--ux-action);color:var(--ux-on-action);border-color:var(--ux-action)}
 .agentic-company-ui .ux-button-secondary{background:var(--ux-raised);color:var(--ux-text)}
 .agentic-company-ui .ux-button-quiet{background:transparent;color:var(--ux-accent);border-color:transparent}
 .agentic-company-ui .ux-button[aria-busy="true"]{cursor:progress;opacity:.72}
@@ -185,7 +185,7 @@
 .agentic-company-ui .content :where(textarea) { line-height: 1.55; }
 .agentic-company-ui .content :where(button:not(:disabled),summary) { cursor: pointer; }
 .agentic-company-ui :is(.primary-button,.ux-button-primary) {
-  color: #fff;
+  color: var(--ux-on-action);
   background: var(--ux-action);
   border-color: var(--ux-action);
   border-radius: var(--ux-radius-control);
