@@ -1,0 +1,13 @@
+python=3.12.14
+node=v24.21.0
+npm=11.19.0
+docker=28.0.4
+compose=2.34.0
+pytest=9.2.0
+pytest-xdist=3.9.0
+playwright=1.62.0
+alembic=1.20.1
+SQLAlchemy=2.1.10
+mkdocs=1.6.1
+hosted_postgres=17
+mcp_sdk_isolated=1.26.0

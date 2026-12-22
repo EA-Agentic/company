@@ -1,0 +1,50 @@
+[
+  {
+    "name": "deploy",
+    "status": "completed",
+    "conclusion": "skipped",
+    "html_url": "https://github.com/EA-Agentic/company/actions/runs/51059999282/job/157653834529"
+  },
+  {
+    "name": "Production React browser fixture",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/EA-Agentic/company/actions/runs/51059999306/job/157653745362"
+  },
+  {
+    "name": "API and script tests",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/EA-Agentic/company/actions/runs/51059999306/job/157653745231"
+  },
+  {
+    "name": "Clean Local installation",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/EA-Agentic/company/actions/runs/51059999306/job/157653745014"
+  },
+  {
+    "name": "Isolated PostgreSQL process roles",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/EA-Agentic/company/actions/runs/51059999306/job/157653744930"
+  },
+  {
+    "name": "Isolated private-server recovery",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/EA-Agentic/company/actions/runs/51059999306/job/157653744813"
+  },
+  {
+    "name": "Web tests and build",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/EA-Agentic/company/actions/runs/51059999306/job/157653744362"
+  },
+  {
+    "name": "build",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/EA-Agentic/company/actions/runs/51059999282/job/157653535289"
+  }
+]

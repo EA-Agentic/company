@@ -1,0 +1,72 @@
+[
+  {
+    "id": "M0",
+    "title": "Foundation",
+    "done": 14,
+    "total": 14,
+    "percent": 100.0
+  },
+  {
+    "id": "M1",
+    "title": "Workspace UX",
+    "done": 11,
+    "total": 11,
+    "percent": 100.0
+  },
+  {
+    "id": "M2",
+    "title": "Verified Execution",
+    "done": 35,
+    "total": 36,
+    "percent": 97.2
+  },
+  {
+    "id": "M3",
+    "title": "Team & Identity",
+    "done": 17,
+    "total": 19,
+    "percent": 89.5
+  },
+  {
+    "id": "M4",
+    "title": "Automation",
+    "done": 12,
+    "total": 15,
+    "percent": 80.0
+  },
+  {
+    "id": "M5",
+    "title": "Workspace GitOps",
+    "done": 6,
+    "total": 18,
+    "percent": 33.3
+  },
+  {
+    "id": "M6",
+    "title": "Protocols & Ecosystem",
+    "done": 0,
+    "total": 18,
+    "percent": 0.0
+  },
+  {
+    "id": "M7",
+    "title": "Evaluation & Memory",
+    "done": 1,
+    "total": 12,
+    "percent": 8.3
+  },
+  {
+    "id": "M8",
+    "title": "Production Readiness",
+    "done": 4,
+    "total": 23,
+    "percent": 17.4
+  },
+  {
+    "id": "M9",
+    "title": "Release & Adoption",
+    "done": 0,
+    "total": 5,
+    "percent": 0.0
+  }
+]

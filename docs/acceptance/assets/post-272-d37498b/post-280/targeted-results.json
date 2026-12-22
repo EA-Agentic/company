@@ -1,0 +1,358 @@
+{
+  "source_commit": "30ef9197ce998b524953e4b8da11c03e34f93c8c",
+  "source_tree": "cd186241a8c928a170050ff6ebfbc59686c0b177",
+  "suites": {
+    "acp-oidc": {
+      "counts": {
+        "PASS": 3
+      },
+      "cases": [
+        {
+          "id": "tests.test_acp_delivery::test_bound_acp_client_to_native_review_and_static_qa[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_acp_delivery::test_bound_acp_client_to_native_review_and_static_qa[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_oidc_rotation::test_browser_client_rotation_and_rollback",
+          "status": "PASS"
+        }
+      ]
+    },
+    "docker-roles": {
+      "counts": {
+        "PASS": 6
+      },
+      "cases": [
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_runtime_copy_is_private_idempotent_and_detects_drift",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_runtime_copy_rejects_source_as_target_and_public_source",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_missing_helper_image_is_pulled_before_any_secret_mount",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_copy_failure_does_not_publish_an_incomplete_directory",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_unexpected_role_is_rejected_before_mount",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_transient_pull_failure_retries_only_identical_digest",
+          "status": "PASS"
+        }
+      ]
+    },
+    "scripts": {
+      "counts": {
+        "PASS": 22,
+        "SKIPPED": 1
+      },
+      "cases": [
+        {
+          "id": "scripts.tests.test_agentic_acp::test_native_receipt_projection_and_boundaries",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[{\"x\":1e999}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[{\"x\":\"\\udc00\"}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[{\"x\":1,\"x\":2}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[\\xff\\xfe{\\x00\"\\x00x\\x00\"\\x00:\\x000\\x00}\\x00]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_rpc_cancel_no_duplicate_remote_request_or_false_cancellation",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_session_rejects_changed_task_receipt",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_explicit_queue_cancellation_requires_permission_and_exact_receipt",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_status_only_projects_exact_reviewed_receipts",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_receipt_requires_consistent_test_inventory",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_failed_readiness_removes_only_the_disposable_container",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_remote_docker_context_cannot_create_fixture",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_dirty_checkout_cannot_publish_passing_evidence",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_approval_regressions_are_isolated_and_skips_fail[sqlite]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_approval_regressions_are_isolated_and_skips_fail[postgres]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_rotation_rejects_unexpected_database_before_staging[example.invalid:5432]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_rotation_rejects_unexpected_database_before_staging[127.0.0.1:1234]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_runtime_copy_is_private_idempotent_and_detects_drift",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_runtime_copy_rejects_source_as_target_and_public_source",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_missing_helper_image_is_pulled_before_any_secret_mount",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_copy_failure_does_not_publish_an_incomplete_directory",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_unexpected_role_is_rejected_before_mount",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_transient_pull_failure_retries_only_identical_digest",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "paid_calls": 0,
+  "independent_external_ide": "NOT_RUN",
+  "real_idp_rotation": "NOT_RUN",
+  "postgres": {
+    "status": "PASS",
+    "counts": {
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "schema_heads": [
+      "0150_retention_events"
+    ],
+    "worker_rotation": {
+      "status": "PASS",
+      "role_count": 13,
+      "fresh_login_and_rollback": true
+    },
+    "approval_regressions": {
+      "sqlite": {
+        "status": "PASS",
+        "counts": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases": {
+          "test_unresolved_mutually_exclusive_requirements_cannot_bind_task": "PASS",
+          "test_approved_contract_binds_exact_current_task": "PASS"
+        }
+      },
+      "postgres": {
+        "status": "PASS",
+        "counts": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases": {
+          "test_unresolved_mutually_exclusive_requirements_cannot_bind_task": "PASS",
+          "test_approved_contract_binds_exact_current_task": "PASS"
+        }
+      }
+    },
+    "roles": [
+      "agentic_company_advisory_worker",
+      "agentic_company_api",
+      "agentic_company_dispatcher",
+      "agentic_company_executor",
+      "agentic_company_git_worker",
+      "agentic_company_interactions",
+      "agentic_company_model_worker",
+      "agentic_company_patch_model_worker",
+      "agentic_company_planner_worker",
+      "agentic_company_qa_worker",
+      "agentic_company_snapshot_worker",
+      "agentic_company_task_coordinator",
+      "agentic_company_task_delivery"
+    ],
+    "cases": [
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_role_reads_only_admitted_assistant_images[False]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_role_reads_only_admitted_assistant_images[True]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_api_role_closes_unknown_reservation_without_model_role_access",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_role_separated_worker_completes_one_consent_granted_read",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_checkpoint_provision_requires_migration_owner",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_role_executes_one_granted_read_without_protected_write",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_workflow_role_persists_private_checkpoint_without_ddl[agentic_company_planner_worker-PLANNER]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_workflow_role_persists_private_checkpoint_without_ddl[agentic_company_advisory_worker-ADVISORY]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_workflow_role_persists_private_checkpoint_without_ddl[agentic_company_patch_model_worker-PATCH_MODEL]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_planner_role_records_one_scoped_plan_without_owner_credential",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_advisory_role_answers_one_scoped_consultation_without_owner_credential",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_patch_model_role_records_proposal_without_editing_disposable_file",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_api_and_model_roles_complete_two_private_turns_without_provider",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_executor_role_applies_one_approved_file_edit_without_owner_credential",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_executor_recovery_skips_file_effect_while_claim_fence_is_held",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_executor_role_reconciles_interrupted_postimage_without_rewrite",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_git_worker_role_runs_empty_queue_and_cannot_read_model_credentials",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_qa_role_reviews_exact_disposable_edit_without_mission_write",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_snapshot_role_reads_only_approved_disposable_file",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_dispatcher-DISPATCHER-dispatcher-process_one]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_task_coordinator-TASK_COORDINATOR-task_coordinator-process_one]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_task_delivery-TASK_DELIVERY-task_delivery-process_one]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_interactions-INTERACTIONS-interactions-process_one]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_dispatcher_and_coordinator_roles_preserve_owner_and_review_boundary",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_interaction_role_creates_child_without_completing_parent",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_role_separated_model_runs_delegate_review_and_continue",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_delivery_role_tracks_proposed_patch_without_approving_it",
+        "status": "PASS"
+      }
+    ]
+  },
+  "plan_summary": [
+    "Program mapping valid: 171 cards; core ledger has its own validator.",
+    "Plan valid: 100 tasks; 7 phases. Plan consistency only; no implementation or runtime checks executed.",
+    "M0 Foundation: 14/14 (100.0%)",
+    "M1 Workspace UX: 11/11 (100.0%)",
+    "M2 Verified Execution: 35/36 (97.2%)",
+    "M3 Team & Identity: 17/19 (89.5%)",
+    "M4 Automation: 12/15 (80.0%)",
+    "M5 Workspace GitOps: 6/18 (33.3%)",
+    "M6 Protocols & Ecosystem: 0/18 (0.0%)",
+    "M7 Evaluation & Memory: 1/12 (8.3%)",
+    "M8 Production Readiness: 4/23 (17.4%)",
+    "M9 Release & Adoption: 0/5 (0.0%)",
+    "Program: 100/171 (58.5%)",
+    "Source-start coverage only; actual implementation completion is not measured.",
+    "M0 Foundation: source 13/13 (100.0%); canonical 14/14; accepted 14/14",
+    "M1 Workspace UX: source 10/10 (100.0%); canonical 11/11; accepted 11/11",
+    "M2 Verified Execution: source 35/35 (100.0%); canonical 36/36; accepted 35/36",
+    "M3 Team & Identity: source 17/17 (100.0%); canonical 18/19; accepted 17/19",
+    "M4 Automation: source 13/13 (100.0%); canonical 14/15; accepted 12/15",
+    "M5 Workspace GitOps: source 16/16 (100.0%); canonical 17/18; accepted 6/18",
+    "M6 Protocols & Ecosystem: source 17/17 (100.0%); canonical 17/18; accepted 0/18",
+    "M7 Evaluation & Memory: source 11/11 (100.0%); canonical 11/12; accepted 1/12",
+    "M8 Production Readiness: source 20/20 (100.0%); canonical 20/23; accepted 4/23",
+    "M9 Release & Adoption: source 2/2 (100.0%); canonical 2/5; accepted 0/5",
+    "Source coverage: 154/154 (100.0%)",
+    "Canonical started: 160/171; accepted: 100/171"
+  ],
+  "dependency_queue_same_as_frozen_candidate": true
+}

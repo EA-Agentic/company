@@ -28510,9 +28510,731 @@
             "role_context": "restricted_database_roles",
             "schema_revision": "0148_native_dependency_inputs"
           }
+        },
+        {
+          "schema_version": 1,
+          "id": "post272-offline-run-fences-d37498b",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+          "source_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+          "tested_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+          "tested_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d37498baacee7efa9cd5de7f834b498a5212bae2"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "post272-offline-run-fences",
+            "roles": [
+              "restricted database roles"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/post-272-d37498b/results.json",
+          "reason": "Native planner and process exits ran against separate restricted-role installations with synthetic transport.",
+          "selected_checks": [
+            "apps/api/tests/test_mission_plan_model.py::test_budgeted_mission_under_separate_postgres_roles",
+            "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+            "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+            "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_mission_plan_model.py::test_budgeted_mission_under_separate_postgres_roles",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_plan_model.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_recovery_faults.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_recovery_faults.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_recovery_faults.py"
+              ]
+            }
+          ],
+          "executed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "separate planner and native process-exit queues",
+            "configuration_sha256": "e23d1b1c1c39158c049529aa65ca5c49a5101dfce99e9d99476bd07fd8523af0",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0150_retention_events"
+          }
+        },
+        {
+          "schema_version": 1,
+          "id": "post272-provider-contract-d37498b",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+          "source_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+          "tested_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+          "tested_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d37498baacee7efa9cd5de7f834b498a5212bae2"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "post272-provider-contract",
+            "roles": [
+              "synthetic fixture"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/post-272-d37498b/results.json",
+          "reason": "Synthetic offline JSON and configured SSE response handling.",
+          "selected_checks": [
+            "apps/api/tests/test_provider_egress.py::test_dns_requires_all_answers_to_be_public",
+            "apps/api/tests/test_provider_egress.py::test_dns_timeout_fails_closed",
+            "apps/api/tests/test_provider_egress.py::test_pinned_tls_single_post_and_no_proxy",
+            "apps/api/tests/test_provider_egress.py::test_pre_send_dns_wait_respects_request_budget[5-5]",
+            "apps/api/tests/test_provider_egress.py::test_pre_send_dns_wait_respects_request_budget[60-12]",
+            "apps/api/tests/test_provider_egress.py::test_model_listing_uses_single_get_without_request_body",
+            "apps/api/tests/test_provider_egress.py::test_redirect_is_not_followed_and_unknown_outcome_is_retained",
+            "apps/api/tests/test_provider_egress.py::test_rejected_status_is_observable_without_response_body_or_key",
+            "apps/api/tests/test_provider_egress.py::test_discovery_redirect_is_not_followed",
+            "apps/api/tests/test_provider_egress.py::test_network_failures_never_echo_credential_or_silently_retry",
+            "apps/api/tests/test_provider_egress.py::test_invalid_endpoints_and_oversized_or_bad_responses_are_rejected",
+            "apps/api/tests/test_provider_egress.py::test_truncated_response_is_not_accepted",
+            "apps/api/tests/test_provider_egress.py::test_transport_uses_real_tls_hostname_and_single_http_request",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[<html>provider-private-body</html>-text/html; private=secret-invalid_json-html]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[data: provider-private-body\\n\\n-text/event-stream-invalid_json-event_stream]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"choices\": [], \"choices\": [\"provider-private-body\"]}-application/json-duplicate_member-json]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"usage\": {\"cost\": NaN}}-application/json-nonfinite_number-json]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"usage\": {\"cost\": 1e9999}}-application/json-nonfinite_number-json]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[[\"provider-private-body\"]-application/json-non_object-json]",
+            "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[-application/json-empty_body-json]",
+            "apps/api/tests/test_provider_egress.py::test_complete_response_preserves_identity_and_usage[json]",
+            "apps/api/tests/test_provider_egress.py::test_complete_response_preserves_identity_and_usage[chunked-sse]",
+            "apps/api/tests/test_provider_egress.py::test_complete_response_preserves_identity_and_usage[full-sse]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[disabled]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[explicitly-streaming]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[missing-usage]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[invalid-usage]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[malformed-json]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[missing-done]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[missing-finish]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[duplicate-finish]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[duplicate-done]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[conflicting-id]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[conflicting-model]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[duplicate-usage]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[trailing-frame]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[truncated-frame]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[invalid-media]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[invalid-encoding]",
+            "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[too-many-events]",
+            "apps/api/tests/test_provider_egress.py::test_sse_mode_preserves_http_transport_failures[http-PROVIDER_REJECTED]",
+            "apps/api/tests/test_provider_egress.py::test_sse_mode_preserves_http_transport_failures[timeout-PROVIDER_TIMEOUT]",
+            "apps/api/tests/test_provider_egress.py::test_sse_mode_preserves_http_transport_failures[truncated-RESPONSE_INCOMPLETE]",
+            "apps/api/tests/test_provider_results.py::test_complete_text_and_usage_are_preserved_without_logging_content",
+            "apps/api/tests/test_provider_results.py::test_configured_alias_retains_reported_identity",
+            "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change0-MODEL_MISMATCH]",
+            "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change1-MODEL_MISMATCH]",
+            "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change2-CHOICES_INVALID]",
+            "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change3-RESPONSE_INCOMPLETE]",
+            "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change4-TOOLS_UNSUPPORTED]",
+            "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change5-USAGE_MISSING]",
+            "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change6-USAGE_INVALID]",
+            "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change7-USAGE_INVALID]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_is_only_a_bounded_untrusted_proposal",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change0-MODEL_MISMATCH]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change1-CHOICES_INVALID]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change2-USAGE_MISSING]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change3-USAGE_INVALID]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>0]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>1]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>2]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>3]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>4]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"secret\",\"query\":\"different\"}]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"secret\",\"extra\":true}]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"\\\\u0000\"}]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"   \"}]",
+            "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"valid\", \"limit\":99}]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_dns_requires_all_answers_to_be_public",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_dns_timeout_fails_closed",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_pinned_tls_single_post_and_no_proxy",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_pre_send_dns_wait_respects_request_budget[5-5]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_pre_send_dns_wait_respects_request_budget[60-12]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_model_listing_uses_single_get_without_request_body",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_redirect_is_not_followed_and_unknown_outcome_is_retained",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_rejected_status_is_observable_without_response_body_or_key",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_discovery_redirect_is_not_followed",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_network_failures_never_echo_credential_or_silently_retry",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_endpoints_and_oversized_or_bad_responses_are_rejected",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_truncated_response_is_not_accepted",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_transport_uses_real_tls_hostname_and_single_http_request",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[<html>provider-private-body</html>-text/html; private=secret-invalid_json-html]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[data: provider-private-body\\n\\n-text/event-stream-invalid_json-event_stream]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"choices\": [], \"choices\": [\"provider-private-body\"]}-application/json-duplicate_member-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"usage\": {\"cost\": NaN}}-application/json-nonfinite_number-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[{\"usage\": {\"cost\": 1e9999}}-application/json-nonfinite_number-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[[\"provider-private-body\"]-application/json-non_object-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_invalid_response_records_bounded_diagnostic_without_retry[-application/json-empty_body-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_complete_response_preserves_identity_and_usage[json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_complete_response_preserves_identity_and_usage[chunked-sse]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_complete_response_preserves_identity_and_usage[full-sse]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[disabled]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[explicitly-streaming]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[missing-usage]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[invalid-usage]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[malformed-json]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[missing-done]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[missing-finish]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[duplicate-finish]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[duplicate-done]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[conflicting-id]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[conflicting-model]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[duplicate-usage]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[trailing-frame]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[truncated-frame]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[invalid-media]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[invalid-encoding]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_unusable_sse_is_unknown_after_one_request[too-many-events]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_sse_mode_preserves_http_transport_failures[http-PROVIDER_REJECTED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_sse_mode_preserves_http_transport_failures[timeout-PROVIDER_TIMEOUT]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_egress.py::test_sse_mode_preserves_http_transport_failures[truncated-RESPONSE_INCOMPLETE]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_egress.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_complete_text_and_usage_are_preserved_without_logging_content",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_configured_alias_retains_reported_identity",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change0-MODEL_MISMATCH]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change1-MODEL_MISMATCH]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change2-CHOICES_INVALID]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change3-RESPONSE_INCOMPLETE]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change4-TOOLS_UNSUPPORTED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change5-USAGE_MISSING]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change6-USAGE_INVALID]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change7-USAGE_INVALID]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_is_only_a_bounded_untrusted_proposal",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change0-MODEL_MISMATCH]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change1-CHOICES_INVALID]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change2-USAGE_MISSING]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change3-USAGE_INVALID]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>0]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>2]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>3]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>4]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"secret\",\"query\":\"different\"}]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"secret\",\"extra\":true}]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"\\\\u0000\"}]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"   \"}]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"valid\", \"limit\":99}]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_provider_results.py"
+              ]
+            }
+          ],
+          "executed": 68,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0
         }
       ],
-      "notes": "Exact candidate evidence, 28 of 28 prerequisites, restricted PostgreSQL recovery and hosted isolated Docker recovery verified. The Assistant keyboard failure reproduced twice on the pinned candidate and the separate fix passed its affected checks. Live-model is blocked by the missing authorized workspace connection, bound model, verified price, spending limit and independent human reviewer. See docs/acceptance/gate-02.md and docs/acceptance/assets/gate-02-eaf7385/README.md. Integrated 5a0db1a: Live exact delivery, authorized rework and human hash review outstanding. Attempt two stays reserved. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Exact candidate evidence, 28 of 28 prerequisites, restricted PostgreSQL recovery and hosted isolated Docker recovery verified. The Assistant keyboard failure reproduced twice on the pinned candidate and the separate fix passed its affected checks. Live-model is blocked by the missing authorized workspace connection, bound model, verified price, spending limit and independent human reviewer. See docs/acceptance/gate-02.md and docs/acceptance/assets/gate-02-eaf7385/README.md. Integrated 5a0db1a: Live exact delivery, authorized rework and human hash review outstanding. Attempt two stays reserved. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Offline-only assignment. Exact paid delivery and independent revision acceptance remain outstanding. See docs/acceptance/post-272-d37498b.md."
     },
     "RUN-01": {
       "status": "done",
@@ -57657,7 +58379,7 @@
       "commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
       "local_reason": null,
       "evidence": [],
-      "notes": "Integrated verification started. Legacy regression, live-model and human review have separate outcomes. See docs/acceptance/m3-studio.md. Integrated 5a0db1a: Provider evidence and actual human visual/usability review are outstanding. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Integrated verification started. Legacy regression, live-model and human review have separate outcomes. See docs/acceptance/m3-studio.md. Integrated 5a0db1a: Provider evidence and actual human visual/usability review are outstanding. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Live model and independent human visual and usability evidence remain outstanding. See docs/acceptance/post-272-d37498b.md."
     },
     "KNW-01": {
       "status": "done",
@@ -73854,9 +74576,132 @@
           "failed": 0,
           "skipped": 0,
           "not_run": 1
+        },
+        {
+          "schema_version": 1,
+          "id": "post272-summary-producer-d37498b",
+          "gate": "api-unit",
+          "status": "PARTIAL",
+          "evidence_class": "unit_fixture",
+          "commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+          "source_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+          "tested_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+          "tested_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d37498baacee7efa9cd5de7f834b498a5212bae2"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "post272-summary-producer",
+            "roles": [
+              "synthetic fixture"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/post-272-d37498b/results.json",
+          "reason": "Synthetic bounded model summary, reviewed extract, and project scope. Packaged failure and long-history coverage are tracked separately.",
+          "selected_checks": [
+            "apps/api/tests/test_conversation_compaction.py::test_long_reviewed_history_dispatches_only_exact_bounded_context",
+            "apps/api/tests/test_conversation_compaction.py::test_recent_tail_change_prevents_confirm_and_dispatch",
+            "apps/api/tests/test_conversation_compaction.py::test_existing_extract_v1_row_retains_byte_identity",
+            "apps/api/tests/test_conversation_compaction.py::test_native_summary_is_one_settled_scoped_reply_before_cutoff[None]",
+            "apps/api/tests/test_conversation_compaction.py::test_native_summary_is_one_settled_scoped_reply_before_cutoff[source]",
+            "apps/api/tests/test_conversation_compaction.py::test_native_summary_is_one_settled_scoped_reply_before_cutoff[receipt]",
+            "apps/api/tests/test_conversation_compaction.py::test_native_summary_is_one_settled_scoped_reply_before_cutoff[manifest]",
+            "apps/api/tests/test_conversation_compaction.py::test_native_summary_is_one_settled_scoped_reply_before_cutoff[short]",
+            "apps/api/tests/test_project_compaction.py::test_project_excerpts_revalidate_after_executor_revocation_and_regrant",
+            "full-context-continuation-acceptance"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_conversation_compaction.py::test_long_reviewed_history_dispatches_only_exact_bounded_context",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_conversation_compaction.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_conversation_compaction.py::test_recent_tail_change_prevents_confirm_and_dispatch",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_conversation_compaction.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_conversation_compaction.py::test_existing_extract_v1_row_retains_byte_identity",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_conversation_compaction.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_conversation_compaction.py::test_native_summary_is_one_settled_scoped_reply_before_cutoff[None]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_conversation_compaction.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_conversation_compaction.py::test_native_summary_is_one_settled_scoped_reply_before_cutoff[source]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_conversation_compaction.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_conversation_compaction.py::test_native_summary_is_one_settled_scoped_reply_before_cutoff[receipt]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_conversation_compaction.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_conversation_compaction.py::test_native_summary_is_one_settled_scoped_reply_before_cutoff[manifest]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_conversation_compaction.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_conversation_compaction.py::test_native_summary_is_one_settled_scoped_reply_before_cutoff[short]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_conversation_compaction.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_project_compaction.py::test_project_excerpts_revalidate_after_executor_revocation_and_regrant",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_project_compaction.py"
+              ]
+            },
+            {
+              "id": "full-context-continuation-acceptance",
+              "status": "NOT_RUN",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/conversation_compaction.py"
+              ]
+            }
+          ],
+          "executed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 1
         }
       ],
-      "notes": "Partial source: explicit per-turn owner-reviewed extractive compaction, exact source cutoff/hash and current constraints, immutable native selection (0133), unchanged recent/canonical history, rebuilt at native admission/dispatch and manifest, worker SELECT only and conversation UI. Model-generated summarizer, broader Project support and acceptance remain open. Integrated 5a0db1a: Native model producer missing. Exact reviewed extract and invalidation are bounded. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Partial source: explicit per-turn owner-reviewed extractive compaction, exact source cutoff/hash and current constraints, immutable native selection (0133), unchanged recent/canonical history, rebuilt at native admission/dispatch and manifest, worker SELECT only and conversation UI. Model-generated summarizer, broader Project support and acceptance remain open. Integrated 5a0db1a: Native model producer missing. Exact reviewed extract and invalidation are bounded. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: A bounded settled-call summary producer exists. Browser review and synthetic dispatch were checked. Remaining authority and recovery coverage is listed in the handoff. See docs/acceptance/post-272-d37498b.md."
     },
     "CTX-03": {
       "status": "done",
@@ -74213,7 +75058,7 @@
           "not_run": 1
         }
       ],
-      "notes": "Partial source: immutable visual-intake-v1 and writing-research-v1 suites with exact native suite pins (0132), preserved legacy prompt/review digest, matched run configuration/Skill/price/capacity/budget bounds, independent required case rubric, exact response and review identity and existing human review UI. Real model/held-out regression evidence remains open. Integrated 5a0db1a: Matched configured real evaluator, held-out quality and independent exact review outstanding. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Partial source: immutable visual-intake-v1 and writing-research-v1 suites with exact native suite pins (0132), preserved legacy prompt/review digest, matched run configuration/Skill/price/capacity/budget bounds, independent required case rubric, exact response and review identity and existing human review UI. Real model/held-out regression evidence remains open. Integrated 5a0db1a: Matched configured real evaluator, held-out quality and independent exact review outstanding. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Versioned exact structural comparison was exercised. Matched model quality, held-out evaluation and independent promotion remain separate. See docs/acceptance/post-272-d37498b.md."
     },
     "AUTO-01": {
       "status": "done",
@@ -81814,7 +82659,7 @@
           "artifact": "docs/acceptance/assets/m4-d7b60490/tests.json"
         }
       ],
-      "notes": "Verified scoped implementation and case mapping in docs/acceptance/m4-automation.md and docs/acceptance/m4-results.md. Open until Docker validation of the approved profile. Integrated 5a0db1a: Requires a Docker host allowing unprivileged user namespaces with the existing sandbox profile. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Verified scoped implementation and case mapping in docs/acceptance/m4-automation.md and docs/acceptance/m4-results.md. Open until Docker validation of the approved profile. Integrated 5a0db1a: Requires a Docker host allowing unprivileged user namespaces with the existing sandbox profile. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Namespace preflight returned EPERM with the required sandbox. Candidate hosted probe also blocked capture. See docs/acceptance/post-272-d37498b.md."
     },
     "CAP-04": {
       "status": "done",
@@ -83266,7 +84111,7 @@
           "not_run": 1
         }
       ],
-      "notes": "Reservation ownership and state checks at native send fence, bounded usage shape and settlement against reserved amount. Full dispatch inventory and concurrency evidence pending. Development checkpoint only. No acceptance claimed.\nCurrent restricted budget accounting passed the native contention regression. Full live-model admission inventory and commercial provider evidence remain open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Complete actual native send-family reconciliation and concurrent coverage outstanding. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Reservation ownership and state checks at native send fence, bounded usage shape and settlement against reserved amount. Full dispatch inventory and concurrency evidence pending. Development checkpoint only. No acceptance claimed.\nCurrent restricted budget accounting passed the native contention regression. Full live-model admission inventory and commercial provider evidence remain open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Complete actual native send-family reconciliation and concurrent coverage outstanding. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Actual provider receipts and full send-inventory reconciliation remain outstanding. See docs/acceptance/post-272-d37498b.md."
     },
     "OPS-02": {
       "status": "in_progress",
@@ -83336,7 +84181,7 @@
           "not_run": 1
         }
       ],
-      "notes": "Versioned replace/disable/enable operational procedure, explicit unknown-outcome handling and current dispatch revalidation mapped to existing connection contract. Disposable lifecycle tests and provider rehearsal pending. Development checkpoint only. No acceptance claimed.\nVersioned pricing, revocation and stop tests exercised the local authority boundary. Live credential replacement and its unknown outcome remain open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Packaged turnover and actual authorized provider proof outstanding. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Versioned replace/disable/enable operational procedure, explicit unknown-outcome handling and current dispatch revalidation mapped to existing connection contract. Disposable lifecycle tests and provider rehearsal pending. Development checkpoint only. No acceptance claimed.\nVersioned pricing, revocation and stop tests exercised the local authority boundary. Live credential replacement and its unknown outcome remain open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Packaged turnover and actual authorized provider proof outstanding. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Actual authorized provider credential replacement remains outstanding. See docs/acceptance/post-272-d37498b.md."
     },
     "OPS-03": {
       "status": "in_progress",
@@ -83433,9 +84278,107 @@
               "sha256:a3aae8c03678958b6ef68d006bc275fb32eecf96721a54f96e2e26786c559e8d"
             ]
           }
+        },
+        {
+          "schema_version": 1,
+          "id": "post272-server-role-copy-cli-d37498b",
+          "gate": "docker",
+          "status": "PARTIAL",
+          "evidence_class": "real_service",
+          "commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+          "source_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+          "tested_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+          "tested_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d37498baacee7efa9cd5de7f834b498a5212bae2"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "post272-server-role-copy-cli",
+            "roles": [
+              "restricted database roles"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/post-272-d37498b/results.json",
+          "reason": "Exact-source hosted private Server completed service, restricted roles and reviewed recovery. See local attempt receipts.",
+          "selected_checks": [
+            "non-root-config",
+            "non-root-status",
+            "non-root-stop",
+            "non-root-restart",
+            "hosted-isolated-backup-restore-and-health",
+            "packaged-credential-rotation-and-review"
+          ],
+          "checks": [
+            {
+              "id": "non-root-config",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/smoke_private_server.py"
+              ]
+            },
+            {
+              "id": "non-root-status",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/smoke_private_server.py"
+              ]
+            },
+            {
+              "id": "non-root-stop",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/smoke_private_server.py"
+              ]
+            },
+            {
+              "id": "non-root-restart",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/smoke_private_server.py"
+              ]
+            },
+            {
+              "id": "hosted-isolated-backup-restore-and-health",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/smoke_private_server.py"
+              ]
+            },
+            {
+              "id": "packaged-credential-rotation-and-review",
+              "status": "NOT_RUN",
+              "executed": false,
+              "source_paths": [
+                "scripts/deploy.py"
+              ]
+            }
+          ],
+          "executed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 1,
+          "service": {
+            "kind": "native_stack",
+            "transport": "real_service",
+            "instance_id": "disposable Server role overlay",
+            "configuration_sha256": "aae7166953ed43058ad32bfb013fd77f8ff563a730eef495bb12a06be6a1b1b4",
+            "role_context": "restricted_database_roles",
+            "image_digests": [
+              "sha256:932d953edbd2d486e73f71e9dc0e36a7d49fb1ff5f31fbf8ce510e157d116b6d",
+              "sha256:de3672b4eb9402148ba60a64748800dfd7d8dff284ba18629cd63893a7f7700d"
+            ]
+          }
         }
       ],
-      "notes": "Scoped DB-role and OIDC secret maintenance runbook; keeps owner credential private and defines interruption/rollback. Disposable rehearsals pending. Development checkpoint only. No acceptance claimed.\nDisposable role restore and real isolated Keycloak signing-key rotation passed. Full DB password and OIDC client-secret rotation plus interrupted apply remain open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Database/OIDC replacement, overlap, rollback and retired-secret denial on disposable deployed roles outstanding. See docs/acceptance/integrated-5a0db1a.md. Integrated 5a0db1a: Config, status and stop fail after runtime role URL ownership changes. Preserve owner-only files and split operator validation from runtime mounts. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Scoped DB-role and OIDC secret maintenance runbook; keeps owner credential private and defines interruption/rollback. Disposable rehearsals pending. Development checkpoint only. No acceptance claimed.\nDisposable role restore and real isolated Keycloak signing-key rotation passed. Full DB password and OIDC client-secret rotation plus interrupted apply remain open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Database/OIDC replacement, overlap, rollback and retired-secret denial on disposable deployed roles outstanding. See docs/acceptance/integrated-5a0db1a.md. Integrated 5a0db1a: Config, status and stop fail after runtime role URL ownership changes. Preserve owner-only files and split operator validation from runtime mounts. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: The former non-root operational regression passed packaged hosted recheck. The scoped local and packaged credential lifecycle evidence are tracked separately. See docs/acceptance/post-272-d37498b.md."
     },
     "OPS-08": {
       "status": "in_progress",
@@ -87326,7 +88269,7 @@
           }
         }
       ],
-      "notes": "Explicit critical PostgreSQL scope foreign-key/unique/index/nullability readiness checks and restored-state inspection. Supported-version upgrade, data-preservation and negative tests pending. Development checkpoint only. No acceptance claimed.\nCodex integration pass: 130 isolated PostgreSQL scope cases passed. The restored synthetic database matched 149 tables and passed 737 data integrity checks. See docs/acceptance/m9-integration-evidence.md.\nPR #108: Migration 0138 adds immutable routine output candidates and decisions, explicit scoped FKs, and API-only insert/read privileges. Schema readiness checks the new scope links; guarded downgrade. Source changes only; new acceptance remains pending.\nFresh required migration head and selected populated upgrade/downgrade receipts passed SQLite/PostgreSQL. Full supported production upgrade history and all critical negative checks remain open. See docs/acceptance/native-gates-20261206.md.\nRestricted PostgreSQL retains both exact reviewed return generations after refusing a populated 0139 downgrade. All thirteen database role profiles were verified for typed return table privileges. General supported-history evidence remains open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\n0140 exact schema and constraints preserved prior Workspace/document data. Empty downgrade succeeded and default PUBLIC function access was denied. Preserve the earlier populated 0139 guard and check data-bearing 0140 downgrade and broader supported histories before closing. See docs/acceptance/final-integrated-20261206.md and PR #130.\nPopulated 0140 downgrade refused on actual disposable PostgreSQL 17 with one exact admitted Task; installed revision and quote digest remained intact. All thirteen restricted logins matched exact table and checker function privileges. General supported histories and integrated upgrade acceptance remain open. See docs/acceptance/dependency-ready-20261206.md and PR #132. Integrated 5a0db1a: Previous-version full deployed upgrade, data and stopped-writers proof not fully covered by scoped migrations. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Explicit critical PostgreSQL scope foreign-key/unique/index/nullability readiness checks and restored-state inspection. Supported-version upgrade, data-preservation and negative tests pending. Development checkpoint only. No acceptance claimed.\nCodex integration pass: 130 isolated PostgreSQL scope cases passed. The restored synthetic database matched 149 tables and passed 737 data integrity checks. See docs/acceptance/m9-integration-evidence.md.\nPR #108: Migration 0138 adds immutable routine output candidates and decisions, explicit scoped FKs, and API-only insert/read privileges. Schema readiness checks the new scope links; guarded downgrade. Source changes only; new acceptance remains pending.\nFresh required migration head and selected populated upgrade/downgrade receipts passed SQLite/PostgreSQL. Full supported production upgrade history and all critical negative checks remain open. See docs/acceptance/native-gates-20261206.md.\nRestricted PostgreSQL retains both exact reviewed return generations after refusing a populated 0139 downgrade. All thirteen database role profiles were verified for typed return table privileges. General supported-history evidence remains open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\n0140 exact schema and constraints preserved prior Workspace/document data. Empty downgrade succeeded and default PUBLIC function access was denied. Preserve the earlier populated 0139 guard and check data-bearing 0140 downgrade and broader supported histories before closing. See docs/acceptance/final-integrated-20261206.md and PR #130.\nPopulated 0140 downgrade refused on actual disposable PostgreSQL 17 with one exact admitted Task; installed revision and quote digest remained intact. All thirteen restricted logins matched exact table and checker function privileges. General supported histories and integrated upgrade acceptance remain open. See docs/acceptance/dependency-ready-20261206.md and PR #132. Integrated 5a0db1a: Previous-version full deployed upgrade, data and stopped-writers proof not fully covered by scoped migrations. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Migration 0149/0150 upgrade and downgrade guard checks were executed. Complete lifecycle verification across supported packaged revisions remains open. See docs/acceptance/post-272-d37498b.md."
     },
     "QA-07": {
       "status": "in_progress",
@@ -87834,7 +88777,7 @@
           }
         }
       ],
-      "notes": "Full-target planning card. No implementation completion is inferred from source inspection or separate REC work.\nCodex exercised actual child-process exit across three model Run boundaries on SQLite and restricted PostgreSQL. Exact test counts and Docker recovery, image, reply, call and budget evidence are in docs/acceptance/m8-native-recovery.md. Tool cancellation, resume revocation and packaged model-worker ownership remain open.\nAll three actual worker-process termination points passed on restricted PostgreSQL and on SQLite. Cross-scope resume finalization and external-effect recovery still block acceptance. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Broader packaged cancellation, revocation and resume/effect concurrency still require exact combined evidence. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Full-target planning card. No implementation completion is inferred from source inspection or separate REC work.\nCodex exercised actual child-process exit across three model Run boundaries on SQLite and restricted PostgreSQL. Exact test counts and Docker recovery, image, reply, call and budget evidence are in docs/acceptance/m8-native-recovery.md. Tool cancellation, resume revocation and packaged model-worker ownership remain open.\nAll three actual worker-process termination points passed on restricted PostgreSQL and on SQLite. Cross-scope resume finalization and external-effect recovery still block acceptance. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Broader packaged cancellation, revocation and resume/effect concurrency still require exact combined evidence. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Actual fault processes run with synthetic transport. Wider packaged cancellation, revocation and effects recovery remain open. See docs/acceptance/post-272-d37498b.md."
     },
     "REL-01": {
       "status": "not_started",
@@ -87939,7 +88882,7 @@
           }
         }
       ],
-      "notes": "Native Run/attempt/model/tool trace inspection and opt-in redacted HTTP observations. Cross-process request propagation and broader trace integration remain incomplete. Development checkpoint only. No acceptance claimed.\nNative call-context, stop state and exact receipt linkage passed in fixtures. End-to-end collector-independent trace propagation remains open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Broader native trace, retry correlation and metrics outage coverage outstanding. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Native Run/attempt/model/tool trace inspection and opt-in redacted HTTP observations. Cross-process request propagation and broader trace integration remain incomplete. Development checkpoint only. No acceptance claimed.\nNative call-context, stop state and exact receipt linkage passed in fixtures. End-to-end collector-independent trace propagation remains open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Broader native trace, retry correlation and metrics outage coverage outstanding. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Trace and sink failure cases exist. Runtime-wide platform and protocol correlation remains open. See docs/acceptance/post-272-d37498b.md."
     },
     "OPS-06": {
       "status": "in_progress",
@@ -88080,8 +89023,141 @@
       "pr": "https://github.com/ehsanasadi72/agentic-company/pull/94",
       "commit": "c53507e3c21a8326de289bdc155296ad66efbdc5",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Owner-scoped count/byte retention preview and conservative retention policy. Reference-safe bounded cleanup/export expansion remains open; physical purge disabled. Development checkpoint only. No acceptance claimed.\nScoped recovery was verified. Reference-safe cleanup and export expansion remain development work. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Reference-safe retention cleanup and actual reviewed archive recovery outstanding. See docs/acceptance/integrated-5a0db1a.md."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "post272-retention-archive-restore-d37498b",
+          "gate": "api-unit",
+          "status": "PARTIAL",
+          "evidence_class": "unit_fixture",
+          "commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+          "source_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+          "tested_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+          "tested_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/d37498baacee7efa9cd5de7f834b498a5212bae2"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "post272-retention-archive-restore",
+            "roles": [
+              "synthetic fixture"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/post-272-d37498b/results.json",
+          "reason": "Exact reviewed archive and restoration of one private upload. Broader retention and purge policy remain open.",
+          "selected_checks": [
+            "apps/api/tests/test_retention_policy.py::test_archive_and_recovery_require_fresh_review_and_preserve_content",
+            "apps/api/tests/test_retention_policy.py::test_reference_created_after_preview_prevents_archive",
+            "apps/api/tests/test_retention_policy.py::test_retention_migration_never_discards_a_receipt",
+            "apps/api/tests/test_managed_artifacts.py::test_upload_import_search_and_idempotency",
+            "apps/api/tests/test_managed_artifacts.py::test_upload_rejects_unsafe_and_oversize",
+            "apps/api/tests/test_managed_artifacts.py::test_private_image_attachment_in_chat",
+            "apps/api/tests/test_managed_artifacts.py::test_revoking_artifact_hides_every_import_and_removes_search_chunks",
+            "apps/api/tests/test_managed_artifacts.py::test_artifact_scope_and_integrity",
+            "apps/api/tests/test_managed_artifacts.py::test_artifact_migration_scope_and_downgrade_guard",
+            "apps/api/tests/test_managed_artifacts.py::test_retention_archive_requires_current_owner_and_exact_selected_old_content",
+            "broader-retention-and-purge-policy"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_retention_policy.py::test_archive_and_recovery_require_fresh_review_and_preserve_content",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_retention_policy.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_retention_policy.py::test_reference_created_after_preview_prevents_archive",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_retention_policy.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_retention_policy.py::test_retention_migration_never_discards_a_receipt",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_retention_policy.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_managed_artifacts.py::test_upload_import_search_and_idempotency",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_artifacts.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_managed_artifacts.py::test_upload_rejects_unsafe_and_oversize",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_artifacts.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_managed_artifacts.py::test_private_image_attachment_in_chat",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_artifacts.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_managed_artifacts.py::test_revoking_artifact_hides_every_import_and_removes_search_chunks",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_artifacts.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_managed_artifacts.py::test_artifact_scope_and_integrity",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_artifacts.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_managed_artifacts.py::test_artifact_migration_scope_and_downgrade_guard",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_artifacts.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_managed_artifacts.py::test_retention_archive_requires_current_owner_and_exact_selected_old_content",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_artifacts.py"
+              ]
+            },
+            {
+              "id": "broader-retention-and-purge-policy",
+              "status": "NOT_RUN",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/retention_policy.py"
+              ]
+            }
+          ],
+          "executed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 1
+        }
+      ],
+      "notes": "Owner-scoped count/byte retention preview and conservative retention policy. Reference-safe bounded cleanup/export expansion remains open; physical purge disabled. Development checkpoint only. No acceptance claimed.\nScoped recovery was verified. Reference-safe cleanup and export expansion remain development work. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Reference-safe retention cleanup and actual reviewed archive recovery outstanding. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Exact reviewed archive and restore exists for one owned, unreferenced private text upload. Wider retained-reference, archive and backup policy acceptance remains open. See docs/acceptance/post-272-d37498b.md."
     },
     "OPS-10": {
       "status": "in_progress",
@@ -88249,7 +89325,7 @@
           }
         }
       ],
-      "notes": "Full-target planning card. No implementation completion is inferred from source inspection or separate REC work.\nCodex recorded two server capacity runs and two browser throttle settings. The Team change eliminates reads for collapsed readiness panels. Supported-host load and resource envelopes, native queue behavior and agreed recovery thresholds remain open. See docs/acceptance/CAPACITY.md.\nHosted private-server capacity and backup/restore passed on the merged foundation candidate. Supported-host load, native worker saturation and agreed thresholds remain open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Supported-host queue outcomes, recovery bounds and owner-approved capacity thresholds remain outstanding. See docs/acceptance/integrated-5a0db1a.md."
+      "notes": "Full-target planning card. No implementation completion is inferred from source inspection or separate REC work.\nCodex recorded two server capacity runs and two browser throttle settings. The Team change eliminates reads for collapsed readiness panels. Supported-host load and resource envelopes, native queue behavior and agreed recovery thresholds remain open. See docs/acceptance/CAPACITY.md.\nHosted private-server capacity and backup/restore passed on the merged foundation candidate. Supported-host load, native worker saturation and agreed thresholds remain open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Supported-host queue outcomes, recovery bounds and owner-approved capacity thresholds remain outstanding. See docs/acceptance/integrated-5a0db1a.md. Integrated d37498b: Disposable capacity results cover one environment. Supported-host queue and recovery thresholds remain to be demonstrated. See docs/acceptance/post-272-d37498b.md."
     },
     "GATE-06": {
       "status": "not_started",

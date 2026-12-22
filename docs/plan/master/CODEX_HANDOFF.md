@@ -1,5 +1,7 @@
 # Codex — execute the complete Agentic Company master program
 
+[Current integrated verification and consolidated handoff](../../acceptance/post-272-d37498b.md) records the tested d37498b tree, every card disposition, new evidence and remaining acceptance boundaries.
+
 ## Authority and objective
 
 The owner temporarily assigns Codex the complete production development and integration workflow for the original Core and the staged master roadmap. ChatGPT will independently inspect the actual integrated source and evidence afterward. Read [master authority](README.md), [phase roadmap](ROADMAP.md), [architecture](ARCHITECTURE.md), [machine-readable catalog](master-program.json), [progress record](master-progress.json) and [packet template](WORK_PACKET.md). Existing AGENTS.md split is superseded for this explicit assignment only. Keep all project-authored code, docs, UI labels and commits English.

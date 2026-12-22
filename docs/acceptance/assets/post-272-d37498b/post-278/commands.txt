@@ -1,0 +1,23 @@
+Candidate: 58ae640160ccadea5a4df64606f4ff8aab6665b3
+Tree: 267ebad4b11b29b86a6dc078a092b2d6c407e30c
+Run from the clean candidate, using public locked dependencies and isolated fixtures.
+
+export PYTHONPATH=apps/api:apps/api/tests:scripts
+python scripts/program_plan.py validate
+python scripts/implementation_plan.py validate
+python scripts/program_plan.py status
+python scripts/program_plan.py coverage --min-source-coverage 98
+python scripts/program_plan.py pending --json
+make check
+python scripts/check_public_language.py
+python -m pytest -q -ra apps/api/tests/test_config_publications.py apps/api/tests/test_mcp_registry.py apps/api/tests/test_conversation_compaction.py apps/api/tests/test_m6_interoperability.py apps/api/tests/test_ag_ui_network.py apps/api/tests/test_skill_improvements.py apps/api/tests/test_operational_reservations.py apps/api/tests/test_retention_policy.py apps/api/tests/test_telemetry.py apps/api/tests/test_task_delivery.py
+python -m pytest -q -ra scripts/tests/test_agentic_acp.py scripts/tests/test_deployment.py scripts/tests/test_smoke_private_server.py
+python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py "$OUT/pg-exits.xml" apps/api/tests/test_native_recovery_faults.py
+(cd apps/web && npm ci && npm test && npm run build)
+EVIDENCE_DIR="$OUT/history-browser" python -m pytest -q "$EVIDENCE_FIXTURES/test_history_browser.py"
+python -m pytest -q "$EVIDENCE_FIXTURES/test_history_scope.py"
+python scripts/smoke_private_server.py --confirm DISPOSABLE_LOCAL --isolated-roles --capacity --report "$OUT/recovery.json"
+docker build --target server --build-arg "AGENTIC_COMPANY_REVISION=$(git rev-parse HEAD)" --tag "$EXACT_LOCAL_WEB_TAG" apps/web
+python scripts/smoke_private_server.py --confirm DISPOSABLE_LOCAL --isolated-roles --capacity --prebuilt-api "$VERIFIED_API_ID" --prebuilt-web "$VERIFIED_WEB_ID" --report "$OUT/recovery-retry.json"
+# Only for the failed rehearsal's own stopped disposable local deployment.
+python "$EVIDENCE_FIXTURES/schema_probe.py" "$REHEARSAL_SOURCE_ENV" "$OUT/schema-probe.json"

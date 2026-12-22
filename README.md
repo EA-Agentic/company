@@ -70,7 +70,7 @@ A model can propose a tool call. Company checks the caller’s permissions and t
 - **Keep context traceable** — Versioned knowledge and Skills, scoped retrieval and provenance; broader Memory remains planned.
 - **Govern changes** — Native workspace roles, scope, approvals, audit, model profiles and budget/usage records. Experimental OIDC profile; external policy is planned.
 - **Connect tools** — Operator-approved MCP catalog discovery, bounded argument-free remote reads and grant-scoped inbound JSON paths in development; broader MCP/A2A/ACP remains staged.
-- **Integrated verification** — Check the exact-source [acceptance and dependency report](docs/acceptance/integrated-5a0db1a.md) for verified behavior and remaining gates.
+- **Integrated verification** — Check the [current exact-source evidence](docs/acceptance/post-272-d37498b.md) for verified behavior, acceptance and remaining gates.
 - **Review evidence** — Artifacts, reports and effect-specific review. A completed Task is not proof of accepted delivery.
 
 [Exact capability inventory](docs/FEATURES.md) · [Acceptance records](https://github.com/EA-Agentic/company/tree/develop/docs/acceptance) · [Public readiness](docs/PUBLIC_READINESS.md)
