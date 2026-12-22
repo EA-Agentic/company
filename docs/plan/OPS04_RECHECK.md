@@ -1,0 +1,18 @@
+# OPS-04 restricted-role Server recheck
+
+The [original failure](../acceptance/integrated-5a0db1a.md#confirmed-production-defect-for-chatgpt) remains historical evidence. This change does not accept a card.
+
+## Installation and recovery
+
+Keep AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR set to an absolute private operator-owned directory (0700) with thirteen distinct operator-owned regular URL files (0600). Keep it outside Git and separate from the general Server secrets. Reserve its runtime subdirectory for the CLI. Install or server permissions prepares verified copies using the same pinned PostgreSQL helper as Local. Cache the exact helper digest from scripts/local_db_role_secrets.py for offline use. The helper reads the source read-only and publishes only the verified set. Containers receive individual files owned by 10001:10001 with mode 0600. A mismatch requires operator review. Never loosen permissions or edit mounted files in place.
+
+For legacy installations, use status and stop to quiesce writers. Retain a verified backup and the old files for rollback. Recover the exact original thirteen URLs from the secret manager into a fresh private operator directory. Point the private env file at that directory, prepare with server permissions, and follow the guarded upgrade procedure for the approved revision. Recreate affected containers to refresh bind mounts. Restart alone retains old mounts. Check service identities and health before retiring old files. For rotation use a fresh directory and coordinate database password changes separately. Do not run a second database initialization.
+
+## Codex Local prompt
+
+Work from a clean detached worktree of the latest origin/develop containing this fix. Record SHA and tree. Use only synthetic disposable projects, a non-root operator distinct from UID 10001 and a local Docker context. Keep all reports outside the checkout until the final startup and recovery receipt are complete. Never touch main, production or historical runs.
+
+1. Run deployment and role-copy tests with AGENTIC_COMPANY_TEST_DOCKER=1. Run `python scripts/smoke_private_server.py --confirm DISPOSABLE_LOCAL --isolated-roles --capacity --report "$OUT/recovery.json"` with OUT set to a new absolute private directory outside the checkout. Use verified matching prebuilt IDs only where required. Confirm separate source and target credentials and fresh CLI config, status, stop and restart. Check source UID and 0600, runtime UID/GID 10001 and 0600, migration scope, restricted workers, backup, empty restore, review guard, revocation, post-review startup and health. In a separate fixture prove stale copies, symlinks and incorrect roles fail closed without overwrites. Redact paths, secrets and URLs.
+2. Follow [the integrated handoff](CODEX_M5_M8_INTEGRATED_HANDOFF.md) for outstanding independent tests in dependency order. Refresh the pending queue and distinguish unimplemented scope from environment blockers. Retry CAP-03 only on a supported user-namespace host and identity checks with the pinned Keycloak image. Preserve failed attempts and skips. Do not bypass isolation or image pins.
+3. Keep GATE-02 offline. Attempt two has USD 0.019815 reserved with unknown usage. No resend, settlement, release or paid probe. Record any authoritative receipt separately for owner review. Live delivery requires separate authorization and an independent reviewer of the exact corrected hash.
+4. Publish sanitized evidence and updated dispositions in a separate PR to develop after all runs. Report exact revisions, commands, pass/fail/skip/blocked counts, missing prerequisites and CI links. No acceptance based on source coverage alone.

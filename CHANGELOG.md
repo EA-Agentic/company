@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 — Private Server role files
+
+- Preserve operator access after restricted-role install. [Existing installation and recovery instructions](docs/plan/OPS04_RECHECK.md).
+
 ## 2026-12-22 — Integrated verification
 
 - Record candidate 5a0db1a offline validation, source gaps and both historical reservation states. GATE-02 and CAP-03 remain open. [Evidence](docs/acceptance/integrated-5a0db1a.md).

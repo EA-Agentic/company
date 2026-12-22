@@ -73,11 +73,6 @@ def main() -> int:
     try:
         if args.action == "permissions":
             fix_secret_permissions(Path("/bootstrap-secrets"))
-            if os.getenv("AGENTIC_COMPANY_ROLE_SECRET_ROOT"):
-                fix_secret_permissions(Path(os.environ["AGENTIC_COMPANY_ROLE_SECRET_ROOT"]),
-                                       ("api_url", "model_url", "executor_url", "git_url", "qa_url", "snapshot_url",
-                                        "dispatcher_url", "task_coordinator_url", "task_delivery_url", "interactions_url",
-                                        "planner_url", "advisory_url", "patch_model_url"))
         elif args.action == "schema":
             check_database()
         else:
