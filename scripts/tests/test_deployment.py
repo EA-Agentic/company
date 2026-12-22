@@ -636,6 +636,8 @@ def test_runtime_report_checks_live_sources_and_never_certifies_release(
             instance.runtime_report(path)
     report = json.loads(path.read_text())
     assert report["status"] == ("RUNTIME_CHECKS_PASS" if runtime_healthy else "BLOCKED")
+    assert report["schema_probe"]["outcome"] == "PASS"
+    assert report["schema_probe"]["elapsed_ms"] >= 0
     assert report["work"]["stalled_queues"] == (["model_requests"] if queue_age >= 300 else [])
     assert report["work"]["stalled_leases"] == leases
     assert {"name": "lease_progress", "status": "BLOCKED" if lease_count else "PASS"} in report["checks"]
@@ -999,3 +1001,45 @@ def test_server_roles_prepare_separately_and_block_drift(tmp_path, monkeypatch):
         deploy.Deployment("server", env, tmp_path)
     observed = deploy.Deployment("server", env, tmp_path, observe_only=True)
     assert observed.argv == fresh.argv
+
+
+@pytest.mark.parametrize("outcome,error", [
+    ("TIMEOUT", subprocess.TimeoutExpired("private-marker", 15, output=b"private-marker")),
+    ("NONZERO_EXIT", subprocess.CalledProcessError(2, "private-marker", stderr=b"private-marker")),
+    ("OS_ERROR", OSError("private-marker")),
+    ("CHECK_ERROR", ValueError("private-marker")),
+    ("NOT_RUN", None),
+])
+def test_private_schema_diagnostics_do_not_retry_or_expose_errors(fake_deployment, monkeypatch, outcome, error):
+    instance, root, _, _ = fake_deployment
+    calls = []
+
+    def context():
+        if error is None:
+            raise ValueError("private-marker")
+
+    def compose(*args, **kwargs):
+        if "agentic_company.deploy_check" in args:
+            calls.append((args[-1], kwargs))
+            raise error
+        raise ValueError("unrelated fixture")
+
+    monkeypatch.setattr(instance, "require_local_context", context)
+    monkeypatch.setattr(instance, "compose", compose)
+    monkeypatch.setattr(instance, "smoke", lambda **kwargs: None)
+    path = root / "probe.json"
+    with pytest.raises(ValueError, match="Runtime checks blocked"):
+        instance.runtime_report(path)
+    assert "private-marker" not in path.read_text()
+    report = json.loads(path.read_text())
+    probe = report["schema_probe"]
+    assert report["status"] == "BLOCKED" and not report["release_ready"]
+    assert probe["outcome"] == outcome and probe["deadline_seconds"] == 15
+    if error is None:
+        assert not calls and "elapsed_ms" not in probe
+        assert all(row["name"] != "schema_parity" for row in report["checks"])
+    else:
+        assert calls == [("ready", {"capture": True, "timeout": 15})]
+        assert probe["elapsed_ms"] >= 0
+        assert {"name": "schema_parity", "status": "BLOCKED"} in report["checks"]
+    assert probe.get("exit_code") == (2 if outcome == "NONZERO_EXIT" else None)
