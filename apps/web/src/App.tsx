@@ -1,3 +1,4 @@
+import BrandWeave from './ui/BrandWeave';
 import { AccessProvider } from './Access';
 import SessionRecovery from './SessionRecovery';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
@@ -189,7 +190,7 @@ export default function App() {
         const model = blueprints.find(blueprint => blueprint.id === workspace.blueprint_id)?.operating_model ?? 'custom';
         return <a className="workspace-directory-card" key={workspace.id} href={path} onClick={link(path)}>
             <span className="workspace-card-icon"><Icon name={operatingModelIcon[model]} size={20}/></span>
-            <div><strong dir="auto">{workspace.name}</strong>
+            <div className="directory-identity"><strong dir="auto">{workspace.name}</strong>
               {workspace.description && <p dir="auto">{workspace.description}</p>}
               <small>{modelNames[model]} workspace</small>
             </div>
@@ -280,12 +281,14 @@ export default function App() {
         {!loading && auth?.authenticated && route.screen === 'home' && <>
           <div className="workspace-directory-page">
             <header className="directory-intro">
-              <div><h1>Your workspaces</h1><p>Bring together the people, agents, and source material for a shared piece of work.</p></div>
+              <BrandWeave/>
+              <div><h1>Your workspaces</h1><p>Choose a workspace to open its projects, team and knowledge.</p></div>
               {auth.platform_admin && !error && <button type="button" className="primary-button" onClick={() => startCreate()}>
                 <Icon name="add"/> {workspaces.length ? 'New workspace' : 'Create your first workspace'}</button>}
             </header>
             {!error && <>
-              {activeWorkspaces.length > 0 && <section className="workspace-directory" aria-label="Active workspaces">{activeWorkspaces.map(workspaceCard)}</section>}
+              {activeWorkspaces.length > 0 && <><h2 className="directory-label">Active workspaces <span>{activeWorkspaces.length}</span></h2>
+                <section className="workspace-directory" aria-label="Active workspaces">{activeWorkspaces.map(workspaceCard)}</section></>}
               {!activeWorkspaces.length && !auth.platform_admin && <div className="directory-empty">
                 <Icon name="overview" size={25}/>
                 <div><h2>No active workspaces</h2><p>Ask an administrator to add you to a workspace.</p></div>

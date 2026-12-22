@@ -1,5 +1,5 @@
 .agentic-company-ui .app-shell .workspace-overview-area .content {
-  max-width: 1510px;
+  max-width: var(--ux-queue);
   padding: clamp(24px,3vw,34px) var(--ux-gutter) 48px;
 }
 .ux-dashboard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -30,24 +30,25 @@
   gap: 22px;
   min-width: 0;
 }
-.overview-home-grid { align-items: start; gap: 30px; }
+.overview-home-grid { align-items: start; gap: 24px; }
 .overview-console > * { min-width: 0; }
 @media (min-width: 1210px) {
-  .overview-home-grid { grid-template-columns: minmax(0, 2.85fr) minmax(220px, 1fr); }
+  .overview-home-grid { grid-template-columns: minmax(0,1fr) clamp(244px,22vw,var(--ux-rail)); }
 }
 .ux-dashboard-composer {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  padding: clamp(19px, 2.05vw, 26px);
+  padding: clamp(16px, 2vw, 24px);
+  box-shadow: var(--ux-elevation);
   border: 1px solid var(--ux-line);
   border-radius: var(--ux-radius-panel);
   background: var(--ux-surface);
 }
 .ux-dashboard-composer::before {
   position: absolute;
-  inset: 23px auto 23px -1px;
+  inset: 20px auto auto -1px; height:36px;
   width: 3px;
   border-radius: 3px;
   background: var(--ux-accent);
@@ -330,4 +331,25 @@
   .overview-site-map { grid-template-columns: minmax(0, 1fr); }
   .overview-site-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--ux-radius-control) var(--ux-radius-control) 0 0; }
   .overview-site-detail { border-inline-start: 0; border-block-start: 1px solid var(--ux-line); }
+}
+
+.overview-console .overview-project-card:focus-within, .overview-console .ux-dashboard-composer:focus-within {border-color:var(--ux-accent)}
+.overview-console .overview-project-card-top {font-variant-numeric:tabular-nums}
+.overview-rail > section {min-width:0;overflow-wrap:anywhere}
+@media(min-width:1210px) {
+  .overview-home-grid .overview-rail {border-inline-start:1px solid var(--ux-line);padding-inline-start:20px}
+}
+.ux-dashboard .overview-prompt:focus-within {outline:2px solid var(--ux-focus);outline-offset:2px}
+.ux-dashboard .overview-focus[data-kind=unavailable] {border-inline-start:3px solid var(--ux-warning)}
+
+.ux-dashboard .workspace-header > .brand-weave {display:none}
+.ux-dashboard .workspace-home-kicker bdi {text-transform:none;overflow-wrap:anywhere}
+@media(min-width:1100px) {
+  .agentic-company-ui .ux-dashboard .workspace-header {
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,26%,320px);gap:24px;
+    align-items:center;margin:0;
+  }
+  .ux-dashboard .workspace-header > .brand-weave {
+    display:block;max-height:100px;width:100%;color:var(--ux-accent);opacity:.62;pointer-events:none;
+  }
 }

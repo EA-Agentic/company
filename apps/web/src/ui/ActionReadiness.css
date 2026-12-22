@@ -10,3 +10,7 @@
 
 .action-readiness .action-readiness-next { margin:0; padding:8px 10px; border-inline-start:2px solid var(--ux-accent); border-radius:6px; background:var(--ux-page); color:var(--ux-text); }
 .action-readiness .action-readiness-next strong { display:inline; font-size:12px; }
+
+.action-readiness .action-readiness-next {padding-inline-start:12px;border-inline-start:3px solid var(--ux-info);overflow-wrap:anywhere}
+.action-readiness .action-readiness-next a {text-decoration:underline;text-underline-offset:3px}
+.action-readiness .action-readiness-note {max-inline-size:var(--ux-reading);line-height:1.55}

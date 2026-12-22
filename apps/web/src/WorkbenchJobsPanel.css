@@ -15,3 +15,9 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+.workbench-jobs [data-job-state] {padding:var(--ux-row-space) 16px;list-style:none;border-inline-start:3px solid var(--ux-control);background:var(--ux-raised);margin-block:8px}
+.workbench-jobs [data-job-state="awaiting_operator_runner"] {border-color:var(--ux-warning)}
+.workbench-jobs [data-job-state="completed"] {border-color:var(--ux-info)}
+.workbench-jobs [data-job-state] code {font:var(--ux-type-meta)/1.6 var(--ux-mono);unicode-bidi:isolate;direction:ltr}
+.workbench-jobs [download] {display:inline-flex;align-items:center;min-height:var(--ux-control-height);text-decoration:underline}

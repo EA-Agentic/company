@@ -33,8 +33,8 @@ export default function UnknownModelRuns({workspaceId,onClosed}:{workspaceId:str
     <p>These requests may include other budget currencies. Check the provider receipt before charging a reservation. Refreshing does not retry the request.</p>
     {error&&<p role="alert">{error} <button type="button" onClick={()=>void load()}>Refresh</button></p>}
     {loading?<p role="status">Loading unresolved requests…</p>:error?null:rows.length===0?<p>No unknown requests found.</p>:<ul>{rows.map(row=><li key={row.run_id}>
-      <code>{row.run_id}</code> · Run revision {row.run_version} · {new Date(row.created_at).toLocaleString()} · {row.reservation_state} ·
-      {' '}{formatModelAmount(row.reserved_microcredits ?? row.reserved_microusd, row.currency)} declared maximum
+      <code dir="ltr">{row.run_id}</code> · Run revision {row.run_version} · {new Date(row.created_at).toLocaleString()} · {row.reservation_state} ·
+      {' '}<strong>{formatModelAmount(row.reserved_microcredits ?? row.reserved_microusd, row.currency)} declared maximum</strong>
       {row.first_usage_recorded&&' · first model usage recorded'}
       <details>
         <summary>Reconciliation details</summary>

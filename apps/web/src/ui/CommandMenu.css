@@ -9,7 +9,7 @@
   background: var(--ux-surface);
   box-shadow: 0 24px 80px #0005;
 }
-.workspace-command-dialog::backdrop { background: #07120dcc; backdrop-filter: blur(3px); }
+.workspace-command-dialog::backdrop { background: var(--ux-scrim); backdrop-filter: blur(3px); }
 .workspace-command-content { display: grid; gap: 14px; padding: 20px; }
 .workspace-command-content header h2 { margin: 4px 0; font-size: 21px; }
 .workspace-command-content header p:last-child { margin: 0; color: var(--ux-muted); font-size: 13px; }
@@ -43,3 +43,7 @@
 .workspace-command-results > button .workspace-command-kind { margin: 0; white-space: nowrap; }
 .workspace-command-content footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; color: var(--ux-muted); font-size: 12px; }
 @media (max-width: 390px) { .workspace-command-content { padding: 15px; } }
+
+.workspace-command-results [role=option] {scroll-margin-block:8px;min-height:var(--ux-control-height)}
+.workspace-command-results [aria-selected=true] {box-shadow:inset 3px 0 var(--ux-accent)}
+.workspace-command-kind {font-size:var(--ux-type-meta);font-weight:650}

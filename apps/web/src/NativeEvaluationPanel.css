@@ -13,3 +13,7 @@
   .resource-history-evaluation table th,
   .resource-history-evaluation table td { padding-inline:4px; font-size:12px; }
 }
+
+.resource-history-evaluation caption {text-align:start;font-weight:650;padding-block:12px}
+.resource-history-evaluation :is(td,th) {text-align:start;padding:8px;overflow-wrap:anywhere;border-bottom:1px solid var(--ux-line)}
+.resource-history-evaluation [data-changed=true] {font-weight:700;background:var(--ux-raised);box-shadow:inset 3px 0 var(--ux-info)}

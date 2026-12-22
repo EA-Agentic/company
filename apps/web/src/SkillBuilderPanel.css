@@ -23,3 +23,7 @@
 .skill-builder summary{cursor:pointer;min-height:40px;padding-block:8px}
 .skill-builder button{min-height:40px;max-width:100%;overflow-wrap:anywhere}
 .skill-builder p:focus{outline:2px solid currentColor;outline-offset:3px}
+
+.skill-builder .skill-builder-review {border-inline-start:3px solid var(--ux-accent);padding-inline-start:16px;overflow-wrap:anywhere}
+.skill-builder .skill-builder-form textarea {line-height:1.6;resize:vertical}
+.skill-builder .template-file-review pre {overflow:auto;max-width:100%;tab-size:2}

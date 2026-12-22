@@ -93,6 +93,8 @@ export default function ReviewInbox({workspaceId,navigate}: {workspaceId:string;
         const path = reviewPath(workspaceId,item);
         const when = item.recorded_at && new Date(item.recorded_at);
         return <li key={item.kind + (item.review_id ?? item.task_id ?? item.mission_id + i)}>
+          {data.items.some(row=>row.kind!==data.items[0].kind) && data.items[i-1]?.kind!==item.kind &&
+            <h3 className="review-group-title">{reviewLabel(item.kind)}</h3>}
           <a className="review-item" href={path} onClick={open(path,true)}>
             <div className="review-item-meta"><span>{reviewLabel(item.kind)}</span>
               {when && !Number.isNaN(when.getTime()) && <time dateTime={item.recorded_at}>{item.kind === 'functional_qa' || item.kind === 'patch' ? 'Created' : 'Updated'} {when.toLocaleString([], {dateStyle:'medium', timeStyle:'short'})}</time>}
@@ -106,7 +108,7 @@ export default function ReviewInbox({workspaceId,navigate}: {workspaceId:string;
                 : item.projects ? 'No linked project' : 'Project details at destination'}</span>
               {item.task_version != null && <span>Task v{item.task_version}</span>}
               {item.qa_version != null && <span>QA v{item.qa_version}</span>}
-              {item.evidence_sha256 && <code title={item.evidence_sha256}>SHA-256 {item.evidence_sha256.slice(0,12)}…</code>}
+              {item.evidence_sha256 && <code dir="ltr" title={item.evidence_sha256}>SHA-256 {item.evidence_sha256.slice(0,12)}…</code>}
             </div>
           </a>
         </li>;

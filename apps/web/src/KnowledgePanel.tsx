@@ -374,13 +374,19 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
   const visibleSourceTicket = detailTicket.current;
   return <section className="knowledge-panel" aria-label="Workspace knowledge">
     <p className="knowledge-intro">Search saved sources in this workspace. Open a result to inspect the exact revision behind the quote.</p>
-    <form className="knowledge-search" onSubmit={event=>{event.preventDefault();void search();}}>
+    <form role="search" aria-label="Workspace knowledge" className="knowledge-search" onSubmit={event=>{event.preventDefault();void search();}}>
       <label>Search knowledge<input ref={searchField} required maxLength={120} value={query} onChange={event=>{clearResults();setSearchError('');setQuery(event.target.value);}} placeholder="Find a phrase in your sources" dir="auto"/></label>
       <button type="submit" disabled={searching||!query.trim()}>Search</button>
     </form>
     {searching&&<p role="status">Searching…</p>}{searchError&&<p role="alert">{searchError}</p>}
+    {hits && <div className="knowledge-hit-summary">
+      <span role="status">{hits.length} {hits.length===1?'match':'matches'} shown</span>
+      <button type="button" className="text-button" onClick={()=>{
+        clearResults();setSearchError('');setQuery('');searchField.current?.focus();
+      }}>Clear knowledge search</button>
+    </div>}
     {hits&&(hits.length===0?<p>No matching sources found.</p>:<ul className="knowledge-search-results">{hits.map(hit=><li key={hit.source_id}><button type="button" onClick={event=>{origin.current=event.currentTarget;void openHit(hit);}} dir="auto">{hit.source_title} · revision {hit.revision}</button><button type="button" onClick={()=>void previewHit(hit)}>Preview reference</button><p>{hit.snippet}</p><p>Quote: {hit.quote}</p></li>)}</ul>)}
-    {preview&&<div role="status" className="knowledge-preview"><p>Reference preview only. This text was not sent to a model.</p><pre className="knowledge-source-text">{preview.items[0].text}</pre></div>}
+    {preview&&<div role="status" className="knowledge-preview"><p>Reference preview only. This text was not sent to a model.</p><pre dir="auto" className="knowledge-source-text">{preview.items[0].text}</pre></div>}
     {error && <p role="alert" className="knowledge-error">{error} Refresh the list before repeating an uncertain request.</p>}
     <div className="knowledge-toolbar"><div><h2>Sources</h2><p>Saved documents and their revision history.</p></div><div className="knowledge-toolbar-actions">
       <ActionButton permission="edit" type="button" disabled={busy} onClick={()=>{resetImportDraft();setEditorMode(editorMode==='create'?'none':'create');}}>＋ New source</ActionButton>

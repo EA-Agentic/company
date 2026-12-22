@@ -1,5 +1,7 @@
 <img src="docs/assets/cover.png" alt="Agentic Company · local alpha" width="100%" />
 
+[Interface walkthrough and desktop/mobile captures](docs/design/next/P07-IMPLEMENTATION.md#interface-walkthrough) · develop preview with synthetic records.
+
 # Delegate a task. Review the evidence.
 
 **Agentic Company** is a self-hosted workspace where people and AI agents share tasks, record what they did and review the result.

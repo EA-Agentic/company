@@ -194,7 +194,8 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
             setProjectSnapshot(previous => {
                 if (!current()) return previous;
                 const existing = currentWorkSnapshot(previous, scope)?.items ?? [];
-                return {scope, value: {items: after ? [...existing, ...page.items.filter(item => !existing.some(old => old.id === item.id))] : page.items, cursor: page.next_cursor}};
+                const loadedIds = new Set(existing.map(old => old.id));
+                return {scope, value: {items: after ? [...existing, ...page.items.filter(item => !loadedIds.has(item.id))] : page.items, cursor: page.next_cursor}};
             });
         } catch (cause) {
             if (current()) {
@@ -379,12 +380,13 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
         }
     }
 
+    const scopedAgents = agents.filter(agent => agent.workspace_id === workspaceId);
     function workCard(item: WorkInboxItem) {
         const path = item.kind === 'mission' && item.mission_id ? taskEvidencePath(workspaceId, item.mission_id, item.id, item.functional_qa) : manualTaskPath(workspaceId, item.id);
-        const ownerLabel = workOwnerLabel(item, agents.filter(agent => agent.workspace_id === workspaceId));
+        const ownerLabel = workOwnerLabel(item, scopedAgents);
         const status = workItemStatus(item);
         return <li key={item.id}><a className="work-inbox-row" href={path}
-          data-task-id={item.id} aria-current={item.id === selectedTaskId ? 'page' : undefined} onClick={event => {
+          data-column={status.column} data-task-id={item.id} aria-current={item.id === selectedTaskId ? 'page' : undefined} onClick={event => {
             if (!scopeIsCurrent(readScope)) { event.preventDefault(); return; }
             if (position && !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                 const row = event.currentTarget;
@@ -427,7 +429,8 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
     </section>;
     return <section ref={inbox} className="work-inbox" aria-label="Workspace work inbox">
     {readError&&<p role="alert">{readError}</p>}
-    <div className="work-inbox-header"><h2>{attentionOnly ? 'Work needing attention' : 'Work queue'}</h2>
+    <div className="work-inbox-header">
+      <h2 className={attentionOnly ? undefined : 'visually-hidden'}>{attentionOnly ? 'Work needing attention' : 'Work queue'}</h2>
       <div className="work-inbox-actions">
         {!attentionOnly && <UiButton variant="quiet" ref={workspaceToggle} className="work-search-toggle"
           aria-controls={workspaceSearchId} aria-expanded={searchOpen}
@@ -529,9 +532,9 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
         <div className="work-inbox-columns" aria-hidden="true"><span>Task</span><span>Owner</span><span>Status</span></div>
         <ul className="work-inbox-list" aria-busy={loading}>{items.map(workCard)}</ul>
       </div> :
-      <div className="work-board" aria-label="Task board" role="region" aria-busy={loading}>{boardColumns.map(([key, label]) => {
+      <div className="work-board" tabIndex={0} aria-label="Task board" role="region" aria-busy={loading}>{boardColumns.map(([key, label]) => {
         const cards = items.filter(item => workItemStatus(item).column === key);
-        return <section className="work-board-column" key={key} aria-label={label}>
+        return <section className="work-board-column" data-column={key} key={key} aria-label={label}>
           <h3>{label} <span>{cards.length}</span></h3>
           {cards.length ? <ul className="work-inbox-list">{cards.map(workCard)}</ul> : <p>No loaded tasks</p>}
         </section>;

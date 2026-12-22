@@ -71,7 +71,7 @@ function Jobs({workspaceId,conversationId,turnId,runId,editable}:{workspaceId:st
             ? 'Link this screenshot to the approved read recorded at '+grant.browser_read.observed_at+'.'
             : 'Standalone HTML screenshot. No live observation is attached.'}</p>}
           <p>Source <code>{grant.target.source_sha256}</code></p><p>Image <code>{grant.target.image_id}</code></p><label><input type="checkbox" checked={confirmed} disabled={busy} onChange={e=>setConfirmed(e.target.checked)}/> Confirm transfer of the exact approved workspace-visible source to the trusted offline runner.</label><ActionButton disabled={busy||!confirmed} type="button" onClick={queue}>Record job</ActionButton></>}</>:<p>No current Workbench grant is available. A workspace administrator must approve an exact artifact, profile and image using the Workbench grant API.</p>}</>}
-      <ul>{data.items.map(j=><li key={j.id}><strong>{j.capability??'Workbench job'} · {j.state}</strong>
+      <ul>{data.items.map(j=><li key={j.id} data-job-state={j.state}><strong>{j.capability??'Workbench job'} · {j.state}</strong>
         {j.delivery&&<p>Document <code>{j.delivery.document_id}</code> · revision {j.delivery.revision}</p>}
         {j.state==='completed'&&j.browser_snapshot_href===jobPath(j.id)+'/browser-snapshot'&&
           <p><a href={j.browser_snapshot_href} target="_blank" rel="noopener noreferrer">Inspect snapshot evidence (JSON)</a></p>}

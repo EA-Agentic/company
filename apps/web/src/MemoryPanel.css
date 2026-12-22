@@ -40,3 +40,9 @@
 .memory-forget::backdrop{background:rgb(0 0 0 / 45%)}
 .memory-forget button{margin:4px}
 .memory-forget button:last-child{color:var(--ux-danger-text);border-color:currentColor}
+
+.memory-panel .memory-toolbar {flex-wrap:wrap;gap:12px}
+.memory-studio > summary {cursor:pointer;padding-block:var(--ux-row-space);font-weight:650}
+.memory-studio[open] {border-inline-start:3px solid var(--ux-research);padding-inline-start:16px;min-width:0;overflow-wrap:anywhere}
+.memory-studio :is(input,textarea,select) {max-width:100%;min-width:0}
+.memory-panel .memory-forget {color:var(--ux-danger-text)}

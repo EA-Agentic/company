@@ -46,7 +46,7 @@ export default function TaskDependencyMap({ workspaceId, missionId, tasks, agent
                                 event.preventDefault();
                                 navigate(path);
                             } }}>
-              <small>{task.task_key}</small><strong>{task.title}</strong><span className={'mission-state ' + status.tone}>{status.label}</span>
+              <small dir="auto">{task.task_key}</small><strong dir="auto">{task.title}</strong><span className={'mission-state ' + status.tone}>{status.label}</span>
             </a>
             {!!task.prerequisite_ids.length && <p>After: {task.prerequisite_ids.map(id => byId.get(id)!.task_key).join(', ')}</p>}
           </li>;

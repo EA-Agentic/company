@@ -1,0 +1,676 @@
+{
+  "status": "PASS",
+  "source": {
+    "submitted_sha": "aa7184cd81dc6ab76e2bb8249c18201aad3643b9",
+    "tested_sha": "aa7184cd81dc6ab76e2bb8249c18201aad3643b9",
+    "tested_tree_sha": "0636cd0b88a34175c89857646cb01c891fc6ed3d",
+    "event_sha": "aa7184cd81dc6ab76e2bb8249c18201aad3643b9",
+    "parents": [
+      "256207273efe6354801a2b4315d286fc5b5ea9ab"
+    ],
+    "tracked_source_clean": true,
+    "repository": null,
+    "event": null,
+    "run_id": null,
+    "run_attempt": null
+  },
+  "fixture_sha256": "865521f3c3d872e3fcd8b443008de9597d41060aea17db744d88c001186c23af",
+  "fixture_id": "workspace-recovery-v3",
+  "role": "synthetic local operator; edit/review enabled; manage disabled; no mutation operations",
+  "checks": [
+    {
+      "id": "1366x768/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/access-failure",
+      "status": "PASS"
+    }
+  ],
+  "passed": 160,
+  "failed": 0,
+  "skipped": 0,
+  "not_run": [
+    "Persisted manual task creation",
+    "Configured native conversation",
+    "Live API mutations",
+    "Model-provider execution",
+    "Real OIDC",
+    "Docker/restore",
+    "Real browser zoom",
+    "Human visual comparison",
+    "User acceptance"
+  ]
+}

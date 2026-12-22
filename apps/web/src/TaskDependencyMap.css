@@ -3,3 +3,8 @@
 .task-dependency-controls{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 10px}.task-dependency-controls button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--ux-line,#465473);background:transparent;color:var(--ux-muted,#b8c6db);border-radius:6px;padding:6px 12px;min-height:34px}.task-dependency-controls button[aria-pressed=true]{border-color:var(--ux-accent,#abb3fb);background:var(--ux-raised,#1b273b);color:var(--ux-text,#e8eeff)}.task-dependency-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px}.task-dependency-map .ux-graph{height:390px}.task-dependency-selection{display:flex;flex-direction:column;align-items:start;gap:12px;border-left:1px solid var(--ux-line,#465473);padding:12px 0 0 18px;color:var(--ux-text,#e8eeff);font-size:13px}.task-dependency-selection span{color:var(--ux-muted,#b8c6db)}
 @media(max-width:1160px){.task-dependency-layout{grid-template-columns:minmax(0,1fr)}.task-dependency-selection{border-left:0;padding:0}}
 @media(max-width:650px){.task-dependency-map .ux-graph{height:300px}}
+
+.task-dependency-stage li a {overflow-wrap:anywhere;scroll-margin-block:24px}
+.task-dependency-stage li:focus-within {box-shadow:inset 3px 0 var(--ux-accent)}
+.task-dependency-controls button[aria-pressed=true] {background:var(--ux-selection);color:var(--ux-accent)}
+.task-dependency-note {max-width:var(--ux-reading)}

@@ -19,14 +19,14 @@
 :root.agentic-company-ui{
   color-scheme:light dark;
   font-family:Inter,Vazirmatn,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --ux-page:light-dark(#f6f7f5,#101714);
-  --ux-sidebar:light-dark(#f1f4f1,#17211d);
-  --ux-surface:light-dark(#ffffff,#17211d);
-  --ux-raised:light-dark(#f1f4f1,#202e27);
-  --ux-text:light-dark(#192a28,#ebf1ed);
-  --ux-muted:light-dark(#596861,#a6b6ac);
-  --ux-line:light-dark(#e0e6e0,#304039);
-  --ux-control:light-dark(#78877e,#718b7a);
+  --ux-page:light-dark(#f6f7f5,#14191d);
+  --ux-sidebar:light-dark(#eff2ee,#1c2428);
+  --ux-surface:light-dark(#ffffff,#1c2428);
+  --ux-raised:light-dark(#eff3ef,#263136);
+  --ux-text:light-dark(#192a28,#eef3f1);
+  --ux-muted:light-dark(#596861,#aebbb6);
+  --ux-line:light-dark(#dce4dd,#3b484d);
+  --ux-control:light-dark(#728278,#81998c);
   --ux-accent:light-dark(#086452,#9cddbc);
   --ux-focus:light-dark(#086452,#a3e7c6);
   --ux-action:light-dark(#086452,#1e6a50);
@@ -34,15 +34,21 @@
   --ux-lead-action:light-dark(#086452,#9cddbc);
   --ux-lead-action-hover:light-dark(#075242,#b4e8cf);
   --ux-on-lead-action:light-dark(#ffffff,#102a1c);
-  --ux-nav-background:light-dark(#142321,#0d1713);
+  --ux-nav-background:light-dark(#142321,#101b19);
   --ux-nav-ink:#edf5ef;
   --ux-nav-muted:#b8c8c3;
-  --ux-nav-selection:light-dark(#263d36,#233b2d);
+  --ux-nav-selection:light-dark(#263d36,#253c35);
   --ux-nav-accent:#c0efd6;
   --ux-success:light-dark(#006a45,#88d9af);
   --ux-warning:light-dark(#7b5316,#e9c27b);
   --ux-danger:light-dark(#9d263b,#f0a0a5);
   --ux-info:light-dark(#3159ae,#a1bcff);
+  --ux-on-action:#ffffff;
+  --ux-field:light-dark(#fbfcfa,#14191d);
+  --ux-selection:light-dark(#e7f3ed,#223e36);
+  --ux-disabled-text:light-dark(#68766e,#a4b0aa);
+  --ux-disabled-surface:light-dark(#e8ede8,#2b3639);
+  --ux-scrim:light-dark(rgba(10,20,17,0.55),rgba(3,8,7,0.72));
   --ux-orange:light-dark(#883b08,#f0883e);
   --ux-research:light-dark(#5f399b,#a78bfa);
   --ux-warning-surface:color-mix(in srgb,var(--ux-warning) 7%,var(--ux-page));
@@ -53,15 +59,22 @@
   --ux-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
   --ux-space-1:4px;--ux-space-2:8px;--ux-space-3:12px;--ux-space-4:16px;
   --ux-space-5:20px;--ux-space-6:24px;--ux-space-8:32px;
-  --ux-radius-control:6px;--ux-radius-panel:12px;
+  --ux-radius-control:8px;--ux-radius-panel:12px;
   --ux-motion-fast:140ms;--ux-motion-normal:220ms;--ux-motion-ease:cubic-bezier(.2,.75,.25,1);
-  --ux-type-body:14px;--ux-type-label:13px;--ux-type-meta:12px;--ux-type-heading:28px;--ux-leading-body:1.58;
-  --ux-gutter:clamp(19px, 2.65vw, 36px);
+  --ux-type-body:0.875rem;--ux-type-label:0.8125rem;--ux-type-meta:0.75rem;--ux-type-heading:1.75rem;--ux-leading-body:1.58;
+  --ux-gutter:clamp(16px, 2.5vw, 32px);
+  --ux-row-space:12px;
+  --ux-reading:760px;
+  --ux-detail:1120px;
+  --ux-queue:1440px;
+  --ux-rail:320px;
+  --ux-control-height:44px;
+  --ux-elevation:0 2px 6px color-mix(in srgb,var(--ux-text) 5%,transparent);
   --page:var(--ux-page);--paper:var(--ux-surface);--paper-muted:var(--ux-raised);
   --ink:var(--ux-text);--muted:var(--ux-muted);--line:var(--ux-line);
   --line-strong:var(--ux-control);--accent:var(--ux-accent);--accent-action:var(--ux-action);
   --accent-hover:var(--ux-focus);--accent-action-hover:var(--ux-action-hover);
-  --field:light-dark(#fbfcfa,#101714);--accent-pale:light-dark(#e7f3ed,#223e2f);
+  --field:var(--ux-field);--accent-pale:var(--ux-selection);
   --shadow:0 1px 2px #0003;
 }
 :root.agentic-company-ui[data-appearance="light"] { color-scheme:light; }
@@ -108,7 +121,7 @@
 .agentic-company-ui .workspace-switcher-button .truncate{flex:1}
 .agentic-company-ui .workspace-switcher-button:hover{border-color:var(--ux-control)}
 .agentic-company-ui .workspace-switcher-dialog{width:min(420px,calc(100vw - 32px));max-height:min(660px,80vh);border:1px solid var(--ux-control);border-radius:var(--ux-radius-panel);padding:20px;color:var(--ux-text);background:var(--ux-surface);box-shadow:0 24px 60px #0009}
-.agentic-company-ui .workspace-switcher-dialog::backdrop{background:#03060bbd}
+.agentic-company-ui .workspace-switcher-dialog::backdrop{background:var(--ux-scrim)}
 .agentic-company-ui .workspace-switcher-dialog header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .agentic-company-ui .workspace-switcher-dialog header h2{font-size:18px;margin:0}
 .agentic-company-ui .workspace-switcher-dialog header button{border:0;background:none;color:var(--ux-text);min-width:40px;min-height:40px}
@@ -134,16 +147,17 @@
   .agentic-company-ui .app-shell .content{padding:18px 16px 48px}
 }
 @media(prefers-reduced-motion:reduce){.agentic-company-ui *, .agentic-company-ui *::before,.agentic-company-ui *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-.agentic-company-ui .ux-button{min-height:40px;padding:8px 14px;border:1px solid var(--ux-control);border-radius:var(--ux-radius-control);font-size:13px;font-weight:650}
-.agentic-company-ui .ux-button-primary{background:var(--ux-action);color:#fff;border-color:var(--ux-action)}
+.agentic-company-ui .ux-button{min-height:var(--ux-control-height);line-height:1.35;overflow-wrap:anywhere;padding:8px 14px;border:1px solid var(--ux-control);border-radius:var(--ux-radius-control);font-size:13px;font-weight:650}
+.agentic-company-ui .ux-button-primary{background:var(--ux-action);color:var(--ux-on-action);border-color:var(--ux-action)}
 .agentic-company-ui .ux-button-secondary{background:var(--ux-raised);color:var(--ux-text)}
 .agentic-company-ui .ux-button-quiet{background:transparent;color:var(--ux-accent);border-color:transparent}
 .agentic-company-ui .ux-button[aria-busy="true"]{cursor:progress;opacity:.72}
-.agentic-company-ui .ux-button-error{background:var(--ux-danger-surface);color:var(--ux-danger-text);border-color:var(--ux-danger)}
+.agentic-company-ui .ux-button-destructive, .agentic-company-ui .ux-button-error{background:var(--ux-danger-surface);color:var(--ux-danger-text);border-color:var(--ux-danger)}
 .agentic-company-ui .ux-badge{display:inline-flex;align-items:center;border-radius:20px;padding:3px 8px;border:1px solid var(--ux-line);font-size:12px;color:var(--ux-muted)}
 .agentic-company-ui .ux-badge-success{color:var(--ux-success)}.agentic-company-ui .ux-badge-warning{color:var(--ux-warning)}.agentic-company-ui .ux-badge-danger{color:var(--ux-danger-text)}.agentic-company-ui .ux-badge-info{color:var(--ux-info)}
 .agentic-company-ui .ux-empty{padding:20px 0;color:var(--ux-muted)}.agentic-company-ui .ux-empty strong{display:block;margin:8px 0;color:var(--ux-text);font-size:16px}.agentic-company-ui .ux-empty p{font-size:13px}
-.agentic-company-ui .ux-section-state{padding:16px;color:var(--ux-muted);font-size:13px}
+.agentic-company-ui .ux-section-state {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:var(--ux-row-space) 16px;color:var(--ux-muted);font-size:var(--ux-type-label);border-radius:var(--ux-radius-control);background:var(--ux-raised)}
+.agentic-company-ui .ux-section-state[role="alert"] {color:var(--ux-danger-text);background:var(--ux-danger-surface);border-inline-start:3px solid var(--ux-danger)}
 .agentic-company-ui .ux-panel{border:1px solid var(--ux-line);border-radius:var(--ux-radius-panel);background:var(--ux-surface);padding:clamp(15px,1.7vw,22px);min-width:0}
 .agentic-company-ui .ux-field label{display:block;font-size:var(--ux-type-label);font-weight:700;margin-bottom:7px}.agentic-company-ui .ux-page-header{display:flex;align-items:start;justify-content:space-between;gap:20px}.agentic-company-ui .ux-page-header h1{font-size:var(--ux-type-heading);margin:4px 0}.agentic-company-ui .ux-page-header p:not(.eyebrow){font-size:var(--ux-type-body);color:var(--ux-muted);margin:0}
 @media(max-width:620px){.agentic-company-ui .ux-page-header{display:block}.agentic-company-ui .ux-page-header>.ux-button{margin-top:12px}}
@@ -157,7 +171,7 @@
 .agentic-company-ui .app-shell { min-width: 0; }
 .agentic-company-ui .main-area { background: var(--ux-page); }
 .agentic-company-ui :is(.workspace-page-header,.workspace-header,.hub-heading) h1 {
-  font-size: clamp(21px, 1.7vw, 26px);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
   line-height: 1.22;
   letter-spacing: -.025em;
   overflow-wrap: anywhere;
@@ -167,15 +181,15 @@
   color: var(--ux-text);
   accent-color: var(--ux-accent);
 }
-.agentic-company-ui .content :where(input,textarea)::placeholder { color: var(--ux-muted); opacity: .86; }
+.agentic-company-ui .content :where(input,textarea)::placeholder { color: var(--ux-muted); opacity: 1; }
 .agentic-company-ui .content :where(textarea) { line-height: 1.55; }
 .agentic-company-ui .content :where(button:not(:disabled),summary) { cursor: pointer; }
 .agentic-company-ui :is(.primary-button,.ux-button-primary) {
-  color: #fff;
+  color: var(--ux-on-action);
   background: var(--ux-action);
   border-color: var(--ux-action);
   border-radius: var(--ux-radius-control);
-  min-height: 42px;
+  min-height: var(--ux-control-height);
   gap: 8px;
   text-decoration: none;
 }
@@ -201,3 +215,34 @@
   .agentic-company-ui :is(.projects-intro,.goals-intro) { align-items: stretch; gap: 10px; }
   .agentic-company-ui .goals-list li a { min-height: 72px; }
 }
+
+@media (pointer:fine) and (min-width:768px) {
+  :root.agentic-company-ui[data-density="compact"] { --ux-row-space:8px; --ux-control-height:36px; }
+}
+.agentic-company-ui .company-logo { object-fit:contain; flex:none; }
+.agentic-company-ui .ux-button svg { flex:none; vertical-align:middle; }
+.agentic-company-ui :focus-visible { outline:2px solid var(--ux-focus); outline-offset:3px; }
+.agentic-company-ui .workspace-sidebar :focus-visible { outline-color:var(--ux-nav-accent); }
+@media (prefers-reduced-motion:reduce) {
+  .agentic-company-ui *, .agentic-company-ui *::before, .agentic-company-ui *::after {
+    scroll-behavior:auto !important; transition-duration:0s !important; animation-duration:.01ms !important; animation-iteration-count:1 !important;
+  }
+}
+
+.agentic-company-ui .ux-field {display:grid;min-width:0;align-content:start}
+.agentic-company-ui .ux-field :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+  max-width:100%; min-width:0; min-height:var(--ux-control-height); background:var(--ux-field);
+  border:1px solid var(--ux-control); border-radius:var(--ux-radius-control); padding:8px 12px;
+}
+.agentic-company-ui .ux-field [aria-invalid=true] {border-color:var(--ux-danger)}
+.agentic-company-ui .ux-dialog {overscroll-behavior:contain;max-height:calc(100dvh - 32px);max-width:calc(100vw - 24px)}
+.agentic-company-ui .ux-dialog::backdrop {background:var(--ux-scrim)}
+.agentic-company-ui .ux-dialog summary {padding-block:8px}
+.agentic-company-ui .ux-button:disabled:not([aria-busy]), .agentic-company-ui .assistant-desk .assistant-composer-bar .assistant-send:disabled {
+  color:var(--ux-disabled-text);background:var(--ux-disabled-surface);border-color:var(--ux-line);opacity:1;cursor:not-allowed
+}
+.agentic-company-ui .ux-button-secondary:enabled:hover {border-color:var(--ux-accent);background:var(--ux-selection)}
+.agentic-company-ui .ux-panel:focus-within {border-color:var(--ux-control)}
+.agentic-company-ui .ux-badge {font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+.agentic-company-ui .ux-entity-inspector-dialog :is(dt,dd) {margin-inline:0;overflow-wrap:anywhere}
+.agentic-company-ui .ux-entity-inspector-dialog dd {font-variant-numeric:tabular-nums}
