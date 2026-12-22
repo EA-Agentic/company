@@ -1,0 +1,1344 @@
+[
+  {
+    "id": "CAP-03",
+    "milestone": "M4",
+    "title": "Add one native live-browser read capability with explicit isolation",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docker",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "observations": "CAP-03 host preflight",
+    "reason": "Requires a Docker host allowing unprivileged user namespaces with the existing sandbox profile."
+  },
+  {
+    "id": "CTX-02",
+    "milestone": "M7",
+    "title": "Add opt-in bounded conversation compaction",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "SOURCE_INCOMPLETE",
+    "observations": "independent / browser",
+    "reason": "Native model producer missing. Exact reviewed extract and invalidation are bounded."
+  },
+  {
+    "id": "CTX-04",
+    "milestone": "M7",
+    "title": "Version and generalize native skill evaluation suites",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "independent / m7-evaluation",
+    "reason": "Matched configured real evaluator, held-out quality and independent exact review outstanding."
+  },
+  {
+    "id": "E-INT-03",
+    "milestone": "M6",
+    "title": "ACP adapter for native coding Agent to one supported IDE/client",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "SOURCE_INCOMPLETE",
+    "observations": "scripts / independent",
+    "reason": "Exact proposal receipt passes. Full IDE native patch/QA path and downstream cancellation are incomplete."
+  },
+  {
+    "id": "E-INT-04",
+    "milestone": "M6",
+    "title": "AG-UI event adapter with authorized streaming and reconnect",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "independent / pg-m5-m8",
+    "reason": "Independent client and packaged multi-process scope/revocation conformance outstanding."
+  },
+  {
+    "id": "E-UX-01",
+    "milestone": "M5",
+    "title": "Native Version Control area and contextual History/Diff on Agent Studio, Skill and Workspace",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "web",
+      "browser"
+    ],
+    "disposition": "SOURCE_INCOMPLETE",
+    "observations": "m5-conflict / configuration",
+    "reason": "Broader contextual history source and independent J14/S22 review outstanding."
+  },
+  {
+    "id": "E-VER-06",
+    "milestone": "M5",
+    "title": "Extend version coverage to prompts, models, tools, MCP catalogs and workflows using their existing owners",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "SOURCE_INCOMPLETE",
+    "observations": "independent / m5-conflict",
+    "reason": "Admin model and MCP immutable reference contract absent."
+  },
+  {
+    "id": "GATE-02",
+    "milestone": "M2",
+    "title": "Verify native request output review and recovery",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "plan",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "web",
+      "browser",
+      "live-model"
+    ],
+    "disposition": "BLOCKED",
+    "observations": "gate02 / pg-gate02 / pg-native-recovery / sse-contract",
+    "reason": "Live exact delivery, authorized rework and human hash review outstanding. Attempt two stays reserved."
+  },
+  {
+    "id": "OPS-01",
+    "milestone": "M8",
+    "title": "Verify all native model calls use the existing reservation ledger",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "live-model"
+    ],
+    "disposition": "BLOCKED",
+    "observations": "gate02 / pg-native-recovery / independent",
+    "reason": "Complete actual native send-family reconciliation and concurrent coverage outstanding."
+  },
+  {
+    "id": "OPS-02",
+    "milestone": "M8",
+    "title": "Rehearse provider credential replacement and revocation",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "live-model",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "observations": "gate02 / pg-rotation",
+    "reason": "Packaged turnover and actual authorized provider proof outstanding."
+  },
+  {
+    "id": "OPS-04",
+    "milestone": "M8",
+    "title": "Document and rehearse scoped DB and OIDC secret rotation",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker",
+      "docs"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "scripts / postgres-roles / clean Local",
+    "reason": "Database/OIDC replacement, overlap, rollback and retired-secret denial on disposable deployed roles outstanding."
+  },
+  {
+    "id": "OPS-05",
+    "milestone": "M8",
+    "title": "Add correlated native execution traces with first-party inspection",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "pg-native-recovery / gate02",
+    "reason": "Broader native trace, retry correlation and metrics outage coverage outstanding."
+  },
+  {
+    "id": "OPS-09",
+    "milestone": "M8",
+    "title": "Define bounded retention and scoped archive/export lifecycle",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docs"
+    ],
+    "disposition": "SOURCE_INCOMPLETE",
+    "observations": "independent / private-server",
+    "reason": "Reference-safe retention cleanup and actual reviewed archive recovery outstanding."
+  },
+  {
+    "id": "QA-06",
+    "milestone": "M8",
+    "title": "Strengthen migration invariants and supported-version upgrade checks",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "docs"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "postgres-roles / pg-populated / pg-migration-head",
+    "reason": "Previous-version full deployed upgrade, data and stopped-writers proof not fully covered by scoped migrations."
+  },
+  {
+    "id": "QA-07",
+    "milestone": "M8",
+    "title": "Extend native crash and unknown-effect recovery tests",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "gate02 / pg-native-recovery / private-server",
+    "reason": "Broader packaged cancellation, revocation and resume/effect concurrency still require exact combined evidence."
+  },
+  {
+    "id": "QA-08",
+    "milestone": "M8",
+    "title": "Measure supported-host capacity and recovery performance",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "postgres",
+      "docker",
+      "browser"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "private-server / UX-22",
+    "reason": "Supported-host queue outcomes, recovery bounds and owner-approved capacity thresholds remain outstanding."
+  },
+  {
+    "id": "UX-22",
+    "milestone": "M3",
+    "title": "Verify coherent native journey and visual acceptance",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "web",
+      "browser",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "live-model",
+      "docs",
+      "plan"
+    ],
+    "disposition": "BLOCKED",
+    "observations": "ux22 / native-studio / members / managed identity",
+    "reason": "Provider evidence and actual human visual/usability review are outstanding."
+  },
+  {
+    "id": "A-12",
+    "milestone": "M4",
+    "title": "Capture scoped visual verification and browser snapshot identity",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "CAP-03"
+    ],
+    "gates": [
+      "api-unit",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-INT-05",
+    "milestone": "M6",
+    "title": "Optional safe A2UI widgets for a reviewed workflow/approval scenario",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "E-INT-04"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MCP-01",
+    "milestone": "M6",
+    "title": "Finish native scoped read client, version/transport matrix and session lifecycle on existing tool receipts",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "E-VER-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-VER-07",
+    "milestone": "M5",
+    "title": "Extend composition to organization/blueprint, source/memory references, policy and evaluation definitions",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "CTX-04"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "GATE-03",
+    "milestone": "M3",
+    "title": "Verify the coherent daily collaborative workspace",
+    "status": "not_started",
+    "wave": 2,
+    "blocked_by": [
+      "GATE-02",
+      "UX-22"
+    ],
+    "gates": [
+      "plan",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "web",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "OPS-03",
+    "milestone": "M8",
+    "title": "Add a reviewed master-key rotation and recovery procedure",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "OPS-02"
+    ],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "OPS-06",
+    "milestone": "M8",
+    "title": "Unify worker inventory and add bounded operational metrics",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "OPS-05"
+    ],
+    "gates": [
+      "api-unit",
+      "docker",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "OPS-07",
+    "milestone": "M8",
+    "title": "Enforce workload quotas and fair native admission",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "OPS-01"
+    ],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "OPS-08",
+    "milestone": "M8",
+    "title": "Verify native execution sandbox and independent QA boundaries",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "QA-07"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docker"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "REL-01",
+    "milestone": "M8",
+    "title": "Execute real native model compatibility and user acceptance",
+    "status": "not_started",
+    "wave": 2,
+    "blocked_by": [
+      "GATE-02",
+      "OPS-01"
+    ],
+    "gates": [
+      "live-model",
+      "browser",
+      "api-scope",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "REL-02",
+    "milestone": "M8",
+    "title": "Verify candidate provenance dependency scans and licensing",
+    "status": "not_started",
+    "wave": 2,
+    "blocked_by": [
+      "QA-06"
+    ],
+    "gates": [
+      "api-unit",
+      "docker",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "A-15",
+    "milestone": "M7",
+    "title": "Build scoped Memory Studio and knowledge relationships",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "E-VER-07"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MCP-02",
+    "milestone": "M6",
+    "title": "Native inbound MCP server exposing selected authorized read tools/resources/prompts",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "E-MCP-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-VER-08",
+    "milestone": "M5",
+    "title": "Typed three-way merge, dependency resolution, protected branches and conflict preview",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "E-VER-06",
+      "E-VER-07"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "GATE-04",
+    "milestone": "M4",
+    "title": "Verify bounded repeatability and additional native capabilities",
+    "status": "not_started",
+    "wave": 3,
+    "blocked_by": [
+      "CAP-03",
+      "CTX-02",
+      "CTX-04",
+      "GATE-03"
+    ],
+    "gates": [
+      "plan",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "web",
+      "browser",
+      "live-model",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "OPS-10",
+    "milestone": "M8",
+    "title": "Add protected audit retention and export durability policy",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "OPS-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "A-13",
+    "milestone": "M6",
+    "title": "Add optional MCP Apps with sandboxed UI",
+    "status": "in_progress",
+    "wave": 4,
+    "blocked_by": [
+      "E-INT-05",
+      "E-MCP-02"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MR-01",
+    "milestone": "M5",
+    "title": "Native change request, linked existing work, comments, typed diff and exact-candidate approval",
+    "status": "in_progress",
+    "wave": 4,
+    "blocked_by": [
+      "E-VER-08"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "GATE-05",
+    "milestone": "M8",
+    "title": "Verify a dependable supported private installation",
+    "status": "not_started",
+    "wave": 4,
+    "blocked_by": [
+      "GATE-04",
+      "OPS-01",
+      "OPS-02",
+      "OPS-03",
+      "OPS-04",
+      "OPS-05",
+      "OPS-06",
+      "OPS-07",
+      "OPS-08",
+      "OPS-09",
+      "OPS-10",
+      "QA-06",
+      "QA-07",
+      "QA-08",
+      "REL-01",
+      "REL-02"
+    ],
+    "gates": [
+      "plan",
+      "api-scope",
+      "postgres",
+      "docker",
+      "browser",
+      "live-model",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-CI-01",
+    "milestone": "M7",
+    "title": "Versioned evaluation pipeline definitions using native bounded execution; candidate-tree evidence",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "CTX-04",
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MR-02",
+    "milestone": "M5",
+    "title": "Resource owners, approval rules and protected branch/environment authorization",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-REL-01",
+    "milestone": "M5",
+    "title": "Immutable workspace release/tag and resolved dependency manifest, release notes and artifact links",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "REL-03",
+    "milestone": "M9",
+    "title": "Publish the documented scope and tested upgrade packet",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "GATE-05"
+    ],
+    "gates": [
+      "docs",
+      "plan"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-REG-01",
+    "milestone": "M6",
+    "title": "Shared typed registry metadata/visibility and versioned private Agent/Skill/Blueprint discovery",
+    "status": "in_progress",
+    "wave": 6,
+    "blocked_by": [
+      "E-REL-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-REL-02",
+    "milestone": "M5",
+    "title": "Atomic protected channel activation and rollback preview on current native authority",
+    "status": "in_progress",
+    "wave": 6,
+    "blocked_by": [
+      "E-MR-02",
+      "E-REL-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "REL-04",
+    "milestone": "M9",
+    "title": "Assemble and verify the integrated release candidate",
+    "status": "in_progress",
+    "wave": 6,
+    "blocked_by": [
+      "GATE-02",
+      "GATE-03",
+      "GATE-04",
+      "GATE-05",
+      "REL-03"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "web",
+      "browser",
+      "live-model"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-CI-03",
+    "milestone": "M7",
+    "title": "Isolated preview sandbox/staging channel and controlled test configuration",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-CI-01",
+      "E-REL-02",
+      "OPS-08"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-INT-01",
+    "milestone": "M6",
+    "title": "A2A server Agent Card and task/artifact mapping on native admission",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-REG-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-OPS-02",
+    "milestone": "M8",
+    "title": "Restore/migrate typed repository refs and registry artifacts; verify consistency with current secret and identity policy",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-REL-02",
+      "QA-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-REG-02",
+    "milestone": "M6",
+    "title": "Agent Skills portable import/export and package manifest, integrity, license/provenance and quarantine",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-REG-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-UX-02",
+    "milestone": "M5",
+    "title": "MR/release workbench, conflict resolution, dependency graph and real state",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-MR-01",
+      "E-REL-02",
+      "E-UX-01"
+    ],
+    "gates": [
+      "web",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "GATE-06",
+    "milestone": "M9",
+    "title": "Verify the full declared release evidence packet",
+    "status": "not_started",
+    "wave": 7,
+    "blocked_by": [
+      "GATE-05",
+      "REL-03",
+      "REL-04"
+    ],
+    "gates": [
+      "plan",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "A-16",
+    "milestone": "M7",
+    "title": "Build Agent Arena and company simulation",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "CTX-04",
+      "E-CI-01",
+      "E-CI-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser",
+      "live-model"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-CI-04",
+    "milestone": "M7",
+    "title": "Reviewed shadow/canary policy, bounded evaluation and promotion controls",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-CI-03",
+      "OPS-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GATE-02",
+    "milestone": "M5",
+    "title": "Verify workspace commit -> MR -> release -> activation/rollback",
+    "status": "not_started",
+    "wave": 8,
+    "blocked_by": [
+      "E-REL-02",
+      "E-UX-02",
+      "GATE-02"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GIT-01",
+    "milestone": "M5",
+    "title": "Deterministic portable config tree and lock export/import (offline first)",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-REG-02",
+      "E-REL-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-INT-02",
+    "milestone": "M6",
+    "title": "Optional A2A client/federation, registered peer and explicit outbound delegation",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-INT-01",
+      "E-MCP-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-REG-03",
+    "milestone": "M6",
+    "title": "Private registry install/upgrade/dependency impact; reviewed optional upstream MCP metadata import",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-REG-01",
+      "E-REG-02",
+      "E-VER-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-UX-03",
+    "milestone": "M7",
+    "title": "Pipeline detail, release center, impact graph, run/release history and safe replay",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-CI-01",
+      "E-UX-02"
+    ],
+    "gates": [
+      "web",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-CI-02",
+    "milestone": "M7",
+    "title": "Dependency impact and regression suite selection, security checks always required",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-CI-01",
+      "E-REG-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GIT-02",
+    "milestone": "M5",
+    "title": "Optional actual Git bridge with explicit sync direction, reviewed import, source SHA and conflict handling",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-GIT-01",
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-INT-06",
+    "milestone": "M6",
+    "title": "OpenAPI operation import and CloudEvents authenticated event/outbox mapping",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-REG-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MCP-03",
+    "milestone": "M6",
+    "title": "Native private virtual MCP gateway: filtered aggregation, namespacing, rates/limits and downstream credential policy",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-MCP-02",
+      "E-REG-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-OPS-03",
+    "milestone": "M8",
+    "title": "Private signed packages and optional distribution adapter (evaluate OCI format)",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-GIT-01",
+      "E-REG-03",
+      "REL-02"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-OPT-01",
+    "milestone": "M6",
+    "title": "Evaluate OASF/AGNTCY directory mapping and optional workload identity (SPIFFE/SPIRE)",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-INT-02"
+    ],
+    "gates": [
+      "plan",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "A-14",
+    "milestone": "M6",
+    "title": "Build Protocol Studio and conformance playground",
+    "status": "in_progress",
+    "wave": 10,
+    "blocked_by": [
+      "E-INT-02",
+      "E-INT-03",
+      "E-INT-04",
+      "E-MCP-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-CI-05",
+    "milestone": "M7",
+    "title": "Agent-authored improvement change requests; evaluation and human approval",
+    "status": "in_progress",
+    "wave": 10,
+    "blocked_by": [
+      "CTX-04",
+      "E-CI-02",
+      "E-MR-02"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MCP-04",
+    "milestone": "M6",
+    "title": "One scoped staged native action and effect-specific remote write experiment",
+    "status": "in_progress",
+    "wave": 10,
+    "blocked_by": [
+      "E-MCP-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GATE-03",
+    "milestone": "M6",
+    "title": "Native registry, MCP and A2A interoperability acceptance",
+    "status": "not_started",
+    "wave": 11,
+    "blocked_by": [
+      "E-INT-02",
+      "E-INT-03",
+      "E-INT-04",
+      "E-INT-05",
+      "E-INT-06",
+      "E-MCP-04",
+      "E-REG-03"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GATE-04",
+    "milestone": "M7",
+    "title": "Prove evaluated native workspace releases and optional Git portability",
+    "status": "not_started",
+    "wave": 11,
+    "blocked_by": [
+      "E-CI-04",
+      "E-CI-05",
+      "E-GATE-02",
+      "E-GIT-02",
+      "E-UX-03"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-OPT-02",
+    "milestone": "M6",
+    "title": "Evaluate UCP/AP2 only for an explicitly authorized commerce/procurement use case",
+    "status": "in_progress",
+    "wave": 11,
+    "blocked_by": [
+      "E-MCP-04"
+    ],
+    "gates": [
+      "plan",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-OPS-01",
+    "milestone": "M8",
+    "title": "Native protocol/registry/release trace and audit correlation, retention and bounded export",
+    "status": "in_progress",
+    "wave": 12,
+    "blocked_by": [
+      "E-GATE-03",
+      "OPS-05",
+      "OPS-10"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GATE-05",
+    "milestone": "M9",
+    "title": "Integrated extension release readiness, docs and scope",
+    "status": "not_started",
+    "wave": 13,
+    "blocked_by": [
+      "E-GATE-03",
+      "E-GATE-04",
+      "E-OPS-01",
+      "E-OPS-02",
+      "E-OPS-03",
+      "GATE-06"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "A-17",
+    "milestone": "M9",
+    "title": "Prove reliable mission delivery and English-only publication",
+    "status": "not_started",
+    "wave": 14,
+    "blocked_by": [
+      "A-12",
+      "A-13",
+      "A-14",
+      "A-15",
+      "A-16",
+      "E-GATE-05",
+      "GATE-06"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "browser",
+      "docker",
+      "live-model"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  }
+]

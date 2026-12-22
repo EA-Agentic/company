@@ -1,5 +1,7 @@
 # Unified product roadmap
 
+[Integrated 5a0db1a verification and remaining dependency queue](../acceptance/integrated-5a0db1a.md). Canonical acceptance is 100/171. Scope and source-start coverage are recorded separately.
+
 [Post-270 independent development and retest](../acceptance/post-270-independent.md) · [Local acceptance instructions](CODEX_M5_M8_INTEGRATED_HANDOFF.md)
 
 [20 December M5–M8 source checkpoint](../acceptance/m5-m8-independent.md) · [Integrated Local verification assignment](CODEX_M5_M8_INTEGRATED_HANDOFF.md). Source extends the earlier records below. Canonical acceptance is unchanged.

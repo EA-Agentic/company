@@ -1,5 +1,7 @@
 # M4 verification · 20 December 2026
 
+[Integrated 5a0db1a verification](integrated-5a0db1a.md) reran offline Workbench and restricted PostgreSQL. The CAP-03 namespace preflight blocked isolated Chromium. A-12 remains dependency-blocked.
+
 [Source PR #266](https://github.com/EA-Agentic/company/pull/266) · [Case mapping](m4-automation.md) · [Hosted run](https://github.com/EA-Agentic/company/actions/runs/50584359064) · [Machine-readable results](assets/m4-d7b60490/tests.json)
 
 M4 has **12/15 (80.0%)** accepted. The accepted cards are AUTO-01, AUTO-02, AUTO-03, AUTO-04, AUTO-05, AUTO-06, CAP-01, CAP-02, CAP-04, TOOL-03, TOOL-04, TOOL-05. GATE-04 depends on GATE-03, CTX-02 and CTX-04. GATE-02 is still owned by the separate Local acceptance branch.

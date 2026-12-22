@@ -1,5 +1,7 @@
 # Master program checkpoint · 20 December 2026
 
+[Integrated candidate 5a0db1a](../../acceptance/integrated-5a0db1a.md) records the M0–M9 retest, pending work and current historical reservation state. P00 remains open and later phases remain paused.
+
 [20 December M5–M8 source checkpoint](../../acceptance/m5-m8-independent.md) · [Integrated Local verification assignment](../CODEX_M5_M8_INTEGRATED_HANDOFF.md). Source extends the earlier records below. Canonical acceptance is unchanged.
 
 **P00 remains active.** The application is on develop. Release qualification, promotion and independent visual approval remain open.

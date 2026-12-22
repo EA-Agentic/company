@@ -1,0 +1,107 @@
+Candidate: 5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3
+Tree: f1d151957b29659f6407f33653ec4c0d9a29d909
+Environment: isolated Linux worktree, CPython 3.12.14, Node 24.21.0,
+Playwright 1.62.0, Chrome for Testing 151.0.7922.34 (Chromium build 1234),
+Docker Engine 28.0.4, PostgreSQL 17 container from the checked-in pinned
+Compose digest, Alembic 0148_native_dependency_inputs. Loopback or isolated
+network only. No provider credentials or provider network requests.
+
+The launch used an isolated virtual environment and PYTHONPATH below.
+Report filenames and disposable directories can be replaced with new paths.
+Use the checked-in fixtures and preserve output, including any skipped tests.
+
+git fetch origin develop
+git rev-parse HEAD 'HEAD^{tree}'
+python scripts/program_plan.py validate
+python scripts/implementation_plan.py validate
+python scripts/program_plan.py status
+python scripts/program_plan.py coverage
+python scripts/program_plan.py pending --json
+python scripts/check_public_language.py
+make check
+python -m mkdocs build --strict --site-dir <disposable-output>
+python scripts/review_bundle.py
+
+export PYTHONPATH=apps/api:apps/api/tests:scripts
+python -m pytest -q -n 2 -rs --junitxml=api.xml apps/api/tests
+python -m pytest -q -rs --junitxml=scripts.xml scripts/tests
+python -m pytest -q -rs scripts/tests/test_workspace_journeys_browser.py::LocalAPIIntegrationTests::test_keyless_task_and_native_worker_reply_survive_real_api_restart
+python -m pytest -q -rs --junitxml=gate02.xml apps/api/tests/test_{provider_egress,provider_results,chat_dispatch,chat_execution_path,chat_tool_dispatch,mission_plan_model,model_connections,model_runtime_config,model_unknown_close,advisory_model_bridge,native_recovery_faults,document_review_races}.py
+python -m pytest -q -rs --junitxml=sse-contract.xml apps/api/tests/test_provider_egress.py apps/api/tests/test_mission_plan_model.py -k 'sse or provider or transport'
+python -m pytest -q -rs --junitxml=independent.xml apps/api/tests/test_{m5_config_completion,m6_interoperability,conversation_compaction,skill_improvements,operational_reservations,migrations}.py scripts/tests/test_{agentic_acp,verify_retention_archive,program_plan,smoke_private_server}.py
+
+python scripts/ci_postgres_roles.py --report postgres-roles.json
+pg() { python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py "$@"; }
+pg pg-gate02.xml apps/api/tests/test_mission_plan_model.py -k postgres
+pg pg-native-recovery.xml apps/api/tests/test_native_recovery_faults.py
+pg pg-m2-waves.xml apps/api/tests/test_{contract_drift,contract_execution_cap,contract_source_acceptance,mission_contract_clarification,task_packet_handoff,task_native_wave,native_dependent_wave,reviewed_dispatch_wave,document_review_races}.py
+pg pg-m3.xml apps/api/tests/test_{service_identity,work_discussions}.py
+pg pg-m4.xml apps/api/tests/test_{routine_version_contract,m4_routine_boundaries,external_operations}.py
+pg pg-m4-recovery.xml apps/api/tests/test_m4_recovery.py
+pg pg-m4-manifest.xml apps/api/tests/test_m4_manifest.py::test_manifest_roles
+pg pg-m5-history.xml docs/acceptance/assets/config-history-gate/test_gate.py
+pg pg-m5-m8.xml apps/api/tests/test_{m5_config_completion,m6_interoperability,conversation_compaction,skill_improvements,operational_reservations,migrations,native_synthesis_migration}.py
+pg pg-migration-head.xml apps/api/tests/test_native_synthesis_migration.py apps/api/tests/test_native_gate_migrations.py
+pg pg-final-exact.xml 'apps/api/tests/test_chat_tool_dispatch.py::test_stale_tool_output_is_not_resent_via_later_chat_history[revoked_source-True]'
+
+In an independent fresh PostgreSQL cluster created through ci_postgres_roles.database(),
+set AGENTIC_COMPANY_TEST_ROTATION_DB_URL to its migrated owner URL through a private
+process environment. Run scripts/tests/test_provider_master_key_rotation.py.
+For populated scope and advisory tests, create a private empty disposable database
+with the prefix and ownership marker enforced by test_task_parent_scope_fk.py.
+Supply its private URL file through AGENTIC_COMPANY_TEST_SCOPE_POSTGRES_URL_FILE.
+Run apps/api/tests/test_task_parent_scope_fk.py -k postgres or
+apps/api/tests/test_advisory_model_bridge.py -k postgres with separate fixtures.
+
+npm --prefix apps/web ci --no-audit --no-fund
+npm --prefix apps/web test
+npm --prefix apps/web run build
+python -m playwright install chromium
+
+The browser batch followed .github/workflows/ci.yml (Production React browser fixture)
+using a unique loopback Vite port. It ran all ten read-only suite commands and the
+six native API/deployment/browser steps there. The recovery selector was rerun
+unchanged on a fresh loopback port. No provider was called.
+python scripts/ux22_local.py --chrome <pinned-chromium> --report <disposable-output>/ux22.json
+CHROME_EXECUTABLE=<pinned-chromium> CONFIG_CONFLICT_CAPTURE_DIR=<disposable-output> python scripts/smoke_configuration_conflict.py
+python scripts/smoke_m6_registry_browser.py --chrome <pinned-chromium>
+python scripts/smoke_m6_protocol_studio.py --chrome <pinned-chromium> --screenshots <disposable-output>
+python scripts/smoke_m7_evaluation.py --chrome <pinned-chromium> --output <disposable-output>
+python scripts/smoke_m7_memory.py --chrome <pinned-chromium> --output <disposable-output>
+CHROME_EXECUTABLE=<pinned-chromium> python docs/acceptance/assets/managed-revocation/keycloak.py <disposable-output>
+
+In a separate client venv, install mcp==1.26.0. Then use the normal service-grant
+and virtual namespace public-protocol fixture:
+MCP_SDK_PYTHON=<private-venv>/bin/python python -m pytest -q -rs docs/acceptance/assets/mcp-sdk/test_client.py
+
+Initialize a private Local env file with make local-init and set a unique Compose
+project plus two unused loopback ports. Run make local-doctor, make local-up,
+make local-smoke and run scripts/demo_workspace.py twice per synthetic scenario
+using those two port flags. Run AGENTIC_COMPANY_TEST_DOCKER=1 python -m pytest -q -rs
+scripts/tests/test_local_db_role_secrets.py. Remove only the generated project
+and volumes. No existing application stack was restarted.
+
+Build the Workbench terminal, outline and export targets with the base digest
+from apps/api/Dockerfile, using docker/workbench/Dockerfile and a unique image tag.
+Set M2_WORKBENCH_TEST_IMAGE, M4_OUTLINE_TEST_IMAGE and M4_EXPORT_TEST_IMAGE to
+the resulting exact image IDs. Run:
+python -m pytest -q -rs apps/api/tests/test_workbench_jobs.py -k offline_transfer
+python -m pytest -q -rs apps/api/tests/test_m4_exports.py -k offline_export
+
+Check the CAP-03 host using Docker network none, read-only, cap-drop=ALL,
+no-new-privileges and seccomp=builtin on the pinned Python base. The Python
+preflight calls os.unshare(os.CLONE_NEWUSER). Denial blocks isolated capture.
+python scripts/smoke_private_server.py --confirm DISPOSABLE_LOCAL --isolated-roles --capacity --report private-server.json
+
+Historical readback used psql in the existing disposable historical database,
+in BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY, then ROLLBACK.
+Read model_runs/model_run_calls/model_budget_reservations/model_budgets only.
+Join on Workspace and Run and match SHA-256 of the run ID to the two previously
+published digests in live-plan-attempt-02.json. Output only status, count and
+accounted amount fields. No credential or raw request data was read.
+
+Clean-checkout recovery retry:
+python scripts/smoke_private_server.py --confirm DISPOSABLE_LOCAL --isolated-roles --capacity \
+  --prebuilt-api sha256:52c2e3de551c171a23ada097b7f154f6966a23bbc97a856c49d138d20e81d7de \
+  --prebuilt-web sha256:a3aae8c03678958b6ef68d006bc275fb32eecf96721a54f96e2e26786c559e8d \
+  --report private-server-clean.json

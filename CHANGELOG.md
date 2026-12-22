@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 — Integrated verification
+
+- Record candidate 5a0db1a offline validation, source gaps and both historical reservation states. GATE-02 and CAP-03 remain open. [Evidence](docs/acceptance/integrated-5a0db1a.md).
+
 ## 2026-12-19 — Work and Assistant
 
 - Open workspace search from the Work toolbar. Closing Filters discards unapplied changes. An unavailable discussion now leaves the task visible with a message specific to comments.
