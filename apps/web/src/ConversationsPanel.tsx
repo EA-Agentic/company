@@ -8,7 +8,7 @@ import RunInspectionPanel from './RunInspectionPanel';
 import { addAttachmentFiles, ConversationAttachments, emptyAttachmentDraft, pastedFiles, SavedConversationAttachments, uploadDraftAttachments, type AttachmentDraft } from './ConversationAttachments';
 import {RequestComposerInput, RequestComposerLabel} from './ui/RequestComposer';
 import { ConversationSummary } from './ConversationSummary';
-import ConversationCompaction from './ConversationCompaction';
+import ConversationCompaction, {summaryRequest} from './ConversationCompaction';
 import { MemoryProposalFromReply } from './MemoryStudio';
 import { responseRequestStatus } from './conversationTurnStatus';
 import { manualTaskPath, newManualTaskPath, projectPath, taskPath, workspacePath } from './routes';
@@ -981,6 +981,14 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
       </div>
       {taskNativeTarget ? <p role="status">This Run belongs to a Task. Open its <a href={taskPath(workspaceId, taskNativeTarget.mission_id, taskNativeTarget.task_id)}>Task detail</a> for further work.</p> : assistantDesk ? assistantComposer : <ActionForm permission="edit" className="conversation-form conversation-composer" onPaste={pasteAttachments} onSubmit={event => { event.preventDefault(); void send(); }}>
         <RequestComposerLabel htmlFor="conversation-message-input">{drafting ? 'Describe the task' : 'Your message'}</RequestComposerLabel><RequestComposerInput textareaRef={composer} id="conversation-message-input" dir="auto" required maxLength={messageLimit} value={content} disabled={pendingMessage} placeholder={drafting ? 'Describe the work and the expected result…' : 'Describe a goal, question, or decision…'} onChange={setContent}/>
+        {!drafting&&selected?.agent_id&&messages.length>0&&canEdit&&<details>
+          <summary>Prepare a summary for later turns</summary>
+          <p>Insert a request in an empty draft. Save it, then review the normal model quote before starting.
+            Use no attachments, references or tools. For long conversations, first review excerpts for that request.
+            To reuse the reply, choose the message immediately after it as the first recent message in Optional conversation compaction.</p>
+          <button type="button" disabled={awaitingWrite||!!content||!!activeAttachments.length}
+            onClick={()=>{setContent(summaryRequest);composer.current?.focus();}}>Insert summary request</button>
+        </details>}
         {drafting && <details className="conversation-task-format"><summary>Task draft instructions</summary><p>These instructions are appended to this saved message and will be sent if you confirm a model response.</p><pre>{taskDraftInstructions.trim()}</pre></details>}
         {attachmentPicker}
         <div className="conversation-composer-footer"><small>{selected.agent_id ? 'Save your message, then confirm the model response.' : 'Only you can read this conversation.'}</small><ActionButton permission="edit" type="submit" disabled={busy || messageLoading || pendingCreate || !!pendingTurn || content.trim().length > messageLimit}>{pendingMessage ? 'Retry same message' : drafting ? 'Save task request' : 'Save message'}</ActionButton></div>
