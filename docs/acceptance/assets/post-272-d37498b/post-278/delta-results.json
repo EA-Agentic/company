@@ -1,0 +1,682 @@
+{
+  "source_commit": "58ae640160ccadea5a4df64606f4ff8aab6665b3",
+  "source_tree": "267ebad4b11b29b86a6dc078a092b2d6c407e30c",
+  "suites": {
+    "focused-api": {
+      "counts": {
+        "PASS": 52
+      },
+      "cases": [
+        {
+          "id": "tests.test_config_publications::test_admin_model_contract_can_be_pinned_without_a_connection",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_config_publications::test_publication_migration_preserves_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_config_publications::test_history_cursor_does_not_lose_equal_timestamp_revisions",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mcp_registry::test_mcp_catalog_requires_operator_approval_and_workspace_admin",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mcp_registry::test_stateless_catalog_exchange_and_failed_refresh_keep_saved_revision",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mcp_registry::test_catalog_pagination_uses_the_same_session_and_digest",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mcp_registry::test_catalog_rejects_repeated_cursor_duplicate_tool_and_unbounded_pages",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_long_reviewed_history_dispatches_only_exact_bounded_context",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_recent_tail_change_prevents_confirm_and_dispatch",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_existing_extract_v1_row_retains_byte_identity",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[None]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[source]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[receipt]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[manifest]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[short]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[charge]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[{\"x\":1,\"x\":2}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[{\"x\":1e999}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[{\"x\":NaN}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[{\"x\":\"\\ud800\"}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[{\"\\ud800\":1}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[\\xff\\xfe{\\x00\"\\x00x\\x00\"\\x00:\\x001\\x00}\\x00]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_openapi_exact_preview_import_replay_and_operator_revocation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_signed_cloudevent_dedup_and_exact_outbox_ack",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_ag_ui_committed_events_reconnect_exact_cursor_and_revoke",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_a2ui_and_mcp_app_exact_surface_is_prepare_only",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_a2a_pinned_status_and_peer_quarantine_with_live_scope",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_ag_ui_network::test_network_revoke_closes_lease_and_reconnect_replays_only_unseen_events",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_improvement_compares_exact_versions_before_promotion[accept]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_improvement_compares_exact_versions_before_promotion[same_quality]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_improvement_compares_exact_versions_before_promotion[unequal_quote]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_improvement_compares_exact_versions_before_promotion[stale_source]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_improvement_compares_exact_versions_before_promotion[stale_skill]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_skill_improvement_endpoints_keep_the_admin_boundary",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_project_revocation_hides_review_and_prevents_model_admission",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_writing_suite_uses_exact_prepared_calls_and_every_required_case[matched]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_writing_suite_uses_exact_prepared_calls_and_every_required_case[required_regression]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_writing_suite_uses_exact_prepared_calls_and_every_required_case[corrupt_call]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_writing_suite_uses_exact_prepared_calls_and_every_required_case[duplicate_answer]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_writing_suite_uses_exact_prepared_calls_and_every_required_case[charge]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_writing_suite_uses_exact_prepared_calls_and_every_required_case[usage_steps]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_skill_improvements::test_incident_suite_requires_exact_cases_and_digest",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_operational_reservations::test_outstanding_unknown_is_not_a_ledger_error",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_operational_reservations::test_project_counter_drift_is_scope_only_and_read_only",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_retention_policy::test_archive_and_recovery_require_fresh_review_and_preserve_content",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_retention_policy::test_reference_created_after_preview_prevents_archive",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_retention_policy::test_retention_migration_never_discards_a_receipt",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_telemetry::test_broken_observer_does_not_repeat_the_tool_or_provider",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_task_delivery::test_task_development_needs_exact_consent_and_unique_mission_scope",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_task_delivery::test_human_approved_agent_patch_flows_into_static_qa_but_no_done",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_task_delivery::test_acp_unclaimed_cancel_fences_snapshot_and_retains_identity",
+          "status": "PASS"
+        }
+      ]
+    },
+    "focused-scripts": {
+      "counts": {
+        "PASS": 76
+      },
+      "cases": [
+        {
+          "id": "scripts.tests.test_agentic_acp::test_native_receipt_projection_and_boundaries",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[{\"x\":1e999}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[{\"x\":\"\\udc00\"}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[{\"x\":1,\"x\":2}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[\\xff\\xfe{\\x00\"\\x00x\\x00\"\\x00:\\x000\\x00}\\x00]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_rpc_cancel_no_duplicate_remote_request_or_false_cancellation",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_session_rejects_changed_task_receipt",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_explicit_queue_cancellation_requires_permission_and_exact_receipt",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_restarting_services_do_not_depend_on_non_restarting_services",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_smoke_checks_browser_origin_as_well_as_direct_api",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_initialization_is_private_idempotent_and_not_printing_secrets",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_env_parser_rejects_ambiguous_configuration[A=one\\nA=two\\n]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_env_parser_rejects_ambiguous_configuration[A=$EXPAND\\n]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_env_parser_rejects_ambiguous_configuration[not an env line\\n]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_deployment_rejects_symlink_and_public_env_file",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_provider_overlay_requires_a_private_explicit_file[local]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_provider_overlay_requires_a_private_explicit_file[server]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_woocommerce_overlay_requires_private_directory",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_agent_woocommerce_overlay_is_opt_in_and_separate",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_role_overlay_requires_thirteen_private_url_files",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_provider_mount_preserves_separate_database_roles",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_role_overlay_rejects_wrong_user_reused_password_and_target",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_overlay_removes_shared_credentials_and_is_opt_in",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_up_provisions_before_starting_applications[db-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_up_provisions_before_starting_applications[db\\napi-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_up_provisions_before_starting_applications[db\\napi-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_role_overlay_separates_database_urls_and_checks_roles",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_up_builds_every_service_from_exact_source_before_start",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_build_revision_distinguishes_archives_and_git_checkouts",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_topology_has_only_private_web_and_scoped_secret_mounts",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_nginx_does_not_log_callback_queries_and_uses_static_spa",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_quiesced_backup_manifest_and_real_workspace_roundtrip",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_backup_failure_has_no_completion_manifest_and_resumes_original_services",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_backup_stops_restartable_writers_and_preserves_a_paused_service",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_tampered_backup_is_rejected_before_restore_commands",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[missing-confirm]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[running-app]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[restarting-app]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[paused-app]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[nonempty-db]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[wrong-revision]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_leaves_services_stopped_and_revokes_sessions",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_first_install_stops_on_failed_preflight",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-299-0-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-300-0-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[False-0-0-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-0-1-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-0-0-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_monitor_still_reports_disk_and_docker_context_failure",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_watch_reports_one_alert_and_recovery",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_reservation_alert_persists_across_missing_observations",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_watch_delivers_current_state_and_retries_across_invocations",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_watch_delivery_keeps_local_alert_and_rejects_redirects",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_prebuilt_install_checks_both_image_ids_before_mutating",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_upgrade_failure_keeps_writers_stopped",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_down_never_deletes_volumes",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_deployment_lock_prevents_overlapping_mutations",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_secret_replacement_is_atomic_private_and_rejects_links",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_volume_operations_reject_remote_context",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_standalone_migration_refuses_running_writers",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_up_blocks_pending_migration_when_api_is_absent_and_worker_is_restarting",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_identity_report_is_saved_privately_without_acceptance_claim[PRECHECKS_PASS-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_identity_report_is_saved_privately_without_acceptance_claim[BLOCKED-2]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_identity_preflight_rejects_wrong_running_revision",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_requires_explicit_consent_and_worker_before_any_call",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_refuses_existing_report_before_any_call",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_probe_report_is_private_and_scoped_to_one_worker[PROBE_PASS-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_probe_report_is_private_and_scoped_to_one_worker[BLOCKED-2]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_reserves_report_and_records_unknown_without_raw_output[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_reserves_report_and_records_unknown_without_raw_output[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_roles_prepare_separately_and_block_drift",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_smoke_private_server::test_local_rehearsal_stops_and_preserves_failed_disposable_projects",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_smoke_private_server::test_successful_local_rehearsal_cleans_only_its_generated_projects",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_smoke_private_server::test_nonlocal_docker_context_fails_before_start_or_cleanup",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_smoke_private_server::test_recovery_receipt_keeps_only_the_synthetic_result_and_checks_source",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_smoke_private_server::test_capacity_receipt_rejects_partial_batches_and_misordered_percentiles",
+          "status": "PASS"
+        }
+      ]
+    },
+    "pg-exits": {
+      "counts": {
+        "PASS": 3
+      },
+      "cases": [
+        {
+          "id": "tests.test_native_recovery_faults::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_native_recovery_faults::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_native_recovery_faults::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+          "status": "PASS"
+        }
+      ]
+    },
+    "history-browser": {
+      "counts": {
+        "PASS": 4
+      },
+      "cases": [
+        {
+          "id": "test_history_browser::test_publication_history_retains_selected_pin[320-light]",
+          "status": "PASS"
+        },
+        {
+          "id": "test_history_browser::test_publication_history_retains_selected_pin[320-dark]",
+          "status": "PASS"
+        },
+        {
+          "id": "test_history_browser::test_publication_history_retains_selected_pin[390-light]",
+          "status": "PASS"
+        },
+        {
+          "id": "test_history_browser::test_publication_history_retains_selected_pin[390-dark]",
+          "status": "PASS"
+        }
+      ]
+    },
+    "history-scope": {
+      "counts": {
+        "PASS": 1
+      },
+      "cases": [
+        {
+          "id": "test_history_scope::test_published_history_read_access_changes",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "paid_calls": 0,
+  "web": {
+    "pass": 147,
+    "fail": 0,
+    "skipped": 0,
+    "build": "PASS"
+  },
+  "plan_summary": [
+    "Program mapping valid: 171 cards; core ledger has its own validator.",
+    "Plan valid: 100 tasks; 7 phases. Plan consistency only; no implementation or runtime checks executed.",
+    "M0 Foundation: 14/14 (100.0%)",
+    "M1 Workspace UX: 11/11 (100.0%)",
+    "M2 Verified Execution: 35/36 (97.2%)",
+    "M3 Team & Identity: 17/19 (89.5%)",
+    "M4 Automation: 12/15 (80.0%)",
+    "M5 Workspace GitOps: 6/18 (33.3%)",
+    "M6 Protocols & Ecosystem: 0/18 (0.0%)",
+    "M7 Evaluation & Memory: 1/12 (8.3%)",
+    "M8 Production Readiness: 4/23 (17.4%)",
+    "M9 Release & Adoption: 0/5 (0.0%)",
+    "Program: 100/171 (58.5%)",
+    "Source-start coverage only; actual implementation completion is not measured.",
+    "M0 Foundation: source 13/13 (100.0%); canonical 14/14; accepted 14/14",
+    "M1 Workspace UX: source 10/10 (100.0%); canonical 11/11; accepted 11/11",
+    "M2 Verified Execution: source 35/35 (100.0%); canonical 36/36; accepted 35/36",
+    "M3 Team & Identity: source 17/17 (100.0%); canonical 18/19; accepted 17/19",
+    "M4 Automation: source 13/13 (100.0%); canonical 14/15; accepted 12/15",
+    "M5 Workspace GitOps: source 16/16 (100.0%); canonical 17/18; accepted 6/18",
+    "M6 Protocols & Ecosystem: source 17/17 (100.0%); canonical 17/18; accepted 0/18",
+    "M7 Evaluation & Memory: source 11/11 (100.0%); canonical 11/12; accepted 1/12",
+    "M8 Production Readiness: source 20/20 (100.0%); canonical 20/23; accepted 4/23",
+    "M9 Release & Adoption: source 2/2 (100.0%); canonical 2/5; accepted 0/5",
+    "Source coverage: 154/154 (100.0%)",
+    "Canonical started: 160/171; accepted: 100/171"
+  ],
+  "recovery": {
+    "source_commit": "58ae640160ccadea5a4df64606f4ff8aab6665b3",
+    "source_tree": "267ebad4b11b29b86a6dc078a092b2d6c407e30c",
+    "status": "BLOCKED",
+    "isolated_roles": true,
+    "real_idp": "NOT_RUN",
+    "tls": "NOT_RUN",
+    "live_model": "NOT_RUN"
+  },
+  "hosted": [
+    {
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/EA-Agentic/company/actions/runs/51079495106/job/157720928808"
+    },
+    {
+      "name": "API and script tests",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/EA-Agentic/company/actions/runs/51079495063/job/157720570027"
+    },
+    {
+      "name": "Isolated private-server recovery",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/EA-Agentic/company/actions/runs/51079495063/job/157720569946"
+    },
+    {
+      "name": "Web tests and build",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/EA-Agentic/company/actions/runs/51079495063/job/157720569888"
+    },
+    {
+      "name": "Clean Local installation",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/EA-Agentic/company/actions/runs/51079495063/job/157720569718"
+    },
+    {
+      "name": "Isolated PostgreSQL process roles",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/EA-Agentic/company/actions/runs/51079495063/job/157720569661"
+    },
+    {
+      "name": "Production React browser fixture",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/EA-Agentic/company/actions/runs/51079495063/job/157720569238"
+    },
+    {
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/EA-Agentic/company/actions/runs/51079495106/job/157720567921"
+    }
+  ],
+  "screenshot_sha256": {
+    "publication-history-320-dark.png": "6915fcca91928451e35873acb03f8292b23e40b061d169b02b50c8fd3633e169"
+  }
+}
