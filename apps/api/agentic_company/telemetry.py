@@ -5,6 +5,7 @@ cannot dispatch, settle or retry work. No prompt, response, URL, header,
 credential, tool argument or result body is exported by this module.
 """
 from datetime import timezone
+import hashlib
 import logging
 import os
 import re
@@ -37,13 +38,27 @@ def elapsed_ms(start, end):
     return max(0, int((end - start).total_seconds() * 1000))
 
 
+def trace_configuration(session, run):
+    """Correlate only validated admission receipts, never the current release pointer."""
+    from agentic_company.config_run_pins import inspect_admission_pin
+    pin = inspect_admission_pin(session, run)
+    if pin is None:
+        return None
+    activation = pin["identity"].get("runtime_skill_activation")
+    return {"admission_sha256": pin["sha256"], "activation": {
+        key: activation[key] for key in ("generation", "release_id", "manifest_sha256", "activation_sha256")
+    } if activation else None}
+
+
 def run_trace(session, run):
+    # Never emit raw client idempotency keys, provider IDs or tool inputs.
+    request_digest = hashlib.sha256(f"{run.workspace_id}:{run.request_key}".encode()).hexdigest()
     state = ModelRunStateEventRow
     rows = session.scalars(select(state).where(state.workspace_id == run.workspace_id,
         state.run_id == run.id).order_by(state.id).limit(MAX_TRACE_EVENTS + 1)).all()
     calls = []
     for call in call_rows(session, run):
-        entry = {"sequence": call.sequence, "state": call.state,
+        entry = {"step_id": f"{run.id}:{call.sequence}", "sequence": call.sequence, "state": call.state,
                  "started_at": call.started_at, "finished_at": call.finished_at,
                  "elapsed_ms": elapsed_ms(call.started_at, call.finished_at),
                  "provider_receipt_recorded": call.state == "recorded",
@@ -62,10 +77,11 @@ def run_trace(session, run):
     admitted = rows[0] if rows and rows[0].run_version == 1 and rows[0].state == "queued" else None
     dispatched = next((event for event in rows[:MAX_TRACE_EVENTS] if event.state == "dispatching"), None)
     return {"schema_version": 1, "run_id": run.id, "state": run.state,
+            "admission_request_sha256": request_digest,
             "queue_wait_ms": elapsed_ms(admitted.created_at, dispatched.created_at)
                              if admitted and dispatched else None,
             "first_dispatch_event_id": dispatched.id if dispatched else None,
-            "state_events": [{"id": row.id, "version": row.run_version, "state": row.state,
+            "state_events": [{"ag_ui_cursor": f"{run.id}:{row.id}", "id": row.id, "version": row.run_version, "state": row.state,
                               "reason": safe_reason(row.reason), "occurred_at": row.created_at}
                              for row in rows[:MAX_TRACE_EVENTS]],
             "state_events_truncated": len(rows) > MAX_TRACE_EVENTS,

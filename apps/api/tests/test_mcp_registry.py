@@ -49,10 +49,24 @@ def test_mcp_catalog_requires_operator_approval_and_workspace_admin(monkeypatch,
     item = result.json()
     assert item['tools'][0]['name'] == 'document_search' and len(item['catalog_sha256']) == 64
     assert item['version'] == 2 and requests == ['initialize','notifications/initialized','tools/list']
+    repo = f"/api/workspaces/{wid}/version-control"
+    assert client.get(repo + "/contract-candidates", headers=viewer).status_code == 403
+    candidate = client.get(repo + "/contract-candidates", headers=owner).json()["items"][0]
+    review = candidate["review"]
+    publish = repo + "/contract-publications"
+    payload = {"kind": "mcp_catalog", "version": 2, "source_id": server["id"],
+               "expected_sha256": review["revision"]["content_sha256"]}
+    assert client.post(publish, headers=viewer, json=payload).status_code == 403
+    assert client.post(publish.replace(wid, other), headers=owner, json=payload).status_code == 404
+    shared = client.post(publish, headers=owner, json=payload)
+    assert shared.json() == review and endpoint not in shared.text and "document_search" not in shared.text
+    assert server["id"] not in shared.text and "Read approved documents" not in shared.text
     unchanged = client.post(discovery, headers=owner, json={'expected_version':2})
     assert unchanged.json() == item
     assert client.post(discovery, headers=owner, json={'expected_version':1}).status_code == 409
     assert client.patch(path+'/'+server['id'], headers=owner, json={'expected_version':2,'enabled':False}).is_success
+    assert client.post(publish, headers=owner, json=payload).status_code == 409
+    assert client.get(repo + "/extended-resources", headers=viewer).json()["published_contracts"] == [review]
     assert client.post(discovery, headers=owner, json={'expected_version':3}).status_code == 409
     assert client.get(path.replace(wid, other), headers=owner).json() == []
 

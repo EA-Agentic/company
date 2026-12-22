@@ -747,8 +747,12 @@ export type OrgAgent = {
   capabilities: string[]; skills: string[]; model_profile: string | null;
   enabled: boolean; version: number;
 };
+export type PublishedContract = {
+  revision: ResourceRevisionRef; execution_authority: false; definition: Record<string,unknown>;
+};
+export type ContractCandidate = {source_id:string;name:string;review:PublishedContract};
 export type ResourceRevisionRef = {
-  schema_version: 1; workspace_id: string; resource_kind: 'agent' | 'skill' | 'routine' | 'blueprint' | 'evaluation_suite' | 'knowledge_source' | 'memory_note' | 'tool_contract';
+  schema_version: 1; workspace_id: string; resource_kind: 'agent' | 'skill' | 'routine' | 'blueprint' | 'evaluation_suite' | 'knowledge_source' | 'memory_note' | 'tool_contract' | 'model_contract' | 'mcp_catalog';
   resource_id: string; revision_id: string; revision_number: number; content_sha256: string;
 };
 export type RoutineDefinition = {title:string;objective:string;output_contract:string;agent_id:string;model_preset:'default'|'economy'|'balanced'|'structured_output';schedule:{cadence:'daily'|'weekly';zone:string;start_on:string;local_time:string;weekday:number|null};input_tokens:number;output_tokens:number;budget_unit:'USD'|'codex_credit';per_occurrence_limit:number;aggregate_limit:number;max_occurrences:number;confirm_workspace_visibility:true;execution_profile?:'review_only'|'owner_admitted_native_v1'|'automatic_schedule_native_v1';confirm_automatic_provider_send?:boolean};
@@ -1536,7 +1540,14 @@ export const api = {
   configHistory: (wid:string,name:string,before?:number) => request<{branch:ConfigBranch;items:ConfigEvent[];next_before:number|null}>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/history${before===undefined?'':'?before='+before}`),
   configCommit: (wid:string,name:string,body:{request_id:string;expected_generation:number;expected_head:string|null;message:string;entries:ResourceRevisionRef[]}) => request<ConfigEvent>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/commits`, {method:'POST',body:JSON.stringify(body)}),
   configCommitDetail: (wid:string,id:string) => request<ConfigCommit>(`/workspaces/${encodeURIComponent(wid)}/version-control/commits/${encodeURIComponent(id)}`),
+  contractCandidates: (wid:string) => request<{items:ContractCandidate[];truncated:boolean}>(
+    `/workspaces/${encodeURIComponent(wid)}/version-control/contract-candidates`),
+  publishContract: (wid:string,item:ContractCandidate) => request<PublishedContract>(
+    `/workspaces/${encodeURIComponent(wid)}/version-control/contract-publications`,{method:'POST',body:JSON.stringify({
+      source_id:item.source_id,kind:item.review.revision.resource_kind,version:item.review.revision.revision_number,
+      expected_sha256:item.review.revision.content_sha256})}),
   configExtendedResources: (wid:string) => request<{items:ResourceRevisionRef[];truncated:boolean;
+    published_contracts?:PublishedContract[];
     tool_contract_reviews?:{revision:ResourceRevisionRef;execution_authority:false;
       definition:{spec:{key:string;scope:string;effect:'read';timeout_seconds:number;credential_required:boolean};
         function_schema:{function:{description:string;parameters:unknown}}}}[]}>(`/workspaces/${encodeURIComponent(wid)}/version-control/extended-resources`),

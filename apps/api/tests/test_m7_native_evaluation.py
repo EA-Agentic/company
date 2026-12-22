@@ -146,23 +146,25 @@ def test_required_external_remains_blocked_and_cannot_be_reviewed(workspace_api)
     assert post(client, path + "/merge", **binding(ok(client.get(path))), confirm=True).status_code == 409
 
 
-def test_historical_v1_suite_remains_readable(workspace_api):
+@pytest.mark.parametrize("generation", [LEGACY_ENGINE, "native-config-evaluation/v2"])
+def test_historical_suite_remains_readable(workspace_api, generation):
     client, factory, (root, _) = workspace_api
     wid = root.rsplit("/", 1)[1]
-    definition = canonical_definition(SuiteDefinition(max_checks=24), LEGACY_ENGINE)
+    definition = canonical_definition(SuiteDefinition(max_checks=24), generation)
     sid = str(uuid4())
     with factory.begin() as session:
         session.add(EvaluationSuiteRow(id=sid, workspace_id=wid, name="legacy-preview",
                     version=1, author="local-operator", request_id=str(uuid4()),
                     definition_json=canonical_json(definition).decode(), definition_sha256=digest(definition)))
     previous = next(item for item in ok(client.get(root + "/evaluation/suites"))["items"] if item["id"] == sid)
-    assert previous["engine"] == LEGACY_ENGINE
+    assert previous["engine"] == generation
     assert previous["definition_sha256"] == digest(definition)
     ok(accept_suite(client, root, previous))
     change = candidate(client, root)
     run = ok(client.post(root + "/evaluation/runs", json=evaluation_body(change, previous)))
-    assert run["receipt"]["engine"] == LEGACY_ENGINE
-    assert not set(MISSION_CHECKS) & set(run["receipt"]["comparison"]["selection"]["cases"])
+    assert run["receipt"]["engine"] == generation
+    assert bool(set(MISSION_CHECKS) & set(run["receipt"]["comparison"]["selection"]["cases"])) == (generation != LEGACY_ENGINE)
+    assert not {"model_contract", "mcp_catalog"}.intersection(definition["resource_checks"])
     assert ok(recheck(client, root, change, run))["matches_recorded"]
     ok(run_review(client, root, run))
 

@@ -214,6 +214,8 @@ def _event_view(row):
 
 
 def register_release_routes(app: FastAPI, factory):
+    from agentic_company.config_publications import register_publications
+    register_publications(app, factory)
     from agentic_company.config_runtime_activation import register_activation_routes
     register_activation_routes(app, factory)
     base = "/api/workspaces/{wid}/version-control"
