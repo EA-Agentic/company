@@ -113,3 +113,22 @@ def test_explicit_queue_cancellation_requires_permission_and_exact_receipt(monke
             assert ("result" if i==1 else "error") in messages[-1]
     finally:
         adapter.executor.shutdown(wait=True)
+
+
+def test_status_only_projects_exact_reviewed_receipts():
+    value = native_status()
+    item = value["proposal"]
+    item.update(state="accepted", delivery_state="functional_qa_required", diff=None,
+                diff_omitted=True, functional_tests="passed", reviewed_functional_evidence=True)
+    evidence = {"execution_id": str(uuid4()), "source_sha256": item["replacement_sha256"],
+                "static_report_sha256": "1"*64, "functional_receipt_sha256": "2"*64,
+                "review_verdict": "accepted", "reviewer_subject": "private", "note": "private"}
+    item["evidence"] = evidence
+    result = acp.native_view(value, "a"*64, "GET")
+    assert "private" not in str(result)
+    assert result["proposal"]["evidence"]["functional_receipt_sha256"] == "2"*64
+    for bad in (None, {**evidence, "source_sha256": "3"*64}, {**evidence, "functional_receipt_sha256": None},
+                {**evidence, "review_verdict": "changes_required"}, {**evidence, "execution_id": "bad"}):
+        item["evidence"] = bad
+        with pytest.raises(ValueError):
+            acp.native_view(value, "a"*64, "GET")
