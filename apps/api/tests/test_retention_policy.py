@@ -64,6 +64,17 @@ def test_archive_and_recovery_require_fresh_review_and_preserve_content(secured)
     assert client.post(route, headers=owner, json={**winner, "request_id": str(uuid4())}).status_code == 409
     assert client.post(route, headers=owner, json=winner).json()["current_status"] == "active"
     assert client.get(file + "/content", headers=owner).content == b"Private synthetic evidence"
+    from agentic_company.retention_policy import verify_retention_history
+    with factory() as session:
+        row = session.get(ManagedArtifactRow, aid)
+        events = list(session.scalars(select(ArtifactRetentionEventRow).order_by(ArtifactRetentionEventRow.generation)))
+        verify_retention_history(row, events)
+        for bad in (events[:1], events[1:], events[::-1], events + events):
+            with pytest.raises(ValueError):
+                verify_retention_history(row, bad)
+        events[0].review_sha256 = "0" * 64
+        with pytest.raises(ValueError):
+            verify_retention_history(row, events)
     assert client.delete(file, headers=owner).status_code == 204
     assert client.post(route, headers=owner, json=restore).status_code == 404
     with factory() as session:

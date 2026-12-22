@@ -13,6 +13,8 @@ from time import perf_counter_ns
 
 from sqlalchemy import select
 
+from agentic_company.db import ModelBudgetReservationRow
+from agentic_company.model_budgets import reservation_matches
 from agentic_company.model_run_calls import call_rows
 from agentic_company.run_events import ModelRunStateEventRow
 from agentic_company.tool_models import ToolInvocationRow
@@ -56,6 +58,9 @@ def run_trace(session, run):
     state = ModelRunStateEventRow
     rows = session.scalars(select(state).where(state.workspace_id == run.workspace_id,
         state.run_id == run.id).order_by(state.id).limit(MAX_TRACE_EVENTS + 1)).all()
+    ledger = session.scalar(select(ModelBudgetReservationRow).where(
+        ModelBudgetReservationRow.workspace_id == run.workspace_id, ModelBudgetReservationRow.run_id == run.id))
+    ledger_state = ledger.state if ledger and ledger.state in {"reserved", "settled", "released"} else "unavailable"
     calls = []
     for call in call_rows(session, run):
         entry = {"step_id": f"{run.id}:{call.sequence}", "sequence": call.sequence, "state": call.state,
@@ -78,6 +83,7 @@ def run_trace(session, run):
     dispatched = next((event for event in rows[:MAX_TRACE_EVENTS] if event.state == "dispatching"), None)
     return {"schema_version": 1, "run_id": run.id, "state": run.state,
             "admission_request_sha256": request_digest,
+            "reservation_state": ledger_state, "reservation_matches_admission": reservation_matches(run, ledger),
             "queue_wait_ms": elapsed_ms(admitted.created_at, dispatched.created_at)
                              if admitted and dispatched else None,
             "first_dispatch_event_id": dispatched.id if dispatched else None,

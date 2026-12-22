@@ -49,6 +49,18 @@ def reservation_health(session) -> dict:
     terminal_reserved = session.scalar(select(func.count()).select_from(run)
         .join(reservation, scope).where(run.state.in_(("completed", "cancelled", "paused")),
                                       reservation.state == "reserved"))
+    # A settled row has exactly one charge in the unit of the original reservation.
+    # Unknown outcomes remain outstanding and never enter this check.
+    settled_invalid = session.scalar(select(func.count()).select_from(reservation)
+        .join(run, scope).where(reservation.state == "settled", or_(
+            reservation.reserved_microusd.is_distinct_from(run.budget_microusd),
+            reservation.reserved_microcredits.is_distinct_from(run.budget_microcredits),
+            and_(reservation.reserved_microcredits.is_(None), or_(
+                reservation.actual_microcredits.is_not(None), reservation.actual_microusd.is_(None),
+                reservation.actual_microusd < 0, reservation.actual_microusd > reservation.reserved_microusd)),
+            and_(reservation.reserved_microcredits.is_not(None), or_(
+                reservation.actual_microusd.is_not(None), reservation.actual_microcredits.is_(None),
+                reservation.actual_microcredits < 0, reservation.actual_microcredits > reservation.reserved_microcredits)))))
     amounts = (func.sum(reservation.reserved_microusd).label("dollars"),
                func.sum(reservation.reserved_microcredits).label("credits"))
     workspace_totals = select(reservation.workspace_id, *amounts).where(
@@ -60,7 +72,7 @@ def reservation_health(session) -> dict:
         .outerjoin(ProjectConversationRow, and_(ProjectConversationRow.workspace_id == ProjectRunRow.workspace_id,
                                                ProjectConversationRow.conversation_id == ProjectRunRow.conversation_id))
         .where(reservation.state == "reserved").group_by(reservation.workspace_id, project_id).subquery())
-    return {"outstanding": int(reserved or 0), "active_missing_reservation": int(missing or 0),
+    return {"invalid_settlement": int(settled_invalid or 0), "outstanding": int(reserved or 0), "active_missing_reservation": int(missing or 0),
             "active_invalid_reservation": int(invalid or 0), "terminal_with_reservation": int(terminal_reserved or 0),
             "workspace_counter_drift": _counter_drift(session, ModelBudgetRow, workspace_totals, ("workspace_id",)),
             "project_counter_drift": _counter_drift(session, ProjectBudgetRow, project_totals,

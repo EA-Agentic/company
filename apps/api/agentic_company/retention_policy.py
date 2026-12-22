@@ -113,6 +113,32 @@ def _owned(session, wid, aid, actor, *, lock):
     return row
 
 
+def _decision(row, generation, action, days):
+    return {"workspace_id": row.workspace_id, "artifact_id": row.id,
+              "generation": generation, "content_sha256": row.sha256,
+              "action": action,
+              "size_bytes": row.size_bytes, "filename": row.filename, "older_than_days": days,
+              "created_at": utc_timestamp(row.created_at).isoformat(), "visibility": "private",
+              "bytes_deleted": 0, "backups_changed": False}
+
+
+def verify_retention_history(row, events):
+    """Replay redacted receipts without making the restored bytes available."""
+    generation = 0
+    for event in events:
+        action = "restore" if generation % 2 else "archive"
+        if (event.workspace_id != row.workspace_id or event.artifact_id != row.id
+                or event.actor != row.owner_principal_id or event.content_sha256 != row.sha256
+                or row.visibility != "private" or row.media_type != "text/plain"
+                or event.generation != generation + 1 or event.action != action
+                or not 1 <= event.older_than_days <= 3650
+                or event.review_sha256 != digest(_decision(row, generation, action, event.older_than_days))):
+            raise ValueError("Invalid retention receipt")
+        generation += 1
+    if (row.status == "archived") != bool(generation % 2):
+        raise ValueError("Archive state differs from retention history")
+
+
 def _review(session, row, days):
     from agentic_company.db import ArtifactRetentionEventRow as Event
 
@@ -124,12 +150,8 @@ def _review(session, row, days):
     if row.status == "active" and utc_timestamp(row.created_at) > datetime.now(timezone.utc) - timedelta(days=days):
         raise HTTPException(409, "Upload is newer than the selected age")
     _assert_unreferenced(session, row.workspace_id, row.id)
-    review = {"workspace_id": row.workspace_id, "artifact_id": row.id,
-              "generation": last.generation if last else 0, "content_sha256": row.sha256,
-              "action": "restore" if row.status == "archived" else "archive",
-              "size_bytes": row.size_bytes, "filename": row.filename, "older_than_days": days,
-              "created_at": utc_timestamp(row.created_at).isoformat(), "visibility": "private",
-              "bytes_deleted": 0, "backups_changed": False}
+    review = _decision(row, last.generation if last else 0,
+                       "restore" if row.status == "archived" else "archive", days)
     return {"review": review, "review_sha256": digest(review)}
 
 

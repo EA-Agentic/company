@@ -79,10 +79,12 @@ def test_recovery_receipt_keeps_only_the_synthetic_result_and_checks_source(monk
         "quiesced_backup_seconds": 1, "empty_restore_seconds": 2, "restored_startup_and_smoke_seconds": 3,
         "private_path": "private-fixture",
     }))
-    (tmp_path / "restored-fingerprints.json").write_text(json.dumps(dict.fromkeys(
+    fingerprints = dict.fromkeys(
         ("workspace_rows_sha256", "workspace_artifact_sha256", "recovered_edit_sha256", "applied_edit_sha256"),
         "d" * 64,
-    )))
+    )
+    fingerprints["private_upload_sha256"] = rehearsal.hashlib.sha256(rehearsal.ARCHIVE_SAMPLE).hexdigest()
+    (tmp_path / "restored-fingerprints.json").write_text(json.dumps(fingerprints))
     monkeypatch.setattr(rehearsal, "validate_backup", lambda _: {
         "runtime_revision": revision, "tooling_revision": revision,
         "database_revision": "fixture-schema", "api_image_id": image["image_id"],
@@ -90,6 +92,7 @@ def test_recovery_receipt_keeps_only_the_synthetic_result_and_checks_source(monk
     })
     report = rehearsal.recovery_receipt(tmp_path, revision, capacity=False)
     assert report["status"] == "PASS"
+    assert "archived_upload_recovery" in report["checks"]
     assert "restored_sessions_invalid" in report["checks"]
     assert "private-fixture" not in json.dumps(report)
     runtime["source_revision"] = "d" * 40

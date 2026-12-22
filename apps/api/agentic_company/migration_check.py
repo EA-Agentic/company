@@ -31,6 +31,10 @@ def verify_schema(engine, *, metadata: MetaData | None = None) -> int:
 # Explicit scoped constraints of the published schema. Compare structural
 # columns/targets, not generated constraint names or dialect-specific SQL.
 SCOPE_FOREIGN_KEYS = (
+    ("published_config_contracts", ("workspace_id",), "workspaces", ("id",)),
+    ("model_run_calls", ("workspace_id", "run_id"), "model_runs", ("workspace_id", "id")),
+    ("mission_task_deliveries", ("workspace_id", "mission_id", "worktree_id", "patch_id"),
+     "mission_patch_drafts", ("workspace_id", "mission_id", "worktree_id", "id")),
     ("artifact_retention_events", ("workspace_id", "artifact_id"), "managed_artifacts", ("workspace_id", "id")),
     ("model_budget_reservations", ("workspace_id", "run_id"), "model_runs", ("workspace_id", "id")),
     ("model_run_state_events", ("workspace_id", "run_id"), "model_runs", ("workspace_id", "id")),
@@ -76,6 +80,8 @@ SCOPE_FOREIGN_KEYS = (
      "mission_task_interactions", ("workspace_id", "mission_id", "task_id", "child_task_id", "collaboration_id")),
 )
 SCOPE_UNIQUES = (
+    ("model_run_calls", ("run_id", "sequence")),
+    ("artifact_retention_events", ("workspace_id", "artifact_id", "generation")),
     ("artifact_retention_events", ("workspace_id", "actor", "request_id")),
     ("published_config_contracts", ("workspace_id", "kind", "resource_id", "version")),
     ("model_run_state_events", ("run_id", "run_version")),
@@ -100,6 +106,10 @@ SCOPE_INDEXES = (
     ("identity_managed_memberships", ("principal_id", "expires_at")),
 )
 REQUIRED_NONNULL = (
+    ("published_config_contracts", ("workspace_id", "kind", "resource_id", "version", "definition_json",
+                                    "content_sha256", "author", "created_at")),
+    ("artifact_retention_events", ("workspace_id", "artifact_id", "generation", "actor", "request_id",
+                                   "action", "content_sha256", "review_sha256", "older_than_days", "created_at")),
     ("model_run_state_events", ("workspace_id", "run_id", "run_version", "state", "created_at")),
     ("model_budget_reservations", ("workspace_id", "run_id", "state")),
     ("workspace_config_branches", ("workspace_id", "generation", "protected")),

@@ -35,3 +35,16 @@ def test_broken_observer_does_not_repeat_the_tool_or_provider(bundle, monkeypatc
     with bundle["factory"]() as session:
         ids = session.scalars(select(ToolInvocationRow.id).where(ToolInvocationRow.run_id == run)).all()
         assert ids == [trace["model_calls"][0]["tool_receipt"]["id"]]
+
+        from agentic_company.db import ModelBudgetReservationRow
+        from agentic_company.operational_metrics import reservation_health
+        row = session.scalar(select(ModelBudgetReservationRow).filter_by(run_id=run))
+        assert row.state == "settled" and reservation_health(session)["invalid_settlement"] == 0
+        for invalid in (None, -1, row.reserved_microusd + 1):
+            row.actual_microusd = invalid
+            session.flush()
+            assert reservation_health(session)["invalid_settlement"] == 1
+        row.actual_microusd = 0
+        row.actual_microcredits = 0
+        session.flush()
+        assert reservation_health(session)["invalid_settlement"] == 1
