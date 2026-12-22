@@ -97,6 +97,11 @@ def test_network_revoke_closes_lease_and_reconnect_replays_only_unseen_events(tm
             grant(True, 2)
             with factory.begin() as session:
                 assert mark_model_outcome_unknown(session, wid, run_id)
+            for bad in (cursor + "0" * 20, run_id + ":01", run_id + ":2147483648"):
+                assert peer.get(path, headers={"Last-Event-ID": bad}).status_code == 400
+            assert peer.get(path, headers=[("Last-Event-ID", cursor)] * 2).status_code == 400
+            foreign = str(uuid4()) + ":" + cursor.split(":")[1]
+            assert peer.get(path, headers={"Last-Event-ID": foreign}).status_code == 409
             with peer.stream("GET", path, headers=resume) as replay:
                 lines = replay.raise_for_status().iter_lines()
                 second = snapshot(lines, run_id, "dispatching")

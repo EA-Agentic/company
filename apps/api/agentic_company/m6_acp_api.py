@@ -14,6 +14,7 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import HTTPException, Request, Response
+from sqlalchemy import update
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from agentic_company.agent_revision_codec import canonical_json
@@ -25,7 +26,7 @@ from agentic_company.db import (
 from agentic_company.m6_cloudevents import strict_json
 from agentic_company.mission_delivery import validate_target
 from agentic_company.mission_tasks import (
-    approved_mission, task_or_404, require_task_contract, require_task_capabilities,
+    lock_task_graph, approved_mission, task_or_404, require_task_contract, require_task_capabilities,
     delegation_projects,
 )
 from agentic_company.project_scope import (
@@ -213,6 +214,46 @@ def _status(session, binding, request):
     return view
 
 
+class CancelQueued(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_binding_sha256: str = Field(pattern=SHA)
+    patch_id: UUID
+    confirm: Literal["cancel unclaimed proposal"]
+
+
+def _cancel_unclaimed(session, binding, actor, patch_id):
+    """Serialize with delivery reconciliation and race the snapshot claim by CAS."""
+    wid, mid, tid = str(binding.workspace_id), str(binding.mission_id), str(binding.task_id)
+    record = session.get(TaskDeliveryRow, tid, with_for_update=True, populate_existing=True)
+    if (not record or record.patch_id != patch_id or record.workspace_id != wid
+            or record.mission_id != mid or record.plan_sha256 != binding.plan_sha256
+            or record.worktree_id != str(binding.worktree_id) or record.file_path != binding.file_path
+            or record.owner_agent_id != str(binding.agent_id) or record.owner_profile_version != binding.agent_version
+            or record.execution_id is not None):
+        raise HTTPException(409, "Proposal no longer matches this Task")
+    patch = session.get(MissionPatchDraftRow, patch_id, populate_existing=True)
+    if not patch or not actor or patch.requested_by_principal_id != actor:
+        raise HTTPException(403, "Only the original requester may cancel")
+    code = "ACP_REQUESTER_CANCELLED"
+    if (record.state == patch.state == "cancelled" and record.error_code == patch.error_code == code):
+        return
+    if record.state != "proposal_queued":
+        raise HTTPException(409, "Delivery is no longer queued")
+    row = MissionPatchDraftRow
+    result = session.execute(update(row).where(
+        row.id == patch_id, row.workspace_id == wid, row.mission_id == mid,
+        row.worktree_id == record.worktree_id, row.file_path == record.file_path,
+        row.plan_sha256 == binding.plan_sha256, row.requested_by_principal_id == actor,
+        row.state == "queued", row.phase == "snapshot", row.claim_token.is_(None),
+        row.lease_until.is_(None), row.snapshot_attempts == 0, row.model_attempts == 0,
+        row.accepted_by_principal_id.is_(None), row.snapshot_sha256.is_(None),
+        row.replacement_sha256.is_(None)
+    ).values(state="cancelled", error_code=code))
+    if result.rowcount != 1:
+        raise HTTPException(409, "Proposal may have started. Inspect native status.")
+    record.state, record.error_code = "cancelled", code
+
+
 def register_acp_routes(app, factory):
     @app.get(BASE + "/{name}")
     def inspect(workspace_id: str, name: str, request: Request, response: Response):
@@ -239,3 +280,20 @@ def register_acp_routes(app, factory):
                 "patch_id": receipt["patch_id"], "patch_state": receipt["patch_state"],
                 "delivery_state": receipt["state"], "release_ready": False,
                 "completion_verified": False}
+
+    @app.post(BASE + "/{name}/cancel")
+    def cancel(workspace_id: str, name: str, payload: CancelQueued, request: Request, response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        binding = _binding(workspace_id, name)
+        if _pin(binding) != payload.expected_binding_sha256:
+            raise HTTPException(409, "Review the current exact ACP binding")
+        mid, tid = str(binding.mission_id), str(binding.task_id)
+        with factory.begin() as session:
+            mission, plan = approved_mission(session, workspace_id, mid)
+            lock_task_graph(session, mid)
+            task = task_or_404(session, workspace_id, mid, tid)
+            actor = _authorize(session, request, workspace_id, binding, mission, task, plan, mutate=True)
+            _cancel_unclaimed(session, binding, actor, str(payload.patch_id))
+        return {"binding_sha256": _pin(binding), "task_id": tid, "patch_id": str(payload.patch_id),
+                "patch_state": "cancelled", "delivery_state": "cancelled",
+                "release_ready": False, "completion_verified": False}

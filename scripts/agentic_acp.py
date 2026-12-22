@@ -163,11 +163,11 @@ class Adapter:
             "sessionId": session, "update": {"sessionUpdate": "agent_message_chunk",
                                            "content": {"type": "text", "text": text}}}})
 
-    def request(self, method="GET", payload=None):
+    def request(self, method="GET", payload=None, *, cancel=False):
         token = os.environ.get(self.args.token_env)
         if not token or len(token) > 16384 or any(not 33 <= ord(ch) <= 126 for ch in token):
             raise RpcFailure(-32000, "Configure the dedicated human API bearer token")
-        url = self.endpoint + ("/proposal" if method == "POST" else "")
+        url = self.endpoint + ("/cancel" if cancel else "/proposal" if method == "POST" else "")
         body = json.dumps(payload, ensure_ascii=True, separators=(",", ":")).encode() if payload is not None else None
         req = Request(url, data=body, method=method, headers={
             "Authorization": "Bearer " + token, "Content-Type": "application/json",
@@ -220,7 +220,11 @@ class Adapter:
         instruction = "\n".join(item["text"] for item in prompt).strip()
         if len(instruction) > 1200 or len(instruction.encode("utf-8")) > 4800 or "\x00" in instruction:
             raise RpcFailure(-32602, "Instruction exceeds limit")
-        if instruction != "status" and (len(instruction) < 10 or not self.args.confirm_send_source):
+        if instruction.lower().startswith("cancel"):
+            if (not getattr(self.args, "allow_cancel_queued", False)
+                    or not instruction.startswith("cancel queued ") or not native_id(instruction[14:])):
+                raise RpcFailure(-32602, "Use --allow-cancel-queued and cancel queued <exact patch UUID>")
+        elif instruction != "status" and (len(instruction) < 10 or not self.args.confirm_send_source):
             raise RpcFailure(-32602, "Explicit launch consent and a clear instruction are required")
         with self.lock:
             if self.pending is not None:
@@ -241,6 +245,17 @@ class Adapter:
                     state["network_started"] = True
             if cancelled:
                 self.result(ident, {"stopReason": "cancelled"})
+                return
+            if instruction.startswith("cancel queued "):
+                patch = instruction[14:]
+                value = self.request("POST", {"expected_binding_sha256": self.args.binding_sha,
+                    "patch_id": patch, "confirm": "cancel unclaimed proposal"}, cancel=True)
+                self.check_task(value)
+                if (value.get("patch_id") != patch or value.get("patch_state") != "cancelled"
+                        or value.get("delivery_state") != "cancelled"):
+                    raise RpcFailure(-32603, "Cancellation unverified. Inspect native status.")
+                self.notify(session, "Native queued proposal cancelled: " + patch)
+                self.result(ident, {"stopReason": "end_turn"})
                 return
             if instruction == "status":
                 value = self.request()
@@ -330,6 +345,8 @@ def main():
     parser.add_argument("--cwd", required=True, help="Exact absolute IDE directory label; no local file access")
     parser.add_argument("--token-env", default="AGENTIC_ACP_HUMAN_TOKEN")
     parser.add_argument("--confirm-send-source", action="store_true")
+    parser.add_argument("--allow-cancel-queued", action="store_true",
+                        help="Allow explicit cancel queued <patch UUID> before the first snapshot claim")
     args = parser.parse_args()
     target = urlsplit(args.endpoint)
     if (target.scheme != "https" or not target.hostname or target.username or target.password

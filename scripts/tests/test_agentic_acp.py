@@ -84,3 +84,32 @@ def test_session_rejects_changed_task_receipt(monkeypatch):
             acp.native_view({**status, "task_id": "-"*36}, "a"*64, "GET")
     finally:
         adapter.executor.shutdown()
+
+
+def test_explicit_queue_cancellation_requires_permission_and_exact_receipt(monkeypatch):
+    adapter = acp.Adapter(SimpleNamespace(endpoint="https://fixture.example", binding_sha="a"*64,
+        cwd="/fixture", confirm_send_source=True, allow_cancel_queued=False))
+    messages, calls = [], []
+    adapter.send = messages.append
+    adapter.session = str(uuid4())
+    adapter.bound_task_id = str(uuid4())
+    patch = str(uuid4())
+    params = {"sessionId": adapter.session, "prompt": [{"type": "text", "text": "cancel queued " + patch}]}
+    def send(method, body, *, cancel):
+        assert method == "POST" and cancel and "instruction" not in body
+        calls.append(body)
+        return {"task_id":adapter.bound_task_id,"patch_id":patch if len(calls)==1 else str(uuid4()),
+                "delivery_state":"cancelled","patch_state":"cancelled"}
+    monkeypatch.setattr(adapter, "request", send)
+    try:
+        with pytest.raises(acp.RpcFailure):
+            adapter.start_prompt(1, params)
+        assert not calls
+        adapter.args.allow_cancel_queued = True
+        for i in (1,2):
+            adapter.start_prompt(i, params)
+            adapter.executor.submit(lambda: None).result(timeout=5)
+            assert calls[-1]["patch_id"] == patch
+            assert ("result" if i==1 else "error") in messages[-1]
+    finally:
+        adapter.executor.shutdown(wait=True)

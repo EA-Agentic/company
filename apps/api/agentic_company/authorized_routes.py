@@ -51,6 +51,7 @@ WORKSPACE_ROUTE_POLICY = {
     ("DELETE", "/api/workspaces/{}/projects/{}/external-operations/{}/mcp-apps"): "review",
     ("GET", "/api/workspaces/{}/interop/acp/bindings/{}"): "edit",
     ("POST", "/api/workspaces/{}/interop/acp/bindings/{}/proposal"): "edit",
+    ("POST", "/api/workspaces/{}/interop/acp/bindings/{}/cancel"): "edit",
     ("GET", "/api/workspaces/{}/interop/a2a/peers"): "admin",
     ("POST", "/api/workspaces/{}/interop/a2a/peers/{}/observe"): "admin",
     ("POST", "/api/workspaces/{}/registry/skill-packages"): "admin",
