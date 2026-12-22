@@ -1555,6 +1555,8 @@ export const api = {
   configCommitDetail: (wid:string,id:string) => request<ConfigCommit>(`/workspaces/${encodeURIComponent(wid)}/version-control/commits/${encodeURIComponent(id)}`),
   contractCandidates: (wid:string) => request<{items:ContractCandidate[];truncated:boolean}>(
     `/workspaces/${encodeURIComponent(wid)}/version-control/contract-candidates`),
+  olderPublications: (wid:string,before:string) => request<{items:PublishedContract[];more:boolean}>(
+    `/workspaces/${encodeURIComponent(wid)}/version-control/contract-publications?before=${encodeURIComponent(before)}`),
   publishContract: (wid:string,item:ContractCandidate) => request<PublishedContract>(
     `/workspaces/${encodeURIComponent(wid)}/version-control/contract-publications`,{method:'POST',body:JSON.stringify({
       source_id:item.source_id,kind:item.review.revision.resource_kind,version:item.review.revision.revision_number,

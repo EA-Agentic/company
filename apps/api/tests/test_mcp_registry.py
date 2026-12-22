@@ -67,6 +67,9 @@ def test_mcp_catalog_requires_operator_approval_and_workspace_admin(monkeypatch,
     assert client.patch(path+'/'+server['id'], headers=owner, json={'expected_version':2,'enabled':False}).is_success
     assert client.post(publish, headers=owner, json=payload).status_code == 409
     assert client.get(repo + "/extended-resources", headers=viewer).json()["published_contracts"] == [review]
+    cursor = {"before": review["revision"]["revision_id"]}
+    assert client.get(publish, headers=viewer, params=cursor).json() == {"items": [], "more": False}
+    assert client.get(publish.replace(wid, other), headers=owner, params=cursor).status_code == 404
     assert client.post(discovery, headers=owner, json={'expected_version':3}).status_code == 409
     assert client.get(path.replace(wid, other), headers=owner).json() == []
 

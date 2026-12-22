@@ -120,3 +120,48 @@ def test_human_approved_agent_patch_flows_into_static_qa_but_no_done(tmp_path):
     finally:
         client.__exit__(None, None, None)
         engine.dispose()
+
+
+def test_acp_unclaimed_cancel_fences_snapshot_and_retains_identity(tmp_path):
+    from types import SimpleNamespace
+    from uuid import uuid4
+    import pytest
+    from fastapi import HTTPException
+    from agentic_company.db import TaskDeliveryRow
+    from agentic_company.m6_acp_api import _cancel_unclaimed
+    from agentic_company.patch_snapshot_worker import claim
+
+    client, engine, factory, root, base, mid, tree, location, url, agent = setup_task(tmp_path)
+    try:
+        task = new_active_task(client, base, mid, url, agent)
+        endpoint = url + "/" + task["id"] + "/develop"
+        payload = develop_body(task, tree)
+        patch_id = client.post(endpoint, json=payload).json()["patch_id"]
+        with factory.begin() as s:
+            delivery = s.get(TaskDeliveryRow, task["id"])
+            binding = SimpleNamespace(workspace_id=delivery.workspace_id, mission_id=mid,
+                task_id=task["id"], plan_sha256=delivery.plan_sha256, worktree_id=tree,
+                agent_id=agent, agent_version=delivery.owner_profile_version, file_path="README.md")
+            s.get(MissionPatchDraftRow, patch_id).requested_by_principal_id = "alice"
+        for user, pid, code in [("bob", patch_id, 403), ("alice", str(uuid4()), 409)]:
+            with pytest.raises(HTTPException) as exc, factory.begin() as s:
+                _cancel_unclaimed(s, binding, user, pid)
+            assert exc.value.status_code == code
+        for field, value in [("snapshot_attempts", 1), ("state", "reading"), ("claim_token", str(uuid4()))]:
+            with pytest.raises(HTTPException) as exc, factory.begin() as s:
+                setattr(s.get(MissionPatchDraftRow, patch_id), field, value)
+                s.flush()
+                _cancel_unclaimed(s, binding, "alice", patch_id)
+            assert exc.value.status_code == 409
+        for _ in range(2):
+            with factory.begin() as s:
+                _cancel_unclaimed(s, binding, "alice", patch_id)
+        assert claim(factory) is None
+        assert not delivery_one(factory)
+        replay = client.post(endpoint, json=payload).json()
+        assert replay["patch_id"] == patch_id
+        assert replay["patch_state"] == replay["state"] == "cancelled"
+        assert replay["execution_id"] is None
+    finally:
+        client.__exit__(None, None, None)
+        engine.dispose()

@@ -36,7 +36,7 @@ def test_outstanding_unknown_is_not_a_ledger_error(tmp_path, master_key):
             event["id"] for event in trace["state_events"] if event["state"] == "dispatching")
         assert trace["provider_send_proven_by_fence"] is False
         before = reservation_health(session)
-        assert before == {"outstanding": 1, "active_missing_reservation": 0, "active_invalid_reservation": 0,
+        assert before == {"invalid_settlement": 0, "outstanding": 1, "active_missing_reservation": 0, "active_invalid_reservation": 0,
                           "terminal_with_reservation": 0, "workspace_counter_drift": 0, "project_counter_drift": 0}
         reservation = session.scalar(select(ModelBudgetReservationRow).where(ModelBudgetReservationRow.run_id == run_id))
         budget = session.get(ModelBudgetRow, wid)

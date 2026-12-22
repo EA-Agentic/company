@@ -155,6 +155,14 @@ def test_model_worker_process_exit_preserves_call_and_budget(tmp_path, monkeypat
             event["id"] for event in timeline["state_events"] if event["state"] == "dispatching"}
         assert timeline["provider_send_proven_by_fence"] is False
         assert timeline["business_acceptance_proven"] is False
+        assert timeline["reservation_state"] == ("reserved" if state == "unknown" else "settled")
+        assert timeline["reservation_matches_admission"] is True
+        cursor = timeline["state_events"][0]["ag_ui_cursor"]
+        events_url = prefix + "/run/ag-ui/events"
+        replay = client.get(events_url, headers={"Last-Event-ID": cursor}).raise_for_status()
+        observed = [line[4:] for line in replay.text.splitlines() if line.startswith("id: ")]
+        assert observed == [event["ag_ui_cursor"] for event in timeline["state_events"][1:]]
+        assert client.get(events_url, headers={"Last-Event-ID": observed[-1]}).raise_for_status().content == b""
         inspection = client.get(prefix + "/run")
         assert inspection.status_code == 200
         payload = inspection.json()

@@ -225,6 +225,22 @@ def verify_restored(engine, expected_revision: str, *, row_limit: int = MAX_ROWS
             receipt = _receipt(row)["preview"]
             ensure(receipt["manifest_sha256"] == release.manifest_sha256)
 
+        from agentic_company.config_publications import Publication, published
+        from agentic_company.db import ArtifactRetentionEventRow as Event
+        from agentic_company.retention_policy import verify_retention_history
+
+        def retention_history():
+            # Bound both tables before reading any per-file history.
+            ensure(session.scalar(select(func.count()).select_from(Event)) <= row_limit)
+            events = defaultdict(list)
+            for event in bounded_rows(select(Event).order_by(Event.generation), scalars=True):
+                events[(event.workspace_id, event.artifact_id)].append(event)
+            for row in bounded_rows(select(ManagedArtifactRow).where(
+                    (ManagedArtifactRow.status == "archived") |
+                    ManagedArtifactRow.id.in_(select(Event.artifact_id))), scalars=True):
+                verify_retention_history(row, events.pop((row.workspace_id, row.id), []))
+            ensure(not events)
+
         def artifact(row):
             ensure(len(row.content) == row.size_bytes
                    and hashlib.sha256(row.content).hexdigest() == row.sha256)
@@ -255,6 +271,8 @@ def verify_restored(engine, expected_revision: str, *, row_limit: int = MAX_ROWS
         chain_check("configuration_channel_history", channel_history)
         chain_check("configuration_activation_history", activation_history)
         scan("artifacts", ManagedArtifactRow, artifact)
+        chain_check("retention_history", retention_history)
+        scan("published_contracts", Publication, published)
         scan("skills", SkillRevisionRow, lambda row: ensure(revision_integrity(row)))
         scan("packages", RegistrySkillPackageRow, package)
         scan("imports", RegistrySkillImportRow, imported)

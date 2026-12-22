@@ -135,7 +135,7 @@ def _native_summary(session, wid, cid, actor, first, older):
     """
     from agentic_company.chat_transcript import _transcript_digest
     from agentic_company.db import ModelRunRow
-    from agentic_company.model_run_calls import call_rows
+    from agentic_company.model_run_calls import call_rows, single_call_charge_matches
     from agentic_company.call_context import checked_call_context
     if (len(older) < 3 or older[-1].role != "assistant" or older[-2].role != "user"
             or older[-2].content != SUMMARY_REQUEST or not older[-1].content.strip()
@@ -168,12 +168,11 @@ def _native_summary(session, wid, cid, actor, first, older):
         return None
     try:
         context = checked_call_context(run, calls[0])
-        if context is None or context.tool_inputs or context.kind == "consultation":
+        if context is None or context.tool_inputs or context.tool_count or context.kind != "conversation":
             return None
     except (ValueError, TypeError, UnicodeError, RecursionError):
         return None
-    if run.usage_steps_json is not None and run.usage_steps_json != json.dumps(
-            [[run.input_tokens_used, run.output_tokens_used]], separators=(",", ":")):
+    if not single_call_charge_matches(session, run):
         return None
     return {"run_id": run.id, "message_id": message.id, "turn_id": turn.id,
             "context_sha256": run.context_sha256, "call_manifest_sha256": calls[0].context_manifest_sha256,

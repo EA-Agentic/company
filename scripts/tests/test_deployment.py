@@ -620,7 +620,7 @@ def test_runtime_report_checks_live_sources_and_never_certifies_release(
                                      "unknown_runs_with_reservation": 2,
                                      "reservation_health": {"active_missing_reservation": reservation_count,
                                                             "terminal_with_reservation": 0,
-                                                            "active_invalid_reservation": 0,
+                                                            "active_invalid_reservation": 0, "invalid_settlement": 0,
                                                             "workspace_counter_drift": 0,
                                                             "project_counter_drift": 0}})
         elif "-c" in args:

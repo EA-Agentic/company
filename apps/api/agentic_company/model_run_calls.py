@@ -166,3 +166,37 @@ def call_evidence(run, calls):
         "started_at": call.started_at, "finished_at": call.finished_at,
         "input_tokens": call.input_tokens, "output_tokens": call.output_tokens,
     } for call in calls]
+
+
+def single_call_charge_matches(session, run):
+    """Read-only evidence check for derived summaries and pinned Skill comparisons."""
+    from agentic_company.db import ModelPriceRevisionRow
+    from agentic_company.model_prices import estimate_revision_cost
+
+    tokens = (run.input_tokens_used, run.output_tokens_used)
+    if (run.state != "completed" or run.dispatch_protocol != CALL_PROTOCOL
+            or not run.price_revision_id or not run.capacity_revision_id
+            or any(type(n) is not int or not 0 <= n <= MAX_TOKENS for n in tokens)
+            or not run.input_token_bound or not run.output_token_bound
+            or tokens[0] > run.input_token_bound or tokens[1] > run.output_token_bound
+            or run.usage_steps_json not in (None, json.dumps([tokens], separators=(",", ":")))):
+        return False
+    price = session.get(ModelPriceRevisionRow, run.price_revision_id, populate_existing=True)
+    row = session.scalar(select(ModelBudgetReservationRow).where(
+        ModelBudgetReservationRow.run_id == run.id,
+        ModelBudgetReservationRow.workspace_id == run.workspace_id).execution_options(populate_existing=True))
+    if (not price or price.workspace_id != run.workspace_id or not reservation_matches(run, row)
+            or row.state != "settled"):
+        return False
+    credit = run.budget_microcredits is not None
+    if credit != (price.input_microcredits_per_million is not None):
+        return False
+    try:
+        cost = estimate_revision_cost(price, *tokens)
+    except (TypeError, ValueError, OverflowError):
+        return False
+    if credit:
+        return (row.actual_microusd is None and row.actual_microcredits == cost
+                and 0 <= cost <= row.reserved_microcredits)
+    return (row.actual_microcredits is None and row.actual_microusd == cost
+            and 0 <= cost <= row.reserved_microusd)

@@ -6,6 +6,7 @@ explicitly synthetic: this is NOT a real IdP, HTTPS or model acceptance test.
 """
 
 import argparse
+import base64
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout
 import hashlib
@@ -33,7 +34,7 @@ def free_port():
         return sock.getsockname()[1]
 
 
-def configure(name, directory, release, prefix, *, prebuilt=None, isolated_roles=False, postgres_image=None):
+def configure(name, directory, release, prefix, *, prebuilt=None, isolated_roles=False, postgres_image=None, provider_key=None):
     password = secrets.token_hex(32)
     private = directory / name / "secrets"
     for filename, value in {
@@ -56,6 +57,9 @@ def configure(name, directory, release, prefix, *, prebuilt=None, isolated_roles
         "AGENTIC_COMPANY_OIDC_ADMIN_SUBJECTS": "ci-admin",
         "AGENTIC_COMPANY_ENABLE_TASK_FUNCTIONAL_QA": "true" if name.endswith("-restore") else "false",
     }
+    if provider_key:
+        write_private(private / "fixture_provider_key", provider_key + "\n")
+        values["AGENTIC_COMPANY_PROVIDER_MASTER_KEY_PATH"] = str(private / "fixture_provider_key")
     if prebuilt:
         values.update({f"AGENTIC_COMPANY_PREBUILT_{service.upper()}_IMAGE_ID": digest for service, digest in prebuilt.items()})
     if postgres_image:
@@ -75,13 +79,17 @@ def sql(deployment, query):
                               "-d", "agentic_company", "-Atc", query, capture=True).stdout.strip()
 
 
-def api(deployment, method, path, expected, identity=None, body=None, csrf=True):
+def api(deployment, method, path, expected, identity=None, body=None, csrf=True, *, raw_response=False):
     headers = {"Content-Type": "application/json", "Origin": deployment.values["AGENTIC_COMPANY_PUBLIC_URL"]}
     if identity:
         headers["Cookie"] = "__Host-agentic_company_session=" + identity[0]
         if csrf:
             headers["X-CSRF-Token"] = identity[1]
-    data = json.dumps(body).encode() if body is not None else None
+    if isinstance(body, bytes):
+        headers["Content-Type"] = "text/plain"
+        data = body
+    else:
+        data = json.dumps(body).encode() if body is not None else None
     request = Request("http://127.0.0.1:" + deployment.values["AGENTIC_COMPANY_SERVER_PORT"] + path,
                       data=data, headers=headers, method=method)
     try:
@@ -90,6 +98,8 @@ def api(deployment, method, path, expected, identity=None, body=None, csrf=True)
     except HTTPError as error:
         status, raw = error.code, error.read(1024 * 1024)
     assert status == expected, f"Unexpected status {status} for {method} {path}; expected {expected}"
+    if raw_response:
+        return raw
     return json.loads(raw) if raw else None
 
 
@@ -297,6 +307,75 @@ engine.dispose()
     return mission_path, applied_path, values, after, applied_after, file_code
 
 
+ARCHIVE_SAMPLE = b"Disposable private retention fixture.\n"
+
+
+def retention_step(deployment, path, admin, artifact, action, generation):
+    route = path + "/operations/retention/" + artifact
+    preview = api(deployment, "GET", route, 200, admin)
+    review = preview["review"]
+    assert review["generation"] == generation and review["action"] == action
+    assert review["content_sha256"] == hashlib.sha256(ARCHIVE_SAMPLE).hexdigest()
+    body = {"request_id": str(uuid4()), "confirm_action": action,
+            "older_than_days": review["older_than_days"], "expected_review_sha256": preview["review_sha256"]}
+    result = api(deployment, "POST", route, 200, admin, body)
+    assert result["generation"] == generation + 1 and result["recorded_action"] == action
+    assert api(deployment, "POST", route, 200, admin, body) == result
+
+
+def seed_archived_upload(source, path, admin):
+    upload = path + "/artifacts?filename=retention.txt&visibility=private&request_id=" + str(uuid4())
+    aid = str(UUID(api(source, "POST", upload, 201, admin, ARCHIVE_SAMPLE)["id"]))
+    # Only the disposable fixture is aged. All retention transitions use the API.
+    sql(source, "UPDATE managed_artifacts SET created_at=now()-interval '110 days' "
+                f"WHERE id='{aid}' AND visibility='private' AND status='active'")
+    retention_step(source, path, admin, aid, "archive", 0)
+    api(source, "GET", path + "/artifacts/" + aid + "/content", 404, admin)
+    return aid
+
+
+def verify_archived_upload(target, path, identities, aid):
+    file = path + "/artifacts/" + aid + "/content"
+    api(target, "GET", file, 404, identities["admin"])
+    retention_step(target, path, identities["admin"], aid, "restore", 1)
+    api(target, "GET", file, 404, identities["editor"])
+    raw = api(target, "GET", file, 200, identities["admin"], raw_response=True)
+    assert raw == ARCHIVE_SAMPLE
+    print("Archived private upload, restore review, replay and exact bytes: PASS")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def provision_fixture_key(deployment):
+    deployment.compose("run", "--rm", "--no-deps", "-T", "--entrypoint", "python", "secrets-init", "-c",
+        "from pathlib import Path; from agentic_company.deploy_check import fix_secret_permissions; "
+        "fix_secret_permissions(Path('/bootstrap-secrets'), ('fixture_provider_key',))")
+
+
+def rotate_fixture_credential(source, path, identities):
+    route = path + "/model-connections"
+    admin = identities["admin"]
+    original = {"request_id": str(uuid4()), "name": "Disposable rotation", "provider_kind": "openai_compatible",
+                "transport": "openai_chat", "base_url": "https://provider.invalid/v1",
+                "api_key": secrets.token_hex(32)}
+    created = api(source, "POST", route, 201, admin, original)
+    endpoint = route + "/" + str(UUID(created["id"]))
+    updated = {**original, "api_key": secrets.token_hex(32)}
+    edit = {k: v for k, v in updated.items() if k != "request_id"}
+    edit["expected_version"] = created["version"]
+    api(source, "PUT", endpoint, 403, identities["editor"], edit)
+    changed = api(source, "PUT", endpoint, 200, admin, edit)
+    assert changed["version"] == 2 and not changed["execution_available"]
+    api(source, "PUT", endpoint, 409, admin, edit)
+    api(source, "POST", route, 409, admin, original)
+    disabled = api(source, "POST", endpoint + "/disable", 200, admin, {"expected_version": 2})
+    assert not disabled["enabled"] and disabled["version"] == 3
+    api(source, "PUT", endpoint, 409, admin, {**edit, "expected_version": 3})
+    for result in (created, changed, disabled):
+        if any(key in json.dumps(result) for key in (original["api_key"], updated["api_key"])):
+            raise ValueError("Synthetic credential in connection response")
+    return updated, disabled
+
+
 def capacity_check(deployment, workspace, identity):
     path = f"/api/workspaces/{workspace}/manual-tasks"
     parallel = 16
@@ -331,8 +410,29 @@ def capacity_check(deployment, workspace, identity):
     fixture = str(UUID(workspace))
     assert sql(deployment, "SELECT count(*) FROM mission_task_events "
                            f"WHERE workspace_id='{fixture}' AND event_kind='manual_created'") == "25"
-    return {"parallel_clients": parallel, "durable_tasks": len(ids), "creation_events": 25,
-            "same_key_posts": replay_metrics, "distinct_posts": write_metrics, "authenticated_reads": read_metrics}
+    metrics = {"parallel_clients": parallel, "durable_tasks": len(ids), "creation_events": 25,
+               "same_key_posts": replay_metrics, "distinct_posts": write_metrics, "authenticated_reads": read_metrics}
+    return metrics, request, duplicates[0]["id"], ids
+
+
+def replay_restored_capacity(target, workspace, request, expected_id, ids):
+    identity = seed_sessions(target, ("capacity",))["capacity"]
+    path = f"/api/workspaces/{workspace}/manual-tasks"
+    def replay(_):
+        started = time.monotonic()
+        task = api(target, "POST", path, 201, identity, request)
+        assert task["id"] == expected_id
+        return (time.monotonic() - started) * 1000
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        timings = sorted(pool.map(replay, range(24)))
+    restored = api(target, "GET", path, 200, identity)
+    assert {task["id"] for task in restored["items"]} == ids
+    fixture = str(UUID(workspace))
+    assert sql(target, "SELECT count(*) FROM mission_task_events "
+                       f"WHERE workspace_id='{fixture}' AND event_kind='manual_created'") == "25"
+    return {"requests": len(timings), "p95_ms": round(timings[math.ceil(len(timings)*.95)-1], 1),
+            "max_ms": round(timings[-1], 1)}
+
 
 
 def watch_recovery(deployment, directory):
@@ -398,6 +498,7 @@ def acceptance(source, target, directory, *, prebuilt=False, capacity=False):
     assert source.configuration()["services"]["api"]["environment"]["AGENTIC_COMPANY_ENABLE_TASK_FUNCTIONAL_QA"] == "false"
     assert target.configuration()["services"]["api"]["environment"]["AGENTIC_COMPANY_ENABLE_TASK_FUNCTIONAL_QA"] == "true"
     source.install(prebuilt=prebuilt)
+    provision_fixture_key(source)
     if source.server_role_source is not None:
         for action in ("config", "status", "stop", "restart"):
             subprocess.run([sys.executable, str(ROOT / "scripts/deploy.py"), "server", action,
@@ -421,6 +522,8 @@ def acceptance(source, target, directory, *, prebuilt=False, capacity=False):
     api(source, "PUT", path + "/members", 403, identities["editor"], {"subject": "ci-editor", "role": "admin"})
     api(source, "POST", path + "/missions", 403, admin, {"objective": "CSRF denied fixture"}, csrf=False)
     api(source, "GET", path, 401, identities["expired"])
+    updated, disabled = rotate_fixture_credential(source, path, identities)
+    archived_id = seed_archived_upload(source, path, admin)
     private_source_id, knowledge_search = seed_and_check_knowledge(source, path, identities)
     execution_path, applied_path, execution_file, execution_after, applied_after, execution_file_code = (
         seed_and_reconcile_execution(source, path, identities))
@@ -452,7 +555,7 @@ def acceptance(source, target, directory, *, prebuilt=False, capacity=False):
         capacity_identity = seed_sessions(source, ("capacity",))["capacity"]
         api(source, "PUT", f"/api/workspaces/{capacity_workspace}/members", 200, admin,
             {"subject": "ci-capacity", "role": "editor"})
-        metrics = capacity_check(source, capacity_workspace, capacity_identity)
+        metrics, replay_request, expected_task, expected_ids = capacity_check(source, capacity_workspace, capacity_identity)
         write_private(directory / "capacity.json", json.dumps(metrics, indent=2) + "\n")
     pending = api(source, "POST", path + "/invitations", 201, admin,
                   {"request_id": str(uuid4()), "subject": "restore-fixture", "role": "viewer"})
@@ -465,6 +568,7 @@ def acceptance(source, target, directory, *, prebuilt=False, capacity=False):
     expected = sql(source, query)
     assert int(sql(source, "SELECT count(*) FROM security_sessions")) > 0
     target.provision_permissions()
+    provision_fixture_key(target)
     target = Deployment("server", target.env_path)
     started = time.monotonic()
     target.restore(snapshot, "RESTORE_EMPTY")
@@ -514,6 +618,10 @@ def acceptance(source, target, directory, *, prebuilt=False, capacity=False):
     startup_seconds = time.monotonic() - started
     api(target, "GET", path, 401, admin)
     renewed = seed_sessions(target)
+    # Idempotent create checks the restored envelope without enabling it or contacting a provider.
+    assert api(target, "POST", path + "/model-connections", 201, renewed["admin"], updated) == disabled
+    print("Synthetic credential replacement, disable and restored envelope: PASS")
+    recovered_upload = verify_archived_upload(target, path, renewed, archived_id)
     assert api(target, "GET", knowledge_search, 200, renewed["viewer"])["items"] == []
     restored_private = api(target, "GET", knowledge_search, 200, renewed["editor"])["items"]
     assert len(restored_private) == 1 and restored_private[0]["source_id"] == private_source_id
@@ -524,6 +632,10 @@ def acceptance(source, target, directory, *, prebuilt=False, capacity=False):
     restored_applied = api(target, "GET", applied_path + "/execution", 200, renewed["editor"])
     assert restored_applied["state"] == "review_ready" and restored_applied["attempts"] == 1
     assert restored_applied["evidence"]["after_sha256"] == hashlib.sha256(applied_after.encode()).hexdigest()
+    if capacity_workspace:
+        metrics["post_restore_replay"] = replay_restored_capacity(
+            target, capacity_workspace, replay_request, expected_task, expected_ids)
+        write_private(directory / "capacity-restored.json", json.dumps(metrics, indent=2) + "\n")
     target.runtime_report(directory / "runtime-restored.json")
     timings = {"quiesced_backup_seconds": round(backup_seconds, 2),
                "empty_restore_seconds": round(restore_seconds, 2),
@@ -533,6 +645,7 @@ def acceptance(source, target, directory, *, prebuilt=False, capacity=False):
         "workspace_rows_sha256": hashlib.sha256(expected.encode()).hexdigest(),
         "workspace_artifact_sha256": hashlib.sha256(bytes(range(256)) * 4096).hexdigest(),
         "recovered_edit_sha256": hashlib.sha256(execution_after.encode()).hexdigest(),
+        "private_upload_sha256": recovered_upload,
         "applied_edit_sha256": hashlib.sha256(applied_after.encode()).hexdigest(),
     }
     write_private(directory / "restored-fingerprints.json", json.dumps(fingerprints, indent=2) + "\n")
@@ -581,24 +694,32 @@ def recovery_receipt(directory, revision, *, capacity):
         raise ValueError("Source, backup and restored image identities differ")
     timings = json.loads((directory / "recovery-timings.json").read_text())
     fingerprints = json.loads((directory / "restored-fingerprints.json").read_text())
+    if fingerprints["private_upload_sha256"] != hashlib.sha256(ARCHIVE_SAMPLE).hexdigest():
+        raise ValueError("Recovered private upload does not match the fixture")
     report = {
         "status": "PASS",
         "schema_revision": snapshot["database_revision"],
         "backup_sha256": snapshot["files"],
         "restored_fingerprints": {key: fingerprints[key] for key in
                                   ("workspace_rows_sha256", "workspace_artifact_sha256",
-                                   "recovered_edit_sha256", "applied_edit_sha256")},
+                                   "recovered_edit_sha256", "applied_edit_sha256", "private_upload_sha256")},
         "images": images,
         "timings_seconds": {key: timings[key] for key in
                             ("quiesced_backup_seconds", "empty_restore_seconds", "restored_startup_and_smoke_seconds")},
         "checks": ["synthetic_acl", "interrupted_effect_readback", "database_restore", "artifact_bytes",
                    "reject_nonempty_database", "restored_sessions_invalid", "restored_invitation_revoked",
-                   "restore_review_fence", "restored_scope", "restored_http_smoke"],
+                   "restore_review_fence", "disabled_provider_recovery", "archived_upload_recovery", "restored_scope", "restored_http_smoke"],
     }
     if capacity:
         report["checks"].extend(("watch_recovery", "expired_planner_claim", "bounded_http_concurrency"))
-        metrics = json.loads((directory / "capacity.json").read_text())
+        metrics = json.loads((directory / "capacity-restored.json").read_text())
         report["capacity"] = capacity_receipt(metrics)
+        replay = metrics["post_restore_replay"]
+        if (replay.get("requests") != 24 or not 0 <= replay["p95_ms"] <= replay["max_ms"] < math.inf
+                or any(type(replay[k]) not in (int, float) for k in ("p95_ms", "max_ms"))):
+            raise ValueError("Invalid restored replay sample")
+        report["capacity"]["post_restore_replay"] = {k: replay[k] for k in ("requests", "p95_ms", "max_ms")}
+        report["checks"].append("post_restore_idempotency")
     return report
 
 
@@ -639,10 +760,11 @@ def main():
                   "isolated_roles": args.isolated_roles,
                   "real_idp": "NOT_RUN", "tls": "NOT_RUN", "live_model": "NOT_RUN"}
     db_tag = prefix + "-postgres:" + revision if args.postgres_image_id else None
+    provider_key = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode("ascii")
     source = configure(prefix + "-source", directory, revision, prefix, prebuilt=prebuilt,
-                       isolated_roles=args.isolated_roles, postgres_image=db_tag)
+                       isolated_roles=args.isolated_roles, postgres_image=db_tag, provider_key=provider_key)
     target = configure(prefix + "-restore", directory, revision, prefix, prebuilt=prebuilt,
-                       isolated_roles=args.isolated_roles, postgres_image=db_tag)
+                       isolated_roles=args.isolated_roles, postgres_image=db_tag, provider_key=provider_key)
     source.require_local_context()
     for project in (prefix + "-source", prefix + "-restore"):
         existing = subprocess.check_output(["docker", "ps", "-aq", "--filter",

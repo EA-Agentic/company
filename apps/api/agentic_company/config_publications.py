@@ -84,6 +84,22 @@ def register_publications(app, factory):
                 items.extend(_candidate(row, kind) for row in rows[:32])
         return {"items": items, "truncated": truncated}
 
+    @app.get(base + "/contract-publications")
+    def older(wid: str, before: Identifier, response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        with factory() as session:
+            cursor = session.scalar(select(Publication).where(
+                Publication.workspace_id == wid, Publication.id == before))
+            if cursor is None:
+                raise HTTPException(404, "Publication unavailable")
+            published(cursor)
+            rows = session.scalars(select(Publication).where(
+                Publication.workspace_id == wid,
+                (Publication.created_at < cursor.created_at) |
+                ((Publication.created_at == cursor.created_at) & (Publication.id > cursor.id))
+            ).order_by(Publication.created_at.desc(), Publication.id).limit(65)).all()
+            return {"items": [published(row) for row in rows[:64]], "more": len(rows) > 64}
+
     @app.post(base + "/contract-publications")
     def publish(wid: str, payload: Publish, request: Request, response: Response):
         response.headers["Cache-Control"] = "no-store"
