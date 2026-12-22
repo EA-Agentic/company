@@ -238,7 +238,7 @@ def _verified_comparison_call(session, run, message, conversation, expected_prom
     """
     from agentic_company.call_context import checked_call_context
     from agentic_company.chat_transcript import ChatItem, _transcript_digest
-    from agentic_company.model_run_calls import CALL_PROTOCOL, call_rows, run_call_limit
+    from agentic_company.model_run_calls import CALL_PROTOCOL, call_rows, run_call_limit, single_call_charge_matches
 
     expected_context = _transcript_digest(run.workspace_id, conversation.id, message.id,
                                           [ChatItem("user", expected_prompt)])
@@ -261,6 +261,8 @@ def _verified_comparison_call(session, run, message, conversation, expected_prom
         return None
     if (manifest is None or manifest.kind != "conversation" or manifest.tool_count != 0
             or manifest.reference_preview_sha256 is not None or manifest.attachment_manifest_sha256 is not None):
+        return None
+    if not single_call_charge_matches(session, run):
         return None
     return calls[0].context_manifest_sha256
 

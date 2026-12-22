@@ -167,7 +167,7 @@ def test_existing_extract_v1_row_retains_byte_identity(tmp_path, master_key):
             assert build_chat_transcript(session, wid, cid, "local-operator", target["id"]).sha256 == expected.sha256
 
 
-@pytest.mark.parametrize("change", [None, "source", "receipt", "manifest", "short"])
+@pytest.mark.parametrize("change", [None, "source", "receipt", "manifest", "short", "charge"])
 def test_native_summary_is_one_settled_scoped_reply_before_cutoff(tmp_path, master_key, change):
     from agentic_company.conversation_compaction import SUMMARY_REQUEST, NATIVE_PROFILE
     from agentic_company.db import ModelRunCallRow
@@ -222,6 +222,10 @@ def test_native_summary_is_one_settled_scoped_reply_before_cutoff(tmp_path, mast
             with app.state.security.factory.begin() as session:
                 if change == "manifest":
                     session.get(ModelRunCallRow, (run_id, 1)).context_manifest_json = "{}"
+                elif change == "charge":
+                    from sqlalchemy import select
+                    from agentic_company.db import ModelBudgetReservationRow
+                    session.scalar(select(ModelBudgetReservationRow).filter_by(run_id=run_id)).actual_microusd += 1
                 elif change == "source":
                     session.get(ConversationMessageRow, messages[0]).content = "Changed prefix"
                 else:

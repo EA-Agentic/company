@@ -304,7 +304,7 @@ def test_project_revocation_hides_review_and_prevents_model_admission(improvemen
         assert session.get(ModelBudgetRow, root.rsplit("/", 1)[1]).reserved_microusd == 0
 
 
-@pytest.mark.parametrize("case", ["matched", "required_regression", "corrupt_call", "duplicate_answer"])
+@pytest.mark.parametrize("case", ["matched", "required_regression", "corrupt_call", "duplicate_answer", "charge", "usage_steps"])
 def test_writing_suite_uses_exact_prepared_calls_and_every_required_case(improvement, case):
     from agentic_company.db import ConversationTurnRow, ModelRunCallRow
     from agentic_company.skill_eval_suites import WRITING
@@ -342,6 +342,15 @@ def test_writing_suite_uses_exact_prepared_calls_and_every_required_case(improve
         run_id = checked["evaluation"]["candidate"]["turn"]["run_id"]
         with factory.begin() as session:
             session.get(ModelRunCallRow, (run_id, 1)).context_manifest_sha256 = "f" * 64
+    elif case in ("charge", "usage_steps"):
+        from agentic_company.db import ModelBudgetReservationRow, ModelRunRow
+        from sqlalchemy import select
+        run_id = checked["evaluation"]["candidate"]["turn"]["run_id"]
+        with factory.begin() as session:
+            if case == "charge":
+                session.scalar(select(ModelBudgetReservationRow).filter_by(run_id=run_id)).actual_microusd += 1
+            else:
+                session.get(ModelRunRow, run_id).usage_steps_json = "[[1,2],[3,4]]"
     elif case == "duplicate_answer":
         tid = checked["evaluation"]["candidate"]["turn"]["id"]
         with factory.begin() as session:
