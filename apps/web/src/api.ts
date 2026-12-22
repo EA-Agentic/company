@@ -295,13 +295,15 @@ export type ActionReadinessView = {
   execution_kind?: 'advisory' | 'code' | 'functional_qa';
 };
 export type HarnessName = 'fast'|'research'|'engineering'|'high_assurance';
-export type CompactionSource = {source_sha256:string;first_recent_sequence:number;
+export type SummaryReceipt = {run_id:string;message_id:string;turn_id:string;context_sha256:string;
+  call_manifest_sha256:string;input_selection_sha256:string|null;input_tokens:number;output_tokens:number;response_sha256:string};
+export type CompactionSource = {native_summary?:SummaryReceipt;source_sha256:string;first_recent_sequence:number;
   items:{index:number;role:'user'|'assistant';length:number;preview:string}[];execution_authority:false};
-export type CompactionSelection = {first_recent_message_id:string;excerpts:{index:number;start:number;end:number}[];current_constraints:string};
+export type CompactionSelection = {summary_run_id?:string;first_recent_message_id:string;excerpts:{index:number;start:number;end:number}[];current_constraints:string};
 export type CompactionPreview = {profile:string;selection_sha256:string;source_sha256:string;first_recent_sequence:number;
   older_item_count:number;selected_excerpt_count:number;recent_item_count:number;original_utf8_bytes:number;
   derived_utf8_bytes:number;context_sha256:string;derived_context:string;canonical_history_changed:false;
-  model_summary_generated:false;execution_authority:false};
+  model_summary_generated:boolean;producer:{receipt?:SummaryReceipt};execution_authority:false};
 export type ConversationReadiness = {
   test_quote_sha256?: string; test_model_id?: string;
   details_available: boolean; recipient_name?: string; agent?: string; model?: string; connection?: string; connection_verified?: boolean;

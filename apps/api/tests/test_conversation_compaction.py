@@ -19,7 +19,7 @@ from test_model_connections import master_key  # noqa: F401
 from test_run_references import configured
 
 
-def _thread(client, app, count):
+def _thread(client, app, count, *, request_text="Prepare a short report for the reviewed inventory."):
     wid, agent, model = configured(client)
     root = f"/api/workspaces/{wid}"
     conversation = client.post(root + "/conversations", json={"request_id": str(uuid4()),
@@ -39,7 +39,7 @@ def _thread(client, app, count):
             session.add(row)
             messages.append(row.id)
         session.get(ConversationRow, cid).next_sequence = count+1
-    target, turn, _ = add_message_turn(client, wid, cid, "Prepare a short report for the reviewed inventory.")
+    target, turn, _ = add_message_turn(client, wid, cid, request_text)
     path = root + f"/conversations/{cid}"
     endpoint = path + "/compaction/" + target["id"]
     selection = {"first_recent_message_id": messages[-2], "excerpts": [{"index": 0, "start": 0, "end": len(older)}],
@@ -165,3 +165,66 @@ def test_existing_extract_v1_row_retains_byte_identity(tmp_path, master_key):
         assert _confirm(client, endpoint, selection, view, key=key).is_success
         with app.state.security.factory() as session:
             assert build_chat_transcript(session, wid, cid, "local-operator", target["id"]).sha256 == expected.sha256
+
+
+@pytest.mark.parametrize("change", [None, "source", "receipt", "manifest", "short"])
+def test_native_summary_is_one_settled_scoped_reply_before_cutoff(tmp_path, master_key, change):
+    from agentic_company.conversation_compaction import SUMMARY_REQUEST, NATIVE_PROFILE
+    from agentic_company.db import ModelRunCallRow
+
+    url = f"sqlite:///{tmp_path}/native-summary.db"
+    app = create_app(url)
+    with TestClient(app) as client:
+        wid, model, cid, path, prepare, summary, producer, messages, selection = _thread(
+            client, app, 5 if change == "short" else 105, request_text=SUMMARY_REQUEST)
+        # The ordinary summary request itself uses the existing v2 reviewed
+        # extract to bound a conversation beyond the native message limit.
+        preview = {"selection_sha256": None}
+        if change != "short":
+            preview = client.post(prepare + "/preview", json=selection).raise_for_status().json()
+            assert _confirm(client, prepare, selection, preview).status_code == 201
+        def admit(turn_id):
+            quote = client.get(path + "/readiness", params={"turn_id": turn_id}).raise_for_status().json()
+            assert quote["ready"], quote
+            return client.post(path + f"/turns/{turn_id}/start", json={
+                **start_body(quote), "expected_context_sha256": quote["context_sha256"]}).raise_for_status().json()["run_id"]
+        run_id = admit(producer["id"])
+        sends = []
+        def send(_url, _key, payload, **kwargs):
+            sends.append(payload["messages"][-1]["content"])
+            return result(model["model_id"])
+        def work():
+            worker = ChatModelWorker(url, ConversationAuthoritySettings("local"), send=send)
+            try:
+                assert worker.run_once()
+                assert not worker.run_once()
+            finally:
+                worker.engine.dispose()
+        work()
+        assert sends == [SUMMARY_REQUEST]
+        recent, next_turn, _ = add_message_turn(client, wid, cid, "Continue the reviewed work.")
+        endpoint = path + "/compaction/" + recent["id"]
+        source = client.get(endpoint + "/source/" + recent["id"]).raise_for_status().json()
+        receipt = source["native_summary"]
+        assert receipt["run_id"] == run_id and receipt["input_selection_sha256"] == preview["selection_sha256"]
+        assert receipt["input_tokens"] == 4 and receipt["output_tokens"] == 3
+        payload = {"first_recent_message_id": recent["id"], "excerpts": [], "summary_run_id": run_id,
+                   "current_constraints": "Never modify any document."}
+        assert client.post(endpoint + "/preview", json={**payload, "summary_run_id": str(uuid4())}).status_code == 409
+        assert client.post(endpoint + "/preview", json={**payload, "summary": "Forged"}).status_code == 422
+        pin = client.post(endpoint + "/preview", json=payload).raise_for_status().json()
+        assert pin["profile"] == NATIVE_PROFILE and pin["producer"]["receipt"] == receipt
+        assert "A recorded answer" in pin["derived_context"] and payload["current_constraints"] in pin["derived_context"]
+        assert _confirm(client, endpoint, payload, pin).status_code == 201
+        admit(next_turn["id"])
+        stale = change not in (None, "short")
+        if stale:
+            with app.state.security.factory.begin() as session:
+                if change == "manifest":
+                    session.get(ModelRunCallRow, (run_id, 1)).context_manifest_json = "{}"
+                elif change == "source":
+                    session.get(ConversationMessageRow, messages[0]).content = "Changed prefix"
+                else:
+                    session.get(ModelRunCallRow, (run_id, 1)).output_tokens = 99
+        work()
+        assert sends == ([SUMMARY_REQUEST] if stale else [SUMMARY_REQUEST, recent["content"]])
