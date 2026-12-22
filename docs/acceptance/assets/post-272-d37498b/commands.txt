@@ -1,0 +1,90 @@
+Candidate: d37498baacee7efa9cd5de7f834b498a5212bae2
+Tree: ea79b4d1fcffa50dfada14f16a5a78f7c1407aca
+Run from the repository root unless another directory is shown. OUT is a private
+absolute directory outside the checkout. Use the repository's pinned test and
+runtime dependencies. Commands below omit secret environment values and
+short-lived fixture URLs. Operational installations are disposable.
+
+git fetch origin develop
+git merge-base --is-ancestor d37498baacee7efa9cd5de7f834b498a5212bae2 origin/develop
+git status --porcelain=v1 --untracked-files=all
+git rev-parse HEAD HEAD^{tree}
+python scripts/program_plan.py validate
+python scripts/implementation_plan.py validate
+python scripts/program_plan.py status
+python scripts/program_plan.py coverage
+python scripts/program_plan.py pending --json
+python scripts/check_public_language.py
+make check
+python -m mkdocs build --strict --site-dir "$OUT/site"
+(cd apps/web && npm ci && npm test && npm run build)
+
+export PYTHONPATH=apps/api:apps/api/tests:scripts
+python -m pytest -q -n 4 apps/api/tests
+python -m pytest -q -ra scripts/tests
+python -m pytest -q apps/api/tests/test_organization.py
+python -m pytest -q apps/api/tests/test_config_publications.py apps/api/tests/test_config_repository_replay.py apps/api/tests/test_config_runtime_activation.py apps/api/tests/test_mcp_registry.py apps/api/tests/test_m7_native_evaluation.py
+python -m pytest -q apps/api/tests/test_ag_ui_network.py apps/api/tests/test_m6_interoperability.py apps/api/tests/test_telemetry.py apps/api/tests/test_operational_reservations.py
+python -m pytest -q apps/api/tests/test_database_process_role.py apps/api/tests/test_db_role_provision.py
+python -m pytest -q apps/api/tests/test_conversation_compaction.py apps/api/tests/test_project_compaction.py
+python -m pytest -q apps/api/tests/test_retention_policy.py apps/api/tests/test_managed_artifacts.py
+python -m pytest -q apps/api/tests/test_provider_egress.py apps/api/tests/test_provider_results.py apps/api/tests/test_mission_plan_model.py apps/api/tests/test_chat_dispatch.py apps/api/tests/test_chat_tool_dispatch.py apps/api/tests/test_native_recovery_faults.py apps/api/tests/test_model_unknown_close.py apps/api/tests/test_advisory_model_bridge.py
+AGENTIC_COMPANY_TEST_DOCKER=1 python -m pytest -q apps/api/tests/test_database_process_role.py apps/api/tests/test_db_role_provision.py scripts/tests/test_local_db_role_secrets.py
+python scripts/ci_postgres_roles.py --report "$OUT/pg-roles.json"
+python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py "$OUT/pg-runtime.xml" apps/api/tests/test_native_recovery_faults.py
+python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py "$OUT/pg-planner-exact.xml" apps/api/tests/test_mission_plan_model.py -k postgres
+python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py "$OUT/pg-org.xml" apps/api/tests/test_organization.py -k postgres
+python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py "$OUT/pg-context.xml" apps/api/tests/test_project_compaction.py -k postgres
+python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py "$OUT/pg-schema.xml" apps/api/tests/test_config_publications.py::test_publication_migration_preserves_history apps/api/tests/test_retention_policy.py::test_retention_migration_never_discards_a_receipt
+python -m pytest -q scripts/tests/test_provider_master_key_rotation.py
+# Rotation uses AGENTIC_COMPANY_TEST_ROTATION_DB_URL only on a newly migrated
+# empty operator-owned PostgreSQL fixture. The no-env run skips the gated case.
+python scripts/smoke_private_server.py --confirm DISPOSABLE_LOCAL --isolated-roles --capacity --report "$OUT/recovery.json"
+python scripts/smoke_private_server.py --confirm DISPOSABLE_LOCAL --isolated-roles --capacity --report "$OUT/recovery-retry.json"
+# Retry uses exact-source prebuilt API and Web image IDs matched by the deploy tool.
+python -m pytest -q -vv apps/api/tests/test_workbench_jobs.py -k offline_transfer
+python -m pytest -q -vv apps/api/tests/test_m4_exports.py -k offline_export
+# Workbench image IDs were provided per .github/workflows/ci.yml.
+# Reproduced CAP-03 with the pinned base namespace probe and required sandbox.
+# No operation attempted a paid provider, production or a customer workspace.
+# Historical reservation lookup ran in a read-only repeatable-read transaction.
+
+# Production Vite build preview uses a random loopback port; Chromium uses pinned Playwright.
+python scripts/smoke_workspace_recovery_browser.py --base-url "$PREVIEW" --output "$OUT/browser/recovery"
+python scripts/smoke_m2_forms.py --base-url "$PREVIEW" --output "$OUT/browser/forms"
+python scripts/smoke_mission_delivery_browser.py --dist apps/web/dist --chrome "$CHROME_EXECUTABLE" --output "$OUT/browser/delivery"
+python scripts/smoke_m2_decisions_browser.py --base-url "$PREVIEW" --output "$OUT/browser/decisions"
+for view in team studio memory_skills settings knowledge; do
+  python "scripts/smoke_m3_$view.py" --base-url "$PREVIEW" --output "$OUT/browser/$view"
+done
+python scripts/smoke_m3_discussion.py --dist apps/web/dist --chrome "$CHROME_EXECUTABLE" --output "$OUT/browser/discussion"
+python scripts/smoke_m3_native_studio.py --output "$OUT/browser/native-studio"
+ORG05_OUTPUT="$OUT/browser/members" python -m pytest -q scripts/smoke_m3_members.py
+python scripts/smoke_workspace_journeys_browser.py --output "$OUT/browser/journeys"
+CONFIG_JOURNEY_CAPTURE_DIR="$OUT/browser/configuration" python docs/acceptance/assets/config-journeys/browser.py
+python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py
+CONFIG_CONFLICT_CAPTURE_DIR="$OUT/config-conflict" python scripts/smoke_configuration_conflict.py
+python scripts/smoke_m6_registry_browser.py --chrome "$CHROME_EXECUTABLE"
+python scripts/smoke_m6_protocol_studio.py --chrome "$CHROME_EXECUTABLE" --screenshots "$OUT/protocol-studio"
+python scripts/smoke_m7_evaluation.py --chrome "$CHROME_EXECUTABLE" --output "$OUT/evaluation-browser"
+python scripts/smoke_m7_memory.py --chrome "$CHROME_EXECUTABLE" --output "$OUT/memory-browser"
+
+# Evidence branch only, after the candidate's health checks returned.
+python scripts/implementation_plan.py render
+python scripts/implementation_plan.py validate
+python scripts/program_plan.py validate
+python scripts/program_plan.py status
+python scripts/check_public_language.py
+git diff --check
+
+# Exact additional synthetic and service fixtures.
+python docs/acceptance/assets/managed-revocation/keycloak.py "$OUT/identity"
+python docs/acceptance/assets/post-272-d37498b/fixtures/check_publication_privileges.py
+EVIDENCE_DIR="$OUT/publication-browser" python -m pytest -q docs/acceptance/assets/post-272-d37498b/fixtures/test_publication_browser.py
+EVIDENCE_DIR="$OUT/summary-browser" python -m pytest -q docs/acceptance/assets/post-272-d37498b/fixtures/test_summary_browser.py
+EVIDENCE_DIR="$OUT/retention-browser" python -m pytest -q docs/acceptance/assets/post-272-d37498b/fixtures/test_retention_browser.py
+python -m pytest -q docs/acceptance/assets/post-272-d37498b/fixtures/test_evaluation_v3.py
+python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py "$OUT/restricted-summary-retry.xml" docs/acceptance/assets/post-272-d37498b/fixtures/test_restricted_summary.py
+python docs/acceptance/assets/post-272-d37498b/fixtures/archive_recovery.py "$OUT" "$VERIFIED_API_IMAGE_ID" "$VERIFIED_WEB_IMAGE_ID"
+# The archived evidence combined the verified source backup with a retry
+# of the target restore using the standard permission preparation step.

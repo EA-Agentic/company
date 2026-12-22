@@ -1,5 +1,7 @@
 # M3 workspace and Agent Studio verification
 
+[Integrated d37498b verification](post-272-d37498b.md) includes the pinned managed Keycloak pass and UX-22 automated recheck. Live model and independent usability evidence remain open.
+
 [Integrated 5a0db1a verification](integrated-5a0db1a.md) includes UX-22, native Studio/membership and restricted PostgreSQL. Live model, the pinned Keycloak fixture and independent usability review remain open.
 
 [PR #263](https://github.com/EA-Agentic/company/pull/263) adds five accepted cards to the [first twelve](m3-workspace.md). The tested checkout was [787fb476](https://github.com/EA-Agentic/company/commit/787fb476865ba6ef28392e3d2be674c6dfe540ed), tree `1e37e601827cc30a2d3828a24cbb8d669bc71fde`. The [hosted checks](https://github.com/EA-Agentic/company/actions/runs/50504426985) and the local receipts below describe this source. Later UX-22 changes require separate verification.

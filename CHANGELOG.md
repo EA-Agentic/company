@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 — Integrated verification after PR 272
+
+- Record exact d37498b verification for reviewed publication, native summaries, archived upload recovery, managed identity and the restricted Server role overlay. GATE-02 remains offline and canonical acceptance remains 100/171. [Evidence](docs/acceptance/post-272-d37498b.md).
+
 ## 2026-12-22 — Private Server role files
 
 - Preserve operator access after restricted-role install. [Existing installation and recovery instructions](docs/plan/OPS04_RECHECK.md).

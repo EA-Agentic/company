@@ -1,0 +1,3645 @@
+[
+  {
+    "id": "FND-01",
+    "milestone": "M0",
+    "title": "Record baseline drift and the selected implementation revision",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b18633f6789d3da8e563d065702fba9cc86c226e",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "acceptance_criteria": [
+      "Every source/test/screenshot claim identifies its revision and environment.",
+      "The newer feature is a separately identified delta with full SHA and integration status.",
+      "No absent or unrun test is reported as passing."
+    ],
+    "direct_prerequisites": [],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "FND-02",
+    "milestone": "M0",
+    "title": "Freeze additive shared contracts against actual services",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "9dcbfa0ce1a8af04dfc0123a33f71ba08d3d896c",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "acceptance_criteria": [
+      "Dependent cards have concrete reuse points and additive contract decisions.",
+      "No target route/table is represented as already implemented.",
+      "Migration/permission compatibility and state mapping are explicit.",
+      "Feature 55fdb1c is reconciled without silently discarding its behavior."
+    ],
+    "direct_prerequisites": [
+      "FND-01",
+      "FND-04"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "FND-03",
+    "milestone": "M0",
+    "title": "Record skip-aware task and milestone evidence manifests",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "cd9b20eb4a1c23ddca588086541030b226887143",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "acceptance_criteria": [
+      "All-skipped or fixture-only evidence cannot satisfy an incompatible release gate.",
+      "A reader can resolve every done task's exact implementation and required check records.",
+      "Private credentials/prompts are excluded from public manifest examples."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "QA-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "FND-04",
+    "milestone": "M0",
+    "title": "Inventory actual action admission runtime and budget paths",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "e1bf7a52e3dbc279bac247b90902c5e135f766d0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "acceptance_criteria": [
+      "Every C5 initial action has a current service/route/worker/effect mapping or explicit unsupported classification.",
+      "Budget/admission coverage identifies exceptions precisely.",
+      "Missing model does not classify manual task creation as unavailable."
+    ],
+    "direct_prerequisites": [
+      "FND-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "FND-05",
+    "milestone": "M0",
+    "title": "Align production acceptance with the supplied visual target",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "c43fbe321d9cb126eba2954fce0b882a184301fa",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "acceptance_criteria": [
+      "Implementers can tell precisely which supplied target they must match and which old mockups are contextual only.",
+      "No substitute design concept is introduced.",
+      "Visual acceptance covers actual populated/loading/error/empty states in production routes.",
+      "Latest user preference supersedes older D04 wording."
+    ],
+    "direct_prerequisites": [
+      "FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "GATE-00",
+    "milestone": "M0",
+    "title": "Verify implementation baseline and contract evidence",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "acceptance_criteria": [
+      "All P0 predecessor records meet their own required gates.",
+      "No unresolved contract blocks the first vertical slice.",
+      "No alternate design or unverified current-baseline assumption remains."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "QA-01",
+      "FND-01",
+      "FND-04",
+      "FND-03",
+      "FND-05"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "QA-01",
+    "milestone": "M0",
+    "title": "Make fixture evaluation skip-aware and candidate gates complete",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "aa2519535c529a5788005f3715dee9cb3d8e63f8",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "acceptance_criteria": [
+      "All-skipped or missing required cases cannot report PASS.",
+      "One passing fixture plus unrun required live evidence remains PARTIAL.",
+      "Timeout, collection failure and malformed result produce explicit failure.",
+      "Web tests and build both run in a candidate gate advertised as complete."
+    ],
+    "direct_prerequisites": [
+      "FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-FND-01",
+    "milestone": "M0",
+    "title": "Inventory authoritative definitions, mutable generations, immutable revisions and live state in organization.py, skills_api.py, mcp_registry.py, model_profiles.py, existing source/memory/template and security models; map each migration",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d25377da876d6e56a73b4b5659a97051f2aefbcf",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/105",
+    "acceptance_criteria": "Every listed resource has one owner, one read/write contract, existing history semantics and no invented backfill",
+    "direct_prerequisites": [
+      "FND-01",
+      "FND-04"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-FND-02",
+    "milestone": "M0",
+    "title": "Freeze typed resource/revision/commit/ref/release schemas, canonical digest, scoped dependency lock and history authorization",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "acceptance_criteria": "Golden serialization, cross-scope rejection, unknown schema, stale generation and legacy compatibility",
+    "direct_prerequisites": [
+      "E-FND-01",
+      "FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-FND-03",
+    "milestone": "M0",
+    "title": "Freeze security principal, current authorization intersection, protected review/activation, non-versioned secrets/revocations and protocol ingress/egress contract",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "acceptance_criteria": "Model a stale approval, group revocation, rollback and delegated tool request; none widens authority",
+    "direct_prerequisites": [
+      "E-FND-01",
+      "FND-02",
+      "API-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-FND-04",
+    "milestone": "M0",
+    "title": "Design version-control navigation, Agent Studio History/Diff, MR/pipeline/release journeys on existing reference",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/170",
+    "acceptance_criteria": "Reviewed desktop/narrow states and actual-data empty/conflict/forbidden routes; no competing visual identity",
+    "direct_prerequisites": [
+      "FND-05",
+      "E-FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-GATE-00",
+    "milestone": "M0",
+    "title": "Freeze extension scope, card dependencies and typed evidence ledger integration",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "bf02ede9c833174304c9a953edfd33446e86cc3d",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/170",
+    "acceptance_criteria": "All new cards have exact ownership, accepted contracts, no dependency cycle, no changed historical progress",
+    "direct_prerequisites": [
+      "E-FND-02",
+      "E-FND-03",
+      "E-FND-04",
+      "GATE-00"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-01",
+    "milestone": "M0",
+    "title": "Freeze mission contract and evidence semantics",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d25377da876d6e56a73b4b5659a97051f2aefbcf",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/105",
+    "acceptance_criteria": "A contract revision identifies every requirement and measurable acceptance check; distinguish stated requirement, assumption, proposal, approved decision, executed evidence and final acceptance.",
+    "direct_prerequisites": [
+      "FND-02",
+      "FND-04",
+      "QA-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-02",
+    "milestone": "M0",
+    "title": "Define enforceable company constitution",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "acceptance_criteria": "Conflict precedence is deterministic; a lower-level instruction cannot widen authority or relax mandatory approval.",
+    "direct_prerequisites": [
+      "A-01",
+      "E-FND-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "API-01",
+    "milestone": "M1",
+    "title": "Project action-specific readiness from existing preflight services",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "41c433d5f9c86812b159272464562001a994b2c1",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "acceptance_criteria": [
+      "Manual task save can be ready without a model.",
+      "Enabled Agent or worker heartbeat alone cannot produce a universal Ready badge.",
+      "Non-admin caller gets useful redacted blockers without credentials/provider internals.",
+      "Readiness cannot be used as dispatch authorization."
+    ],
+    "direct_prerequisites": [
+      "FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "API-02",
+    "milestone": "M1",
+    "title": "Return truthful scoped Agent and work summaries",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "cd3e80ff3414bb4e16de6ac54d161efab9bc1912",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/104",
+    "acceptance_criteria": [
+      "Same filter/scope produces matching list and summary classifications.",
+      "Configured-but-idle profiles are not called running agents.",
+      "Unverified completion report is not shown as verified success.",
+      "Counts do not reveal inaccessible work."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "API-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "GATE-01",
+    "milestone": "M1",
+    "title": "Verify usability of current native capabilities",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/250",
+    "acceptance_criteria": [
+      "All P1 cards and GATE-00 have accepted evidence.",
+      "Manual useful work does not require model setup.",
+      "Configured entry preserves request context and shows actionable blockers.",
+      "Screenshots belong to production routes and exact integrated revision."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "GATE-00",
+      "UX-01",
+      "UX-02",
+      "UX-03",
+      "UX-04",
+      "UX-05",
+      "UX-06",
+      "UX-07",
+      "UX-09",
+      "API-01",
+      "API-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-01",
+    "milestone": "M1",
+    "title": "Capture production journey baseline",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "49bda7f792c94aa3c103bd663e639f45766b4eb1",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "acceptance_criteria": [
+      "Fixtures enter through real application routes.",
+      "Before/after captures use identical data, role and viewport.",
+      "A browser fixture pass is labelled separately from live worker/provider evidence."
+    ],
+    "direct_prerequisites": [
+      "FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-02",
+    "milestone": "M1",
+    "title": "Migrate semantic tokens and shared primitives",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/151",
+    "acceptance_criteria": [
+      "Actual light/dark surfaces pass measured contrast requirements.",
+      "Body text remains readable at 14-16px and the laptop canvas is usable.",
+      "Recorded claims have neutral tone; positive QA is explicitly scoped.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-01",
+      "FND-05"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-03",
+    "milestone": "M1",
+    "title": "Make shell readable and navigation persistent",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/176",
+    "acceptance_criteria": [
+      "All seven areas and secondary entity destinations remain reachable.",
+      "Refresh, browser Back, direct URL and open-in-new-tab preserve scope and identity.",
+      "390px menu closes after choosing a destination and focus is appropriate.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-05",
+    "milestone": "M1",
+    "title": "Design first-use Home and starter task",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/189",
+    "acceptance_criteria": [
+      "A no-model workspace can create a task with an expected result and find it in Work.",
+      "Project, Goal and repository are not mandatory for manual work.",
+      "Empty workspace offers purposeful actions without zero metric cards.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-02",
+      "UX-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-06",
+    "milestone": "M1",
+    "title": "Prioritize returning Home decisions and continuation",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/199",
+    "acceptance_criteria": [
+      "Unavailable source count is not shown as zero.",
+      "Loaded/recent count is labelled and not claimed as workspace total.",
+      "Task state and functional QA state remain distinct and lead to the right target.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-05"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-07",
+    "milestone": "M1",
+    "title": "Preserve request and attachments across entry paths",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/196",
+    "acceptance_criteria": [
+      "Text/files/context survive Home to Assistant and allowed setup return.",
+      "A different workspace or identity never inherits the private draft.",
+      "Retry after ambiguous response uses the original supported request identity.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-05"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-09",
+    "milestone": "M1",
+    "title": "Compose uniform action readiness from server authority",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/200",
+    "acceptance_criteria": [
+      "Manual task is ready independently of model/Git setup.",
+      "A viewer gets a useful redacted reason without secret model or budget configuration.",
+      "Price/grant/context change invalidates the old preflight; a Ready summary is never an execution token.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-02",
+      "API-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-04",
+    "milestone": "M1",
+    "title": "Add local page and action command menu",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/190",
+    "acceptance_criteria": [
+      "Search is labelled Find a page or action.",
+      "No inaccessible action or record from another workspace appears.",
+      "Keyboard-only open/search/select/Escape works at laptop and mobile widths.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "API-03",
+    "milestone": "M2",
+    "title": "Review an exact immutable document revision",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "3fe1bbb0423da2518de897d4001f793dca6b2850",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/180",
+    "acceptance_criteria": [
+      "Reviewing revision 2 never approves concurrently produced revision 3.",
+      "Same decision request replays idempotently; changed payload conflicts.",
+      "Request-changes feedback links to the reviewed revision and remains visible after a new draft.",
+      "Accepted document stays distinct from publication/QA authorization."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "DEL-01",
+      "DEL-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "CTX-01",
+    "milestone": "M2",
+    "title": "Record an inspectable bounded context manifest",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "acceptance_criteria": [
+      "Manifest matches actual provider-visible inputs in deterministic tests.",
+      "Agent/Project source policy intersection remains enforced.",
+      "Exclusions such as unavailable/expired/over-budget are explainable."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "DEL-01",
+    "milestone": "M2",
+    "title": "Project existing artifacts into versioned work outputs",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "bd86b7810ab512d3715d5248622d0cf768d9bc23",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/103",
+    "acceptance_criteria": [
+      "An existing report, patch or QA artifact can be referenced consistently from work.",
+      "Reviewed versions remain immutable.",
+      "Read/download rechecks visibility."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "GATE-02",
+    "milestone": "M2",
+    "title": "Verify native request output review and recovery",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "plan",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "web",
+      "browser",
+      "live-model"
+    ],
+    "acceptance_criteria": [
+      "All P2 cards and GATE-01 have accepted evidence.",
+      "Output exists as immutable authorized bytes and can be opened from work.",
+      "Exact review cannot accidentally accept a newer revision.",
+      "Restart does not duplicate sends/effects or release unknown reservations."
+    ],
+    "disposition": "BLOCKED",
+    "reason": "Offline-only assignment. Exact paid delivery and independent revision acceptance remain outstanding."
+  },
+  {
+    "id": "RUN-01",
+    "milestone": "M2",
+    "title": "Expose a versioned native run event projection",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "aa2519535c529a5788005f3715dee9cb3d8e63f8",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "acceptance_criteria": [
+      "Legacy inspection responses retain their supported fields and behavior.",
+      "One existing native chat/task fixture renders ordered events from authoritative rows without fabricating completion.",
+      "The same read repeated returns stable event IDs and redacts inaccessible linked content."
+    ],
+    "direct_prerequisites": [
+      "FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "RUN-02",
+    "milestone": "M2",
+    "title": "Pin one reviewed native work policy to execution admission",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f28c372892a4c3518aeda9308b328c79257c0074",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/123",
+    "acceptance_criteria": [
+      "An approved finite read policy admits subsequent permitted steps without another identical confirmation.",
+      "A new target or larger cost cap is returned as a review-needed change.",
+      "Existing explicit chat admission still works."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-01",
+      "TOOL-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "TOOL-01",
+    "milestone": "M2",
+    "title": "Resolve a bounded set of native grants for one run",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f425f00f3339a5569eeffe32c350277da8cf92ff",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "acceptance_criteria": [
+      "Single-grant requests behave unchanged.",
+      "Two authorized native read tools produce a deterministic capability manifest.",
+      "Bundle membership never bypasses the Agent's Knowledge policy or Project scope."
+    ],
+    "direct_prerequisites": [
+      "FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-08",
+    "milestone": "M2",
+    "title": "Recompose native Assistant conversation surface",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "73289a689f232d8e3d997f5de19508114589ae07",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/252",
+    "acceptance_criteria": [
+      "First Assistant request reaches a saved private thread without an unnecessary title form.",
+      "A saved request, model response and created work record are visibly different results.",
+      "Long answer/sources and mobile composer remain usable without trapped scroll.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-07"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-10",
+    "milestone": "M2",
+    "title": "Explain native run progress and recovery",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d8b621642115c8c77c1e81da23f86a6b6da67377",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/255",
+    "acceptance_criteria": [
+      "Queued, running, response complete and unknown remain distinct.",
+      "Reconnection resumes reads and never repeats a tool effect.",
+      "Canceled request does not imply an already-sent provider call was unsent.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-08",
+      "UX-09",
+      "RUN-01",
+      "RUN-05",
+      "RUN-06"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-11",
+    "milestone": "M2",
+    "title": "Simplify Work filters and preserve shared list-board state",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/253",
+    "acceptance_criteria": [
+      "Filtered empty state preserves query and can clear it.",
+      "Loading more rows retains the current collection and selection.",
+      "QA/owner/plan precedence matches current workBoard helper tests; board overflow is contained.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-03",
+      "UX-06"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-12",
+    "milestone": "M2",
+    "title": "Improve task inspector and return context",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b70e0852a4448f8557d656b49611b91d137acca9",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/254",
+    "acceptance_criteria": [
+      "Second-page task can be opened and return restores the same queue context.",
+      "Direct URL identifies exact task and missing ID does not auto-select another.",
+      "Escape closes appropriate inspector and protects unsaved edits.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-11"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-14",
+    "milestone": "M2",
+    "title": "Recompose Mission around outcome and actual evidence",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": [
+      "Failed revision shows previous plan explicitly and cannot approve a stale hash.",
+      "Current task owner and independent QA remain clear.",
+      "Linked task opens and returns to the same Mission context on laptop/mobile.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-09",
+      "UX-12"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-15",
+    "milestone": "M2",
+    "title": "Render real immutable deliverables as primary review surface",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": [
+      "Two output revisions remain distinguishable and reproducible.",
+      "Revoked output/source cannot leak through cached preview.",
+      "No deliverable shows real plan/blocker; authored HTML is safe text.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-14",
+      "DEL-01",
+      "DEL-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-16",
+    "milestone": "M2",
+    "title": "Build precise Inbox review workbench",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": [
+      "Stale 409 prevents old decision and offers refresh/compare.",
+      "One pending action sends one write; feedback survives failure.",
+      "Advice accepted never means QA or publication authorized.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-14",
+      "UX-15",
+      "API-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "DEL-02",
+    "milestone": "M2",
+    "title": "Produce a native document draft as a durable output",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "ba1443145e215e5bc14f30ad376df4d86dc41a02",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/183",
+    "acceptance_criteria": [
+      "A scoped native research run stores a readable/downloadable draft with source and producer links.",
+      "Revision does not mutate an already reviewed version.",
+      "Production path uses real model output; deterministic fake is test injection only.",
+      "Revoked source or document scope denies the direct backing-artifact content route as well as delivery detail; unrelated uploaded artifacts retain existing access behavior."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "DEL-01",
+      "RUN-03",
+      "RUN-04",
+      "CTX-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "DEL-03",
+    "milestone": "M2",
+    "title": "Separate dependency satisfaction by evidence type",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "99a794206f76410f2ef0449f8337244c71900748",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/136",
+    "acceptance_criteria": [
+      "Existing advisory dependency behavior remains unchanged.",
+      "A reviewed document can satisfy only the declared document dependency.",
+      "A model response or static QA result alone cannot satisfy a functional-code dependency."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "DEL-01",
+      "RUN-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "DEL-04",
+    "milestone": "M2",
+    "title": "Dispatch ready native tasks under an approved mission policy",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": [
+      "Two independent permitted tasks can be dispatched within the configured cap.",
+      "Dependent synthesis waits for current accepted inputs.",
+      "Restart or duplicate scheduler call does not duplicate dispatch."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "DEL-03",
+      "RUN-02",
+      "RUN-05"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "DEL-05",
+    "milestone": "M2",
+    "title": "Return reviewed document outputs from native delegation",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b9634e5222a940f14d24503c536504df99389c22",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/188",
+    "acceptance_criteria": [
+      "A delegated writer returns a reviewed immutable document reference usable by its parent.",
+      "Parent cannot complete while required accepted child work is outstanding.",
+      "Three-hop bound and explicit handoff behavior remain intact."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "DEL-02",
+      "DEL-03",
+      "API-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "DEL-06",
+    "milestone": "M2",
+    "title": "Close the native software delivery path with truthful QA status",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/171",
+    "acceptance_criteria": [
+      "One exact approved edit can be followed through its existing QA lifecycle in a coherent read projection.",
+      "Missing runner or tests gives an actionable state.",
+      "Passing selected tests does not imply deployed or release-ready."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "DEL-01",
+      "DEL-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "ORG-01",
+    "milestone": "M2",
+    "title": "Offer native role presets through existing team templates",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "9a6cc8dac647972130f7e07e9c5c28b56fefe7df",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/151",
+    "acceptance_criteria": [
+      "Two native specialist profiles can be prepared from a clear preset without installing another agent platform.",
+      "Template preview accurately lists created configuration and outstanding setup.",
+      "Disabled or unconfigured profile is never represented as executing."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "API-01",
+      "RUN-07"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "RUN-03",
+    "milestone": "M2",
+    "title": "Extend the existing loop to sequential authorized read tools",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f28c372892a4c3518aeda9308b328c79257c0074",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/123",
+    "acceptance_criteria": [
+      "Two different native read tools contribute durable receipts to one answer.",
+      "Total usage is accounted across every provider call.",
+      "Legacy one-tool and no-tool runs pass unchanged."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "RUN-04",
+    "milestone": "M2",
+    "title": "Support typed final results and requests for missing input",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "645e228f6462860cc32ac1db3942437e0d98bb9d",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/136",
+    "acceptance_criteria": [
+      "One missing business input is represented as a resumable waiting reason.",
+      "Final response cannot claim an artifact that has no recorded output.",
+      "Plain chat response compatibility remains supported."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-01",
+      "RUN-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "RUN-05",
+    "milestone": "M2",
+    "title": "Fence new dispatch after pause or cancellation",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "6f6f0fc48e5015c1454b0ce915ac382b4f927e92",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/136",
+    "acceptance_criteria": [
+      "Paused work starts no new step after the stop fence is observed.",
+      "Completed outputs remain readable.",
+      "In-flight result is completed or unknown according to evidence, never falsely cancelled before send."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-02",
+      "RUN-04"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "RUN-06",
+    "milestone": "M2",
+    "title": "Resume only from a verified native boundary",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "ba1443145e215e5bc14f30ad376df4d86dc41a02",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/183",
+    "acceptance_criteria": [
+      "A paused run with unchanged authorized inputs continues with a new intent.",
+      "A changed source/model/policy produces a clear re-review requirement.",
+      "An unknown prior send cannot be resumed as an automatic duplicate call."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-05",
+      "CTX-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "RUN-07",
+    "milestone": "M2",
+    "title": "Choose capability-compatible model presets before dispatch",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "090cfbf386e5a5f920d95c9fd689d4d532aa13f2",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/130",
+    "acceptance_criteria": [
+      "Economical preset selects only an enabled compatible configured model.",
+      "Unsupported tools/vision/structured-output requirement gives an actionable readiness blocker.",
+      "No profile switch occurs after a provider call starts."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "TOOL-02",
+    "milestone": "M2",
+    "title": "Connect fixed offline Workbench capabilities to native work",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": [
+      "An authorized native run obtains a verified fixed-capability result.",
+      "Missing image/runner is a truthful readiness blocker.",
+      "Model/API process never receives the Docker socket or unrestricted host path."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "TOOL-01",
+      "RUN-02",
+      "DEL-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-13",
+    "milestone": "M2",
+    "title": "Standardize task project goal and mission forms",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": [
+      "Manual task creation requires no Mission, Goal or repository.",
+      "Cancel is beside Save and returns to origin.",
+      "Pending prevents duplicates; unknown creation outcome offers reconciliation.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-02",
+      "UX-12"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-03",
+    "milestone": "M2",
+    "title": "Persist immutable mission contract revisions",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "007b401836cd26af6776f287e3bf4f505b51a013",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/141",
+    "acceptance_criteria": "Original request and approved changes survive rework; stale expected generation conflicts; no fictitious historical requirements.",
+    "direct_prerequisites": [
+      "A-01",
+      "A-02",
+      "FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-04",
+    "milestone": "M2",
+    "title": "Validate plan coverage before admission",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "8f7a657b8e639a2422e06b17f1f66f1afee7eb6b",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/161",
+    "acceptance_criteria": "Uncovered mandatory criteria block admission; task references resolve within scope; contradictory requirements require clarification or change approval.",
+    "direct_prerequisites": [
+      "A-03",
+      "RUN-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-05",
+    "milestone": "M2",
+    "title": "Prevent unapproved execution drift",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": "An approved exact change creates a new revision; existing work remains attributable; outdated actions cannot continue with expanded authority.",
+    "direct_prerequisites": [
+      "A-04",
+      "RUN-05"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-06",
+    "milestone": "M2",
+    "title": "Create fresh task context and durable handoff",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": "A second worker resumes the verified boundary from the packet; unauthorized sources and expired grants remain inaccessible.",
+    "direct_prerequisites": [
+      "CTX-01",
+      "RUN-06",
+      "A-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-07",
+    "milestone": "M2",
+    "title": "Schedule dependency-ready execution waves",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": "Independent tasks may run together; dependencies and conflicting resource writes are serialized; worker loss releases/reconciles the claim safely.",
+    "direct_prerequisites": [
+      "A-04",
+      "DEL-04",
+      "RUN-05"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-08",
+    "milestone": "M2",
+    "title": "Require criterion-linked delivery evidence",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "479b056867f512ff177632bd6beee49d867d38e1",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/197",
+    "acceptance_criteria": "Missing, failed, skipped or stale required evidence blocks verified completion; accepted output has complete requirement-to-evidence traceability.",
+    "direct_prerequisites": [
+      "A-03",
+      "A-04",
+      "DEL-03",
+      "API-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-09",
+    "milestone": "M2",
+    "title": "Add run flight recorder and safe recovery inspection",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": "Read-only replay never sends an effect; expired/withdrawn inputs and uncertain effects block reproduction; actual prior attempts remain inspectable.",
+    "direct_prerequisites": [
+      "RUN-01",
+      "RUN-06",
+      "A-06"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-10",
+    "milestone": "M2",
+    "title": "Add independent evidence review and rework",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "acceptance_criteria": "New revision does not inherit approval; rework has explicit unresolved criteria; reviewers cannot approve their own protected change where separation is required.",
+    "direct_prerequisites": [
+      "A-08",
+      "DEL-05",
+      "DEL-06"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-11",
+    "milestone": "M2",
+    "title": "Version bounded harness profiles",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "94a2bd047e4e85a403c54c3bbd034da09b6c7931",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/132",
+    "acceptance_criteria": "Preset selection changes only permitted runtime behavior; profiles cannot bypass budget, grants or mandatory checks.",
+    "direct_prerequisites": [
+      "RUN-02",
+      "RUN-07",
+      "CTX-01",
+      "A-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "GATE-03",
+    "milestone": "M3",
+    "title": "Verify the coherent daily collaborative workspace",
+    "status": "not_started",
+    "wave": 2,
+    "blocked_by": [
+      "GATE-02",
+      "UX-22"
+    ],
+    "gates": [
+      "plan",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "web",
+      "browser"
+    ],
+    "acceptance_criteria": [
+      "All P3 cards and GATE-02 have accepted evidence.",
+      "People, Agent profiles and execution states are distinguishable.",
+      "Shared work does not expose private Assistant content.",
+      "Search/citations/downloads recheck current visibility."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "GATE-02": "in_progress",
+      "UX-22": "in_progress"
+    }
+  },
+  {
+    "id": "UX-18",
+    "milestone": "M3",
+    "title": "Create native Agent Studio on existing scoped route",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/263",
+    "acceptance_criteria": [
+      "Disabled agent cannot appear execution-ready.",
+      "Redacted user sees actionable setup explanation.",
+      "Revoked grant affects next preflight; test identifies actual model/skill/context/tool versions when recorded.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-17",
+      "UX-08"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-22",
+    "milestone": "M3",
+    "title": "Verify coherent native journey and visual acceptance",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "web",
+      "browser",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "live-model",
+      "docs",
+      "plan"
+    ],
+    "acceptance_criteria": [
+      "Users can identify next action, complete the assigned task and explain its actual result.",
+      "All required release cases are executed or explicitly block release; skipped cases are not pass.",
+      "Visual attractiveness and task completion are evaluated separately."
+    ],
+    "disposition": "BLOCKED",
+    "reason": "Live model and independent human visual and usability evidence remain outstanding."
+  },
+  {
+    "id": "KNW-01",
+    "milestone": "M3",
+    "title": "Expand the existing retrieval quality benchmark",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "acceptance_criteria": [
+      "Benchmark catches unauthorized, stale or incorrect citation results even if their text is relevant.",
+      "Same source/query version gives reproducible mechanics scores.",
+      "Current baseline and proposed change can be compared without replacing the corpus silently."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "CTX-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "KNW-02",
+    "milestone": "M3",
+    "title": "Complete bounded ingestion and source lifecycle behavior",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "dcc921598206517c7f2778f26830a9893e09d6fd",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/123",
+    "acceptance_criteria": [
+      "Import exposes queued/running/ready/failed/cancelled states tied to real jobs.",
+      "Failed replacement preserves the prior valid source.",
+      "Duplicate job/restart does not invent duplicate current revisions.",
+      "Revoked content is unavailable to later search and context assembly."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "KNW-01",
+      "CTX-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "KNW-03",
+    "milestone": "M3",
+    "title": "Search permitted work outputs and knowledge through one bounded query",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "94a2bd047e4e85a403c54c3bbd034da09b6c7931",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/132",
+    "acceptance_criteria": [
+      "One query finds authorized work and exact source/output revisions with clear type labels.",
+      "No inaccessible title/count/snippet is exposed.",
+      "Result navigation rechecks current access and handles revoked/deleted records.",
+      "Existing search semantics remain usable independently."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "KNW-01",
+      "KNW-02",
+      "DEL-01",
+      "API-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "ORG-02",
+    "milestone": "M3",
+    "title": "Add scoped discussion records linked to work",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "acceptance_criteria": [
+      "Authorized collaborators can discuss one work item and open permitted linked outputs.",
+      "Private Assistant history is not copied or made visible automatically.",
+      "Repeated submit creates one comment; changed body under same identity conflicts."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "DEL-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "ORG-03",
+    "milestone": "M3",
+    "title": "Show work discussion beside its task or mission",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/259",
+    "acceptance_criteria": [
+      "User posts and follows a comment from actual work route without losing inspector context.",
+      "Comment cannot look like an Agent execution result or review approval.",
+      "Permission revocation removes unavailable content promptly.",
+      "Narrow layout and keyboard interactions remain usable."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "ORG-02",
+      "UX-12",
+      "UX-14"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "ORG-04",
+    "milestone": "M3",
+    "title": "Implement an authenticated invitation lifecycle",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "acceptance_criteria": [
+      "One valid invitation grants only its reviewed workspace/role to the intended authenticated identity.",
+      "Expired/revoked/used invitation cannot be accepted again.",
+      "Duplicate accept race results in one membership transition.",
+      "No outbound email/Slack service is necessary."
+    ],
+    "direct_prerequisites": [
+      "FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "ORG-05",
+    "milestone": "M3",
+    "title": "Present member and invitation management in the current workspace UI",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/263",
+    "acceptance_criteria": [
+      "Administrator can review current members and prepare/copy/revoke a precise invitation.",
+      "Non-admin users cannot manipulate hidden controls or see private invitation details.",
+      "Role change feedback comes from server result and remains accurate after refresh.",
+      "Keyboard and narrow-layout behavior are verified."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "ORG-04",
+      "UX-17",
+      "UX-21"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "ORG-06",
+    "milestone": "M3",
+    "title": "Run a bounded native Agent test session",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/263",
+    "acceptance_criteria": [
+      "An enabled configured Agent can produce a real inspected test result through the existing native path.",
+      "Missing configuration blocks clearly without a fake response.",
+      "Test session cannot gain new Project/tool authority.",
+      "Response from one model test is not presented as universal capability validation."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "API-01",
+      "RUN-02",
+      "RUN-07",
+      "CTX-01",
+      "UX-18"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-17",
+    "milestone": "M3",
+    "title": "Make Team directory and template setup understandable",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/259",
+    "acceptance_criteria": [
+      "No-agent state offers useful manual work and optional setup.",
+      "Apply uses reviewed template digest and does not imply a model was assigned.",
+      "Profile count is never operational capacity.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-09"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-19",
+    "milestone": "M3",
+    "title": "Improve Knowledge browse and exact source inspection",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/259",
+    "acceptance_criteria": [
+      "Source identity/revision survives direct URL and return.",
+      "Revoked file/import is hidden from unauthorized preview/replay per API.",
+      "No fabricated used-by relationships are displayed.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-02",
+      "UX-12"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-20",
+    "milestone": "M3",
+    "title": "Make Memory and Skills discoverable without false evaluation claims",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/263",
+    "acceptance_criteria": [
+      "Private memory is not implicitly shared.",
+      "Restore uses correct generation/revision and schema-valid does not say behavior-tested.",
+      "Forget confirmation names the scoped consequence and keyboard return is stable.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-18",
+      "UX-19"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "UX-21",
+    "milestone": "M3",
+    "title": "Group Settings by purpose and expose native operational recovery",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/263",
+    "acceptance_criteria": [
+      "Remediation deep link opens and focuses correct group.",
+      "Non-admin cannot read privileged configuration.",
+      "Stale heartbeat remains stale and budget currency/revision are accurate.",
+      "Validate the changed populated and failure views with identical fixtures at 1366x768 and 390/320px; contain intentional board/diff overflow within its own region.",
+      "Keyboard access, meaningful focus/return, labels and async feedback work; long and mixed-direction authored content remains readable.",
+      "Both themes and the relevant role/archived states preserve the same semantics; screenshots are not backend execution proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "UX-09",
+      "UX-18"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-IDN-01",
+    "milestone": "M3",
+    "title": "Add optional Keycloak test deployment fixture and compatibility matrix around oidc.py and security.py",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "acceptance_criteria": "Real browser login/logout, distinct API audience, key rotation, invalid issuer/client/scope; Local unaffected",
+    "direct_prerequisites": [
+      "E-FND-03",
+      "QA-05"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-IDN-02",
+    "milestone": "M3",
+    "title": "Add explicit, versioned group/client-role mapping preview and managed membership reconciliation",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "001613b8b4fc580342ab9401c66d1177c697e001",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/130",
+    "acceptance_criteria": "Exact issuer/group matching, conflict deny, source provenance, no deletion of unrelated manual grants",
+    "direct_prerequisites": [
+      "E-IDN-01",
+      "ORG-04"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-IDN-03",
+    "milestone": "M3",
+    "title": "Revalidate managed access and sessions with bounded freshness and revocation",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "db2d7c968003dec61c050970252f58f68753197a",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/179",
+    "acceptance_criteria": "Removed group/disabled account, stale session/stream, queued run, IdP unavailable; observed revocation SLA",
+    "direct_prerequisites": [
+      "E-IDN-02",
+      "QA-04"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-IDN-04",
+    "milestone": "M3",
+    "title": "Separate service/workload principals and native delegated actor scope; audience-limited credential broker contract",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/259",
+    "acceptance_criteria": "Service not human reviewer; child no broader; token not exposed; revocation blocks queued call",
+    "direct_prerequisites": [
+      "E-IDN-03",
+      "E-FND-03",
+      "RUN-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "GATE-04",
+    "milestone": "M4",
+    "title": "Verify bounded repeatability and additional native capabilities",
+    "status": "not_started",
+    "wave": 3,
+    "blocked_by": [
+      "CAP-03",
+      "CTX-02",
+      "CTX-04",
+      "GATE-03"
+    ],
+    "gates": [
+      "plan",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "web",
+      "browser",
+      "live-model",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "Every P4 card and GATE-03 has required accepted evidence.",
+      "Duplicate events or restarts do not duplicate intended work/effects.",
+      "New capabilities retain exact scope, output provenance and safe reconciliation.",
+      "No unrestricted plugin/runtime dependency is introduced."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "CAP-03": "in_progress",
+      "CTX-02": "in_progress",
+      "CTX-04": "in_progress",
+      "GATE-03": "not_started"
+    }
+  },
+  {
+    "id": "AUTO-01",
+    "milestone": "M4",
+    "title": "Store and review immutable routine versions",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "Owner/editor can prepare a routine and an authorized reviewer can activate its exact version according to current workspace policy.",
+      "Existing queued occurrences retain their pinned version; a template edit does not silently change them.",
+      "Missing model, capability, target or budget produces a concrete readiness blocker.",
+      "An authorized active template does not ask for the same scope confirmation on every occurrence."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-02",
+      "RUN-07",
+      "DEL-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "AUTO-02",
+    "milestone": "M4",
+    "title": "Materialize bounded routine occurrences with explicit time semantics",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "Two schedulers or a restart produce at most one intent for each logical occurrence.",
+      "A fall-back ambiguous local time creates one occurrence; a spring-forward nonexistent time follows the documented preview policy.",
+      "A long outage cannot create an unbounded catch-up burst.",
+      "Existing goal check-in tests retain their current meaning and results."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "AUTO-01",
+      "DEL-04",
+      "RUN-05"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "AUTO-03",
+    "milestone": "M4",
+    "title": "Ingest one authenticated deduplicated event trigger",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "A valid event creates one native occurrence linked to exact source/event/payload digest.",
+      "Identical repeated event is idempotent; same event ID with changed payload is rejected.",
+      "Invalid authentication causes no dispatch or privileged lookup.",
+      "Unknown task/provider outcomes do not become runnable because the source retries its event."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "AUTO-01",
+      "AUTO-02",
+      "RUN-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "AUTO-04",
+    "milestone": "M4",
+    "title": "Add routine builder and occurrence history within existing Work surfaces",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "A user can configure, inspect, activate and pause a bounded routine without a new primary navigation item.",
+      "Occurrence history links to real run/output records, not fabricated cards.",
+      "Keyboard operation, readable validation, narrow-screen layout and empty/loading/error states work.",
+      "Existing Goal check-in schedule and Task list journeys remain available."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "AUTO-01",
+      "AUTO-02",
+      "RUN-01",
+      "DEL-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "AUTO-05",
+    "milestone": "M4",
+    "title": "Extend in-app attention preferences from recorded native work",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "One recorded completion or decision produces one cue for the permitted user.",
+      "Mark-read applies only to the exact observed cue; a new relevant state is not silently hidden.",
+      "Preferences affect in-app presentation without changing execution, review or security policy.",
+      "No email, Slack or third-party notification service is required."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-01",
+      "DEL-01",
+      "AUTO-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "AUTO-06",
+    "milestone": "M4",
+    "title": "Prove native routine recovery and authorization end to end",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "One scheduled slot yields at most one dispatch intent and one correct output version.",
+      "No provider call occurs after current authority or budget admission fails.",
+      "Ambiguous sent call retains correct reservation and cannot be replayed by scheduler restart.",
+      "Browser journey exposes actionable blockers and opens the real output/review.",
+      "Acceptance report distinguishes source/unit proof from actual PostgreSQL/browser/live-provider proof."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "AUTO-01",
+      "AUTO-02",
+      "AUTO-04",
+      "AUTO-05",
+      "RUN-06",
+      "DEL-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "CAP-01",
+    "milestone": "M4",
+    "title": "Propose a bounded multi-file patch manifest and review diff",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "A small change spanning two existing files produces one immutable manifest with exact source hashes and readable diffs.",
+      "Single-file proposal/approval compatibility remains intact.",
+      "Provider cannot add a file outside the selected set or claim execution/QA.",
+      "Review and evidence reference the exact complete patch content."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-02",
+      "RUN-07",
+      "DEL-01",
+      "CTX-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "CAP-02",
+    "milestone": "M4",
+    "title": "Apply and reconcile a reviewed multi-file manifest with atomic publication",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "A two-file patch becomes visible as one complete verified delivered candidate after all hashes match.",
+      "Injected crash after any individual file write leaves no falsely completed output and does not mutate the previously published source state.",
+      "Stale worker cannot publish after claim cancellation/revocation.",
+      "QA identifies the complete output manifest, not only one changed file."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "CAP-01",
+      "RUN-05",
+      "DEL-06"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "CAP-03",
+    "milestone": "M4",
+    "title": "Add one native live-browser read capability with explicit isolation",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docker",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "A live page from an explicitly approved test origin is inspected and produces a receipt with target, redirect chain, image/profile identity and observation timestamp.",
+      "Unapproved network destinations and mutating requests are blocked by enforceable sandbox/egress controls rather than model instructions.",
+      "No cookies, credentials or profile survive into another job.",
+      "Default product journeys remain usable without the optional live-browser runner."
+    ],
+    "disposition": "BLOCKED",
+    "reason": "Namespace preflight returned EPERM with the required sandbox. Candidate hosted probe also blocked capture."
+  },
+  {
+    "id": "CAP-04",
+    "milestone": "M4",
+    "title": "Export native Markdown deliveries to genuine PDF and DOCX",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "Both downloads are genuine parseable PDF/DOCX, not renamed Markdown or placeholder links.",
+      "Same source and pinned profile produces the documented deterministic output/metadata behavior.",
+      "Export receipt traces back to the exact delivered version and citations.",
+      "Unauthorized/revoked source cannot be exported or downloaded through a stale link.",
+      "Representative long/table/Unicode examples render readably."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "DEL-02",
+      "TOOL-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "TOOL-03",
+    "milestone": "M4",
+    "title": "Add one reviewed deterministic execution profile",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "Approved profile completes its one declared task and reports exact inputs/outputs.",
+      "No model text is concatenated into a shell command.",
+      "Network, filesystem, time and process restrictions are verified before launch."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "TOOL-02",
+      "RUN-05",
+      "DEL-06"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "TOOL-04",
+    "milestone": "M4",
+    "title": "Invoke one optional read-only MCP tool under native grants",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "One approved stateless read tool returns a bounded verifiable result in a native run.",
+      "Discovery alone never grants invocation permission.",
+      "Core native research and document journeys still work with no MCP server installed."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "TOOL-01",
+      "RUN-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "TOOL-05",
+    "milestone": "M4",
+    "title": "Apply the external-operation pattern to a second bounded effect",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "acceptance_criteria": [
+      "Second operation has concrete reviewable preview and target-bound approval.",
+      "A response lost after send does not cause an automatic repeated write.",
+      "Verification clearly states what remote evidence establishes and what remains unknown."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "RUN-02",
+      "RUN-05",
+      "DEL-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "A-12",
+    "milestone": "M4",
+    "title": "Capture scoped visual verification and browser snapshot identity",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "CAP-03"
+    ],
+    "gates": [
+      "api-unit",
+      "browser"
+    ],
+    "acceptance_criteria": "Changing document invalidates stale references; screenshot links exact test and source; no private data/credential export.",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "CAP-03": "in_progress"
+    }
+  },
+  {
+    "id": "E-VER-01",
+    "milestone": "M5",
+    "title": "Add immutable Agent profile revisions beside existing AgentProfileRow and optimistic version checks",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "acceptance_criteria": "Backfill only current snapshot; edit preserves old revision and stable Agent ID; concurrent edit conflicts",
+    "direct_prerequisites": [
+      "E-FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-VER-02",
+    "milestone": "M5",
+    "title": "Adapt existing Skill revisions/activation to common history and exact typed references without duplicating authoritative records",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "acceptance_criteria": "Legacy activation remains usable; corrupted, revoked, inaccessible or changed revision rejected",
+    "direct_prerequisites": [
+      "E-FND-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-VER-03",
+    "milestone": "M5",
+    "title": "Implement authorized version history, typed diff and dependency read for Agent + Skill",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "001613b8b4fc580342ab9401c66d1177c697e001",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/130",
+    "acceptance_criteria": "Two resources compare; unauthorized history/metadata blocked; diff output bounded",
+    "direct_prerequisites": [
+      "E-VER-01",
+      "E-VER-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-VER-04",
+    "milestone": "M5",
+    "title": "Record exact dependency lock and native run/release reference at admission; preserve current preflight and receipts",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/170",
+    "acceptance_criteria": "Run retains original pins during update; revoked live authority blocks next dispatch; no historical fabricated pin",
+    "direct_prerequisites": [
+      "E-VER-01",
+      "E-VER-02",
+      "RUN-01",
+      "CTX-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-GATE-01",
+    "milestone": "M5",
+    "title": "Prove Agent version history + real run pins + group membership boundary",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "707e9418c3abf26db078f17360603c23f099c973",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/182",
+    "acceptance_criteria": "Exact version browser path and negative permission evidence; no regression to existing native flow",
+    "direct_prerequisites": [
+      "E-VER-03",
+      "E-VER-04",
+      "E-IDN-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-VER-05",
+    "milestone": "M5",
+    "title": "Add typed commit tree and scoped repository refs, atomic multi-resource commit and branch CAS",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "94a2bd047e4e85a403c54c3bbd034da09b6c7931",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/132",
+    "acceptance_criteria": "Commit Agent + Skill together; reject partial commit, lost update, foreign/private ref and stale branch",
+    "direct_prerequisites": [
+      "E-FND-02",
+      "E-VER-03"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "E-VER-06",
+    "milestone": "M5",
+    "title": "Extend version coverage to prompts, models, tools, MCP catalogs and workflows using their existing owners",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Typed adapters retain legacy current pointers; pinned schema/effect/definition diffs; credential excluded",
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "Explicit model and MCP publication is implemented. Complete acceptance must cover all authorized resource families and release boundary."
+  },
+  {
+    "id": "E-VER-07",
+    "milestone": "M5",
+    "title": "Extend composition to organization/blueprint, source/memory references, policy and evaluation definitions",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "CTX-04"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Shareable refs only, forgotten data inaccessible, no membership or grant reset",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "CTX-04": "in_progress"
+    }
+  },
+  {
+    "id": "E-VER-08",
+    "milestone": "M5",
+    "title": "Typed three-way merge, dependency resolution, protected branches and conflict preview",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "E-VER-06",
+      "E-VER-07"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Divergent branches merge safely or show conflict; no force update or policy self-escalation",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-VER-06": "in_progress",
+      "E-VER-07": "in_progress"
+    }
+  },
+  {
+    "id": "E-MR-01",
+    "milestone": "M5",
+    "title": "Native change request, linked existing work, comments, typed diff and exact-candidate approval",
+    "status": "in_progress",
+    "wave": 4,
+    "blocked_by": [
+      "E-VER-08"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Stale target or source invalidates approvals; agent advice not human review; scope checks",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-VER-08": "in_progress"
+    }
+  },
+  {
+    "id": "E-MR-02",
+    "milestone": "M5",
+    "title": "Resource owners, approval rules and protected branch/environment authorization",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Separate author/reviewer/publisher, protected rule not editable by self-authorizing MR",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-MR-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-REL-01",
+    "milestone": "M5",
+    "title": "Immutable workspace release/tag and resolved dependency manifest, release notes and artifact links",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "No mutable tag; transitive pin verification, compatibility, no credential/private data leakage",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-MR-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-REL-02",
+    "milestone": "M5",
+    "title": "Atomic protected channel activation and rollback preview on current native authority",
+    "status": "in_progress",
+    "wave": 6,
+    "blocked_by": [
+      "E-MR-02",
+      "E-REL-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Merge alone not active; stale activation conflict; run pins unchanged; rollback cannot restore revoked grant/effect",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-MR-02": "in_progress",
+      "E-REL-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-UX-01",
+    "milestone": "M5",
+    "title": "Native Version Control area and contextual History/Diff on Agent Studio, Skill and Workspace",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "web",
+      "browser"
+    ],
+    "acceptance_criteria": "Accepted design, keyboard/light/dark/narrow states, exact version links and denied data",
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "New publication inspection and historical branch staging exist. J14/S22 human review and broader history coverage remain open."
+  },
+  {
+    "id": "E-UX-02",
+    "milestone": "M5",
+    "title": "MR/release workbench, conflict resolution, dependency graph and real state",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-MR-01",
+      "E-REL-02",
+      "E-UX-01"
+    ],
+    "gates": [
+      "web",
+      "browser"
+    ],
+    "acceptance_criteria": "Create, review, resolve, release and rollback through normal UI without fabricated checks",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-MR-01": "in_progress",
+      "E-REL-02": "in_progress",
+      "E-UX-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-GATE-02",
+    "milestone": "M5",
+    "title": "Verify workspace commit -> MR -> release -> activation/rollback",
+    "status": "not_started",
+    "wave": 8,
+    "blocked_by": [
+      "E-REL-02",
+      "E-UX-02",
+      "GATE-02"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "acceptance_criteria": "Real native journey, transactional concurrency, access and exact-release receipts",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-REL-02": "in_progress",
+      "E-UX-02": "in_progress",
+      "GATE-02": "in_progress"
+    }
+  },
+  {
+    "id": "E-GIT-01",
+    "milestone": "M5",
+    "title": "Deterministic portable config tree and lock export/import (offline first)",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-REG-02",
+      "E-REL-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Roundtrip exact canonical digest, no secret/private bytes, malicious archive rejected",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-REG-02": "in_progress",
+      "E-REL-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-GIT-02",
+    "milestone": "M5",
+    "title": "Optional actual Git bridge with explicit sync direction, reviewed import, source SHA and conflict handling",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-GIT-01",
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "External push never activates; divergence safe; verified path/commit; no required Git service",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-GIT-01": "in_progress",
+      "E-MR-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-REG-01",
+    "milestone": "M6",
+    "title": "Shared typed registry metadata/visibility and versioned private Agent/Skill/Blueprint discovery",
+    "status": "in_progress",
+    "wave": 6,
+    "blocked_by": [
+      "E-REL-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Scoped browse and exact versions, stable namespaced IDs; catalog never grants execution",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-REL-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-REG-02",
+    "milestone": "M6",
+    "title": "Agent Skills portable import/export and package manifest, integrity, license/provenance and quarantine",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-REG-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Bounded safe archive, no path escape/secret/script auto-run; local grant/activation separate",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-REG-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-REG-03",
+    "milestone": "M6",
+    "title": "Private registry install/upgrade/dependency impact; reviewed optional upstream MCP metadata import",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-REG-01",
+      "E-REG-02",
+      "E-VER-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Dependency pin conflict, unsupported schema, untrusted metadata and explicit installation",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-REG-01": "in_progress",
+      "E-REG-02": "in_progress",
+      "E-VER-06": "in_progress"
+    }
+  },
+  {
+    "id": "E-MCP-01",
+    "milestone": "M6",
+    "title": "Finish native scoped read client, version/transport matrix and session lifecycle on existing tool receipts",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "E-VER-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Negotiation, drift, timeout, malformed payload, wrong scope and no blind retry",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-VER-06": "in_progress"
+    }
+  },
+  {
+    "id": "E-MCP-02",
+    "milestone": "M6",
+    "title": "Native inbound MCP server exposing selected authorized read tools/resources/prompts",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "E-MCP-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Real client handshake/list/call, exact audience, tenant filtering, no arbitrary execution",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-MCP-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-MCP-03",
+    "milestone": "M6",
+    "title": "Native private virtual MCP gateway: filtered aggregation, namespacing, rates/limits and downstream credential policy",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-MCP-02",
+      "E-REG-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Same-name conflict, revoked tool, schema drift, session separation, egress/redirect and late result",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-MCP-02": "in_progress",
+      "E-REG-03": "in_progress"
+    }
+  },
+  {
+    "id": "E-MCP-04",
+    "milestone": "M6",
+    "title": "One scoped staged native action and effect-specific remote write experiment",
+    "status": "in_progress",
+    "wave": 10,
+    "blocked_by": [
+      "E-MCP-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Exact approval, duplicate request, unknown effect reconciliation; no implicit approval/activation",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-MCP-03": "in_progress"
+    }
+  },
+  {
+    "id": "E-INT-01",
+    "milestone": "M6",
+    "title": "A2A server Agent Card and task/artifact mapping on native admission",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-REG-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Authenticated bounded work, artifact permission, cancellation, dedup and honest status",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-REG-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-INT-02",
+    "milestone": "M6",
+    "title": "Optional A2A client/federation, registered peer and explicit outbound delegation",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-INT-01",
+      "E-MCP-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Two installations interoperate; wrong peer/audience/revoked release and external artifact quarantine",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-INT-01": "in_progress",
+      "E-MCP-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-INT-03",
+    "milestone": "M6",
+    "title": "ACP adapter for native coding Agent to one supported IDE/client",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Scoped session, bounded file/tool permission, actual patch/QA, cancel and cross-project denial",
+    "disposition": "SOURCE_INCOMPLETE",
+    "reason": "Native proposal receipts exist. Full independent IDE patch, QA and post-submit lifecycle remain incomplete."
+  },
+  {
+    "id": "E-INT-04",
+    "milestone": "M6",
+    "title": "AG-UI event adapter with authorized streaming and reconnect",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Cursor dedup, revoked stream, private state filtered, no hidden reasoning exposure",
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "Separate HTTP client and ASGI process exercise observed stream and reconnect behavior. Full packaged protocol and multi-worker conformance remain open."
+  },
+  {
+    "id": "E-INT-05",
+    "milestone": "M6",
+    "title": "Optional safe A2UI widgets for a reviewed workflow/approval scenario",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "E-INT-04"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Allowlisted components, bounded schema, exact action/approval; no generated HTML/JS or authority",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-INT-04": "in_progress"
+    }
+  },
+  {
+    "id": "E-INT-06",
+    "milestone": "M6",
+    "title": "OpenAPI operation import and CloudEvents authenticated event/outbox mapping",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-REG-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "One reviewed read, duplicate signed event, invalid schema, bounded payload and no unapproved write",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-REG-03": "in_progress"
+    }
+  },
+  {
+    "id": "E-GATE-03",
+    "milestone": "M6",
+    "title": "Native registry, MCP and A2A interoperability acceptance",
+    "status": "not_started",
+    "wave": 11,
+    "blocked_by": [
+      "E-INT-02",
+      "E-INT-03",
+      "E-INT-04",
+      "E-INT-05",
+      "E-INT-06",
+      "E-MCP-04",
+      "E-REG-03"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "acceptance_criteria": "Pinned protocol matrix, real peer + IdP, exact scope/receipt evidence; core works without external agent runtime",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-INT-02": "in_progress",
+      "E-INT-03": "in_progress",
+      "E-INT-04": "in_progress",
+      "E-INT-05": "in_progress",
+      "E-INT-06": "in_progress",
+      "E-MCP-04": "in_progress",
+      "E-REG-03": "in_progress"
+    }
+  },
+  {
+    "id": "E-OPT-01",
+    "milestone": "M6",
+    "title": "Evaluate OASF/AGNTCY directory mapping and optional workload identity (SPIFFE/SPIRE)",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-INT-02"
+    ],
+    "gates": [
+      "plan",
+      "docs"
+    ],
+    "acceptance_criteria": "Written tradeoff, concrete interoperability need and bounded proof before implementation commitment",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-INT-02": "in_progress"
+    }
+  },
+  {
+    "id": "E-OPT-02",
+    "milestone": "M6",
+    "title": "Evaluate UCP/AP2 only for an explicitly authorized commerce/procurement use case",
+    "status": "in_progress",
+    "wave": 11,
+    "blocked_by": [
+      "E-MCP-04"
+    ],
+    "gates": [
+      "plan",
+      "docs"
+    ],
+    "acceptance_criteria": "Document merchant/payment roles, transaction authority, legal/security scope and sandbox evidence; no live payment by default",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-MCP-04": "in_progress"
+    }
+  },
+  {
+    "id": "A-13",
+    "milestone": "M6",
+    "title": "Add optional MCP Apps with sandboxed UI",
+    "status": "in_progress",
+    "wave": 4,
+    "blocked_by": [
+      "E-INT-05",
+      "E-MCP-02"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ],
+    "acceptance_criteria": "One reviewed read-only interactive resource and explicit action proposal work in a supported client; denied action cannot be smuggled through UI messages.",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-INT-05": "in_progress",
+      "E-MCP-02": "in_progress"
+    }
+  },
+  {
+    "id": "A-14",
+    "milestone": "M6",
+    "title": "Build Protocol Studio and conformance playground",
+    "status": "in_progress",
+    "wave": 10,
+    "blocked_by": [
+      "E-INT-02",
+      "E-INT-03",
+      "E-INT-04",
+      "E-MCP-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ],
+    "acceptance_criteria": "Actual interoperability evidence and explicit unsupported states; playground cannot bypass grants or leak tokens.",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-INT-02": "in_progress",
+      "E-INT-03": "in_progress",
+      "E-INT-04": "in_progress",
+      "E-MCP-03": "in_progress"
+    }
+  },
+  {
+    "id": "CTX-02",
+    "milestone": "M7",
+    "title": "Add opt-in bounded conversation compaction",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": [
+      "Long fixture can continue with a summary and recent messages while canonical history remains unchanged.",
+      "Summary links to exact input cutoff and producer.",
+      "No provider call occurs if required summary/source scope is stale."
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "A bounded settled-call summary producer exists. Browser review and synthetic dispatch were checked. Remaining authority and recovery coverage is listed in the handoff."
+  },
+  {
+    "id": "CTX-03",
+    "milestone": "M7",
+    "title": "Propose reusable memory with accept edit reject",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "bd864b372f175657880f9b8f2dbe441634c2a350",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/201",
+    "acceptance_criteria": [
+      "Accepted suggestion is visible in existing Memory and context preview.",
+      "Rejected suggestion is never retrieved as accepted memory.",
+      "Private content cannot become workspace memory without explicit current user intent."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "CTX-01",
+      "DEL-01",
+      "RUN-04"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "CTX-04",
+    "milestone": "M7",
+    "title": "Version and generalize native skill evaluation suites",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": [
+      "Legacy two-scenario results remain interpretable.",
+      "A non-visual candidate is compared against the same baseline conditions.",
+      "Promotion cannot happen merely because a schema parses or one model says it improved."
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "Versioned exact structural comparison was exercised. Matched model quality, held-out evaluation and independent promotion remain separate."
+  },
+  {
+    "id": "E-CI-01",
+    "milestone": "M7",
+    "title": "Versioned evaluation pipeline definitions using native bounded execution; candidate-tree evidence",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "CTX-04",
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Required skips/failed/incomparable checks block merge/release; exact candidate binding",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "CTX-04": "in_progress",
+      "E-MR-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-CI-02",
+    "milestone": "M7",
+    "title": "Dependency impact and regression suite selection, security checks always required",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-CI-01",
+      "E-REG-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Modified skill identifies real dependents; missing edges fail; mandatory checks not skipped",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-CI-01": "in_progress",
+      "E-REG-03": "in_progress"
+    }
+  },
+  {
+    "id": "E-CI-03",
+    "milestone": "M7",
+    "title": "Isolated preview sandbox/staging channel and controlled test configuration",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-CI-01",
+      "E-REL-02",
+      "OPS-08"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "No production data/tool/grant leakage; no external effect; bounded cost and cleanup",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-CI-01": "in_progress",
+      "E-REL-02": "in_progress",
+      "OPS-08": "in_progress"
+    }
+  },
+  {
+    "id": "E-CI-04",
+    "milestone": "M7",
+    "title": "Reviewed shadow/canary policy, bounded evaluation and promotion controls",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-CI-03",
+      "OPS-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "No duplicate external effect; stable cohort, stop, limits, comparison and rollback",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-CI-03": "in_progress",
+      "OPS-01": "in_progress"
+    }
+  },
+  {
+    "id": "E-CI-05",
+    "milestone": "M7",
+    "title": "Agent-authored improvement change requests; evaluation and human approval",
+    "status": "in_progress",
+    "wave": 10,
+    "blocked_by": [
+      "CTX-04",
+      "E-CI-02",
+      "E-MR-02"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "acceptance_criteria": "Proposal contains diff/evidence; no self-permission or unattended promotion",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "CTX-04": "in_progress",
+      "E-CI-02": "in_progress",
+      "E-MR-02": "in_progress"
+    }
+  },
+  {
+    "id": "E-UX-03",
+    "milestone": "M7",
+    "title": "Pipeline detail, release center, impact graph, run/release history and safe replay",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-CI-01",
+      "E-UX-02"
+    ],
+    "gates": [
+      "web",
+      "browser"
+    ],
+    "acceptance_criteria": "Real results, historical refs, no hidden secrets; replay uses sandbox and refuses revoked inputs",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-CI-01": "in_progress",
+      "E-UX-02": "in_progress"
+    }
+  },
+  {
+    "id": "E-GATE-04",
+    "milestone": "M7",
+    "title": "Prove evaluated native workspace releases and optional Git portability",
+    "status": "not_started",
+    "wave": 11,
+    "blocked_by": [
+      "E-CI-04",
+      "E-CI-05",
+      "E-GATE-02",
+      "E-GIT-02",
+      "E-UX-03"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "acceptance_criteria": "Browser and real backend journey; multi-resource evaluated MR, protected activation, bounded canary and rollback",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-CI-04": "in_progress",
+      "E-CI-05": "in_progress",
+      "E-GATE-02": "not_started",
+      "E-GIT-02": "in_progress",
+      "E-UX-03": "in_progress"
+    }
+  },
+  {
+    "id": "A-15",
+    "milestone": "M7",
+    "title": "Build scoped Memory Studio and knowledge relationships",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "E-VER-07"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ],
+    "acceptance_criteria": "Revocation/forgetting invalidates retrieval and derived graph; a proposal does not automatically become trusted memory.",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-VER-07": "in_progress"
+    }
+  },
+  {
+    "id": "A-16",
+    "milestone": "M7",
+    "title": "Build Agent Arena and company simulation",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "CTX-04",
+      "E-CI-01",
+      "E-CI-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser",
+      "live-model"
+    ],
+    "acceptance_criteria": "Matched evaluation conditions, independent criteria and required regression gates; simulation cannot call live effectful tools or self-promote.",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "CTX-04": "in_progress",
+      "E-CI-01": "in_progress",
+      "E-CI-03": "in_progress"
+    }
+  },
+  {
+    "id": "GATE-05",
+    "milestone": "M8",
+    "title": "Verify a dependable supported private installation",
+    "status": "not_started",
+    "wave": 4,
+    "blocked_by": [
+      "GATE-04",
+      "OPS-01",
+      "OPS-02",
+      "OPS-03",
+      "OPS-04",
+      "OPS-05",
+      "OPS-06",
+      "OPS-07",
+      "OPS-08",
+      "OPS-09",
+      "OPS-10",
+      "QA-06",
+      "QA-07",
+      "QA-08",
+      "REL-01",
+      "REL-02"
+    ],
+    "gates": [
+      "plan",
+      "api-scope",
+      "postgres",
+      "docker",
+      "browser",
+      "live-model",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "All P5 cards and GATE-04 have accepted evidence.",
+      "Selected host has tested backup/restore, rotation and bounded operational visibility.",
+      "Declared providers/IdP have their real acceptance records.",
+      "Unsupported environments are explicitly excluded from support claims."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "GATE-04": "not_started",
+      "OPS-01": "in_progress",
+      "OPS-02": "in_progress",
+      "OPS-03": "in_progress",
+      "OPS-04": "in_progress",
+      "OPS-05": "in_progress",
+      "OPS-06": "in_progress",
+      "OPS-07": "in_progress",
+      "OPS-08": "in_progress",
+      "OPS-09": "in_progress",
+      "OPS-10": "in_progress",
+      "QA-06": "in_progress",
+      "QA-07": "in_progress",
+      "QA-08": "in_progress",
+      "REL-01": "not_started",
+      "REL-02": "not_started"
+    }
+  },
+  {
+    "id": "OPS-01",
+    "milestone": "M8",
+    "title": "Verify all native model calls use the existing reservation ledger",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "live-model"
+    ],
+    "acceptance_criteria": [
+      "Workspace and project limits both apply to every native call.",
+      "Concurrent admission cannot over-reserve.",
+      "Missing usage retains unresolved reservation.",
+      "Repeated settlement preserves one consistent charge."
+    ],
+    "disposition": "BLOCKED",
+    "reason": "Actual provider receipts and full send-inventory reconciliation remain outstanding."
+  },
+  {
+    "id": "OPS-02",
+    "milestone": "M8",
+    "title": "Rehearse provider credential replacement and revocation",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "live-model",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "Old credential not used by a new dispatch after revoke.",
+      "In-flight unknown result remains explicit.",
+      "Cross-workspace envelope substitution fails.",
+      "No key appears in API/list/export/error/log response."
+    ],
+    "disposition": "BLOCKED",
+    "reason": "Actual authorized provider credential replacement remains outstanding."
+  },
+  {
+    "id": "OPS-03",
+    "milestone": "M8",
+    "title": "Add a reviewed master-key rotation and recovery procedure",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "OPS-02"
+    ],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "Interrupted rotation cannot leave inaccessible credentials without a recorded recovery path.",
+      "Wrong/missing key fails before destructive changes.",
+      "Restored encrypted backup can be opened only with matching recovery key.",
+      "Old key retirement is separate from rotation completion."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "OPS-02": "in_progress"
+    }
+  },
+  {
+    "id": "OPS-04",
+    "milestone": "M8",
+    "title": "Document and rehearse scoped DB and OIDC secret rotation",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "Unrelated services remain correctly scoped.",
+      "New credential works before old recovery material is retired.",
+      "No partial config exposes a shared owner credential to workers.",
+      "Runbook describes service interruption and recovery accurately."
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "The former non-root operational regression passed packaged hosted recheck. The scoped local and packaged credential lifecycle evidence are tracked separately."
+  },
+  {
+    "id": "OPS-08",
+    "milestone": "M8",
+    "title": "Verify native execution sandbox and independent QA boundaries",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "QA-07"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docker"
+    ],
+    "acceptance_criteria": [
+      "Host/path escape and forbidden network access fail.",
+      "Timeout/excess output does not hang host or silently succeed.",
+      "Forged/stale/cross-scope QA receipt is rejected.",
+      "Model worker never receives host Docker socket as a shortcut."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "QA-07": "in_progress"
+    }
+  },
+  {
+    "id": "QA-02",
+    "milestone": "M8",
+    "title": "Execute existing PostgreSQL process-role tests in isolated CI",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "2deaf4d36d52b7d0078b8a98737c00302773f88f",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/96",
+    "acceptance_criteria": [
+      "No unexpected role-case skips.",
+      "Planner/advisory/patch checkpoint schemas cannot be read across roles.",
+      "Model worker cannot edit protected approvals/configuration/grants.",
+      "Permitted native operations still complete under restricted roles."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "QA-01"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "QA-03",
+    "milestone": "M8",
+    "title": "Promote the existing private-server recovery rehearsal to a gate",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "01a2495011ba59442535325e7076019cf40f2a3c",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/97",
+    "acceptance_criteria": [
+      "Fresh destination reproduces scoped records and artifact bytes.",
+      "Restored old browser sessions are invalid.",
+      "Interrupted effects remain reconciled/unknown without blind replay.",
+      "Nonempty or wrong-revision restore rejected."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "QA-01",
+      "QA-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "QA-04",
+    "milestone": "M8",
+    "title": "Extend the authorization and revocation matrix to native product surfaces",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b9f4c226173eb9c6a72ec0f700cd777382ec0b95",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/100",
+    "acceptance_criteria": [
+      "Unknown route policy is denied.",
+      "Cross-workspace/project object substitution fails.",
+      "Revoked source cannot be retrieved through citation/replay/export.",
+      "UI visibility never supplies authorization."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "QA-02"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "QA-05",
+    "milestone": "M8",
+    "title": "Verify real identity and browser session lifecycle",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "c2ddbc13d832ee8313b4e01930580310bd819242",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/102",
+    "acceptance_criteria": [
+      "Real sign-in produces only authorized workspace visibility.",
+      "Session revocation blocks the affected application's next request.",
+      "Role claims cannot create membership.",
+      "Precheck reports never claim full identity acceptance."
+    ],
+    "direct_prerequisites": [
+      "FND-02",
+      "QA-04"
+    ],
+    "candidate_scope": "Canonical acceptance retained. See the exact-scope regression results for current executions."
+  },
+  {
+    "id": "QA-06",
+    "milestone": "M8",
+    "title": "Strengthen migration invariants and supported-version upgrade checks",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "Missing critical scope FK is detected.",
+      "Existing IDs, approvals, provenance, artifacts and budgets preserved.",
+      "Unsafe downgrade with unrepresentable records refuses before data loss.",
+      "Standalone migration refuses running writers."
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "Migration 0149/0150 upgrade and downgrade guard checks were executed. Complete lifecycle verification across supported packaged revisions remains open."
+  },
+  {
+    "id": "QA-07",
+    "milestone": "M8",
+    "title": "Extend native crash and unknown-effect recovery tests",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker"
+    ],
+    "acceptance_criteria": [
+      "Old lease holder cannot commit after reassignment.",
+      "Unknown provider/external effect is not silently retried.",
+      "Repeated event cannot double charge or elevate permission.",
+      "Cancellation defines a no-new-dispatch boundary."
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "Actual fault processes run with synthetic transport. Wider packaged cancellation, revocation and effects recovery remain open."
+  },
+  {
+    "id": "REL-01",
+    "milestone": "M8",
+    "title": "Execute real native model compatibility and user acceptance",
+    "status": "not_started",
+    "wave": 2,
+    "blocked_by": [
+      "GATE-02",
+      "OPS-01"
+    ],
+    "gates": [
+      "live-model",
+      "browser",
+      "api-scope",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "Each claimed model combination has exact-revision real run/output/review evidence.",
+      "Quoted/reserved/reported/settled costs remain distinguished.",
+      "Keyless/fixture tests are labeled independently.",
+      "Missing provider access leaves that support claim unverified."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "GATE-02": "in_progress",
+      "OPS-01": "in_progress"
+    }
+  },
+  {
+    "id": "REL-02",
+    "milestone": "M8",
+    "title": "Verify candidate provenance dependency scans and licensing",
+    "status": "not_started",
+    "wave": 2,
+    "blocked_by": [
+      "QA-06"
+    ],
+    "gates": [
+      "api-unit",
+      "docker",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "Candidate image evidence resolves to the intended source and digest.",
+      "Missing/invalid provenance or required scan cannot be called passing.",
+      "License/NOTICE changes cover actual redistributed dependencies/assets.",
+      "Scan success is not described as a comprehensive security audit."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "QA-06": "in_progress"
+    }
+  },
+  {
+    "id": "OPS-05",
+    "milestone": "M8",
+    "title": "Add correlated native execution traces with first-party inspection",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "acceptance_criteria": [
+      "One native outcome can be traced across processes.",
+      "Retry attempts link to prior attempt without overwriting evidence.",
+      "Telemetry failure cannot repeat a tool effect.",
+      "Product Run inspection works without external collector."
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "Trace and sink failure cases exist. Runtime-wide platform and protocol correlation remains open."
+  },
+  {
+    "id": "OPS-06",
+    "milestone": "M8",
+    "title": "Unify worker inventory and add bounded operational metrics",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "OPS-05"
+    ],
+    "gates": [
+      "api-unit",
+      "docker",
+      "api-scope"
+    ],
+    "acceptance_criteria": [
+      "New/removed worker reconciles consistently across process registry and reports.",
+      "Stalled lease and queue age cause actionable alert.",
+      "Missing observation cannot clear unresolved reservation warning.",
+      "Metrics cannot disclose tenant content or identifiers."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "OPS-05": "in_progress"
+    }
+  },
+  {
+    "id": "OPS-07",
+    "milestone": "M8",
+    "title": "Enforce workload quotas and fair native admission",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "OPS-01"
+    ],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker"
+    ],
+    "acceptance_criteria": [
+      "Concurrent jobs cannot exceed hard scoped limits.",
+      "One workspace does not indefinitely monopolize workers.",
+      "Cancellation releases only reversible resources.",
+      "Unknown effects remain accounted and are not retried to bypass limits."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "OPS-01": "in_progress"
+    }
+  },
+  {
+    "id": "OPS-09",
+    "milestone": "M8",
+    "title": "Define bounded retention and scoped archive/export lifecycle",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "Dry-run changes no stored content.",
+      "Deletion/export cannot cross workspace or private ownership.",
+      "Provenance remains readable according to retention policy.",
+      "Irreversible purge and backup retention limitations are explicit."
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "Exact reviewed archive and restore exists for one owned, unreferenced private text upload. Wider retained-reference, archive and backup policy acceptance remains open."
+  },
+  {
+    "id": "OPS-10",
+    "milestone": "M8",
+    "title": "Add protected audit retention and export durability policy",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "OPS-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "Export remains workspace/action scoped and audited.",
+      "Sink outage does not silently erase authoritative audit events.",
+      "No credentials or unnecessary payload body exported.",
+      "Retention never deletes required active incident/review evidence without policy."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "OPS-06": "in_progress"
+    }
+  },
+  {
+    "id": "QA-08",
+    "milestone": "M8",
+    "title": "Measure supported-host capacity and recovery performance",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "postgres",
+      "docker",
+      "browser"
+    ],
+    "acceptance_criteria": [
+      "Results include raw counts and environment identity.",
+      "No stranded reservations or cross-scope output under concurrent workload.",
+      "Queue wait and recovery times meet the subsequently accepted threshold.",
+      "Idle worker heartbeat alone does not satisfy useful-outcome benchmark."
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "reason": "Disposable capacity results cover one environment. Supported-host queue and recovery thresholds remain to be demonstrated."
+  },
+  {
+    "id": "E-OPS-01",
+    "milestone": "M8",
+    "title": "Native protocol/registry/release trace and audit correlation, retention and bounded export",
+    "status": "in_progress",
+    "wave": 12,
+    "blocked_by": [
+      "E-GATE-03",
+      "OPS-05",
+      "OPS-10"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "acceptance_criteria": "Correlate actual receipts without raw token/payload leaks; tenant isolation; bounded cardinality",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-GATE-03": "not_started",
+      "OPS-05": "in_progress",
+      "OPS-10": "in_progress"
+    }
+  },
+  {
+    "id": "E-OPS-02",
+    "milestone": "M8",
+    "title": "Restore/migrate typed repository refs and registry artifacts; verify consistency with current secret and identity policy",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-REL-02",
+      "QA-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "acceptance_criteria": "Restore interrupted activation, old schema, missing artifact and revoked membership; no resurrection",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-REL-02": "in_progress",
+      "QA-06": "in_progress"
+    }
+  },
+  {
+    "id": "E-OPS-03",
+    "milestone": "M8",
+    "title": "Private signed packages and optional distribution adapter (evaluate OCI format)",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-GIT-01",
+      "E-REG-03",
+      "REL-02"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "acceptance_criteria": "Verify signature/provenance, trust rotation and quarantine; no mandatory external registry",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-GIT-01": "in_progress",
+      "E-REG-03": "in_progress",
+      "REL-02": "not_started"
+    }
+  },
+  {
+    "id": "GATE-06",
+    "milestone": "M9",
+    "title": "Verify the full declared release evidence packet",
+    "status": "not_started",
+    "wave": 7,
+    "blocked_by": [
+      "GATE-05",
+      "REL-03",
+      "REL-04"
+    ],
+    "gates": [
+      "plan",
+      "docs"
+    ],
+    "acceptance_criteria": [
+      "Every declared release card is transitively covered by accepted evidence.",
+      "Release documentation describes implemented supported behavior only.",
+      "No required gate remains PARTIAL/BLOCKED/NOT_RUN.",
+      "Completion report distinguishes prepared, pushed, merged and deployed states."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "GATE-05": "not_started",
+      "REL-03": "in_progress",
+      "REL-04": "in_progress"
+    }
+  },
+  {
+    "id": "REL-03",
+    "milestone": "M9",
+    "title": "Publish the documented scope and tested upgrade packet",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "GATE-05"
+    ],
+    "gates": [
+      "docs",
+      "plan"
+    ],
+    "acceptance_criteria": [
+      "A new operator can follow the selected supported installation and first task without undocumented framework dependencies.",
+      "Upgrade packet matches exact tested schema/images and states rollback limits.",
+      "Documentation never describes a planned card as implemented.",
+      "Known limitations and unrun environment checks are visible."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "GATE-05": "not_started"
+    }
+  },
+  {
+    "id": "REL-04",
+    "milestone": "M9",
+    "title": "Assemble and verify the integrated release candidate",
+    "status": "in_progress",
+    "wave": 6,
+    "blocked_by": [
+      "GATE-02",
+      "GATE-03",
+      "GATE-04",
+      "GATE-05",
+      "REL-03"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "web",
+      "browser",
+      "live-model"
+    ],
+    "acceptance_criteria": [
+      "Every release claim has candidate-matching evidence.",
+      "No required milestone remains PARTIAL/BLOCKED/NOT_RUN.",
+      "Versioned package and documentation identify the same source/schema/images.",
+      "User receives concrete remaining limitations and handoff status."
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "GATE-02": "in_progress",
+      "GATE-03": "not_started",
+      "GATE-04": "not_started",
+      "GATE-05": "not_started",
+      "REL-03": "in_progress"
+    }
+  },
+  {
+    "id": "E-GATE-05",
+    "milestone": "M9",
+    "title": "Integrated extension release readiness, docs and scope",
+    "status": "not_started",
+    "wave": 13,
+    "blocked_by": [
+      "E-GATE-03",
+      "E-GATE-04",
+      "E-OPS-01",
+      "E-OPS-02",
+      "E-OPS-03",
+      "GATE-06"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "acceptance_criteria": "Supported matrix, tested upgrade/restore, live provider/real IdP where required, honest deferred options; no hidden skips",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "E-GATE-03": "not_started",
+      "E-GATE-04": "not_started",
+      "E-OPS-01": "in_progress",
+      "E-OPS-02": "in_progress",
+      "E-OPS-03": "in_progress",
+      "GATE-06": "not_started"
+    }
+  },
+  {
+    "id": "A-17",
+    "milestone": "M9",
+    "title": "Prove reliable mission delivery and English-only publication",
+    "status": "not_started",
+    "wave": 14,
+    "blocked_by": [
+      "A-12",
+      "A-13",
+      "A-14",
+      "A-15",
+      "A-16",
+      "E-GATE-05",
+      "GATE-06"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "browser",
+      "docker",
+      "live-model"
+    ],
+    "acceptance_criteria": "Exact integrated candidate passes every required check with distinct real model, browser, service and human acceptance evidence; documented limits; no unreviewed locale changes.",
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies remain open.",
+    "prerequisite_states": {
+      "A-12": "in_progress",
+      "A-13": "in_progress",
+      "A-14": "in_progress",
+      "A-15": "in_progress",
+      "A-16": "in_progress",
+      "E-GATE-05": "not_started",
+      "GATE-06": "not_started"
+    }
+  }
+]

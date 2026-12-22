@@ -1,0 +1,3 @@
+attempt,state,version,reservation,reserved_microusd,actual_microusd,send_fences,input_receipts,output_receipts
+1,unknown,4,settled,19815,19815,1,0,0
+2,unknown,3,reserved,19815,,1,0,0

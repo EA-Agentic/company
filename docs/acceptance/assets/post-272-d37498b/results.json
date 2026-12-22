@@ -1,0 +1,4449 @@
+{
+  "source_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+  "source_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+  "reports": {
+    "archive-exact": {
+      "counts": {
+        "PASS": 10
+      },
+      "terminal_summary": [
+        "10 passed in 157.32s (0:02:37)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_retention_policy::test_archive_and_recovery_require_fresh_review_and_preserve_content",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_retention_policy::test_reference_created_after_preview_prevents_archive",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_retention_policy::test_retention_migration_never_discards_a_receipt",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_upload_import_search_and_idempotency",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_upload_rejects_unsafe_and_oversize",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_private_image_attachment_in_chat",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_revoking_artifact_hides_every_import_and_removes_search_chunks",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_artifact_scope_and_integrity",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_artifact_migration_scope_and_downgrade_guard",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_retention_archive_requires_current_owner_and_exact_selected_old_content",
+          "status": "PASS"
+        }
+      ]
+    },
+    "archive": {
+      "counts": {
+        "PASS": 10
+      },
+      "terminal_summary": [
+        "10 passed in 126.39s (0:02:06)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_retention_policy::test_archive_and_recovery_require_fresh_review_and_preserve_content",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_retention_policy::test_reference_created_after_preview_prevents_archive",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_retention_policy::test_retention_migration_never_discards_a_receipt",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_upload_import_search_and_idempotency",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_upload_rejects_unsafe_and_oversize",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_private_image_attachment_in_chat",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_revoking_artifact_hides_every_import_and_removes_search_chunks",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_artifact_scope_and_integrity",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_artifact_migration_scope_and_downgrade_guard",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_managed_artifacts::test_retention_archive_requires_current_owner_and_exact_selected_old_content",
+          "status": "PASS"
+        }
+      ]
+    },
+    "context-exact": {
+      "counts": {
+        "PASS": 9
+      },
+      "terminal_summary": [
+        "9 passed in 215.96s (0:03:35)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_conversation_compaction::test_long_reviewed_history_dispatches_only_exact_bounded_context",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_recent_tail_change_prevents_confirm_and_dispatch",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_existing_extract_v1_row_retains_byte_identity",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[None]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[source]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[receipt]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[manifest]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[short]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_project_compaction::test_project_excerpts_revalidate_after_executor_revocation_and_regrant",
+          "status": "PASS"
+        }
+      ]
+    },
+    "context": {
+      "counts": {
+        "PASS": 9
+      },
+      "terminal_summary": [
+        "9 passed in 199.57s (0:03:19)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_conversation_compaction::test_long_reviewed_history_dispatches_only_exact_bounded_context",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_recent_tail_change_prevents_confirm_and_dispatch",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_existing_extract_v1_row_retains_byte_identity",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[None]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[source]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[receipt]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[manifest]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_conversation_compaction::test_native_summary_is_one_settled_scoped_reply_before_cutoff[short]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_project_compaction::test_project_excerpts_revalidate_after_executor_revocation_and_regrant",
+          "status": "PASS"
+        }
+      ]
+    },
+    "docker-role": {
+      "counts": {
+        "PASS": 68
+      },
+      "terminal_summary": [
+        "68 passed in 49.73s"
+      ],
+      "cases": [
+        {
+          "id": "scripts.tests.test_deployment::test_local_restarting_services_do_not_depend_on_non_restarting_services",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_smoke_checks_browser_origin_as_well_as_direct_api",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_initialization_is_private_idempotent_and_not_printing_secrets",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_env_parser_rejects_ambiguous_configuration[A=one\\nA=two\\n]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_env_parser_rejects_ambiguous_configuration[A=$EXPAND\\n]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_env_parser_rejects_ambiguous_configuration[not an env line\\n]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_deployment_rejects_symlink_and_public_env_file",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_provider_overlay_requires_a_private_explicit_file[local]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_provider_overlay_requires_a_private_explicit_file[server]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_woocommerce_overlay_requires_private_directory",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_agent_woocommerce_overlay_is_opt_in_and_separate",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_role_overlay_requires_thirteen_private_url_files",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_provider_mount_preserves_separate_database_roles",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_role_overlay_rejects_wrong_user_reused_password_and_target",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_overlay_removes_shared_credentials_and_is_opt_in",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_up_provisions_before_starting_applications[db-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_up_provisions_before_starting_applications[db\\napi-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_up_provisions_before_starting_applications[db\\napi-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_role_overlay_separates_database_urls_and_checks_roles",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_up_builds_every_service_from_exact_source_before_start",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_build_revision_distinguishes_archives_and_git_checkouts",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_topology_has_only_private_web_and_scoped_secret_mounts",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_nginx_does_not_log_callback_queries_and_uses_static_spa",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_quiesced_backup_manifest_and_real_workspace_roundtrip",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_backup_failure_has_no_completion_manifest_and_resumes_original_services",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_backup_stops_restartable_writers_and_preserves_a_paused_service",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_tampered_backup_is_rejected_before_restore_commands",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[missing-confirm]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[running-app]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[restarting-app]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[paused-app]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[nonempty-db]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[wrong-revision]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_leaves_services_stopped_and_revokes_sessions",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_first_install_stops_on_failed_preflight",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-299-0-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-300-0-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[False-0-0-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-0-1-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-0-0-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_monitor_still_reports_disk_and_docker_context_failure",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_watch_reports_one_alert_and_recovery",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_reservation_alert_persists_across_missing_observations",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_watch_delivers_current_state_and_retries_across_invocations",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_watch_delivery_keeps_local_alert_and_rejects_redirects",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_prebuilt_install_checks_both_image_ids_before_mutating",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_upgrade_failure_keeps_writers_stopped",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_down_never_deletes_volumes",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_deployment_lock_prevents_overlapping_mutations",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_secret_replacement_is_atomic_private_and_rejects_links",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_volume_operations_reject_remote_context",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_standalone_migration_refuses_running_writers",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_up_blocks_pending_migration_when_api_is_absent_and_worker_is_restarting",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_identity_report_is_saved_privately_without_acceptance_claim[PRECHECKS_PASS-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_identity_report_is_saved_privately_without_acceptance_claim[BLOCKED-2]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_identity_preflight_rejects_wrong_running_revision",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_requires_explicit_consent_and_worker_before_any_call",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_refuses_existing_report_before_any_call",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_probe_report_is_private_and_scoped_to_one_worker[PROBE_PASS-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_probe_report_is_private_and_scoped_to_one_worker[BLOCKED-2]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_reserves_report_and_records_unknown_without_raw_output[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_reserves_report_and_records_unknown_without_raw_output[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_roles_prepare_separately_and_block_drift",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_runtime_copy_is_private_idempotent_and_detects_drift",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_runtime_copy_rejects_source_as_target_and_public_source",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_missing_helper_image_is_pulled_before_any_secret_mount",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_copy_failure_does_not_publish_an_incomplete_directory",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_unexpected_role_is_rejected_before_mount",
+          "status": "PASS"
+        }
+      ]
+    },
+    "evaluation-v3": {
+      "counts": {
+        "PASS": 1
+      },
+      "terminal_summary": [
+        "1 passed in 47.44s"
+      ],
+      "cases": [
+        {
+          "id": "test_evaluation_v3::test_both_published_contracts_are_exact_required_cases",
+          "status": "PASS"
+        }
+      ]
+    },
+    "gate02-run": {
+      "counts": {
+        "PASS": 97,
+        "SKIPPED": 1
+      },
+      "terminal_summary": [
+        "97 passed, 1 skipped in 733.34s (0:12:13)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_provider_egress::test_dns_requires_all_answers_to_be_public",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_dns_timeout_fails_closed",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_pinned_tls_single_post_and_no_proxy",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_pre_send_dns_wait_respects_request_budget[5-5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_pre_send_dns_wait_respects_request_budget[60-12]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_model_listing_uses_single_get_without_request_body",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_redirect_is_not_followed_and_unknown_outcome_is_retained",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_rejected_status_is_observable_without_response_body_or_key",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_discovery_redirect_is_not_followed",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_network_failures_never_echo_credential_or_silently_retry",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_invalid_endpoints_and_oversized_or_bad_responses_are_rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_truncated_response_is_not_accepted",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_transport_uses_real_tls_hostname_and_single_http_request",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_invalid_response_records_bounded_diagnostic_without_retry[<html>provider-private-body</html>-text/html; private=secret-invalid_json-html]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_invalid_response_records_bounded_diagnostic_without_retry[data: provider-private-body\\n\\n-text/event-stream-invalid_json-event_stream]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_invalid_response_records_bounded_diagnostic_without_retry[{\"choices\": [], \"choices\": [\"provider-private-body\"]}-application/json-duplicate_member-json]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_invalid_response_records_bounded_diagnostic_without_retry[{\"usage\": {\"cost\": NaN}}-application/json-nonfinite_number-json]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_invalid_response_records_bounded_diagnostic_without_retry[{\"usage\": {\"cost\": 1e9999}}-application/json-nonfinite_number-json]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_invalid_response_records_bounded_diagnostic_without_retry[[\"provider-private-body\"]-application/json-non_object-json]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_invalid_response_records_bounded_diagnostic_without_retry[-application/json-empty_body-json]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_complete_response_preserves_identity_and_usage[json]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_complete_response_preserves_identity_and_usage[chunked-sse]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_complete_response_preserves_identity_and_usage[full-sse]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[disabled]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[explicitly-streaming]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[missing-usage]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[invalid-usage]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[malformed-json]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[missing-done]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[missing-finish]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[duplicate-finish]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[duplicate-done]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[conflicting-id]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[conflicting-model]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[duplicate-usage]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[trailing-frame]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[truncated-frame]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[invalid-media]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[invalid-encoding]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_unusable_sse_is_unknown_after_one_request[too-many-events]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_sse_mode_preserves_http_transport_failures[http-PROVIDER_REJECTED]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_sse_mode_preserves_http_transport_failures[timeout-PROVIDER_TIMEOUT]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_egress::test_sse_mode_preserves_http_transport_failures[truncated-RESPONSE_INCOMPLETE]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_complete_text_and_usage_are_preserved_without_logging_content",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_configured_alias_retains_reported_identity",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_rejects_ambiguous_or_unpriced_responses[change0-MODEL_MISMATCH]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_rejects_ambiguous_or_unpriced_responses[change1-MODEL_MISMATCH]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_rejects_ambiguous_or_unpriced_responses[change2-CHOICES_INVALID]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_rejects_ambiguous_or_unpriced_responses[change3-RESPONSE_INCOMPLETE]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_rejects_ambiguous_or_unpriced_responses[change4-TOOLS_UNSUPPORTED]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_rejects_ambiguous_or_unpriced_responses[change5-USAGE_MISSING]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_rejects_ambiguous_or_unpriced_responses[change6-USAGE_INVALID]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_rejects_ambiguous_or_unpriced_responses[change7-USAGE_INVALID]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_is_only_a_bounded_untrusted_proposal",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_identity_and_usage_errors[change0-MODEL_MISMATCH]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_identity_and_usage_errors[change1-CHOICES_INVALID]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_identity_and_usage_errors[change2-USAGE_MISSING]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_identity_and_usage_errors[change3-USAGE_INVALID]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>4]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"secret\",\"query\":\"different\"}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"secret\",\"extra\":true}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"\\\\u0000\"}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"   \"}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_provider_results::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"valid\", \"limit\":99}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_managed_plan_lifecycle[proposed]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_managed_plan_lifecycle[unknown]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_managed_plan_lifecycle[invalid]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_managed_plan_lifecycle[recover]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_budgeted_mission_under_separate_postgres_roles",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_priced_revision_uses_exact_saved_answers_and_one_send[recovered]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_priced_revision_uses_exact_saved_answers_and_one_send[unchanged]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_priced_revision_uses_exact_saved_answers_and_one_send[unknown]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_mission_provider_response_contract[json]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_mission_provider_response_contract[opted-in]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_mission_provider_response_contract[unlisted]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mission_plan_model::test_mission_provider_response_contract[missing-usage]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_dispatch_commits_claim_then_stores_answer_once",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_owner_can_cancel_after_claim_before_send[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_owner_can_cancel_after_claim_before_send[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_pause_committed_before_presend_settlement_is_preserved",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_membership_change_after_claim_blocks_plain_chat[revoked]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_membership_change_after_claim_blocks_plain_chat[viewer]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_connection_change_after_claim_blocks_first_send[disabled]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_connection_change_after_claim_blocks_first_send[rotated]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_bad_usage_is_unknown_and_never_replayed",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_transport_exception_is_unknown_without_leaking_secret",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_proven_pre_send_failure_releases_reservation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_possible_send_failure_keeps_reservation[unchanged]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_possible_send_failure_keeps_reservation[disable]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_possible_send_failure_keeps_reservation[replace]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_chat_dispatch::test_second_turn_receives_only_settled_first_answer",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_model_unknown_close::test_admin_full_charge_is_idempotent_and_run_remains_unknown",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_model_unknown_close::test_unknown_close_is_admin_only_and_workspace_scoped",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_model_unknown_close::test_reviewed_usage_prices_all_calls_without_completing_the_run",
+          "status": "PASS"
+        }
+      ]
+    },
+    "mcp-sdk": {
+      "counts": {
+        "PASS": 1
+      },
+      "terminal_summary": [
+        "1 passed in 51.98s"
+      ],
+      "cases": [
+        {
+          "id": "docs.acceptance.assets.mcp-sdk.test_client::test_native_mcp_catalog_and_exact_reads",
+          "status": "PASS"
+        }
+      ]
+    },
+    "network": {
+      "counts": {
+        "PASS": 16
+      },
+      "terminal_summary": [
+        "16 passed in 209.69s (0:03:29)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_ag_ui_network::test_network_revoke_closes_lease_and_reconnect_replays_only_unseen_events",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[{\"x\":1,\"x\":2}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[{\"x\":1e999}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[{\"x\":NaN}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[{\"x\":\"\\ud800\"}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[{\"\\ud800\":1}]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[\\xff\\xfe{\\x00\"\\x00x\\x00\"\\x00:\\x001\\x00}\\x00]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_interoperability_json_rejects_ambiguous_values[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_openapi_exact_preview_import_replay_and_operator_revocation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_signed_cloudevent_dedup_and_exact_outbox_ack",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_ag_ui_committed_events_reconnect_exact_cursor_and_revoke",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_a2ui_and_mcp_app_exact_surface_is_prepare_only",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m6_interoperability::test_a2a_pinned_status_and_peer_quarantine_with_live_scope",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_telemetry::test_broken_observer_does_not_repeat_the_tool_or_provider",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_operational_reservations::test_outstanding_unknown_is_not_a_ledger_error",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_operational_reservations::test_project_counter_drift_is_scope_only_and_read_only",
+          "status": "PASS"
+        }
+      ]
+    },
+    "offline-export": {
+      "counts": {
+        "PASS": 2
+      },
+      "terminal_summary": [
+        "2 passed, 4 deselected in 102.89s (0:01:42)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_m4_exports::test_offline_export[document.pdf]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m4_exports::test_offline_export[document.docx]",
+          "status": "PASS"
+        }
+      ]
+    },
+    "offline-workbench-retry": {
+      "counts": {
+        "PASS": 2
+      },
+      "terminal_summary": [
+        "2 passed in 64.64s (0:01:04)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_workbench_jobs::test_offline_transfer[terminal.inspect-M2_WORKBENCH_TEST_IMAGE-command.json]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_workbench_jobs::test_offline_transfer[document.outline-M4_OUTLINE_TEST_IMAGE-outline.json]",
+          "status": "PASS"
+        }
+      ]
+    },
+    "offline-workbench": {
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1
+      },
+      "terminal_summary": [
+        "1 failed, 1 passed in 91.35s (0:01:31)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_workbench_jobs::test_offline_transfer[terminal.inspect-M2_WORKBENCH_TEST_IMAGE-command.json]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_workbench_jobs::test_offline_transfer[document.outline-M4_OUTLINE_TEST_IMAGE-outline.json]",
+          "status": "FAIL"
+        }
+      ]
+    },
+    "organization-exact": {
+      "counts": {
+        "PASS": 26,
+        "SKIPPED": 3
+      },
+      "terminal_summary": [
+        "26 passed, 3 skipped in 498.22s (0:08:18)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_organization::test_builtin_templates_are_real_data_and_install_in_one_workspace",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_preview_reports_conflicts_before_writing_any_team_or_agent",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_concurrent_template_confirmation_creates_one_team",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "tests.test_organization::test_reporting_cycle_and_single_manager_guards_and_editable_relations",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_agent_profile_versioning_and_team_membership_updates",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_disabling_agent_preserves_existing_membership_reporting_and_accountable_owner",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_mission_owner_consultation_does_not_transfer_but_handoff_does",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_nested_consults_enforce_hop_budget_and_no_cycles",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_escalation_needs_configured_manager_and_scope",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_custom_templates_can_evolve_without_mutating_old_versions",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_example_preserves_authority_and_reviews_each_revision",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides4]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides7]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_portable_template_import_reviews_revisions_and_preserves_existing_team",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_portable_template_import_rejects_unknown_fields_and_invalid_reporting",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_team_template_upgrade_merges_nonoverlapping_changes_and_replays_once",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_team_upgrade_refuses_conflicting_role_or_unproven_lineage",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_team_upgrade_preserves_relationships_and_shared_profiles",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_concurrent_team_upgrade_reuses_the_same_role_profiles",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "tests.test_organization::test_concurrent_portable_import_saves_one_template_revision",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "tests.test_organization::test_auto_consult_chooses_capable_specialist_with_declared_relation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_auto_consult_rejects_missing_skill_disabled_agent_and_cross_workspace",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_auto_consult_respects_parent_lineage_and_hop_budget",
+          "status": "PASS"
+        }
+      ]
+    },
+    "pg-context": {
+      "counts": {
+        "PASS": 1
+      },
+      "terminal_summary": [
+        "1 passed in 14.48s"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_project_compaction::test_project_excerpts_revalidate_after_executor_revocation_and_regrant",
+          "status": "PASS"
+        }
+      ]
+    },
+    "pg-exits-fresh": {
+      "counts": {
+        "PASS": 3
+      },
+      "terminal_summary": [
+        "3 passed in 23.72s"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_native_recovery_faults::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_native_recovery_faults::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_native_recovery_faults::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+          "status": "PASS"
+        }
+      ]
+    },
+    "pg-org": {
+      "counts": {
+        "PASS": 3
+      },
+      "terminal_summary": [
+        "3 passed, 26 deselected in 14.55s"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_organization::test_concurrent_template_confirmation_creates_one_team",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_concurrent_team_upgrade_reuses_the_same_role_profiles",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_concurrent_portable_import_saves_one_template_revision",
+          "status": "PASS"
+        }
+      ]
+    },
+    "pg-planner-exact": {
+      "counts": {
+        "PASS": 1
+      },
+      "terminal_summary": [
+        "1 passed, 11 deselected in 10.67s"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_mission_plan_model::test_budgeted_mission_under_separate_postgres_roles",
+          "status": "PASS"
+        }
+      ]
+    },
+    "pg-rotation": {
+      "counts": {
+        "PASS": 3
+      },
+      "terminal_summary": [
+        "3 passed in 2.57s"
+      ],
+      "cases": [
+        {
+          "id": "scripts.tests.test_provider_master_key_rotation::test_rotation_key_files_canonical_private_and_not_links",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_provider_master_key_rotation::test_rotation_rejects_non_postgresql_target",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_provider_master_key_rotation::test_postgres_rotation_bound_atomic_and_replay",
+          "status": "PASS"
+        }
+      ]
+    },
+    "pg-schema": {
+      "counts": {
+        "PASS": 2
+      },
+      "terminal_summary": [
+        "2 passed in 36.48s"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_config_publications::test_publication_migration_preserves_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_retention_policy::test_retention_migration_never_discards_a_receipt",
+          "status": "PASS"
+        }
+      ]
+    },
+    "publication-browser-retry": {
+      "counts": {
+        "PASS": 4
+      },
+      "terminal_summary": [
+        "4 passed in 89.86s (0:01:29)"
+      ],
+      "cases": [
+        {
+          "id": "test_publication_browser_retry::test_publish_and_pin[320-light]",
+          "status": "PASS"
+        },
+        {
+          "id": "test_publication_browser_retry::test_publish_and_pin[320-dark]",
+          "status": "PASS"
+        },
+        {
+          "id": "test_publication_browser_retry::test_publish_and_pin[390-light]",
+          "status": "PASS"
+        },
+        {
+          "id": "test_publication_browser_retry::test_publish_and_pin[390-dark]",
+          "status": "PASS"
+        }
+      ]
+    },
+    "publication-browser": {
+      "counts": {
+        "FAIL": 4
+      },
+      "terminal_summary": [
+        "4 failed in 333.59s (0:05:33)"
+      ],
+      "cases": [
+        {
+          "id": "test_publication_browser::test_publish_and_pin[320-light]",
+          "status": "FAIL"
+        },
+        {
+          "id": "test_publication_browser::test_publish_and_pin[320-dark]",
+          "status": "FAIL"
+        },
+        {
+          "id": "test_publication_browser::test_publish_and_pin[390-light]",
+          "status": "FAIL"
+        },
+        {
+          "id": "test_publication_browser::test_publish_and_pin[390-dark]",
+          "status": "FAIL"
+        }
+      ]
+    },
+    "publications": {
+      "counts": {
+        "PASS": 17
+      },
+      "terminal_summary": [
+        "17 passed in 332.20s (0:05:32)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_config_publications::test_admin_model_contract_can_be_pinned_without_a_connection",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_config_publications::test_publication_migration_preserves_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_config_repository_replay::test_atomic_agent_and_skill_commit_and_branch_compare_and_swap",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_config_runtime_activation::test_protected_runtime_activation_and_rollback",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_config_runtime_activation::test_runtime_activation_requires_current_workspace_admin",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mcp_registry::test_mcp_catalog_requires_operator_approval_and_workspace_admin",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mcp_registry::test_stateless_catalog_exchange_and_failed_refresh_keep_saved_revision",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mcp_registry::test_catalog_pagination_uses_the_same_session_and_digest",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_mcp_registry::test_catalog_rejects_repeated_cursor_duplicate_tool_and_unbounded_pages",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m7_native_evaluation::test_versioned_preview_recheck_and_reviewed_release",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m7_native_evaluation::test_required_external_remains_blocked_and_cannot_be_reviewed",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m7_native_evaluation::test_historical_suite_remains_readable[native-config-evaluation/v1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m7_native_evaluation::test_historical_suite_remains_readable[native-config-evaluation/v2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m7_native_evaluation::test_recheck_refuses_current_role_revocation_and_independent_review",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m7_native_evaluation::test_impact_follows_dependency_edges_and_v2_covers_new_native_resources",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_m7_native_evaluation::test_current_case_drift_cannot_be_reviewed",
+          "status": "PASS"
+        }
+      ]
+    },
+    "restricted-summary-retry": {
+      "counts": {
+        "PASS": 2
+      },
+      "terminal_summary": [
+        "2 passed in 13.13s"
+      ],
+      "cases": [
+        {
+          "id": "test_restricted_summary_retry::test_restricted_worker_summary_receipt[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "test_restricted_summary_retry::test_restricted_worker_summary_receipt[True]",
+          "status": "PASS"
+        }
+      ]
+    },
+    "restricted-summary": {
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1
+      },
+      "terminal_summary": [
+        "1 failed, 1 passed in 10.65s"
+      ],
+      "cases": [
+        {
+          "id": "test_restricted_summary::test_restricted_worker_summary_receipt[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "test_restricted_summary::test_restricted_worker_summary_receipt[True]",
+          "status": "FAIL"
+        }
+      ]
+    },
+    "retention-browser-retry": {
+      "counts": {
+        "PASS": 2
+      },
+      "terminal_summary": [
+        "2 passed in 97.08s (0:01:37)"
+      ],
+      "cases": [
+        {
+          "id": "test_retention_browser_retry::test_owner_recovers_from_lost_archive_response[320-light]",
+          "status": "PASS"
+        },
+        {
+          "id": "test_retention_browser_retry::test_owner_recovers_from_lost_archive_response[390-dark]",
+          "status": "PASS"
+        }
+      ]
+    },
+    "retention-browser": {
+      "counts": {
+        "FAIL": 1
+      },
+      "terminal_summary": [
+        "1 failed in 32.55s"
+      ],
+      "cases": [
+        {
+          "id": "test_retention_browser::test_owner_recovers_from_lost_archive_response[320-light]",
+          "status": "FAIL"
+        }
+      ]
+    },
+    "roles": {
+      "counts": {
+        "PASS": 80,
+        "SKIPPED": 4
+      },
+      "terminal_summary": [
+        "80 passed, 4 skipped in 576.76s (0:09:36)"
+      ],
+      "cases": [
+        {
+          "id": "tests.test_database_process_role::test_role_guard_rejects_invalid_role_name",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_role_guard_cannot_be_satisfied_by_sqlite",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_api_role_cannot_write_migration_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_api_role_cannot_read_archive_bytes_or_write_operator_evidence",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_snapshot_worker]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_patch_model_worker]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_role_denies_missing_read_or_extra_write",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_native_task_scope_is_reserved_for_the_model_worker",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_executor_role_rejects_schema_create_or_model_secret_read",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_git_role_rejects_model_read_and_unowned_job_creation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_qa_role_cannot_approve_or_modify_mission",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_snapshot_role_cannot_read_model_secrets_or_create_drafts",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_planner_role_reads_only_the_settled_plan_projection",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_dispatcher]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_coordinator]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_delivery]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_interactions]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_planner_worker]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_advisory_worker]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_patch_model_worker]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_candidates]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_decisions]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[mission_task_document_returns]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-denied-native_origin_pin]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-extra-native_direct_sources]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_model_worker-extra-native_origin_pin]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_executor-extra-native_direct_sources]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_api-denied-parent_doc_proof(text,text,text,text)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_advisory_worker-denied-parent_doc_context(text,text)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-denied-parent_doc_current(text,text)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-extra-parent_doc_context(text,text)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_advisory_worker-extra-parent_doc_proof(text,text,text,text)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-extra-claim_advisory_without_document(text,text,text,text,text,integer,integer)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_api-denied-INSERT]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_api-extra-UPDATE]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_advisory_worker-extra-SELECT]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_model_worker-extra-SELECT]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_api-denied-public.agentic_company_synthesis_material(text,text)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_model_worker-denied-public.agentic_company_synthesis_material(text,text)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_advisory_worker-extra-public.agentic_company_synthesis_material(text,text)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_api-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_model_worker-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_dispatcher-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_mission_links-mission_id-agentic_company_dispatcher]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_mission_links-mission_id-agentic_company_interactions]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_mission_links-mission_id-agentic_company_advisory_worker]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_task_links-task_id-agentic_company_dispatcher]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_task_links-task_id-agentic_company_interactions]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_task_links-task_id-agentic_company_advisory_worker]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_db_role_provision::test_worker_cannot_provision_roles",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_db_role_provision::test_role_creation_idempotence_authentication_and_revoke",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "tests.test_organization::test_builtin_templates_are_real_data_and_install_in_one_workspace",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_preview_reports_conflicts_before_writing_any_team_or_agent",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_concurrent_template_confirmation_creates_one_team",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "tests.test_organization::test_reporting_cycle_and_single_manager_guards_and_editable_relations",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_agent_profile_versioning_and_team_membership_updates",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_disabling_agent_preserves_existing_membership_reporting_and_accountable_owner",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_mission_owner_consultation_does_not_transfer_but_handoff_does",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_nested_consults_enforce_hop_budget_and_no_cycles",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_escalation_needs_configured_manager_and_scope",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_custom_templates_can_evolve_without_mutating_old_versions",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_example_preserves_authority_and_reviews_each_revision",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides4]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_blueprint_rejects_unsupported_contracts[overrides7]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_portable_template_import_reviews_revisions_and_preserves_existing_team",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_portable_template_import_rejects_unknown_fields_and_invalid_reporting",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_team_template_upgrade_merges_nonoverlapping_changes_and_replays_once",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_team_upgrade_refuses_conflicting_role_or_unproven_lineage",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_team_upgrade_preserves_relationships_and_shared_profiles",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_concurrent_team_upgrade_reuses_the_same_role_profiles",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "tests.test_organization::test_concurrent_portable_import_saves_one_template_revision",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "tests.test_organization::test_auto_consult_chooses_capable_specialist_with_declared_relation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_auto_consult_rejects_missing_skill_disabled_agent_and_cross_workspace",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.test_organization::test_auto_consult_respects_parent_lineage_and_hop_budget",
+          "status": "PASS"
+        }
+      ]
+    },
+    "scripts": {
+      "counts": {
+        "PASS": 346,
+        "SKIPPED": 2
+      },
+      "terminal_summary": [
+        "346 passed, 2 skipped, 101 subtests passed in 466.26s (0:07:46)"
+      ],
+      "cases": [
+        {
+          "id": "scripts.tests.test_accept_woo_catalog::test_staging_check_is_read_only_until_explicitly_executed",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_accept_woo_catalog::test_production_and_foreign_receipts_fail_closed",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_native_receipt_projection_and_boundaries",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[{\"x\":1e999}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[{\"x\":\"\\udc00\"}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[{\"x\":1,\"x\":2}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_strict_acp_json[\\xff\\xfe{\\x00\"\\x00x\\x00\"\\x00:\\x000\\x00}\\x00]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_rpc_cancel_no_duplicate_remote_request_or_false_cancellation",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_agentic_acp::test_session_rejects_changed_task_receipt",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_receipt_requires_consistent_test_inventory",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_failed_readiness_removes_only_the_disposable_container",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_remote_docker_context_cannot_create_fixture",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_dirty_checkout_cannot_publish_passing_evidence",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_approval_regressions_are_isolated_and_skips_fail[sqlite]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ci_postgres_roles::test_approval_regressions_are_isolated_and_skips_fail[postgres]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_single_column_primary_key_references_have_executed_audit_coverage",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_empty_current_schema_passes_and_mismatches_are_counted",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_missing_requested_workspace_is_counted_as_a_target_claim",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_qa_receipt_payload_audit_checks_identity_and_canonical_bytes",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_missing_tables_are_not_called_clean",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_duplicate_audit_counts_groups_without_returning_keys",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_task_return_audit_detects_parent_task_scope_mismatch",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_task_dependency_audit_detects_cross_mission_link_in_same_workspace",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_history_audit_rejects_nonnull_mission_claim_on_standalone_task_but_accepts_absent_claim",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_work_report_audit_detects_wrong_plan_and_foreign_attachment",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_goal_and_project_links_detect_cross_workspace_and_orphan_without_data_leak",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_run_grant_unknown_close_and_qa_receipt_scope_are_audited",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_static_qa_audit_checks_mission_and_worktree_against_the_execution",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_collaboration_audit_checks_optional_parent_mission_and_actor",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_active_skill_audit_checks_slug_and_allows_inactive_pointer",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_qa_receipt_audit_detects_wrong_scope_and_review_binding",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_data_integrity_audit::test_composite_scope_checks_match_the_entire_key",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_demo_workspace::test_demo_creates_a_real_blocked_task_and_keeps_replayed_state[workshop-Review the workshop invitation-Prepare the final workshop invitation-# Community workshop invitation-Confirmed the agenda. Event date and access details need confirmation.]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_demo_workspace::test_demo_creates_a_real_blocked_task_and_keeps_replayed_state[software-Verify the preview health endpoint-Write preview release notes-# Preview release checklist-Fixture evidence: HTTP 200, {\"status\":\"ok\",\"scope\":\"api-only\"}.]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_demo_workspace::test_demo_rejects_a_nonlocal_instance_before_creating_records",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_restarting_services_do_not_depend_on_non_restarting_services",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_smoke_checks_browser_origin_as_well_as_direct_api",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_initialization_is_private_idempotent_and_not_printing_secrets",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_env_parser_rejects_ambiguous_configuration[A=one\\nA=two\\n]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_env_parser_rejects_ambiguous_configuration[A=$EXPAND\\n]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_env_parser_rejects_ambiguous_configuration[not an env line\\n]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_deployment_rejects_symlink_and_public_env_file",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_provider_overlay_requires_a_private_explicit_file[local]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_provider_overlay_requires_a_private_explicit_file[server]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_woocommerce_overlay_requires_private_directory",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_agent_woocommerce_overlay_is_opt_in_and_separate",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_role_overlay_requires_thirteen_private_url_files",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_provider_mount_preserves_separate_database_roles",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_role_overlay_rejects_wrong_user_reused_password_and_target",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_overlay_removes_shared_credentials_and_is_opt_in",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_up_provisions_before_starting_applications[db-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_up_provisions_before_starting_applications[db\\napi-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_role_up_provisions_before_starting_applications[db\\napi-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_role_overlay_separates_database_urls_and_checks_roles",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_up_builds_every_service_from_exact_source_before_start",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_local_build_revision_distinguishes_archives_and_git_checkouts",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_topology_has_only_private_web_and_scoped_secret_mounts",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_nginx_does_not_log_callback_queries_and_uses_static_spa",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_quiesced_backup_manifest_and_real_workspace_roundtrip",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_backup_failure_has_no_completion_manifest_and_resumes_original_services",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_backup_stops_restartable_writers_and_preserves_a_paused_service",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_tampered_backup_is_rejected_before_restore_commands",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[missing-confirm]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[running-app]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[restarting-app]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[paused-app]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[nonempty-db]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_requires_explicit_matching_empty_destination[wrong-revision]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_restore_leaves_services_stopped_and_revokes_sessions",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_first_install_stops_on_failed_preflight",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-299-0-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-300-0-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[False-0-0-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-0-1-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_report_checks_live_sources_and_never_certifies_release[True-0-0-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_monitor_still_reports_disk_and_docker_context_failure",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_runtime_watch_reports_one_alert_and_recovery",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_reservation_alert_persists_across_missing_observations",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_watch_delivers_current_state_and_retries_across_invocations",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_watch_delivery_keeps_local_alert_and_rejects_redirects",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_prebuilt_install_checks_both_image_ids_before_mutating",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_upgrade_failure_keeps_writers_stopped",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_down_never_deletes_volumes",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_deployment_lock_prevents_overlapping_mutations",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_secret_replacement_is_atomic_private_and_rejects_links",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_volume_operations_reject_remote_context",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_standalone_migration_refuses_running_writers",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_up_blocks_pending_migration_when_api_is_absent_and_worker_is_restarting",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_identity_report_is_saved_privately_without_acceptance_claim[PRECHECKS_PASS-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_identity_report_is_saved_privately_without_acceptance_claim[BLOCKED-2]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_identity_preflight_rejects_wrong_running_revision",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_requires_explicit_consent_and_worker_before_any_call",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_refuses_existing_report_before_any_call",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_probe_report_is_private_and_scoped_to_one_worker[PROBE_PASS-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_probe_report_is_private_and_scoped_to_one_worker[BLOCKED-2]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_reserves_report_and_records_unknown_without_raw_output[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_paid_probe_reserves_report_and_records_unknown_without_raw_output[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_deployment::test_server_roles_prepare_separately_and_block_drift",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_eval_harness::test_manifest_rejects_arbitrary_commands_and_duplicate_ids",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_eval_harness::test_fixture_pass_cannot_turn_unrun_real_provider_into_full_pass",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_eval_harness::test_terminal_pass_text_without_receipt_is_a_failure",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_eval_harness::test_failure_or_timeout_is_not_reported_as_pass",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_eval_harness::test_private_report_is_exclusive",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_eval_harness::test_private_corpus_gate_keeps_provider_unrun_and_omits_document_text",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_evaluate_platform::test_manifest_pins_approved_tests_and_dataset",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_evaluate_platform::test_evaluation_cannot_promote_live_cases_and_records_fixture_failure",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_evaluate_platform::test_platform_all_skipped_fixture_is_explicit",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_evaluate_platform::test_unapproved_node_and_duplicate_case_are_rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_evaluate_platform::test_report_is_private_and_cannot_overwrite",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_receipts::test_junit_counts_and_malformed_report",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_receipts::test_missing_results_never_reports_pass",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_receipts::test_junit_symlink_rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_snapshot_contains_only_selected_hashed_bytes",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_nonregular_file_is_rejected_without_waiting[source]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_nonregular_file_is_rejected_without_waiting[receipt]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_hash_change_blocks_execution_before_docker",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_path_policy[../secret.py]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_path_policy[/etc/passwd]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_path_policy[src/.env]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_path_policy[.git/config.py]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_path_policy[tests/../other.py]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_path_policy[src//other.py]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_path_policy[src/./a.py]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_path_policy[src/link\\\\escape.py]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_path_policy[src/unexpected.sh]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_path_policy[src/node_modules/mod.py]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_symlink_file_and_directory_cannot_be_read",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_no_tests_and_duplicate_files_blocked",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_exact_docker_policy_enforced",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_sandbox_exit_is_the_only_functional_verdict[0-passed-passed]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_sandbox_exit_is_the_only_functional_verdict[1-failed-failed]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_sandbox_exit_is_the_only_functional_verdict[5-blocked-not_run]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_sandbox_exit_is_the_only_functional_verdict[125-blocked-not_run]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_missing_prebuilt_image_never_runs_source",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_required_gvisor_cannot_fall_back_to_the_default_runtime",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_timeout_kills_named_docker_container",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_invalid_manifest_is_a_blocker",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_file_size_limits",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_non_object_manifest_fails_closed",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_functional_qa_sandbox::test_hardlink_to_external_file_refused",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_all_skipped_or_unexecuted_pass_does_not_complete",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_created_proposed_file_is_valid_after_task_has_started",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_done_needs_commit_pr_or_local_reason_and_every_gate",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_done_requires_completed_predecessors_and_traceable_evidence",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_duplicate_ids_and_invalid_enums_contracts_gates_are_rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_duplicate_json_object_keys_fail_instead_of_overwriting_progress",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_latest_gate_evidence_controls_completion_and_commit_must_match",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_missing_dependency_and_cycles_are_diagnosed",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_proposed_new_and_existing_paths_are_distinct_and_safe",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_ready_selection_honors_dependencies_and_both_active_and_batch_locks",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_render_is_deterministic_complete_and_does_not_edit_json",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_required_arrays_and_locks_reject_malformed_values_without_crashing",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_show_limits_prompt_to_selected_card_and_supports_json",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_source_index_option_works_before_or_after_validate",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_source_index_supplements_real_files_but_does_not_hide_bad_paths",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_unknown_progress_task_and_status_are_rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_valid_card_and_unrecorded_tasks_are_not_done",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_a_failed_independent_review_cannot_be_hidden_by_passing_fixture_checks",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_actual_case_outcomes_control_counts_and_overall_status",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_applicable_source_can_bind_explicit_changes_between_real_checkouts",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_browser_evidence_binds_the_exact_screenshot_and_context",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_browser_requires_artifact_coverage_and_matching_environment",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_duplicate_receipt_ids_cannot_hide_a_contradictory_observation",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_exact_commit_and_pr_merge_tree_identity_are_not_interchangeable",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_human_review_is_distinct_and_references_the_capture_actually_reviewed",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_live_model_cannot_be_replaced_by_fixture_or_connectivity_metadata",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_malformed_nested_evidence_and_non_json_counts_fail_without_crashing",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_missing_selected_case_and_duplicate_case_status_are_rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_mixed_partial_and_blocked_receipts_remain_truthful_but_not_done",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_partial_mirror_uses_verified_files_without_a_fictional_checkout",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_published_schema_and_example_receipts_match_runtime_contract",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_real_service_gates_require_the_real_service_and_role_context",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_shared_artifact_reference_cannot_claim_two_capture_identities",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_unit_or_source_evidence_cannot_be_promoted_to_other_gate_classes",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_implementation_plan.EvidenceContractTests::test_unsafe_public_references_are_rejected_without_opening_them",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_keycloak_fixture::test_browser_profile_scope_is_declared_and_assigned",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_keycloak_fixture::test_api_scope_maps_audience_and_authenticated_subject_in_access_token",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_knowledge_benchmark::test_fixed_lexical_dataset_covers_scope_revision_revoke_and_no_answer",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_knowledge_benchmark::test_benchmark_detects_a_wrong_expected_source",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_knowledge_benchmark::test_local_corpus_measurement_uses_real_file_hashes_and_workspace_scope",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_knowledge_benchmark::test_local_corpus_reader_rejects_final_symlink",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_knowledge_benchmark::test_versioned_retrieval_corpus_reports_reproducible_authorized_scores",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_knowledge_benchmark::test_benchmark_rejects_relevant_but_unverifiable_hits[private-result-denied_hit_count]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_knowledge_benchmark::test_benchmark_rejects_relevant_but_unverifiable_hits[stale-revision-stale_hit_count]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_knowledge_benchmark::test_benchmark_rejects_relevant_but_unverifiable_hits[wrong-quote-invalid_citation_count]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_knowledge_benchmark::test_empty_benchmark_cannot_report_success",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_runtime_copy_is_private_idempotent_and_detects_drift",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_runtime_copy_rejects_source_as_target_and_public_source",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_missing_helper_image_is_pulled_before_any_secret_mount",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_copy_failure_does_not_publish_an_incomplete_directory",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_db_role_secrets::test_unexpected_role_is_rejected_before_mount",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_runtime_report::test_unversioned_database_and_unlabelled_image_are_not_claimed_equal",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_runtime_report::test_observation_failure_is_unknown",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_runtime_report::test_extracted_source_does_not_report_parent_git_revision",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_local_runtime_report::test_worker_and_web_revisions_must_match_alongside_api",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_mcp_deployment_profile::test_mcp_endpoint_approval_environment_is_consistent[compose.yml]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_mcp_deployment_profile::test_mcp_endpoint_approval_environment_is_consistent[compose.server.yml]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_additional_ledger_cannot_override_core",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_complete_inventory_and_status",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_cycle",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_done_without_evidence_fails_closed",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_duplicate_assignment",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_extension_owner_must_be_unique_and_cover_every_card",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_in_progress_card_requires_exact_commit",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_missing_assignment",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_pending_keeps_started_cards_and_does_not_infer_acceptance",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_ready_respects_dependencies",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_program_plan.ProgramPlanTests::test_unknown_dependency",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_provider_master_key_check::test_key_preflight_checks_content_owner_mode_and_links",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_provider_master_key_check::test_compose_overlay_exposes_key_only_to_api_and_chat_worker",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_provider_master_key_rotation::test_rotation_key_files_canonical_private_and_not_links",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_provider_master_key_rotation::test_rotation_rejects_non_postgresql_target",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_provider_master_key_rotation::test_postgres_rotation_bound_atomic_and_replay",
+          "status": "SKIPPED"
+        },
+        {
+          "id": "scripts.tests.test_public_language::test_language_check_reads_tracked_files_and_commit_messages",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_real_pass_requires_the_exact_node_and_all_three_phases",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_skips_and_expected_failures_are_never_pass[import pytest\\n@pytest.mark.skip(reason='private reason')\\ndef test_case(): pass\\n-SKIPPED-0-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_skips_and_expected_failures_are_never_pass[import pytest\\ndef test_case(): pytest.skip('private reason')\\n-SKIPPED-1-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_skips_and_expected_failures_are_never_pass[import pytest\\n@pytest.mark.xfail(reason='private reason')\\ndef test_case(): assert False\\n-SKIPPED-1-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_skips_and_expected_failures_are_never_pass[import pytest\\n@pytest.mark.xfail(run=False, reason='private reason')\\ndef test_case(): assert False\\n-SKIPPED-0-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_unexpected_pass_is_not_a_verified_pass[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_unexpected_pass_is_not_a_verified_pass[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_parameterized_selector_reports_partial_when_one_case_skips",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_all_parameterized_cases_must_pass_and_exact_parameter_selector_stays_exact",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_collection_only_is_not_execution",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_deselected_parameter_case_is_explicitly_incomplete",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_entire_expected_node_deselected_cannot_pass",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_fixture_errors_fail_even_after_a_passing_call[setup-    raise RuntimeError('private setup content')\\n    yield\\n-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_fixture_errors_fail_even_after_a_passing_call[teardown-    yield\\n    raise RuntimeError('private teardown content')\\n-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_collection_failure_records_error_without_leaking_traceback",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_collection_skip_is_distinct_from_missing_test",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_node_ids_are_canonical_with_nested_pytest_root",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_corrupt_or_incomplete_receipts_never_pass[malformed]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_corrupt_or_incomplete_receipts_never_pass[invocation]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_corrupt_or_incomplete_receipts_never_pass[selectors]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_corrupt_or_incomplete_receipts_never_pass[exit]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_corrupt_or_incomplete_receipts_never_pass[missing_phase]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_corrupt_or_incomplete_receipts_never_pass[unexpected_node]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_exit_zero_and_plausible_terminal_summary_are_not_execution_evidence",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_timeout_and_unavailable_python_have_explicit_nonpass_outcomes",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_aggregate_status_never_promotes_partial_or_unrun_work",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_pytest_evidence::test_unsupported_distributed_collection_fails_before_registration",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_migration_graph_contract[two-one-Duplicate migration revision]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_migration_graph_contract[three-absent-Missing migration ancestor]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_migration_graph_contract[three-three-Migration ancestry cycle]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_migration_graph_contract[three-one-exactly one migration head]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_dirty_wrong_and_metadata_only_checkouts",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_noncanonical_packet_inputs_are_rejected[{\"evidence\": [], \"evidence\": []}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_noncanonical_packet_inputs_are_rejected[{\"value\": NaN}]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_packet_failures[missing_receipt-receipt contract]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_packet_failures[wrong_tree-identity differs]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_packet_failures[wrong_scenario-incompatible evidence class]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_packet_failures[missing_attestation-Missing supply-chain evidence]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_packet_failures[same_image-image identities overlap]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_packet_failures[aliased_image-image identities overlap]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_packet_failures[wrong_images-identifies both candidate images]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_packet_failures[unsupported_profile-lacks matching actual environment evidence]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_packet_failures[unselected_check-did not execute successfully]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_structurally_complete_packet_never_authorizes_release",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_release_candidate::test_local_attestation_bundle_requires_matching_regular_files",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_review_bundle::test_bundle_records_exact_revision_and_is_reproducible",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_review_bundle::test_dirty_checkout_cannot_create_bundle",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_runner_preflight::test_capacity_and_inode_gates[10737418240-200000-PASS]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_runner_preflight::test_capacity_and_inode_gates[99614720-3000000-BLOCKED]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_runner_preflight::test_capacity_and_inode_gates[10737418240-99999-BLOCKED]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_runner_preflight::test_unavailable_docker_is_not_a_capacity_pass",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_runner_preflight::test_remote_storage_cannot_pass_by_inspecting_a_local_directory[ssh://remote]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_runner_preflight::test_remote_storage_cannot_pass_by_inspecting_a_local_directory[tcp://host:2376]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_smoke_private_server::test_local_rehearsal_stops_and_preserves_failed_disposable_projects",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_smoke_private_server::test_successful_local_rehearsal_cleans_only_its_generated_projects",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_smoke_private_server::test_nonlocal_docker_context_fails_before_start_or_cleanup",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_smoke_private_server::test_recovery_receipt_keeps_only_the_synthetic_result_and_checks_source",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_smoke_private_server::test_capacity_receipt_rejects_partial_batches_and_misordered_percentiles",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_store_audit_export::test_cursor_checkpoint_repeat_resume_and_failure",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_store_audit_export::test_legacy_pages_preserved_but_not_eligible_for_cursor_resume",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_store_audit_export::test_correct_digest_cannot_cover_malformed_checkpoint[wrong_next]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_store_audit_export::test_correct_digest_cannot_cover_malformed_checkpoint[repeated_anchor]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_store_audit_export::test_correct_digest_cannot_cover_malformed_checkpoint[no_more]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_store_audit_export::test_correct_digest_cannot_cover_malformed_checkpoint[short_page]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_store_audit_export::test_correct_digest_cannot_cover_malformed_checkpoint[unsorted]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_store_audit_export::test_resume_refuses_changed_permissions_and_bad_digest",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_store_audit_export::test_interrupted_publish_retries_without_checkpoint_advancing",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_task_qa_operator::test_parent_attests_real_counts_never_release",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_task_qa_operator::test_runner_blocked_is_not_a_failed_assertion",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_task_qa_operator::test_operator_refuses_mismatched_source_digest",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_task_qa_operator::test_archive_restores_exact_bytes_and_rejects_corruption",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_fixture_catalog::test_all_sixteen_states_are_repeatable_and_independent",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_fixture_catalog::test_scope_membership_and_large_datasets_are_explicit",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_fixture_catalog::test_two_roots_and_child_are_dependencies_not_agent_hierarchy",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_fixture_catalog::test_errors_and_permissions_cannot_become_successful_empty_data",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_fixture_catalog::test_versioned_manifest_matches_the_authored_catalog",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_regression_report.ReportTests::test_complete_fixture_run_never_claims_visual_or_provider_acceptance",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_regression_report.ReportTests::test_fail_fast_keeps_all_planned_rows",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_regression_report.ReportTests::test_interruption_preserves_last_snapshot",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_regression_report.ReportTests::test_nonlocal_target_rejected_before_launch",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_regression_report.ReportTests::test_partial_selection_distinguishes_omissions",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_ux1_regression_report.ReportTests::test_timeout_and_missing_command_are_distinct",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_verify_candidate::test_unit_candidate_runs_web_tests_before_build_without_claiming_skipped_gates",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_verify_candidate::test_candidate_fails_fast_at_each_test_or_build_step[backend-2]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_verify_candidate::test_candidate_fails_fast_at_each_test_or_build_step[scripts-3]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_verify_candidate::test_candidate_fails_fast_at_each_test_or_build_step[web-4]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_verify_candidate::test_candidate_fails_fast_at_each_test_or_build_step[build-5]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_verify_candidate::test_missing_web_dependencies_and_invalid_mode_cannot_report_completion",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_verify_retention_archive.RetentionArchive::test_duplicate_and_path_substitution",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_verify_retention_archive.RetentionArchive::test_scope_integrity_and_permissions",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workbench_status::test_status_verifies_saved_artifact_and_rejects_tampering",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workbench_status::test_status_refuses_a_run_directory_symlink",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workbench_status::test_timeout_never_publishes_output_and_unconfirmed_cleanup_is_unknown[True-blocked-SANDBOX_TIMEOUT]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workbench_status::test_timeout_never_publishes_output_and_unconfirmed_cleanup_is_unknown[False-unknown-SANDBOX_CLEANUP_UNCONFIRMED]",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workbench_status::test_source_symlink_blocks_before_runner_start",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.JourneyGuardTests::test_only_exact_reply_confirmation_can_start_once",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.JourneyGuardTests::test_only_generated_scope_and_exact_read_queries_are_admitted",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.JourneyGuardTests::test_other_scope_receipts_are_not_registered",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.JourneyGuardTests::test_unexpected_effects_are_aborted_without_forwarding",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.JourneyGuardTests::test_workspace_scope_comes_from_the_unchanged_real_http_receipt",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.IsolationAndReceiptTests::test_initial_manifest_and_partial_failure_do_not_claim_browser_acceptance",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.IsolationAndReceiptTests::test_isolated_npm_configuration_loads_without_inheriting_user_config",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.IsolationAndReceiptTests::test_predependency_initialization_records_source_without_a_browser",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.IsolationAndReceiptTests::test_preview_cleanup_targets_the_process_group_even_after_parent_exit",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.IsolationAndReceiptTests::test_provider_is_deterministic_bounded_and_never_allows_tools_or_repeat",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.IsolationAndReceiptTests::test_python_external_dns_and_socket_connections_fail_before_network",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.IsolationAndReceiptTests::test_runtime_environment_excludes_installation_credentials_and_proxies",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_journeys_browser.LocalAPIIntegrationTests::test_keyless_task_and_native_worker_reply_survive_real_api_restart",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_api_responder_sees_scenario_state_replaced_after_install",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_approved_advisory_mission_reads_an_explicit_absent_patch",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_external_origins_other_ports_and_workspace_substitution_are_rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_forbidden_route_is_aborted_before_fallback_or_network",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_known_reads_and_built_assets_keep_their_classification",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_mine_query_returns_only_current_human_work_and_cannot_mask_foreign_scope",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_mutations_never_reach_a_fixture_or_the_preview",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_only_plain_loopback_preview_origins_are_accepted",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_patch_read_does_not_allow_other_ids_methods_or_query_scope",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_query_scope_cannot_be_dropped_duplicated_or_widened",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests::test_work_search_cursor_is_bound_to_the_notes_query",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.ProvenanceTests::test_a_linear_parent_is_not_misreported_as_a_tested_pr_merge",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.ProvenanceTests::test_changed_tracked_source_cannot_claim_clean_commit_evidence",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.ProvenanceTests::test_clean_checkout_records_actual_commit_tree_and_event_identity",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.ProvenanceTests::test_submitted_head_and_shallow_tested_merge_are_recorded_separately",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.ProvenanceTests::test_untracked_evidence_does_not_change_the_tested_source_identity",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.ProvenanceTests::test_wrong_expected_commit_or_unrelated_submitted_commit_fails_closed",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.PromptLayoutTests::test_desktop_prompt_layout_does_not_apply_mobile_stacking_rule",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.PromptLayoutTests::test_mobile_prompt_field_stays_full_width_and_does_not_overlap_submit",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.CaptureReportTests::test_driver_failure_writes_failed_named_check_and_reraises",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.CaptureReportTests::test_incomplete_capture_cannot_be_silently_completed_or_repeated",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.CaptureReportTests::test_initial_manifest_is_not_run_with_every_named_check_unexecuted",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.CaptureReportTests::test_partial_failure_retains_passed_checks_and_never_becomes_pass",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.CaptureReportTests::test_predependency_initialization_does_not_import_or_launch_playwright",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.CaptureReportTests::test_source_preflight_failure_writes_not_run_and_reraises",
+          "status": "PASS"
+        },
+        {
+          "id": "scripts.tests.test_workspace_recovery_browser.WorkflowAvailabilityTests::test_runner_temp_is_resolved_in_a_step_before_capture_and_matches_artifact_path",
+          "status": "PASS"
+        }
+      ]
+    },
+    "summary-browser-final": {
+      "counts": {
+        "PASS": 2
+      },
+      "terminal_summary": [
+        "2 passed in 82.97s (0:01:22)"
+      ],
+      "cases": [
+        {
+          "id": "test_summary_browser_final::test_summary_from_private_conversation[320-light]",
+          "status": "PASS"
+        },
+        {
+          "id": "test_summary_browser_final::test_summary_from_private_conversation[390-dark]",
+          "status": "PASS"
+        }
+      ]
+    },
+    "summary-browser-retry": {
+      "counts": {
+        "FAIL": 1
+      },
+      "terminal_summary": [
+        "1 failed in 99.15s (0:01:39)"
+      ],
+      "cases": [
+        {
+          "id": "test_summary_browser_retry::test_summary_from_private_conversation[320-light]",
+          "status": "FAIL"
+        }
+      ]
+    },
+    "summary-browser": {
+      "counts": {
+        "FAIL": 1
+      },
+      "terminal_summary": [
+        "1 failed in 51.03s"
+      ],
+      "cases": [
+        {
+          "id": "test_summary_browser::test_summary_from_private_conversation[320-light]",
+          "status": "FAIL"
+        }
+      ]
+    }
+  },
+  "pg-roles.json": {
+    "source_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+    "source_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+    "status": "BLOCKED",
+    "schema_heads": [
+      "0150_retention_events"
+    ],
+    "roles": [
+      "agentic_company_advisory_worker",
+      "agentic_company_api",
+      "agentic_company_dispatcher",
+      "agentic_company_executor",
+      "agentic_company_git_worker",
+      "agentic_company_interactions",
+      "agentic_company_model_worker",
+      "agentic_company_patch_model_worker",
+      "agentic_company_planner_worker",
+      "agentic_company_qa_worker",
+      "agentic_company_snapshot_worker",
+      "agentic_company_task_coordinator",
+      "agentic_company_task_delivery"
+    ],
+    "counts": {
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_role_reads_only_admitted_assistant_images[False]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_role_reads_only_admitted_assistant_images[True]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_api_role_closes_unknown_reservation_without_model_role_access",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_role_separated_worker_completes_one_consent_granted_read",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_checkpoint_provision_requires_migration_owner",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_role_executes_one_granted_read_without_protected_write",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_workflow_role_persists_private_checkpoint_without_ddl[agentic_company_planner_worker-PLANNER]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_workflow_role_persists_private_checkpoint_without_ddl[agentic_company_advisory_worker-ADVISORY]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_model_workflow_role_persists_private_checkpoint_without_ddl[agentic_company_patch_model_worker-PATCH_MODEL]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_planner_role_records_one_scoped_plan_without_owner_credential",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_advisory_role_answers_one_scoped_consultation_without_owner_credential",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_patch_model_role_records_proposal_without_editing_disposable_file",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_api_and_model_roles_complete_two_private_turns_without_provider",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_executor_role_applies_one_approved_file_edit_without_owner_credential",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_executor_recovery_skips_file_effect_while_claim_fence_is_held",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_executor_role_reconciles_interrupted_postimage_without_rewrite",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_git_worker_role_runs_empty_queue_and_cannot_read_model_credentials",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_qa_role_reviews_exact_disposable_edit_without_mission_write",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_snapshot_role_reads_only_approved_disposable_file",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_dispatcher-DISPATCHER-dispatcher-process_one]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_task_coordinator-TASK_COORDINATOR-task_coordinator-process_one]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_task_delivery-TASK_DELIVERY-task_delivery-process_one]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_interactions-INTERACTIONS-interactions-process_one]",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_dispatcher_and_coordinator_roles_preserve_owner_and_review_boundary",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_interaction_role_creates_child_without_completing_parent",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_role_separated_model_runs_delegate_review_and_continue",
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_db_roles_postgres.py::test_delivery_role_tracks_proposed_patch_without_approving_it",
+        "status": "PASS"
+      }
+    ],
+    "expected_cases": 27,
+    "approval_regressions": {
+      "sqlite": {
+        "status": "PASS",
+        "counts": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases": {
+          "test_unresolved_mutually_exclusive_requirements_cannot_bind_task": "PASS",
+          "test_approved_contract_binds_exact_current_task": "PASS"
+        }
+      },
+      "postgres": {
+        "status": "PASS",
+        "counts": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases": {
+          "test_unresolved_mutually_exclusive_requirements_cannot_bind_task": "PASS",
+          "test_approved_contract_binds_exact_current_task": "PASS"
+        }
+      }
+    },
+    "blocked_step": "fixture_cleanup"
+  },
+  "pg-publication-privileges-retry.json": {
+    "status": "PASS",
+    "role_count": 13,
+    "privileges": {
+      "agentic_company_advisory_worker": [],
+      "agentic_company_api": [
+        "SELECT",
+        "INSERT"
+      ],
+      "agentic_company_dispatcher": [],
+      "agentic_company_executor": [],
+      "agentic_company_git_worker": [],
+      "agentic_company_interactions": [],
+      "agentic_company_model_worker": [],
+      "agentic_company_patch_model_worker": [],
+      "agentic_company_planner_worker": [],
+      "agentic_company_qa_worker": [],
+      "agentic_company_snapshot_worker": [],
+      "agentic_company_task_coordinator": [],
+      "agentic_company_task_delivery": []
+    }
+  },
+  "archived-recovery.json": {
+    "checks": [
+      "exact-archive-and-idempotent-replay",
+      "restore-preserves-archive-and-invalidates-sessions",
+      "explicit-restore-preserves-original-bytes"
+    ],
+    "source_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+    "status": "PASS",
+    "synthetic_sha256": "40bd1576e35190aa8fa9a59cdf224a76ae3147265f8903b8ef33cf6d3faa79d0",
+    "image_ids": {
+      "api": "sha256:932d953edbd2d486e73f71e9dc0e36a7d49fb1ff5f31fbf8ce510e157d116b6d",
+      "web": "sha256:de3672b4eb9402148ba60a64748800dfd7d8dff284ba18629cd63893a7f7700d"
+    },
+    "backup_file_sha256": {
+      "database.dump": "11571c03c99369ed1626ce2c5b78c0519bcdbcb705cfef0f2747fdffcaee2e32",
+      "workspaces.tar.gz": "f13451a0a1725440427c339de183ff55c44b47342f97ee39e99ed761c9b68f1c"
+    }
+  },
+  "recovery.json": {
+    "source_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+    "source_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+    "status": "BLOCKED",
+    "isolated_roles": true,
+    "real_idp": "NOT_RUN",
+    "tls": "NOT_RUN",
+    "live_model": "NOT_RUN"
+  },
+  "archived-recovery-first.json": {
+    "checks": [],
+    "source_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+    "status": "PARTIAL",
+    "synthetic_sha256": "40bd1576e35190aa8fa9a59cdf224a76ae3147265f8903b8ef33cf6d3faa79d0",
+    "image_ids": {
+      "api": "sha256:932d953edbd2d486e73f71e9dc0e36a7d49fb1ff5f31fbf8ce510e157d116b6d",
+      "web": "sha256:de3672b4eb9402148ba60a64748800dfd7d8dff284ba18629cd63893a7f7700d"
+    }
+  },
+  "archived-recovery-unprepared-target.json": {
+    "checks": [
+      "exact-archive-and-idempotent-replay"
+    ],
+    "source_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+    "status": "PARTIAL",
+    "synthetic_sha256": "40bd1576e35190aa8fa9a59cdf224a76ae3147265f8903b8ef33cf6d3faa79d0",
+    "image_ids": {
+      "api": "sha256:932d953edbd2d486e73f71e9dc0e36a7d49fb1ff5f31fbf8ce510e157d116b6d",
+      "web": "sha256:de3672b4eb9402148ba60a64748800dfd7d8dff284ba18629cd63893a7f7700d"
+    }
+  },
+  "recovery-retry.json": {
+    "source_commit": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+    "source_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+    "status": "PASS",
+    "isolated_roles": true,
+    "real_idp": "NOT_RUN",
+    "tls": "NOT_RUN",
+    "live_model": "NOT_RUN",
+    "schema_revision": "0150_retention_events",
+    "backup_sha256": {
+      "database.dump": "dc8dd5e80d689ea5a15a991e0b97b01728435e2e29b4e564d6ed715db4b8d382",
+      "workspaces.tar.gz": "21a866364bc0bf7b00cd18371dd48358df93e99335f6f3d9fff29c923d95e976"
+    },
+    "restored_fingerprints": {
+      "workspace_rows_sha256": "8bc69a38ce89e61c8b23f13a42a969262a78d89ff3fb2961408440d13d7fed31",
+      "workspace_artifact_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+      "recovered_edit_sha256": "6500cdfb12fa01e2615be36d64f4d8615c9e03325c9ae1f62f42a3a8897efb1c",
+      "applied_edit_sha256": "0322ee82ae90fb29a3474be0b9e22813c36c40262f0c9d47ce38be58c481e1bd"
+    },
+    "images": {
+      "source": {
+        "api": "sha256:9f2811e8b8ec767ad18222391710d75196c9308616e627b061a31f0ef6fe9938",
+        "web": "sha256:de3672b4eb9402148ba60a64748800dfd7d8dff284ba18629cd63893a7f7700d",
+        "db": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c"
+      },
+      "restored": {
+        "api": "sha256:9f2811e8b8ec767ad18222391710d75196c9308616e627b061a31f0ef6fe9938",
+        "web": "sha256:de3672b4eb9402148ba60a64748800dfd7d8dff284ba18629cd63893a7f7700d",
+        "db": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c"
+      }
+    },
+    "timings_seconds": {
+      "quiesced_backup_seconds": 62.01,
+      "empty_restore_seconds": 28.76,
+      "restored_startup_and_smoke_seconds": 69.98
+    },
+    "checks": [
+      "synthetic_acl",
+      "interrupted_effect_readback",
+      "database_restore",
+      "artifact_bytes",
+      "reject_nonempty_database",
+      "restored_sessions_invalid",
+      "restored_invitation_revoked",
+      "restore_review_fence",
+      "restored_scope",
+      "restored_http_smoke",
+      "watch_recovery",
+      "expired_planner_claim",
+      "bounded_http_concurrency"
+    ],
+    "capacity": {
+      "parallel_clients": 16,
+      "durable_tasks": 25,
+      "creation_events": 25,
+      "driver_cpu_count": 12,
+      "workload": "manual-task-http-v1",
+      "same_key_posts": {
+        "count": 24,
+        "p50_ms": 3814.5,
+        "p95_ms": 5925.5,
+        "max_ms": 7701.3,
+        "requests_per_second": 3.1
+      },
+      "distinct_posts": {
+        "count": 24,
+        "p50_ms": 1110.3,
+        "p95_ms": 4836.4,
+        "max_ms": 4865.5,
+        "requests_per_second": 4.9
+      },
+      "authenticated_reads": {
+        "count": 96,
+        "p50_ms": 446.4,
+        "p95_ms": 6851.6,
+        "max_ms": 6908.4,
+        "requests_per_second": 13.8
+      }
+    }
+  },
+  "identity/keycloak-results.json": {
+    "verified_source": "d37498baacee7efa9cd5de7f834b498a5212bae2",
+    "verified_tree": "ea79b4d1fcffa50dfada14f16a5a78f7c1407aca",
+    "role": "agentic_company_api",
+    "keycloak_image": "quay.io/keycloak/keycloak@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
+    "initial_viewer_and_write_denial": true,
+    "signed_logout_receipts": 1,
+    "signed_logout_observed_seconds": 0.713,
+    "group_removed_observed_seconds": 169.553,
+    "group_removed_status": 403,
+    "account_disabled_observed_seconds": 176.312,
+    "account_disabled_status": 403,
+    "workspace_content_hidden": true,
+    "independent_manual_admin_preserved": true,
+    "directory_outage_did_not_renew_lease": true
+  },
+  "browser": {
+    "recovery": 0,
+    "forms": 1,
+    "delivery": 0,
+    "decisions": 0,
+    "team": 0,
+    "studio": 0,
+    "memory_skills": 1,
+    "settings": 0,
+    "knowledge": 0,
+    "discussion": 0,
+    "native-studio": 0,
+    "members": 124,
+    "journeys": 1,
+    "configuration": 0
+  },
+  "browser-forms-retry": {
+    "forms": 0
+  },
+  "browser-memory-retry": {
+    "memory_skills": 0
+  },
+  "browser-recovery": {
+    "total": 160,
+    "counts": {
+      "PASS": 160
+    },
+    "checks": [
+      {
+        "id": "1366x768/dark/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/home",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/home",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/home",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/home",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/access-failure",
+        "status": "PASS"
+      }
+    ]
+  },
+  "ux22": {
+    "status": "PASS",
+    "counts": {
+      "NOT_RUN": 0,
+      "RUNNING": 0,
+      "PASS": 22,
+      "FAIL": 0,
+      "TIMEOUT": 0,
+      "ERROR": 0
+    },
+    "omitted_cases": [],
+    "provider_acceptance": "NOT_RUN",
+    "human_visual_acceptance": "NOT_RUN",
+    "cases": [
+      {
+        "name": "frontend-unit",
+        "status": "PASS"
+      },
+      {
+        "name": "frontend-build",
+        "status": "PASS"
+      },
+      {
+        "name": "catalog",
+        "status": "PASS"
+      },
+      {
+        "name": "keyboard-and-semantics",
+        "status": "PASS"
+      },
+      {
+        "name": "overview-agent-chat-history",
+        "status": "PASS"
+      },
+      {
+        "name": "chat-consent-and-unknown",
+        "status": "PASS"
+      },
+      {
+        "name": "private-conversation-url",
+        "status": "PASS"
+      },
+      {
+        "name": "session-and-draft",
+        "status": "PASS"
+      },
+      {
+        "name": "task-review-conflict",
+        "status": "PASS"
+      },
+      {
+        "name": "task-request-changes",
+        "status": "PASS"
+      },
+      {
+        "name": "task-access-revoked",
+        "status": "PASS"
+      },
+      {
+        "name": "execution-review",
+        "status": "PASS"
+      },
+      {
+        "name": "patch-review",
+        "status": "PASS"
+      },
+      {
+        "name": "collaboration-and-graph",
+        "status": "PASS"
+      },
+      {
+        "name": "references-and-memory",
+        "status": "PASS"
+      },
+      {
+        "name": "revoked-source",
+        "status": "PASS"
+      },
+      {
+        "name": "stale-private-lists",
+        "status": "PASS"
+      },
+      {
+        "name": "review-queue-access",
+        "status": "PASS"
+      },
+      {
+        "name": "lazy-section-recovery",
+        "status": "PASS"
+      },
+      {
+        "name": "scope-and-account",
+        "status": "PASS"
+      },
+      {
+        "name": "performance",
+        "status": "PASS"
+      },
+      {
+        "name": "visual-review-packet",
+        "status": "PASS"
+      }
+    ]
+  },
+  "additional-browser": {
+    "fresh-m5-conflict": 124,
+    "fresh-m6-registry": 0,
+    "fresh-m6-studio": 1,
+    "fresh-m7-evaluation": 0,
+    "fresh-m7-memory": 0
+  },
+  "fixed_results": {
+    "hosted_api": {
+      "PASS": 1569,
+      "SKIPPED": 185,
+      "FAIL": 0
+    },
+    "hosted_scripts": {
+      "PASS": 346,
+      "SKIPPED": 2,
+      "PASS_SUBTEST": 101,
+      "FAIL": 0
+    },
+    "web": {
+      "PASS": 147,
+      "SKIPPED": 0,
+      "FAIL": 0,
+      "build": "PASS"
+    },
+    "cap03": {
+      "host_preflight": "BLOCKED",
+      "errno": 1,
+      "capture": "NOT_RUN",
+      "sandbox": "required"
+    },
+    "gate02_live": {
+      "paid_calls": 0,
+      "actual_usage": "UNKNOWN",
+      "actual_cost": "UNKNOWN",
+      "live": "BLOCKED"
+    }
+  },
+  "fresh-m6-registry": [],
+  "fresh-m7-evaluation": [
+    "{\"width\": 320, \"theme\": \"light\", \"status\": \"PASS\", \"external_check\": \"not_run\", \"provider_calls\": 0, \"new_receipts\": 0}",
+    "{\"width\": 320, \"theme\": \"dark\", \"status\": \"PASS\", \"external_check\": \"not_run\", \"provider_calls\": 0, \"new_receipts\": 0}",
+    "{\"width\": 390, \"theme\": \"light\", \"status\": \"PASS\", \"external_check\": \"not_run\", \"provider_calls\": 0, \"new_receipts\": 0}",
+    "{\"width\": 390, \"theme\": \"dark\", \"status\": \"PASS\", \"external_check\": \"not_run\", \"provider_calls\": 0, \"new_receipts\": 0}",
+    "{\"width\": 1366, \"theme\": \"light\", \"status\": \"PASS\", \"external_check\": \"not_run\", \"provider_calls\": 0, \"new_receipts\": 0}",
+    "{\"width\": 1366, \"theme\": \"dark\", \"status\": \"PASS\", \"external_check\": \"not_run\", \"provider_calls\": 0, \"new_receipts\": 0}"
+  ],
+  "fresh-m7-memory": [],
+  "studio-retry": [
+    "Protocol Studio 1366 light: PASS",
+    "Protocol Studio 390 dark: PASS",
+    "Protocol Studio 320 light: PASS"
+  ],
+  "conflict-retry": [
+    "{\"width\": 320, \"theme\": \"light\", \"conflict_observed\": true, \"draft_only\": true, \"source_commit\": true, \"target_unchanged\": true, \"new_review_open\": true, \"approved\": false}",
+    "{\"width\": 320, \"theme\": \"dark\", \"conflict_observed\": true, \"draft_only\": true, \"source_commit\": true, \"target_unchanged\": true, \"new_review_open\": true, \"approved\": false}",
+    "{\"width\": 390, \"theme\": \"light\", \"conflict_observed\": true, \"draft_only\": true, \"source_commit\": true, \"target_unchanged\": true, \"new_review_open\": true, \"approved\": false}",
+    "{\"width\": 390, \"theme\": \"dark\", \"conflict_observed\": true, \"draft_only\": true, \"source_commit\": true, \"target_unchanged\": true, \"new_review_open\": true, \"approved\": false}",
+    "{\"width\": 1280, \"theme\": \"light\", \"conflict_observed\": true, \"draft_only\": true, \"source_commit\": true, \"target_unchanged\": true, \"new_review_open\": true, \"approved\": false}",
+    "{\"width\": 1280, \"theme\": \"dark\", \"conflict_observed\": true, \"draft_only\": true, \"source_commit\": true, \"target_unchanged\": true, \"new_review_open\": true, \"approved\": false}"
+  ],
+  "local_full_api": {
+    "status": "PARTIAL",
+    "reason": "No final local JUnit result at this report checkpoint. The full exact-source hosted gate completed."
+  }
+}

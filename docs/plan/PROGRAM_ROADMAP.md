@@ -1,6 +1,6 @@
 # Unified product roadmap
 
-[Integrated 5a0db1a verification and remaining dependency queue](../acceptance/integrated-5a0db1a.md). Canonical acceptance is 100/171. Scope and source-start coverage are recorded separately.
+[Integrated d37498b verification and remaining dependency queue](../acceptance/post-272-d37498b.md). Canonical acceptance is 100/171 (58.5%), with every development-bearing card started. [Earlier 5a0db1a evidence](../acceptance/integrated-5a0db1a.md) remains available.
 
 [Post-270 independent development and retest](../acceptance/post-270-independent.md) · [Local acceptance instructions](CODEX_M5_M8_INTEGRATED_HANDOFF.md)
 
