@@ -30,6 +30,7 @@
   --ux-action-hover: var(--ux-lead-action-hover);
   color: var(--ux-on-lead-action);
 }
+.work-inbox-actions {margin-inline-start:auto}
 .work-inbox-actions .ux-button-quiet { color: var(--ux-muted); }
 .work-inbox-filters { margin: 0 0 var(--ux-space-4); }
 .work-inbox-filter-bar {
@@ -361,11 +362,11 @@
   .work-inbox-header .work-inbox-new { margin-inline-start: auto; }
 }
 
-.work-inbox [data-column=progress] {--stage:var(--ux-info)}
-.work-inbox [data-column=attention] {--stage:var(--ux-warning)}
-.work-inbox [data-column=review] {--stage:var(--ux-research)}
-.work-inbox [data-column=outcomes] {--stage:var(--ux-muted)}
-.work-board-column h3::before, .work-inbox-state::before {
+.work-board-column[data-column=progress] {--stage:var(--ux-info)}
+.work-board-column[data-column=attention] {--stage:var(--ux-warning)}
+.work-board-column[data-column=review] {--stage:var(--ux-research)}
+.work-board-column[data-column=outcomes] {--stage:var(--ux-muted)}
+.work-board-column h3::before {
   content:""; display:inline-block; flex:none; width:8px; height:8px; border-radius:50%;
   background:var(--stage,var(--ux-control)); margin-inline-end:6px;
 }
