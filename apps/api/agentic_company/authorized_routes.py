@@ -178,6 +178,8 @@ WORKSPACE_ROUTE_POLICY = {
     ("POST", "/api/workspaces/{}/invitations/{}/revoke"): "admin",
     ("GET", "/api/workspaces/{}/operations"): "admin",
     ("GET", "/api/workspaces/{}/operations/retention-preview"): "admin",
+    ("GET", "/api/workspaces/{}/operations/retention/{}"): "admin",
+    ("POST", "/api/workspaces/{}/operations/retention/{}"): "admin",
     ("GET", "/api/workspaces/{}/mcp-servers"): "admin",
     ("GET", "/api/workspaces/{}/interop/studio"): "admin",
     ("POST", "/api/workspaces/{}/interop/studio/mcp-read-preview"): "admin",

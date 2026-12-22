@@ -237,6 +237,9 @@ export type McpReadPreview = {target:{server_id:string;server_version:number;cat
   transport:string;method:string;arguments:Record<string,never>;operator_classified_read:boolean;
   requires_native_agent_grant:boolean;requires_native_run_admission:boolean;network_performed:false;
   conformance:string;execution_authority:false};
+export type RetentionReview = {review_sha256:string;review:{workspace_id:string;artifact_id:string;generation:number;
+  content_sha256:string;action:'archive'|'restore';size_bytes:number;filename:string;older_than_days:number;
+  created_at:string;visibility:'private';bytes_deleted:0;backups_changed:false}};
 export type OperationsSnapshot = {observed_at: string; active: Record<string,number>; recent: Record<string,number>;
   oldest_queued_at: string|null; failures: {reason:string;count:number}[]};
 export type BudgetCurrency = 'USD'|'codex_credit';
@@ -1235,6 +1238,14 @@ export const api = {
   discoverMcpTools: (wid:string,server:McpServer) => request<McpServer>(
     `/workspaces/${encodeURIComponent(wid)}/mcp-servers/${encodeURIComponent(server.id)}/discover`,
     {method:'POST',body:JSON.stringify({expected_version:server.version})}),
+  retentionReview: (wid:string,id:string,days:number) => request<RetentionReview>(
+    `/workspaces/${encodeURIComponent(wid)}/operations/retention/${encodeURIComponent(id)}?older_than_days=${days}`),
+  confirmRetention: (wid:string,review:RetentionReview,key:string) => request<{
+    workspace_id:string;artifact_id:string;generation:number;request_id:string;review_sha256:string;
+    recorded_action:'archive'|'restore';current_status:'active'|'archived';content_sha256:string}>(
+    `/workspaces/${encodeURIComponent(wid)}/operations/retention/${encodeURIComponent(review.review.artifact_id)}`,
+    {method:'POST',body:JSON.stringify({request_id:key,confirm_action:review.review.action,
+      expected_review_sha256:review.review_sha256,older_than_days:review.review.older_than_days})}),
   operationsSnapshot: (wid:string) => request<OperationsSnapshot>(`/workspaces/${encodeURIComponent(wid)}/operations`),
   unknownModelRuns: (wid:string, after?:string) => request<{items:UnknownModelRun[];next_cursor:string|null}>(`/workspaces/${encodeURIComponent(wid)}/model-runs/unknown${after?'?after='+encodeURIComponent(after):''}`),
   researchBrief: (wid:string, cid:string, tid:string) => request<{filename:string;markdown:string;sha256:string}>(

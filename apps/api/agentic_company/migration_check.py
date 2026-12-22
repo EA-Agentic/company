@@ -31,6 +31,7 @@ def verify_schema(engine, *, metadata: MetaData | None = None) -> int:
 # Explicit scoped constraints of the published schema. Compare structural
 # columns/targets, not generated constraint names or dialect-specific SQL.
 SCOPE_FOREIGN_KEYS = (
+    ("artifact_retention_events", ("workspace_id", "artifact_id"), "managed_artifacts", ("workspace_id", "id")),
     ("model_budget_reservations", ("workspace_id", "run_id"), "model_runs", ("workspace_id", "id")),
     ("model_run_state_events", ("workspace_id", "run_id"), "model_runs", ("workspace_id", "id")),
     ("workbench_jobs", ("workspace_id", "run_id"), "model_runs", ("workspace_id", "id")),
@@ -75,6 +76,8 @@ SCOPE_FOREIGN_KEYS = (
      "mission_task_interactions", ("workspace_id", "mission_id", "task_id", "child_task_id", "collaboration_id")),
 )
 SCOPE_UNIQUES = (
+    ("artifact_retention_events", ("workspace_id", "actor", "request_id")),
+    ("published_config_contracts", ("workspace_id", "kind", "resource_id", "version")),
     ("model_run_state_events", ("run_id", "run_version")),
     ("model_budget_reservations", ("workspace_id", "run_id")),
     ("workspace_config_commits", ("workspace_id", "commit_sha256")),

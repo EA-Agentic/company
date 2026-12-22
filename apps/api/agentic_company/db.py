@@ -1784,3 +1784,23 @@ from agentic_company import external_operation_models  # noqa: E402,F401
 from agentic_company import goal_schedule_models  # noqa: E402,F401
 from agentic_company import mission_delivery_models  # noqa: E402,F401
 from agentic_company import task_native_models  # noqa: E402,F401
+
+
+class ArtifactRetentionEventRow(Base):
+    """Immutable receipt of a private archive transition. No content or filenames."""
+    __tablename__ = "artifact_retention_events"
+    __table_args__ = (
+        ForeignKeyConstraint(["workspace_id", "artifact_id"], ["managed_artifacts.workspace_id", "managed_artifacts.id"]),
+        UniqueConstraint("workspace_id", "actor", "request_id", name="uq_artifact_retention_request"),
+        CheckConstraint("generation > 0 AND action IN ('archive','restore')", name="ck_artifact_retention_event"),
+    )
+    workspace_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    artifact_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    generation: Mapped[int] = mapped_column(Integer, primary_key=True)
+    actor: Mapped[str] = mapped_column(String(64), nullable=False)
+    request_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    action: Mapped[str] = mapped_column(String(16), nullable=False)
+    content_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    review_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    older_than_days: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))

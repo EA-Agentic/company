@@ -1,6 +1,9 @@
 """Workspace-scoped summaries of durable model run state and diagnostics."""
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from fastapi import HTTPException, Query, Request, Response
 from sqlalchemy import func, select
@@ -8,8 +11,16 @@ from sqlalchemy import func, select
 from agentic_company.db import ModelRunRow, WorkspaceRow
 from agentic_company.run_events import ModelRunStateEventRow
 from agentic_company.conversations import principal
-from agentic_company.retention_policy import MAX_ARCHIVE_ITEMS, retention_preview
+from agentic_company.retention_policy import MAX_ARCHIVE_ITEMS, retention_preview, review_retention, apply_retention
 from agentic_company.workload_quotas import model_quota_summary
+
+
+class RetentionConfirmation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    request_id: UUID
+    confirm_action: Literal["archive", "restore"]
+    older_than_days: int = Field(strict=True, ge=1, le=3650)
+    expected_review_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
 
 def register_operations_routes(app, factory):
@@ -52,3 +63,21 @@ def register_operations_routes(app, factory):
                 raise HTTPException(404, 'Workspace not found')
             response.headers['Cache-Control'] = 'no-store'
             return retention_preview(session, workspace_id, actor, older_than_days, artifact_id or ())
+
+    retention = "/api/workspaces/{workspace_id}/operations/retention/{artifact_id}"
+
+    @app.get(retention)
+    def retention_review(workspace_id: str, artifact_id: UUID, request: Request, response: Response,
+                         older_than_days: int = Query(default=90, ge=1, le=3650)):
+        response.headers["Cache-Control"] = "no-store"
+        with factory() as session:
+            return review_retention(session, workspace_id, str(artifact_id), principal(request), older_than_days)
+
+    @app.post(retention)
+    def retention_confirm(workspace_id: str, artifact_id: UUID, payload: RetentionConfirmation,
+                          request: Request, response: Response):
+        from agentic_company.config_repository import write_actor
+        response.headers["Cache-Control"] = "no-store"
+        with factory.begin() as session:
+            actor = write_actor(session, request, workspace_id, "admin")
+            return apply_retention(session, workspace_id, str(artifact_id), actor, payload)
