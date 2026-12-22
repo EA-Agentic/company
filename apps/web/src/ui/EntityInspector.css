@@ -1,5 +1,5 @@
-.ux-entity-inspector-dialog{position:fixed;inset:auto 0 0;box-sizing:border-box;width:min(100%,600px);max-width:100%;max-height:min(78dvh,700px);margin:0 auto;border:1px solid var(--ux-control);border-radius:14px 14px 0 0;background:var(--ux-raised);color:var(--ux-text);padding:14px 20px 24px;overflow:auto;box-shadow:0 -16px 60px #030815b8}
-.ux-entity-inspector-dialog::backdrop{background:#040815ad}
+.ux-entity-inspector-dialog{position:fixed;inset:auto 0 0;box-sizing:border-box;width:min(100%,600px);max-width:100%;max-height:min(78dvh,700px);margin:0 auto;border:1px solid var(--ux-control);border-radius:14px 14px 0 0;background:var(--ux-raised);color:var(--ux-text);padding:14px 20px max(24px,env(safe-area-inset-bottom));overflow:auto;box-shadow:0 -16px 60px #030815b8}
+.ux-entity-inspector-dialog::backdrop{background:var(--ux-scrim)}
 .ux-entity-inspector-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ux-line);padding-bottom:10px;margin-bottom:10px;color:var(--ux-muted);font-size:12px}
 .ux-entity-inspector-top button{border:1px solid var(--ux-control);border-radius:7px;background:transparent;color:var(--ux-text);min-height:36px;padding:6px 12px}
 .ux-entity-inspector-dialog>div:last-child{display:block;border:0;padding:0}

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Contrast } from 'lucide-react';
-import { appearanceOptions, applyAppearance, readAppearance, saveAppearance } from './appearance';
+import { setCompact, appearanceOptions, applyAppearance, readAppearance, saveAppearance } from './appearance';
 
 export default function AppearanceMenu() {
   const [appearance, setAppearance] = useState(() => readAppearance(() => window.localStorage));
@@ -32,6 +32,11 @@ export default function AppearanceMenu() {
           }}/>
         {label}
       </label>)}
+      <label className="density-setting">
+        <input type="checkbox" defaultChecked={document.documentElement.dataset.density === 'compact'}
+          onChange={event => setCompact(event.currentTarget.checked)}/>
+        Compact desktop rows
+      </label>
     </fieldset>
   </details>;
 }

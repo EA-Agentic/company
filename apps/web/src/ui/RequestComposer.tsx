@@ -22,7 +22,7 @@ export function RequestComposerInput({id, value, onChange, placeholder, maxLengt
     textareaRef?: Ref<HTMLTextAreaElement>;
     describedBy?: string;
 }) {
-    return <textarea id={id} ref={textareaRef} dir={dir} rows={rows} maxLength={maxLength}
+    return <textarea enterKeyHint="enter" id={id} ref={textareaRef} dir={dir} rows={rows} maxLength={maxLength}
         value={value} required={required} disabled={disabled} placeholder={placeholder}
         aria-describedby={describedBy} onChange={event => onChange(event.currentTarget.value)}/>;
 }

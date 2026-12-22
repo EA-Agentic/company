@@ -27,3 +27,19 @@ export function saveAppearance(storage: () => Pick<Storage, 'setItem'>, appearan
     // The current tab can still use the selected appearance.
   }
 }
+
+const densityKey = 'agentic-company:density';
+
+export function initDensity(root: HTMLElement) {
+  try {
+    root.dataset.density = window.localStorage.getItem(densityKey) === 'compact' ? 'compact' : 'comfortable';
+  } catch {
+    root.dataset.density = 'comfortable';
+  }
+}
+
+export function setCompact(compact: boolean) {
+  const value = compact ? 'compact' : 'comfortable';
+  document.documentElement.dataset.density = value;
+  try { window.localStorage.setItem(densityKey, value); } catch { /* Tab preference only. */ }
+}
