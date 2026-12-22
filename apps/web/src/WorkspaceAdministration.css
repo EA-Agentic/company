@@ -46,3 +46,17 @@
   color:white;
 }
 .workspace-administration button:disabled { color:var(--ux-muted); border-color:var(--ux-line); cursor:not-allowed; }
+
+.workspace-administration .workspace-member-list > li, .workspace-administration .workspace-audit-list > li {
+  padding-block:var(--ux-row-space);overflow-wrap:anywhere;scroll-margin-block:24px;
+}
+.workspace-administration .workspace-member-actions {flex-wrap:wrap;gap:8px}
+.workspace-administration .workspace-invitation-link {direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.workspace-administration :is(.workspace-member-form,.workspace-invitation-form) :is(input,select) {max-inline-size:100%;min-inline-size:0}
+
+.workspace-administration .protocol-profiles {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:12px;align-items:start}
+.protocol-profiles > li {padding:16px;background:var(--ux-raised);border-radius:var(--ux-radius-control)}
+.protocol-profiles > li p {margin-block:6px}
+.workspace-operation-metrics dd {font-variant-numeric:tabular-nums;font-weight:650}
+.workspace-operation-metrics [data-unresolved=true] {border-inline-start:3px solid var(--ux-warning);background:var(--ux-warning-surface);color:var(--ux-warning)}
+#operations time {font-variant-numeric:tabular-nums}

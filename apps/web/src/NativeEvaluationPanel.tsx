@@ -139,9 +139,9 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
       </dl>
       <p>Baseline {comparison.results.baseline.duration_ms} ms · Candidate {comparison.results.candidate.duration_ms} ms
         {' · '}No provider calls or external effects.</p>
-      <table><thead><tr><th>Check</th><th>Baseline</th><th>Candidate</th></tr></thead><tbody>
+      <table><caption>Recorded checks for this candidate</caption><thead><tr><th scope="col">Check</th><th scope="col">Baseline</th><th scope="col">Candidate</th></tr></thead><tbody>
         {comparison.results.candidate.cases.map(item=><tr key={item.id}><th scope="row">{item.id}{item.required?' (required)':''}</th>
-          <td>{resultLabel(baseline.get(item.id))}</td><td>{resultLabel(item.state)}</td></tr>)}</tbody></table>
+          <td>{resultLabel(baseline.get(item.id))}</td><td data-changed={baseline.has(item.id)&&baseline.get(item.id)!==item.state}>{resultLabel(item.state)}</td></tr>)}</tbody></table>
       {!!comparison.required_blockers.length&&<p role="alert">Required blockers: {comparison.required_blockers.join(', ')}</p>}
       {!!comparison.regressions.length&&<p role="alert">Regressions: {comparison.regressions.join(', ')}</p>}
       {!!comparison.failed_checks.length&&<p role="alert">Failed checks: {comparison.failed_checks.join(', ')}</p>}

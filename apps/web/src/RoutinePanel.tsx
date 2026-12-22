@@ -151,7 +151,7 @@ function Routines({workspaceId,edit,review,archived,local}:{workspaceId:string;e
     {edit&&<UiButton disabled={busy||!!formMode} onClick={()=>{draftRequest.current=null;setDraft(initial());setFormMode('new');setVisible(false);setSelected(null);}}>New draft</UiButton>}
     {busy&&<p role="status">Working…</p>}{error&&!formMode&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
     {loaded&&!busy&&!rows.length&&!formMode&&<p>No routines yet.</p>}
-    <ul className="resource-history-list">{rows.map(r=><li key={r.id}>{r.title} · v{r.latest_version} · {r.state}<UiButton disabled={busy||!!formMode} onClick={()=>void act(live=>inspect(r.id,live))}>Inspect</UiButton></li>)}</ul>
+    <ul className="resource-history-list">{rows.map(r=><li key={r.id}><strong dir="auto">{r.title}</strong> · v{r.latest_version} · {r.state}<UiButton disabled={busy||!!formMode} onClick={()=>void act(live=>inspect(r.id,live))}>Inspect</UiButton></li>)}</ul>
     {next&&<UiButton disabled={busy} onClick={()=>void act(async live=>{const page=await api.routines(workspaceId,next);if(live()){setRows(old=>[...old,...page.items]);setNext(page.next_before);}})}>More routines</UiButton>}
     {formMode&&edit&&<form onSubmit={e=>{e.preventDefault();submit();}}><fieldset disabled={busy} className="permission-fields">
       <h3>{formMode==='new'?'New routine':'Create next draft version'}</h3>

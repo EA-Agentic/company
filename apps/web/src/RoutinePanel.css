@@ -34,3 +34,8 @@
 }
 .routine-panel [role=alert] { color: var(--ux-danger); }
 .routine-panel details > label { margin-top: 8px; }
+
+.routine-panel .resource-history-controls {gap:12px;align-items:end}
+.routine-panel .routine-allowance {padding:16px;border-inline-start:3px solid var(--ux-warning);background:var(--ux-warning-surface)}
+.routine-panel .resource-history-list > li {padding-block:var(--ux-row-space);font-variant-numeric:tabular-nums}
+.routine-panel > h4 {padding-top:16px;border-top:1px solid var(--ux-line)}

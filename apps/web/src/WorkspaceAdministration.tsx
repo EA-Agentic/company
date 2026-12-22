@@ -308,7 +308,7 @@ function Snapshot({workspaceId}:{workspaceId:string}) {
       {operations&&<><dl className="workspace-operation-metrics">
         <div><dt>Queued</dt><dd>{operations.active.queued??0}</dd></div>
         <div><dt>Dispatching</dt><dd>{operations.active.dispatching??0}</dd></div>
-        <div><dt>Unknown outcomes</dt><dd>{operations.active.unknown??0}</dd></div>
+        <div data-unresolved={(operations.active.unknown??0)>0}><dt>Unknown outcomes</dt><dd>{operations.active.unknown??0}</dd></div>
         <div><dt>Completed runs created in the last 24 hours</dt><dd>{operations.recent.completed??0}</dd></div>
       </dl>
       {operations.oldest_queued_at&&<p>Oldest queued run <time dateTime={operations.oldest_queued_at}>{new Date(operations.oldest_queued_at).toLocaleString()}</time>. Check recorded worker observations if the queue stops moving.</p>}

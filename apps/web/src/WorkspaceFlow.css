@@ -33,13 +33,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 button{min-height:44px}input:not([type=checkbox]),textarea,select{border-color:var(--line-strong)!important}input::placeholder,textarea::placeholder{color:var(--muted)}.setup-guide a,.plan-clarifications a{display:inline-block;min-height:44px;padding:10px 0}.organization-form>label,.sources-form>label,.form-details>label{font-size:14px}.code-diff-scroll:focus-visible{outline:2px solid var(--ux-focus);outline-offset:3px}
 
-.settings-purpose-links { display:flex; flex-wrap:wrap; gap:8px; margin-block:12px 18px; }
+.settings-purpose-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:8px; margin-block:12px 18px; }
 .settings-purpose-links a {
   display:inline-flex; align-items:center; min-height:44px; padding:8px 12px;
   color:var(--ux-text); background:var(--ux-raised); border:1px solid var(--ux-line);
   border-radius:8px; text-decoration:none; overflow-wrap:anywhere;
 }
-.settings-purpose-links a:hover { text-decoration:underline; }
+.settings-purpose-links a:hover { border-color:var(--ux-control);text-decoration:underline; }
+.settings-purpose-links a[aria-current] {background:var(--ux-selection);color:var(--ux-accent);border-color:var(--ux-accent);font-weight:650}
+.settings-purpose-links a::after {content:"›";margin-inline-start:auto;padding-inline-start:6px}
+#workspace-lifecycle .form-panel {max-width:var(--ux-reading)}
+#repository-setup code {direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .workspace-settings-stack, .workspace-settings-stack section, .workspace-settings-stack details { min-width:0; overflow-wrap:anywhere; }
 .workspace-settings-stack :is(summary,[tabindex="-1"]) { scroll-margin-block-start:88px; }
 .workspace-settings-stack :is(summary,[tabindex="-1"]):focus, .settings-purpose-links:focus { outline:2px solid currentColor; outline-offset:3px; }

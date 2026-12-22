@@ -42,9 +42,9 @@ export default function ProtocolStudio({workspaceId,servers}:{workspaceId:string
     {!snapshot&&!inventoryError&&<p role="status">Protocol inventory not loaded.</p>}
     {snapshot&&<>
       <p>Separate service audience: {snapshot.service_audience_configured?'configured':'not configured'}</p>
-      <ul className="workspace-audit-list">{snapshot.profiles.map(item=><li key={item.protocol}>
+      <ul className="workspace-audit-list protocol-profiles">{snapshot.profiles.map(item=><li key={item.protocol}>
         <strong>{item.protocol}{item.version?' · '+item.version:''}</strong>
-        <p>{label(item.source_profile)} · {label(item.conformance)}</p>
+        <p>Source: {label(item.source_profile)}</p><p>Conformance: {label(item.conformance)}</p>
         <small>{label(item.configuration_requirement)}</small>
         {item.configuration_state&&<p>
           Configuration: {item.configuration_state==='invalid'?'invalid configuration':item.configuration_state}

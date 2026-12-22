@@ -22,3 +22,9 @@
 .resource-history-conflicts{display:grid;min-width:0;gap:8px}
 .resource-history-conflicts .resource-history-change>div{display:grid;min-width:0;gap:4px}
 .configuration-release-notes{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.config-repository .config-draft-warning, .config-repository li[data-stale=true] {padding:12px;border-inline-start:3px solid var(--ux-warning);background:var(--ux-warning-surface)}
+.config-repository h4 {margin-block:24px 12px;border-block-start:1px solid var(--ux-line);padding-block-start:16px}
+.config-repository :is(code,pre) {font-size:var(--ux-type-meta);overflow-wrap:anywhere;white-space:pre-wrap}
+.config-repository .resource-history-controls {gap:12px;align-items:end}
+.config-repository .resource-history-list > li {padding-block:var(--ux-row-space)}

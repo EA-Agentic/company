@@ -185,6 +185,11 @@ function SettingsHub({workspace,identityId,onWorkspaceChange}:{
     const target=id && document.getElementById(id);
     const group=target && target.closest('.workspace-settings-stack > *');
     if(!stack.current)return;
+    picker.current?.querySelectorAll('a').forEach(link=>{
+      const section=document.getElementById(link.hash.slice(1));
+      if(group && section && (group===section || group.contains(section))) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
     for(const child of stack.current.children) {
       child.toggleAttribute('data-current-setting',child===group);
     }
