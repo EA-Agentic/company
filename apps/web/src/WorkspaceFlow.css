@@ -41,7 +41,7 @@ button{min-height:44px}input:not([type=checkbox]),textarea,select{border-color:v
 }
 .settings-purpose-links a:hover { border-color:var(--ux-control);text-decoration:underline; }
 .settings-purpose-links a[aria-current] {background:var(--ux-selection);color:var(--ux-accent);border-color:var(--ux-accent);font-weight:650}
-.settings-purpose-links a::after {content:"›";margin-inline-start:auto;padding-inline-start:6px}
+.settings-purpose-links a::after {content:"";flex:none;width:6px;height:6px;border-block-start:1.5px solid currentColor;border-inline-end:1.5px solid currentColor;transform:rotate(45deg);margin-inline-start:auto}
 #workspace-lifecycle .form-panel {max-width:var(--ux-reading)}
 #repository-setup code {direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .workspace-settings-stack, .workspace-settings-stack section, .workspace-settings-stack details { min-width:0; overflow-wrap:anywhere; }
