@@ -376,6 +376,9 @@ def test_role_overlay_separates_database_urls_and_checks_roles():
         assert row["environment"]["AGENTIC_COMPANY_EXPECTED_DB_ROLE"] == role
         assert secret in row["secrets"]
         assert "database_url" not in row["secrets"]
+    assert "secrets-init" not in overlay["services"]
+    assert {entry["file"].split("}/")[-1] for entry in overlay["secrets"].values()} == {
+        "runtime/" + name for name in deploy.DB_ROLE_FILES}
     migration = overlay["services"]["migrate"]
     assert "python -m agentic_company.db_role_provision" in migration["command"][-1]
     assert "database_url" in migration["secrets"]
@@ -974,3 +977,25 @@ def test_paid_probe_reserves_report_and_records_unknown_without_raw_output(fake_
     report = json.loads(path.read_text())
     assert report["status"] == "OUTCOME_UNKNOWN"
     assert "private-test-key" not in path.read_text()
+
+
+def test_server_roles_prepare_separately_and_block_drift(tmp_path, monkeypatch):
+    source = tmp_path / "roles"
+    env = tmp_path / "server.env"
+    deploy.write_private(env, f"COMPOSE_PROJECT_NAME=role-test\nAGENTIC_COMPANY_DB_ROLE_SECRETS_DIR={source}\n")
+    for name, role in deploy.DB_ROLE_FILES.items():
+        deploy.write_private(source / name, f"postgresql+psycopg://{role}:fixture-{role}@db:5432/agentic_company\n")
+    calls = []
+    monkeypatch.setattr(deploy.Deployment, "require_local_context", lambda self: calls.append("context"))
+    monkeypatch.setattr(deploy, "prepare_runtime_copy", lambda src, dst: calls.append((src, dst)))
+    monkeypatch.setattr(deploy.Deployment, "compose", lambda self, *args: calls.append(args[-1]))
+    deploy.Deployment("server", env, tmp_path).provision_permissions()
+    assert calls == ["context", (source, source / "runtime"), "secrets-init"]
+    fresh = deploy.Deployment("server", env, tmp_path)
+    with pytest.raises(ValueError, match="runtime directory"):
+        fresh.server_roles()
+    (source / "api_url").unlink()
+    with pytest.raises(ValueError, match="private regular"):
+        deploy.Deployment("server", env, tmp_path)
+    observed = deploy.Deployment("server", env, tmp_path, observe_only=True)
+    assert observed.argv == fresh.argv

@@ -91,39 +91,31 @@ services:
       DATABASE_URL_FILE: /run/secrets/database_url_patch_model
       AGENTIC_COMPANY_EXPECTED_DB_ROLE: agentic_company_patch_model_worker
     secrets: !override [database_url_patch_model, patch_api_key]
-  secrets-init:
-    environment:
-      AGENTIC_COMPANY_ROLE_SECRET_ROOT: /bootstrap-role-secrets
-    volumes:
-      - type: bind
-        source: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}
-        target: /bootstrap-role-secrets
-        bind: {create_host_path: false}
 
 secrets:
   database_url_api:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/api_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/api_url
   database_url_model:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/model_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/model_url
   database_url_executor:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/executor_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/executor_url
   database_url_git:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/git_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/git_url
   database_url_qa:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/qa_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/qa_url
   database_url_snapshot:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/snapshot_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/snapshot_url
   database_url_dispatcher:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/dispatcher_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/dispatcher_url
   database_url_task_coordinator:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/task_coordinator_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/task_coordinator_url
   database_url_task_delivery:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/task_delivery_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/task_delivery_url
   database_url_interactions:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/interactions_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/interactions_url
   database_url_planner:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/planner_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/planner_url
   database_url_advisory:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/advisory_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/advisory_url
   database_url_patch_model:
-    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/patch_model_url
+    file: ${AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR:?set a private role-secret directory}/runtime/patch_model_url

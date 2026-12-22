@@ -212,10 +212,17 @@ class Deployment:
                     or agent_catalog_dir == Path(self.values.get("AGENTIC_COMPANY_WOO_SECRETS_PATH", ""))):
                 raise ValueError("Agent catalog credentials require a separate existing private directory")
             self.argv.extend(["-f", str(root / "compose.woocommerce-agent.yml")])
+        self.server_role_source = None
         if mode == "server" and self.values.get("AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR"):
             directory = Path(self.values["AGENTIC_COMPANY_DB_ROLE_SECRETS_DIR"])
             if not observe_only:
                 validate_db_role_urls(directory)
+                if directory.stat().st_uid != os.geteuid() or any(
+                        (directory / name).stat().st_uid != os.geteuid()
+                        or stat.S_IMODE((directory / name).stat().st_mode) != 0o600
+                        for name in DB_ROLE_FILES):
+                    raise ValueError("Use operator-owned DB role sources with mode 0600")
+            self.server_role_source = directory
             self.argv.extend(["-f", str(root / "compose.db-roles.yml")])
         # Apply after both role overlays so Compose preserves their !reset.
         if self.values.get("AGENTIC_COMPANY_PROVIDER_MASTER_KEY_PATH"):
@@ -298,9 +305,21 @@ class Deployment:
             raise ValueError("Stop application services before standalone migration; use server-upgrade for version changes")
         self.migrate()
 
+    def server_roles(self, *, prepare=False):
+        source = self.server_role_source
+        if source is not None:
+            self.require_local_context()
+            operation = prepare_runtime_copy if prepare else verify_runtime_copy
+            operation(source, source / "runtime")
+
+    def provision_permissions(self):
+        self.server_roles(prepare=True)
+        self.compose("run", "--rm", "--no-deps", "-T", "secrets-init")
+
     def doctor(self):
         self.basic_checks()
         if self.mode == "server":
+            self.server_roles()
             secret_dir = self.secret_directory()
             for name in SERVER_SECRET_NAMES:
                 info = (secret_dir / name).lstat()
@@ -337,7 +356,7 @@ class Deployment:
             self.verify_prebuilt_images()
         else:
             self.build()
-        self.compose("run", "--rm", "--no-deps", "-T", "secrets-init")
+        self.provision_permissions()
         self.up()
         self.smoke()
 
@@ -713,6 +732,7 @@ class Deployment:
         if ":" in str(directory):
             raise ValueError("Restore paths cannot contain a colon")
         manifest = validate_backup(directory)
+        self.server_roles()
         if manifest["runtime_revision"] != self.values.get("AGENTIC_COMPANY_RELEASE"):
             raise ValueError("Restore using the source/images from the backup runtime revision")
         if any(name != "db" for name in self.services_with_status("running", "restarting", "paused")):
@@ -855,7 +875,7 @@ def main() -> int:
         if args.action == "init":
             initialize(args.mode, env_path)
             return 0
-        deployment = Deployment(args.mode, env_path, observe_only=args.action in {"watch", "report"})
+        deployment = Deployment(args.mode, env_path, observe_only=args.action in {"watch", "report", "status", "stop", "down"})
         mutating = args.action in {"build", "install", "permissions", "role-prepare", "up", "down", "stop", "restart", "recreate", "set-secret", "model-check", "migrate", "backup", "restore", "restore-review", "upgrade"}
         scope = operation_lock(deployment.root, deployment.project) if mutating else nullcontext()
         with scope:
@@ -876,7 +896,7 @@ def main() -> int:
                 deployment.install(prebuilt=args.prebuilt)
             elif args.action == "permissions":
                 if args.mode != "server": raise ValueError("Permissions provisioning is server-only")
-                deployment.compose("run", "--rm", "--no-deps", "-T", "secrets-init")
+                deployment.provision_permissions()
             elif args.action == "role-prepare":
                 if args.mode != "local" or deployment.local_role_source is None:
                     raise ValueError("Configure the opt-in Local DB role directories first")
@@ -889,6 +909,7 @@ def main() -> int:
             elif args.action == "restart":
                 if args.service and args.service not in deployment.runtime_services():
                     raise ValueError("Unknown runtime service")
+                deployment.server_roles()
                 deployment.compose("restart", *([args.service] if args.service else deployment.writers()))
             elif args.action == "recreate":
                 if args.mode != "server" or args.service not in deployment.writers():

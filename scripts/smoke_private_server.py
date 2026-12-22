@@ -17,6 +17,7 @@ from pathlib import Path
 import secrets
 import socket
 import subprocess
+import sys
 import time
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
@@ -397,6 +398,13 @@ def acceptance(source, target, directory, *, prebuilt=False, capacity=False):
     assert source.configuration()["services"]["api"]["environment"]["AGENTIC_COMPANY_ENABLE_TASK_FUNCTIONAL_QA"] == "false"
     assert target.configuration()["services"]["api"]["environment"]["AGENTIC_COMPANY_ENABLE_TASK_FUNCTIONAL_QA"] == "true"
     source.install(prebuilt=prebuilt)
+    if source.server_role_source is not None:
+        for action in ("config", "status", "stop", "restart"):
+            subprocess.run([sys.executable, str(ROOT / "scripts/deploy.py"), "server", action,
+                            "--env-file", str(source.env_path)], check=True, stdout=subprocess.DEVNULL)
+        source.compose("up", "-d", "--no-build", "--wait", *source.runtime_services())
+        source.smoke()
+        print("Fresh operator CLI config, status, stop and restart: PASS")
     identities = seed_sessions(source)
     admin = identities["admin"]
     body = {"name": "CI private server workspace", "description": "Disposable acceptance fixture",
@@ -456,7 +464,8 @@ def acceptance(source, target, directory, *, prebuilt=False, capacity=False):
     query = "SELECT row_to_json(t) FROM (SELECT id,name,description,blueprint_id FROM workspaces ORDER BY id) t"
     expected = sql(source, query)
     assert int(sql(source, "SELECT count(*) FROM security_sessions")) > 0
-    target.compose("run", "--rm", "--no-deps", "-T", "secrets-init")
+    target.provision_permissions()
+    target = Deployment("server", target.env_path)
     started = time.monotonic()
     target.restore(snapshot, "RESTORE_EMPTY")
     restore_seconds = time.monotonic() - started

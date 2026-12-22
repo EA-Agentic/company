@@ -1,4 +1,4 @@
-"""Prepare an opt-in Local DB-role secret copy readable only by app UID 10001."""
+"""Prepare an opt-in Local or Server DB-role secret copy readable only by app UID 10001."""
 from __future__ import annotations
 
 import hashlib
@@ -20,7 +20,7 @@ ROLE_NAMES = tuple(DB_ROLE_FILES)
 
 def _real_directory_path(path: Path) -> None:
     if not path.is_absolute() or ":" in str(path) or os.path.realpath(path) != str(path):
-        raise ValueError("Local DB role directory must be an absolute real path")
+        raise ValueError("DB role directory must be an absolute real path")
 
 
 def _docker(*args: str) -> str:
@@ -28,7 +28,7 @@ def _docker(*args: str) -> str:
                              "--user", "0:0", *args], capture_output=True, text=True, check=False)
     if result.returncode:
         # Docker/copy errors can include a host path. Never print command or URL bytes.
-        raise ValueError("Local DB role secret container check failed")
+        raise ValueError("DB role secret container check failed")
     return result.stdout
 
 
@@ -44,7 +44,7 @@ def _ensure_helper_image(*, pull: bool) -> None:
                 return
         except subprocess.TimeoutExpired:
             pass
-    raise ValueError(f"Pull the pinned Local DB role helper image first: {IMAGE}")
+    raise ValueError(f"Pull the pinned DB role helper image first: {IMAGE}")
 
 
 def verify_runtime_copy(source: Path, runtime: Path) -> None:
@@ -52,17 +52,17 @@ def verify_runtime_copy(source: Path, runtime: Path) -> None:
     _real_directory_path(runtime)
     if (runtime.is_symlink() or not runtime.is_dir() or
             stat.S_IMODE(runtime.stat().st_mode) != 0o711):
-        raise ValueError("Local DB role runtime directory is unavailable")
+        raise ValueError("DB role runtime directory is unavailable")
     # A stale role copy or an accidentally staged owner URL must not travel
     # with the worker secrets, even when every expected digest matches.
     try:
         if {entry.name for entry in runtime.iterdir()} != set(ROLE_NAMES):
-            raise ValueError("Local DB role runtime inventory differs from expected roles")
+            raise ValueError("DB role runtime inventory differs from expected roles")
     except OSError:
-        raise ValueError("Local DB role runtime inventory unavailable") from None
+        raise ValueError("DB role runtime inventory unavailable") from None
     _ensure_helper_image(pull=False)
     script = "set -eu; for name in " + " ".join(ROLE_NAMES) + "; do " + (
-        "test ! -L /roles/$name; "
+        "test -f /roles/$name; test ! -L /roles/$name; "
         "test \"$(stat -c %u:%g:%a:%h /roles/$name)\" = 10001:10001:600:1; "
         "printf '%s ' \"$name\"; sha256sum /roles/$name | cut -d ' ' -f 1; "
         "done")
@@ -72,14 +72,14 @@ def verify_runtime_copy(source: Path, runtime: Path) -> None:
     expected = {name: hashlib.sha256((source / name).read_bytes()).hexdigest()
                 for name in ROLE_NAMES}
     if observed != expected:
-        raise ValueError("Local DB role runtime copy differs from private source")
+        raise ValueError("DB role runtime copy differs from private source")
 
 
 def prepare_runtime_copy(source: Path, runtime: Path) -> None:
     validated_role_urls(source)
     _real_directory_path(runtime)
     if runtime == source:
-        raise ValueError("Local DB role runtime copy must be separate from its source")
+        raise ValueError("DB role runtime copy must be separate from its source")
     _ensure_helper_image(pull=True)
     if runtime.exists():
         verify_runtime_copy(source, runtime)
