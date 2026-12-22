@@ -93,3 +93,12 @@ def test_approval_regressions_are_isolated_and_skips_fail(tmp_path, monkeypatch,
     assert receipt["status"] == "FAIL"
     assert receipt["counts"]["skipped"] == 1
     assert "private" not in repr(receipt) and "synthetic" not in repr(receipt)
+
+
+@pytest.mark.parametrize("target", ["example.invalid:5432", "127.0.0.1:1234"])
+def test_rotation_rejects_unexpected_database_before_staging(tmp_path, target, monkeypatch):
+    monkeypatch.setattr(roles.psycopg, "connect", lambda *a, **kw: pytest.fail("unexpected connection"))
+    with pytest.raises(RuntimeError, match="Unexpected isolated"):
+        roles.rehearse_rotation(tmp_path, f"postgresql+psycopg://owner@{target}/agentic_company",
+                                5432, dict.fromkeys(roles.DB_ROLE_FILES.values()))
+    assert not list(tmp_path.iterdir())

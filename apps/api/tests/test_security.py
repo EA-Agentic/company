@@ -40,11 +40,13 @@ def secured(tmp_path, monkeypatch, signing_key):
 
 
 @contextmanager
-def secured_client(database_url, signing_key, *, bootstrap=False, service_audience=""):
+def secured_client(database_url, signing_key, *, bootstrap=False, service_audience="", rotation=False):
     settings = SecuritySettings(mode="oidc", issuer="https://identity.example/realms/agentic_company",
                                 client_id="agentic-company-browser", audience="agentic-company-api",
                                 public_url="https://agentic-company.example", client_secret="test-only-secret",
                                 admin_subjects=frozenset({"admin"}), service_audience=service_audience)
+    if rotation:
+        settings = SecuritySettings.from_env()
     jwk = jwt.algorithms.RSAAlgorithm.to_jwk(signing_key.public_key(), as_dict=True)
     jwk.update(kid="test-key", use="sig", alg="RS256")
     state = {"nonce": "", "subject": "admin", "override": {}, "requests": [], "keys": [jwk]}
@@ -70,7 +72,12 @@ def secured_client(database_url, signing_key, *, bootstrap=False, service_audien
             challenge = base64.urlsafe_b64encode(hashlib.sha256(body["code_verifier"][0].encode()).digest()).decode().rstrip("=")
             assert challenge == state["challenge"]
             expected = base64.b64encode(b"agentic-company-browser:test-only-secret").decode()
-            assert request.headers["authorization"] == "Basic " + expected
+            if rotation:
+                current = base64.b64encode((settings.client_id + ":" + state["active_secret"]).encode()).decode()
+                if request.headers["authorization"] != "Basic " + current:
+                    return httpx.Response(401, json={"error": "invalid_client"})
+            else:
+                assert request.headers["authorization"] == "Basic " + expected
             claims = {"nonce": state["nonce"], **state["override"]}
             return httpx.Response(200, json={"id_token": token(state["subject"], settings.client_id, **claims)})
         raise AssertionError("Unexpected identity endpoint")

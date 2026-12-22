@@ -1,5 +1,7 @@
 # Unified product roadmap
 
+[Independent M5–M8 changes after d37498b and targeted retest](POST_277_INDEPENDENT.md)
+
 [Integrated 5a0db1a verification and remaining dependency queue](../acceptance/integrated-5a0db1a.md). Canonical acceptance is 100/171. Scope and source-start coverage are recorded separately.
 
 [Post-270 independent development and retest](../acceptance/post-270-independent.md) · [Local acceptance instructions](CODEX_M5_M8_INTEGRATED_HANDOFF.md)
