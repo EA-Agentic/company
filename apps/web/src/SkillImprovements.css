@@ -83,3 +83,8 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+.skill-improvement-detail .skill-comparison {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:16px}
+.skill-comparison > * {min-width:0;overflow-wrap:anywhere}
+.skill-comparison pre {white-space:pre-wrap;max-width:100%}
+.skill-improvement-actions {padding-block:var(--ux-row-space);flex-wrap:wrap}

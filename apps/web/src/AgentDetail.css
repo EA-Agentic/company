@@ -49,3 +49,8 @@
   cursor:pointer;
 }
 .ux-agent-detail [aria-label="Synthetic Agent test"] button:disabled { color:var(--ux-muted); }
+
+.ux-agent-detail .ux-agent-profile {border-radius:var(--ux-radius-panel);background:var(--ux-surface);box-shadow:var(--ux-elevation)}
+.ux-agent-detail .ux-agent-profile-main {min-width:0;overflow-wrap:anywhere}
+.ux-agent-detail fieldset {min-inline-size:0;scroll-margin-block:24px}
+.ux-agent-detail [role=status] {max-width:var(--ux-reading);overflow-wrap:anywhere}

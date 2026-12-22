@@ -80,3 +80,7 @@ For every row use the linked journey with its actual actor, state, populated fix
 | DSN-11-04 | Resolve measured frontend responsiveness and loading defects | S02, S04, S06, S24, S32 | J02, J15, J16 | DSN-11-01 |
 | DSN-11-05 | Align documentation, brand surfaces and onboarding guidance | S29, S01, S03 | J01 | DSN-11-02, DSN-11-03 |
 | DSN-11-06 | Record migration closure, reversible rollout and remaining scope | S29, S30, S32 | J03, J05, J15 | DSN-11-02, DSN-11-03, DSN-11-04, DSN-11-05 |
+
+## DSN-07-04 · Future memory boundary
+
+Current Memory Studio shows only the existing authorized proposals, relationships and duplicates. Keep future recall, cross-project export and automatic injection absent until a scoped capability response authorizes that exact operation. Unknown, unsupported and revoked states must never render a preview. On revocation clear selections, abort requests and discard late results. If a capability is introduced, show the selected source revision, destination and removal action before explicit confirmation. A summary is derived context, never the source of record. Validate using J09 and the Memory program before enabling any new producer.

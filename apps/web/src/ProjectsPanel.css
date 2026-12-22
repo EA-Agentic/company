@@ -64,3 +64,6 @@
 @media(max-width:900px){.project-work-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.projects-intro,.project-detail-heading,.project-work-heading{align-items:stretch;flex-direction:column}.projects-intro .primary-button,.project-work-heading button{width:100%}.project-link-form{display:grid}.project-link-form label{min-width:0}.projects-directory{--project-columns:24px minmax(0,1fr) auto 12px}.projects-columns,.projects-list a{gap:8px;padding-inline:9px}}
 .project-work-view{display:flex;gap:5px;margin:0 0 12px}.project-work-view button{min-height:34px;padding:6px 12px}.project-work-view button[aria-pressed=true]{border-color:var(--ux-accent);color:var(--ux-text);background:var(--ux-raised)}
+
+.project-detail-heading {padding-bottom:16px;border-bottom:1px solid var(--ux-line);overflow-wrap:anywhere}
+.project-detail-heading p {max-width:var(--ux-reading);line-height:var(--ux-leading-body)}

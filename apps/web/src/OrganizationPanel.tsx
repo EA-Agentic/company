@@ -249,6 +249,10 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
               setSearch(event.target.value); setLimit(12);
             }}/>
           </label>
+          {search && <button type="button" className="text-button" onClick={event => {
+            event.currentTarget.parentElement?.querySelector('input')?.focus();
+            setSearch(''); setLimit(12);
+          }}>Clear profile search</button>}
           <span role="status">{matching.length ? `Showing ${Math.min(limit,matching.length)} of ${matching.length} profiles` : 'No matching profiles'}</span>
         </div>}
         <div className="organization-agent-grid">{matching.slice(0,limit).map(agent => {

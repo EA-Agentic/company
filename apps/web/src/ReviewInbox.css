@@ -43,3 +43,9 @@
   padding-block: 10px;
   scroll-margin-block: 140px;
 }
+
+.review-items .review-item {display:grid;min-width:0;gap:8px;padding:var(--ux-row-space) 16px}
+.review-items .review-item:focus-visible, .review-items .review-item:hover {box-shadow:inset 3px 0 var(--ux-accent)}
+.review-items .review-item .quiet {margin:0;max-width:var(--ux-reading);line-height:1.55}
+.review-item-meta {font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.review-pages {flex-wrap:wrap;gap:8px}

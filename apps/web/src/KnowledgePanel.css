@@ -67,3 +67,9 @@
   .knowledge-search label { min-width:0; }
   .knowledge-search { grid-template-columns:minmax(0,1fr); }
 }
+
+.knowledge-panel .knowledge-hit-summary {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ux-muted);font-size:var(--ux-type-label)}
+.knowledge-preview {padding:16px;border-inline-start:3px solid var(--ux-info);background:var(--ux-raised)}
+.knowledge-panel .knowledge-source-text {max-width:var(--ux-reading);line-height:1.75;overflow-wrap:anywhere}
+.knowledge-editor-file input {max-inline-size:100%}
+.knowledge-toolbar-actions > details[open] {border-inline-start:2px solid var(--ux-accent);padding-inline-start:12px}

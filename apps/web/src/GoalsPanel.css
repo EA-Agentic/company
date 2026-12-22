@@ -42,3 +42,6 @@
 .goal-review-history li, .goal-review-citations li { display: grid; gap: .375rem; }
 .goal-review-details blockquote { margin: .25rem 0; padding-inline-start: .75rem; border-inline-start: 2px solid var(--line); overflow-wrap: anywhere; }
 .goal-review-details blockquote footer { margin-top: .25rem; font-size: .85em; }
+
+.goal-detail-heading {padding-bottom:16px;border-bottom:1px solid var(--ux-line);overflow-wrap:anywhere}
+.goal-detail-heading p {max-width:var(--ux-reading);line-height:var(--ux-leading-body)}

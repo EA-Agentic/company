@@ -149,3 +149,8 @@
 .manual-task-assistant { color: var(--muted); font-size: 13px; }
 
 .manual-task-create-footer{flex-wrap:wrap;gap:8px}.manual-task-create-footer small{flex:1 1 200px}
+
+.manual-tasks .manual-task-form {max-width:var(--ux-detail);margin-inline:auto}
+.manual-task-form .manual-task-main-field textarea {line-height:var(--ux-leading-body);resize:vertical}
+.manual-tasks .task-form-errors {border-inline-start:3px solid var(--ux-danger);padding-inline-start:12px}
+.manual-task-options summary {padding-block:var(--ux-row-space)}

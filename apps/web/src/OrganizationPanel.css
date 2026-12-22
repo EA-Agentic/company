@@ -81,3 +81,11 @@
 .team-digest { margin-block:10px; font-size:.875rem; }
 .team-digest summary { cursor:pointer; }
 .team-digest code, .organization-section li, .organization-templates button { overflow-wrap:anywhere; min-width:0; }
+
+.organization-directory .team-filter {flex-wrap:wrap;gap:12px}
+.organization-directory .organization-agent-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));align-items:stretch}
+.organization-agent-grid .organization-agent-card {min-width:0;overflow-wrap:anywhere;background:var(--ux-surface);box-shadow:var(--ux-elevation)}
+.organization-agent-grid .organization-agent-card:focus-within {border-color:var(--ux-accent)}
+.organization-panel .template-file-review {border-inline-start:3px solid var(--ux-info);padding-inline-start:16px}
+.organization-panel .organization-form fieldset {min-inline-size:0}
+.organization-panel .organization-form legend {font-weight:650;padding-inline:6px}
