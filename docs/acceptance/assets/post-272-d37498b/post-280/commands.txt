@@ -1,0 +1,15 @@
+Candidate: 30ef9197ce998b524953e4b8da11c03e34f93c8c
+Tree: cd186241a8c928a170050ff6ebfbc59686c0b177
+Run on a clean checkout with a private absolute OUT and local Docker.
+
+export PYTHONPATH=apps/api:apps/api/tests:scripts
+python scripts/program_plan.py validate
+python scripts/implementation_plan.py validate
+python scripts/program_plan.py status
+python scripts/program_plan.py coverage --min-source-coverage 98
+python scripts/program_plan.py pending --json
+python -m pytest -q -ra apps/api/tests/test_acp_delivery.py apps/api/tests/test_oidc_rotation.py
+python -m pytest -q -ra scripts/tests/test_agentic_acp.py scripts/tests/test_ci_postgres_roles.py scripts/tests/test_local_db_role_secrets.py
+AGENTIC_COMPANY_TEST_DOCKER=1 python -m pytest -q -ra scripts/tests/test_local_db_role_secrets.py
+python scripts/ci_postgres_roles.py --report "$OUT/roles.json"
+git diff --check
