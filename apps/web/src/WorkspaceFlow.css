@@ -63,3 +63,7 @@ button{min-height:44px}input:not([type=checkbox]),textarea,select{border-color:v
   .settings-purpose-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .settings-purpose-links a { font-size:14px; padding:6px 9px; }
 }
+
+.signin-page .form-panel {width:min(100%,32rem);margin-inline:auto}
+.app-shell .content .access-status {gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
+.app-shell .content .error-banner {overflow-wrap:anywhere;border-inline-start:3px solid var(--ux-danger);line-height:1.55}

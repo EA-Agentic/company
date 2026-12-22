@@ -429,7 +429,8 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
     </section>;
     return <section ref={inbox} className="work-inbox" aria-label="Workspace work inbox">
     {readError&&<p role="alert">{readError}</p>}
-    <div className="work-inbox-header"><h2>{attentionOnly ? 'Work needing attention' : 'Work queue'}</h2>
+    <div className="work-inbox-header">
+      <h2 className={attentionOnly ? undefined : 'visually-hidden'}>{attentionOnly ? 'Work needing attention' : 'Work queue'}</h2>
       <div className="work-inbox-actions">
         {!attentionOnly && <UiButton variant="quiet" ref={workspaceToggle} className="work-search-toggle"
           aria-controls={workspaceSearchId} aria-expanded={searchOpen}

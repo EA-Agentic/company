@@ -161,10 +161,19 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
         ? `Showing ${model.personalTasks.length} of ${model.personalTaskCount} open tasks assigned to you in the loaded page. More work may exist.`
         : model.personalTaskCount > model.personalTasks.length ? `Showing ${model.personalTasks.length} of ${model.personalTaskCount} open tasks assigned to you.`
         : `${model.personalTaskCount} open ${model.personalTaskCount === 1 ? 'task' : 'tasks'} assigned to you.`;
+    const leadWithDecision = focus.kind === 'review' || focus.kind === 'mission';
+    const nextAction = showFocus && <section className="overview-focus" aria-label="Next action" data-kind={focus.kind}>
+            <span className="overview-focus-icon"><Icon name={focus.kind === 'review' ? 'review' : 'activity'} size={18}/></span>
+            <div><h2>{focus.kind === 'review' ? 'Your perspective is needed' : focus.title}</h2>
+              <p dir="auto">{focus.kind === 'review' && model.reviewCount !== null
+                ? `${model.reviewCount} ${model.reviewCount === 1 ? 'decision is' : 'decisions are'} waiting in your review queue.` : focus.description}</p></div>
+            <a className="ux-dashboard-primary" href={focus.path} onClick={open(focus.path)}>{focus.action}<Icon name="chevronRight" size={15}/></a>
+          </section>;
     return <section className="workspace-dashboard ux-dashboard" aria-label="Workspace overview">
       {heading(model.subtitle)}
       <div className="overview-home-grid">
         <div className="overview-console">
+          {leadWithDecision && nextAction}
           {canStartWork && <section className="overview-command" aria-label="Start work">
             <form className="ux-dashboard-composer" onPaste={event => {
                 const files = pastedFiles(event.clipboardData);
@@ -201,13 +210,7 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
               </div>
             </form>
           </section>}
-          {showFocus && <section className="overview-focus" aria-label="Next action" data-kind={focus.kind}>
-            <span className="overview-focus-icon"><Icon name={focus.kind === 'review' ? 'review' : 'activity'} size={18}/></span>
-            <div><h2>{focus.kind === 'review' ? 'Your perspective is needed' : focus.title}</h2>
-              <p dir="auto">{focus.kind === 'review' && model.reviewCount !== null
-                ? `${model.reviewCount} ${model.reviewCount === 1 ? 'decision is' : 'decisions are'} waiting in your review queue.` : focus.description}</p></div>
-            <a className="ux-dashboard-primary" href={focus.path} onClick={open(focus.path)}>{focus.action}<Icon name="chevronRight" size={15}/></a>
-          </section>}
+          {!leadWithDecision && nextAction}
           <section className="overview-projects" aria-labelledby="overview-projects-title">
             <div className="ux-dashboard-section-head"><h2 id="overview-projects-title">Work in focus</h2>
               <a href={workspacePath(workspaceId, 'tasks')} onClick={open(workspacePath(workspaceId, 'tasks'))}>View all work <Icon name="chevronRight" size={14}/></a></div>

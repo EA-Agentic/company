@@ -152,7 +152,7 @@
 .agentic-company-ui .ux-button-secondary{background:var(--ux-raised);color:var(--ux-text)}
 .agentic-company-ui .ux-button-quiet{background:transparent;color:var(--ux-accent);border-color:transparent}
 .agentic-company-ui .ux-button[aria-busy="true"]{cursor:progress;opacity:.72}
-.agentic-company-ui .ux-button-error{background:var(--ux-danger-surface);color:var(--ux-danger-text);border-color:var(--ux-danger)}
+.agentic-company-ui .ux-button-destructive, .agentic-company-ui .ux-button-error{background:var(--ux-danger-surface);color:var(--ux-danger-text);border-color:var(--ux-danger)}
 .agentic-company-ui .ux-badge{display:inline-flex;align-items:center;border-radius:20px;padding:3px 8px;border:1px solid var(--ux-line);font-size:12px;color:var(--ux-muted)}
 .agentic-company-ui .ux-badge-success{color:var(--ux-success)}.agentic-company-ui .ux-badge-warning{color:var(--ux-warning)}.agentic-company-ui .ux-badge-danger{color:var(--ux-danger-text)}.agentic-company-ui .ux-badge-info{color:var(--ux-info)}
 .agentic-company-ui .ux-empty{padding:20px 0;color:var(--ux-muted)}.agentic-company-ui .ux-empty strong{display:block;margin:8px 0;color:var(--ux-text);font-size:16px}.agentic-company-ui .ux-empty p{font-size:13px}
