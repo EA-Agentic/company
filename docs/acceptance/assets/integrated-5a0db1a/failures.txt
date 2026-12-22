@@ -1,0 +1,75 @@
+Integrated candidate 5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3
+
+Focused API first invocation:
+  ERROR: file or directory not found: apps/api/tests/test_mission_documents.py
+  No tests ran. Correct selection: test_document_review_races.py.
+
+Full Local script invocation:
+  scripts/tests/test_workspace_journeys_browser.py::
+    LocalAPIIntegrationTests::test_keyless_task_and_native_worker_reply_survive_real_api_restart
+  scripts/smoke_workspace_journeys_browser.py:278 LocalAPI.start
+  RuntimeError: The disposable Local API did not start.
+  Deadline: 30 seconds. Isolated unchanged retry passed in 29.31 seconds.
+
+Browser recovery first attempt:
+  390x900/dark/home; scripts/smoke_workspace_recovery_browser.py:472 run
+  Expect "to_be_visible" with timeout 5000ms
+  waiting for get_by_role("heading", name="Let’s move work forward.")
+  98 PASS, 1 FAIL, 61 NOT_RUN. Unchanged retry: 160 PASS.
+
+Protocol Studio first direct attempts:
+  scripts/smoke_m6_protocol_studio.py:61 check
+  AssertionError: Local API fixture startup failed
+  Waited 15 seconds before assertions could run. Startup diagnostic observed
+  a separate application boot in 0.91 seconds. Three views passed with
+  diagnostic logging and in a subsequent unchanged quiet-host invocation.
+
+Restricted mixed environment:
+  docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py
+  initializes restricted PostgreSQL with AGENTIC_COMPANY_DB_BOOTSTRAP=false.
+  SQLite-only fixtures in the broad selection use uninitialized SQLite files.
+  sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: workspaces
+  9 FAIL, 11 setup errors, 30 PASS. Intended scoped SQLite selection passed
+  separately. No production database defect is established by this error.
+
+
+Exact GATE-02 fixture skips:
+  test_chat_tool_dispatch.py: disposable API and Model PostgreSQL URLs required.
+  test_mission_plan_model.py: disposable API, Model, Planner URLs required.
+  test_advisory_model_bridge.py: four cases require private PostgreSQL URL file.
+  These six checks passed through their separate exact PostgreSQL fixtures.
+
+CAP-03:
+  Unprivileged user namespace denied: errno=1 (exit 77)
+  No Chromium capture was attempted in an unsandboxed container.
+
+Managed Keycloak:
+  Pinned fixture image setup timed out after 180 seconds.
+  Separate explicit image pull returned HTTP 403.
+  No realm claimed ready or browser login recorded on this candidate.
+
+Manual Task recovery first local selection:
+  Local harness capped each command at 240 seconds. Manual recovery reached
+  13 passing progress markers before the cap. Remaining cases were not run
+  in that invocation. Hosted candidate browser job includes this selection.
+
+First local private-server rehearsal:
+  Source install, role scoping, backup and restore completed through the
+  restore acknowledgement. The final target startup refused staged evidence in
+  the original checkout. scripts/deploy.py:283 Deployment.basic_checks:
+  ValueError: Server builds require a clean Git checkout
+  This is a verification operator error. Preserve the guard. Retry from a
+  second clean detached checkout at the same SHA, reusing both verified image IDs.
+
+Private-server detached retry:
+  Source startup, API restart and monitor outage/recovery reached the queue
+  recovery phase. Process exited 143 before the final receipt. Only the
+  generated fixture's running containers were stopped. Volumes were retained.
+
+OPS-04 production defect after restricted Server role initialization:
+  Independent invocations of server config, status and stop exited 1.
+  Each DB role URL must be a private regular file
+  File metadata: regular, 0600, UID 10001.
+  Non-root host operator UID differed from UID 10001.
+  Read-only open at apps/api/agentic_company/db_role_config.py:38 denied EACCES 13.
+  No file contents, secret values or environment variables were logged.

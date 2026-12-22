@@ -1,0 +1,3 @@
+attempt,run_state,run_version,reservation_state,original_microusd,actual_microusd,workspace_reserved_microusd,workspace_spent_microusd,call_count,persisted_call_state,input_usage_receipts,output_usage_receipts
+1,unknown,4,settled,19815,19815,19815,19815,1,started,0,0
+2,unknown,3,reserved,19815,,19815,19815,1,started,0,0

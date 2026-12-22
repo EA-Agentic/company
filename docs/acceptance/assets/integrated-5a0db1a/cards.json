@@ -1,0 +1,2725 @@
+[
+  {
+    "id": "FND-01",
+    "milestone": "M0",
+    "title": "Record baseline drift and the selected implementation revision",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b18633f6789d3da8e563d065702fba9cc86c226e",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "FND-02",
+    "milestone": "M0",
+    "title": "Freeze additive shared contracts against actual services",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "9dcbfa0ce1a8af04dfc0123a33f71ba08d3d896c",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "FND-03",
+    "milestone": "M0",
+    "title": "Record skip-aware task and milestone evidence manifests",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "cd9b20eb4a1c23ddca588086541030b226887143",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit"
+    ]
+  },
+  {
+    "id": "FND-04",
+    "milestone": "M0",
+    "title": "Inventory actual action admission runtime and budget paths",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "e1bf7a52e3dbc279bac247b90902c5e135f766d0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "FND-05",
+    "milestone": "M0",
+    "title": "Align production acceptance with the supplied visual target",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "c43fbe321d9cb126eba2954fce0b882a184301fa",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "GATE-00",
+    "milestone": "M0",
+    "title": "Verify implementation baseline and contract evidence",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "QA-01",
+    "milestone": "M0",
+    "title": "Make fixture evaluation skip-aware and candidate gates complete",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "aa2519535c529a5788005f3715dee9cb3d8e63f8",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "gates": [
+      "api-unit",
+      "docs"
+    ]
+  },
+  {
+    "id": "E-FND-01",
+    "milestone": "M0",
+    "title": "Inventory authoritative definitions, mutable generations, immutable revisions and live state in organization.py, skills_api.py, mcp_registry.py, model_profiles.py, existing source/memory/template and security models; map each migration",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d25377da876d6e56a73b4b5659a97051f2aefbcf",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/105",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "E-FND-02",
+    "milestone": "M0",
+    "title": "Freeze typed resource/revision/commit/ref/release schemas, canonical digest, scoped dependency lock and history authorization",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "E-FND-03",
+    "milestone": "M0",
+    "title": "Freeze security principal, current authorization intersection, protected review/activation, non-versioned secrets/revocations and protocol ingress/egress contract",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "E-FND-04",
+    "milestone": "M0",
+    "title": "Design version-control navigation, Agent Studio History/Diff, MR/pipeline/release journeys on existing reference",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/170",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "E-GATE-00",
+    "milestone": "M0",
+    "title": "Freeze extension scope, card dependencies and typed evidence ledger integration",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "bf02ede9c833174304c9a953edfd33446e86cc3d",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/170",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "A-01",
+    "milestone": "M0",
+    "title": "Freeze mission contract and evidence semantics",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d25377da876d6e56a73b4b5659a97051f2aefbcf",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/105",
+    "gates": [
+      "plan",
+      "docs"
+    ]
+  },
+  {
+    "id": "A-02",
+    "milestone": "M0",
+    "title": "Define enforceable company constitution",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "API-01",
+    "milestone": "M1",
+    "title": "Project action-specific readiness from existing preflight services",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "41c433d5f9c86812b159272464562001a994b2c1",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "API-02",
+    "milestone": "M1",
+    "title": "Return truthful scoped Agent and work summaries",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "cd3e80ff3414bb4e16de6ac54d161efab9bc1912",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/104",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "GATE-01",
+    "milestone": "M1",
+    "title": "Verify usability of current native capabilities",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/250",
+    "gates": [
+      "plan",
+      "api-unit",
+      "api-scope",
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-01",
+    "milestone": "M1",
+    "title": "Capture production journey baseline",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "49bda7f792c94aa3c103bd663e639f45766b4eb1",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "gates": [
+      "web",
+      "browser",
+      "docs"
+    ]
+  },
+  {
+    "id": "UX-02",
+    "milestone": "M1",
+    "title": "Migrate semantic tokens and shared primitives",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/151",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-03",
+    "milestone": "M1",
+    "title": "Make shell readable and navigation persistent",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/176",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-05",
+    "milestone": "M1",
+    "title": "Design first-use Home and starter task",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/189",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-06",
+    "milestone": "M1",
+    "title": "Prioritize returning Home decisions and continuation",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/199",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-07",
+    "milestone": "M1",
+    "title": "Preserve request and attachments across entry paths",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/196",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-09",
+    "milestone": "M1",
+    "title": "Compose uniform action readiness from server authority",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/200",
+    "gates": [
+      "web",
+      "browser",
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "UX-04",
+    "milestone": "M1",
+    "title": "Add local page and action command menu",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/190",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "API-03",
+    "milestone": "M2",
+    "title": "Review an exact immutable document revision",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "3fe1bbb0423da2518de897d4001f793dca6b2850",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/180",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "CTX-01",
+    "milestone": "M2",
+    "title": "Record an inspectable bounded context manifest",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "DEL-01",
+    "milestone": "M2",
+    "title": "Project existing artifacts into versioned work outputs",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "bd86b7810ab512d3715d5248622d0cf768d9bc23",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/103",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "GATE-02",
+    "milestone": "M2",
+    "title": "Verify native request output review and recovery",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "plan",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "web",
+      "browser",
+      "live-model"
+    ],
+    "disposition": "BLOCKED",
+    "observations": "gate02 / pg-gate02 / pg-native-recovery / sse-contract",
+    "reason": "Live exact delivery, authorized rework and human hash review outstanding. Attempt two stays reserved."
+  },
+  {
+    "id": "RUN-01",
+    "milestone": "M2",
+    "title": "Expose a versioned native run event projection",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "aa2519535c529a5788005f3715dee9cb3d8e63f8",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/27",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docs"
+    ]
+  },
+  {
+    "id": "RUN-02",
+    "milestone": "M2",
+    "title": "Pin one reviewed native work policy to execution admission",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f28c372892a4c3518aeda9308b328c79257c0074",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/123",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "TOOL-01",
+    "milestone": "M2",
+    "title": "Resolve a bounded set of native grants for one run",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f425f00f3339a5569eeffe32c350277da8cf92ff",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "UX-08",
+    "milestone": "M2",
+    "title": "Recompose native Assistant conversation surface",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "73289a689f232d8e3d997f5de19508114589ae07",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/252",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-10",
+    "milestone": "M2",
+    "title": "Explain native run progress and recovery",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d8b621642115c8c77c1e81da23f86a6b6da67377",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/255",
+    "gates": [
+      "web",
+      "browser",
+      "api-unit"
+    ]
+  },
+  {
+    "id": "UX-11",
+    "milestone": "M2",
+    "title": "Simplify Work filters and preserve shared list-board state",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/253",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-12",
+    "milestone": "M2",
+    "title": "Improve task inspector and return context",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b70e0852a4448f8557d656b49611b91d137acca9",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/254",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-14",
+    "milestone": "M2",
+    "title": "Recompose Mission around outcome and actual evidence",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-15",
+    "milestone": "M2",
+    "title": "Render real immutable deliverables as primary review surface",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "web",
+      "browser",
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "UX-16",
+    "milestone": "M2",
+    "title": "Build precise Inbox review workbench",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "web",
+      "browser",
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "DEL-02",
+    "milestone": "M2",
+    "title": "Produce a native document draft as a durable output",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "ba1443145e215e5bc14f30ad376df4d86dc41a02",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/183",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "DEL-03",
+    "milestone": "M2",
+    "title": "Separate dependency satisfaction by evidence type",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "99a794206f76410f2ef0449f8337244c71900748",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/136",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "DEL-04",
+    "milestone": "M2",
+    "title": "Dispatch ready native tasks under an approved mission policy",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "DEL-05",
+    "milestone": "M2",
+    "title": "Return reviewed document outputs from native delegation",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b9634e5222a940f14d24503c536504df99389c22",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/188",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "DEL-06",
+    "milestone": "M2",
+    "title": "Close the native software delivery path with truthful QA status",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/171",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker"
+    ]
+  },
+  {
+    "id": "ORG-01",
+    "milestone": "M2",
+    "title": "Offer native role presets through existing team templates",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "9a6cc8dac647972130f7e07e9c5c28b56fefe7df",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/151",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "RUN-03",
+    "milestone": "M2",
+    "title": "Extend the existing loop to sequential authorized read tools",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f28c372892a4c3518aeda9308b328c79257c0074",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/123",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "RUN-04",
+    "milestone": "M2",
+    "title": "Support typed final results and requests for missing input",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "645e228f6462860cc32ac1db3942437e0d98bb9d",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/136",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "RUN-05",
+    "milestone": "M2",
+    "title": "Fence new dispatch after pause or cancellation",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "6f6f0fc48e5015c1454b0ce915ac382b4f927e92",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/136",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "RUN-06",
+    "milestone": "M2",
+    "title": "Resume only from a verified native boundary",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "ba1443145e215e5bc14f30ad376df4d86dc41a02",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/183",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "RUN-07",
+    "milestone": "M2",
+    "title": "Choose capability-compatible model presets before dispatch",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "090cfbf386e5a5f920d95c9fd689d4d532aa13f2",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/130",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "TOOL-02",
+    "milestone": "M2",
+    "title": "Connect fixed offline Workbench capabilities to native work",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docker"
+    ]
+  },
+  {
+    "id": "UX-13",
+    "milestone": "M2",
+    "title": "Standardize task project goal and mission forms",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "A-03",
+    "milestone": "M2",
+    "title": "Persist immutable mission contract revisions",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "007b401836cd26af6776f287e3bf4f505b51a013",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/141",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "A-04",
+    "milestone": "M2",
+    "title": "Validate plan coverage before admission",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "8f7a657b8e639a2422e06b17f1f66f1afee7eb6b",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/161",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "A-05",
+    "milestone": "M2",
+    "title": "Prevent unapproved execution drift",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "A-06",
+    "milestone": "M2",
+    "title": "Create fresh task context and durable handoff",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "A-07",
+    "milestone": "M2",
+    "title": "Schedule dependency-ready execution waves",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "api-unit",
+      "postgres"
+    ]
+  },
+  {
+    "id": "A-08",
+    "milestone": "M2",
+    "title": "Require criterion-linked delivery evidence",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "479b056867f512ff177632bd6beee49d867d38e1",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/197",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "A-09",
+    "milestone": "M2",
+    "title": "Add run flight recorder and safe recovery inspection",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ]
+  },
+  {
+    "id": "A-10",
+    "milestone": "M2",
+    "title": "Add independent evidence review and rework",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/257",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ]
+  },
+  {
+    "id": "A-11",
+    "milestone": "M2",
+    "title": "Version bounded harness profiles",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "94a2bd047e4e85a403c54c3bbd034da09b6c7931",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/132",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "GATE-03",
+    "milestone": "M3",
+    "title": "Verify the coherent daily collaborative workspace",
+    "status": "not_started",
+    "wave": 2,
+    "blocked_by": [
+      "GATE-02",
+      "UX-22"
+    ],
+    "gates": [
+      "plan",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "web",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "UX-18",
+    "milestone": "M3",
+    "title": "Create native Agent Studio on existing scoped route",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/263",
+    "gates": [
+      "web",
+      "browser",
+      "api-unit"
+    ]
+  },
+  {
+    "id": "UX-22",
+    "milestone": "M3",
+    "title": "Verify coherent native journey and visual acceptance",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "web",
+      "browser",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "live-model",
+      "docs",
+      "plan"
+    ],
+    "disposition": "BLOCKED",
+    "observations": "ux22 / native-studio / members / managed identity",
+    "reason": "Provider evidence and actual human visual/usability review are outstanding."
+  },
+  {
+    "id": "KNW-01",
+    "milestone": "M3",
+    "title": "Expand the existing retrieval quality benchmark",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docs"
+    ]
+  },
+  {
+    "id": "KNW-02",
+    "milestone": "M3",
+    "title": "Complete bounded ingestion and source lifecycle behavior",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "dcc921598206517c7f2778f26830a9893e09d6fd",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/123",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "KNW-03",
+    "milestone": "M3",
+    "title": "Search permitted work outputs and knowledge through one bounded query",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "94a2bd047e4e85a403c54c3bbd034da09b6c7931",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/132",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "ORG-02",
+    "milestone": "M3",
+    "title": "Add scoped discussion records linked to work",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "ORG-03",
+    "milestone": "M3",
+    "title": "Show work discussion beside its task or mission",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/259",
+    "gates": [
+      "web",
+      "browser",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "ORG-04",
+    "milestone": "M3",
+    "title": "Implement an authenticated invitation lifecycle",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/110",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "ORG-05",
+    "milestone": "M3",
+    "title": "Present member and invitation management in the current workspace UI",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/263",
+    "gates": [
+      "web",
+      "browser",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "ORG-06",
+    "milestone": "M3",
+    "title": "Run a bounded native Agent test session",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/263",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-17",
+    "milestone": "M3",
+    "title": "Make Team directory and template setup understandable",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/259",
+    "gates": [
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "UX-19",
+    "milestone": "M3",
+    "title": "Improve Knowledge browse and exact source inspection",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/259",
+    "gates": [
+      "web",
+      "browser",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "UX-20",
+    "milestone": "M3",
+    "title": "Make Memory and Skills discoverable without false evaluation claims",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/263",
+    "gates": [
+      "web",
+      "browser",
+      "api-unit"
+    ]
+  },
+  {
+    "id": "UX-21",
+    "milestone": "M3",
+    "title": "Group Settings by purpose and expose native operational recovery",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/263",
+    "gates": [
+      "web",
+      "browser",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "E-IDN-01",
+    "milestone": "M3",
+    "title": "Add optional Keycloak test deployment fixture and compatibility matrix around oidc.py and security.py",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser",
+      "docker"
+    ]
+  },
+  {
+    "id": "E-IDN-02",
+    "milestone": "M3",
+    "title": "Add explicit, versioned group/client-role mapping preview and managed membership reconciliation",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "001613b8b4fc580342ab9401c66d1177c697e001",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/130",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "E-IDN-03",
+    "milestone": "M3",
+    "title": "Revalidate managed access and sessions with bounded freshness and revocation",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "db2d7c968003dec61c050970252f58f68753197a",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/179",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser",
+      "docker"
+    ]
+  },
+  {
+    "id": "E-IDN-04",
+    "milestone": "M3",
+    "title": "Separate service/workload principals and native delegated actor scope; audience-limited credential broker contract",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/259",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "GATE-04",
+    "milestone": "M4",
+    "title": "Verify bounded repeatability and additional native capabilities",
+    "status": "not_started",
+    "wave": 3,
+    "blocked_by": [
+      "CAP-03",
+      "CTX-02",
+      "CTX-04",
+      "GATE-03"
+    ],
+    "gates": [
+      "plan",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "web",
+      "browser",
+      "live-model",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "AUTO-01",
+    "milestone": "M4",
+    "title": "Store and review immutable routine versions",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docs"
+    ]
+  },
+  {
+    "id": "AUTO-02",
+    "milestone": "M4",
+    "title": "Materialize bounded routine occurrences with explicit time semantics",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "AUTO-03",
+    "milestone": "M4",
+    "title": "Ingest one authenticated deduplicated event trigger",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "AUTO-04",
+    "milestone": "M4",
+    "title": "Add routine builder and occurrence history within existing Work surfaces",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "web",
+      "browser",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "AUTO-05",
+    "milestone": "M4",
+    "title": "Extend in-app attention preferences from recorded native work",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "web",
+      "browser"
+    ]
+  },
+  {
+    "id": "AUTO-06",
+    "milestone": "M4",
+    "title": "Prove native routine recovery and authorization end to end",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "browser",
+      "docs"
+    ]
+  },
+  {
+    "id": "CAP-01",
+    "milestone": "M4",
+    "title": "Propose a bounded multi-file patch manifest and review diff",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docs"
+    ]
+  },
+  {
+    "id": "CAP-02",
+    "milestone": "M4",
+    "title": "Apply and reconcile a reviewed multi-file manifest with atomic publication",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "docs"
+    ]
+  },
+  {
+    "id": "CAP-03",
+    "milestone": "M4",
+    "title": "Add one native live-browser read capability with explicit isolation",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docker",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "observations": "CAP-03 host preflight",
+    "reason": "Requires a Docker host allowing unprivileged user namespaces with the existing sandbox profile."
+  },
+  {
+    "id": "CAP-04",
+    "milestone": "M4",
+    "title": "Export native Markdown deliveries to genuine PDF and DOCX",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docker",
+      "docs"
+    ]
+  },
+  {
+    "id": "TOOL-03",
+    "milestone": "M4",
+    "title": "Add one reviewed deterministic execution profile",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "docker",
+      "docs"
+    ]
+  },
+  {
+    "id": "TOOL-04",
+    "milestone": "M4",
+    "title": "Invoke one optional read-only MCP tool under native grants",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docs"
+    ]
+  },
+  {
+    "id": "TOOL-05",
+    "milestone": "M4",
+    "title": "Apply the external-operation pattern to a second bounded effect",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "d7b604902ebe5e71233d19e2533ab7656a35961d",
+    "acceptance_reference": "https://github.com/EA-Agentic/company/pull/266",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ]
+  },
+  {
+    "id": "A-12",
+    "milestone": "M4",
+    "title": "Capture scoped visual verification and browser snapshot identity",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "CAP-03"
+    ],
+    "gates": [
+      "api-unit",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-VER-01",
+    "milestone": "M5",
+    "title": "Add immutable Agent profile revisions beside existing AgentProfileRow and optimistic version checks",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "E-VER-02",
+    "milestone": "M5",
+    "title": "Adapt existing Skill revisions/activation to common history and exact typed references without duplicating authoritative records",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "5708a9e73750b59d10943275768174869dc973b0",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/122",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "E-VER-03",
+    "milestone": "M5",
+    "title": "Implement authorized version history, typed diff and dependency read for Agent + Skill",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "001613b8b4fc580342ab9401c66d1177c697e001",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/130",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "E-VER-04",
+    "milestone": "M5",
+    "title": "Record exact dependency lock and native run/release reference at admission; preserve current preflight and receipts",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/170",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "E-GATE-01",
+    "milestone": "M5",
+    "title": "Prove Agent version history + real run pins + group membership boundary",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "707e9418c3abf26db078f17360603c23f099c973",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/182",
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ]
+  },
+  {
+    "id": "E-VER-05",
+    "milestone": "M5",
+    "title": "Add typed commit tree and scoped repository refs, atomic multi-resource commit and branch CAS",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "94a2bd047e4e85a403c54c3bbd034da09b6c7931",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/132",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "E-VER-06",
+    "milestone": "M5",
+    "title": "Extend version coverage to prompts, models, tools, MCP catalogs and workflows using their existing owners",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "SOURCE_INCOMPLETE",
+    "observations": "independent / m5-conflict",
+    "reason": "Admin model and MCP immutable reference contract absent."
+  },
+  {
+    "id": "E-VER-07",
+    "milestone": "M5",
+    "title": "Extend composition to organization/blueprint, source/memory references, policy and evaluation definitions",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "CTX-04"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-VER-08",
+    "milestone": "M5",
+    "title": "Typed three-way merge, dependency resolution, protected branches and conflict preview",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "E-VER-06",
+      "E-VER-07"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MR-01",
+    "milestone": "M5",
+    "title": "Native change request, linked existing work, comments, typed diff and exact-candidate approval",
+    "status": "in_progress",
+    "wave": 4,
+    "blocked_by": [
+      "E-VER-08"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MR-02",
+    "milestone": "M5",
+    "title": "Resource owners, approval rules and protected branch/environment authorization",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-REL-01",
+    "milestone": "M5",
+    "title": "Immutable workspace release/tag and resolved dependency manifest, release notes and artifact links",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-REL-02",
+    "milestone": "M5",
+    "title": "Atomic protected channel activation and rollback preview on current native authority",
+    "status": "in_progress",
+    "wave": 6,
+    "blocked_by": [
+      "E-MR-02",
+      "E-REL-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-UX-01",
+    "milestone": "M5",
+    "title": "Native Version Control area and contextual History/Diff on Agent Studio, Skill and Workspace",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "web",
+      "browser"
+    ],
+    "disposition": "SOURCE_INCOMPLETE",
+    "observations": "m5-conflict / configuration",
+    "reason": "Broader contextual history source and independent J14/S22 review outstanding."
+  },
+  {
+    "id": "E-UX-02",
+    "milestone": "M5",
+    "title": "MR/release workbench, conflict resolution, dependency graph and real state",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-MR-01",
+      "E-REL-02",
+      "E-UX-01"
+    ],
+    "gates": [
+      "web",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GATE-02",
+    "milestone": "M5",
+    "title": "Verify workspace commit -> MR -> release -> activation/rollback",
+    "status": "not_started",
+    "wave": 8,
+    "blocked_by": [
+      "E-REL-02",
+      "E-UX-02",
+      "GATE-02"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GIT-01",
+    "milestone": "M5",
+    "title": "Deterministic portable config tree and lock export/import (offline first)",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-REG-02",
+      "E-REL-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GIT-02",
+    "milestone": "M5",
+    "title": "Optional actual Git bridge with explicit sync direction, reviewed import, source SHA and conflict handling",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-GIT-01",
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-REG-01",
+    "milestone": "M6",
+    "title": "Shared typed registry metadata/visibility and versioned private Agent/Skill/Blueprint discovery",
+    "status": "in_progress",
+    "wave": 6,
+    "blocked_by": [
+      "E-REL-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-REG-02",
+    "milestone": "M6",
+    "title": "Agent Skills portable import/export and package manifest, integrity, license/provenance and quarantine",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-REG-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-REG-03",
+    "milestone": "M6",
+    "title": "Private registry install/upgrade/dependency impact; reviewed optional upstream MCP metadata import",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-REG-01",
+      "E-REG-02",
+      "E-VER-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MCP-01",
+    "milestone": "M6",
+    "title": "Finish native scoped read client, version/transport matrix and session lifecycle on existing tool receipts",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "E-VER-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MCP-02",
+    "milestone": "M6",
+    "title": "Native inbound MCP server exposing selected authorized read tools/resources/prompts",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "E-MCP-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MCP-03",
+    "milestone": "M6",
+    "title": "Native private virtual MCP gateway: filtered aggregation, namespacing, rates/limits and downstream credential policy",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-MCP-02",
+      "E-REG-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-MCP-04",
+    "milestone": "M6",
+    "title": "One scoped staged native action and effect-specific remote write experiment",
+    "status": "in_progress",
+    "wave": 10,
+    "blocked_by": [
+      "E-MCP-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-INT-01",
+    "milestone": "M6",
+    "title": "A2A server Agent Card and task/artifact mapping on native admission",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-REG-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-INT-02",
+    "milestone": "M6",
+    "title": "Optional A2A client/federation, registered peer and explicit outbound delegation",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-INT-01",
+      "E-MCP-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-INT-03",
+    "milestone": "M6",
+    "title": "ACP adapter for native coding Agent to one supported IDE/client",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "SOURCE_INCOMPLETE",
+    "observations": "scripts / independent",
+    "reason": "Exact proposal receipt passes. Full IDE native patch/QA path and downstream cancellation are incomplete."
+  },
+  {
+    "id": "E-INT-04",
+    "milestone": "M6",
+    "title": "AG-UI event adapter with authorized streaming and reconnect",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "independent / pg-m5-m8",
+    "reason": "Independent client and packaged multi-process scope/revocation conformance outstanding."
+  },
+  {
+    "id": "E-INT-05",
+    "milestone": "M6",
+    "title": "Optional safe A2UI widgets for a reviewed workflow/approval scenario",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "E-INT-04"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-INT-06",
+    "milestone": "M6",
+    "title": "OpenAPI operation import and CloudEvents authenticated event/outbox mapping",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-REG-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GATE-03",
+    "milestone": "M6",
+    "title": "Native registry, MCP and A2A interoperability acceptance",
+    "status": "not_started",
+    "wave": 11,
+    "blocked_by": [
+      "E-INT-02",
+      "E-INT-03",
+      "E-INT-04",
+      "E-INT-05",
+      "E-INT-06",
+      "E-MCP-04",
+      "E-REG-03"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-OPT-01",
+    "milestone": "M6",
+    "title": "Evaluate OASF/AGNTCY directory mapping and optional workload identity (SPIFFE/SPIRE)",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-INT-02"
+    ],
+    "gates": [
+      "plan",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-OPT-02",
+    "milestone": "M6",
+    "title": "Evaluate UCP/AP2 only for an explicitly authorized commerce/procurement use case",
+    "status": "in_progress",
+    "wave": 11,
+    "blocked_by": [
+      "E-MCP-04"
+    ],
+    "gates": [
+      "plan",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "A-13",
+    "milestone": "M6",
+    "title": "Add optional MCP Apps with sandboxed UI",
+    "status": "in_progress",
+    "wave": 4,
+    "blocked_by": [
+      "E-INT-05",
+      "E-MCP-02"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "A-14",
+    "milestone": "M6",
+    "title": "Build Protocol Studio and conformance playground",
+    "status": "in_progress",
+    "wave": 10,
+    "blocked_by": [
+      "E-INT-02",
+      "E-INT-03",
+      "E-INT-04",
+      "E-MCP-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "CTX-02",
+    "milestone": "M7",
+    "title": "Add opt-in bounded conversation compaction",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "SOURCE_INCOMPLETE",
+    "observations": "independent / browser",
+    "reason": "Native model producer missing. Exact reviewed extract and invalidation are bounded."
+  },
+  {
+    "id": "CTX-03",
+    "milestone": "M7",
+    "title": "Propose reusable memory with accept edit reject",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "bd864b372f175657880f9b8f2dbe441634c2a350",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/201",
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ]
+  },
+  {
+    "id": "CTX-04",
+    "milestone": "M7",
+    "title": "Version and generalize native skill evaluation suites",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "independent / m7-evaluation",
+    "reason": "Matched configured real evaluator, held-out quality and independent exact review outstanding."
+  },
+  {
+    "id": "E-CI-01",
+    "milestone": "M7",
+    "title": "Versioned evaluation pipeline definitions using native bounded execution; candidate-tree evidence",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "CTX-04",
+      "E-MR-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-CI-02",
+    "milestone": "M7",
+    "title": "Dependency impact and regression suite selection, security checks always required",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-CI-01",
+      "E-REG-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-CI-03",
+    "milestone": "M7",
+    "title": "Isolated preview sandbox/staging channel and controlled test configuration",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-CI-01",
+      "E-REL-02",
+      "OPS-08"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-CI-04",
+    "milestone": "M7",
+    "title": "Reviewed shadow/canary policy, bounded evaluation and promotion controls",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-CI-03",
+      "OPS-01"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-CI-05",
+    "milestone": "M7",
+    "title": "Agent-authored improvement change requests; evaluation and human approval",
+    "status": "in_progress",
+    "wave": 10,
+    "blocked_by": [
+      "CTX-04",
+      "E-CI-02",
+      "E-MR-02"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-UX-03",
+    "milestone": "M7",
+    "title": "Pipeline detail, release center, impact graph, run/release history and safe replay",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "E-CI-01",
+      "E-UX-02"
+    ],
+    "gates": [
+      "web",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GATE-04",
+    "milestone": "M7",
+    "title": "Prove evaluated native workspace releases and optional Git portability",
+    "status": "not_started",
+    "wave": 11,
+    "blocked_by": [
+      "E-CI-04",
+      "E-CI-05",
+      "E-GATE-02",
+      "E-GIT-02",
+      "E-UX-03"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "A-15",
+    "milestone": "M7",
+    "title": "Build scoped Memory Studio and knowledge relationships",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "E-VER-07"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "A-16",
+    "milestone": "M7",
+    "title": "Build Agent Arena and company simulation",
+    "status": "in_progress",
+    "wave": 8,
+    "blocked_by": [
+      "CTX-04",
+      "E-CI-01",
+      "E-CI-03"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "browser",
+      "live-model"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "GATE-05",
+    "milestone": "M8",
+    "title": "Verify a dependable supported private installation",
+    "status": "not_started",
+    "wave": 4,
+    "blocked_by": [
+      "GATE-04",
+      "OPS-01",
+      "OPS-02",
+      "OPS-03",
+      "OPS-04",
+      "OPS-05",
+      "OPS-06",
+      "OPS-07",
+      "OPS-08",
+      "OPS-09",
+      "OPS-10",
+      "QA-06",
+      "QA-07",
+      "QA-08",
+      "REL-01",
+      "REL-02"
+    ],
+    "gates": [
+      "plan",
+      "api-scope",
+      "postgres",
+      "docker",
+      "browser",
+      "live-model",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "OPS-01",
+    "milestone": "M8",
+    "title": "Verify all native model calls use the existing reservation ledger",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "live-model"
+    ],
+    "disposition": "BLOCKED",
+    "observations": "gate02 / pg-native-recovery / independent",
+    "reason": "Complete actual native send-family reconciliation and concurrent coverage outstanding."
+  },
+  {
+    "id": "OPS-02",
+    "milestone": "M8",
+    "title": "Rehearse provider credential replacement and revocation",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "live-model",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "observations": "gate02 / pg-rotation",
+    "reason": "Packaged turnover and actual authorized provider proof outstanding."
+  },
+  {
+    "id": "OPS-03",
+    "milestone": "M8",
+    "title": "Add a reviewed master-key rotation and recovery procedure",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "OPS-02"
+    ],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "OPS-04",
+    "milestone": "M8",
+    "title": "Document and rehearse scoped DB and OIDC secret rotation",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker",
+      "docs"
+    ],
+    "disposition": "FAILED",
+    "observations": "non-root Server CLI after isolated role provisioning",
+    "reason": "Config, status and stop fail after runtime role URL ownership changes. Preserve owner-only files and split operator validation from runtime mounts."
+  },
+  {
+    "id": "OPS-08",
+    "milestone": "M8",
+    "title": "Verify native execution sandbox and independent QA boundaries",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "QA-07"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docker"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "QA-02",
+    "milestone": "M8",
+    "title": "Execute existing PostgreSQL process-role tests in isolated CI",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "2deaf4d36d52b7d0078b8a98737c00302773f88f",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/96",
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker"
+    ]
+  },
+  {
+    "id": "QA-03",
+    "milestone": "M8",
+    "title": "Promote the existing private-server recovery rehearsal to a gate",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "01a2495011ba59442535325e7076019cf40f2a3c",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/97",
+    "gates": [
+      "postgres",
+      "docker",
+      "api-scope",
+      "docs"
+    ]
+  },
+  {
+    "id": "QA-04",
+    "milestone": "M8",
+    "title": "Extend the authorization and revocation matrix to native product surfaces",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "b9f4c226173eb9c6a72ec0f700cd777382ec0b95",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/100",
+    "gates": [
+      "api-scope",
+      "postgres",
+      "browser"
+    ]
+  },
+  {
+    "id": "QA-05",
+    "milestone": "M8",
+    "title": "Verify real identity and browser session lifecycle",
+    "status": "done",
+    "disposition": "ACCEPTED",
+    "acceptance_commit": "c2ddbc13d832ee8313b4e01930580310bd819242",
+    "acceptance_reference": "https://github.com/ehsanasadi72/agentic-company/pull/102",
+    "gates": [
+      "api-scope",
+      "browser",
+      "docker",
+      "docs"
+    ]
+  },
+  {
+    "id": "QA-06",
+    "milestone": "M8",
+    "title": "Strengthen migration invariants and supported-version upgrade checks",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "docs"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "postgres-roles / pg-populated / pg-migration-head",
+    "reason": "Previous-version full deployed upgrade, data and stopped-writers proof not fully covered by scoped migrations."
+  },
+  {
+    "id": "QA-07",
+    "milestone": "M8",
+    "title": "Extend native crash and unknown-effect recovery tests",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "gate02 / pg-native-recovery / private-server",
+    "reason": "Broader packaged cancellation, revocation and resume/effect concurrency still require exact combined evidence."
+  },
+  {
+    "id": "REL-01",
+    "milestone": "M8",
+    "title": "Execute real native model compatibility and user acceptance",
+    "status": "not_started",
+    "wave": 2,
+    "blocked_by": [
+      "GATE-02",
+      "OPS-01"
+    ],
+    "gates": [
+      "live-model",
+      "browser",
+      "api-scope",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "REL-02",
+    "milestone": "M8",
+    "title": "Verify candidate provenance dependency scans and licensing",
+    "status": "not_started",
+    "wave": 2,
+    "blocked_by": [
+      "QA-06"
+    ],
+    "gates": [
+      "api-unit",
+      "docker",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "OPS-05",
+    "milestone": "M8",
+    "title": "Add correlated native execution traces with first-party inspection",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "pg-native-recovery / gate02",
+    "reason": "Broader native trace, retry correlation and metrics outage coverage outstanding."
+  },
+  {
+    "id": "OPS-06",
+    "milestone": "M8",
+    "title": "Unify worker inventory and add bounded operational metrics",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "OPS-05"
+    ],
+    "gates": [
+      "api-unit",
+      "docker",
+      "api-scope"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "OPS-07",
+    "milestone": "M8",
+    "title": "Enforce workload quotas and fair native admission",
+    "status": "in_progress",
+    "wave": 2,
+    "blocked_by": [
+      "OPS-01"
+    ],
+    "gates": [
+      "api-unit",
+      "postgres",
+      "docker"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "OPS-09",
+    "milestone": "M8",
+    "title": "Define bounded retention and scoped archive/export lifecycle",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docs"
+    ],
+    "disposition": "SOURCE_INCOMPLETE",
+    "observations": "independent / private-server",
+    "reason": "Reference-safe retention cleanup and actual reviewed archive recovery outstanding."
+  },
+  {
+    "id": "OPS-10",
+    "milestone": "M8",
+    "title": "Add protected audit retention and export durability policy",
+    "status": "in_progress",
+    "wave": 3,
+    "blocked_by": [
+      "OPS-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "QA-08",
+    "milestone": "M8",
+    "title": "Measure supported-host capacity and recovery performance",
+    "status": "in_progress",
+    "wave": 1,
+    "blocked_by": [],
+    "gates": [
+      "postgres",
+      "docker",
+      "browser"
+    ],
+    "disposition": "IMPLEMENTED_UNVERIFIED",
+    "observations": "private-server / UX-22",
+    "reason": "Supported-host queue outcomes, recovery bounds and owner-approved capacity thresholds remain outstanding."
+  },
+  {
+    "id": "E-OPS-01",
+    "milestone": "M8",
+    "title": "Native protocol/registry/release trace and audit correlation, retention and bounded export",
+    "status": "in_progress",
+    "wave": 12,
+    "blocked_by": [
+      "E-GATE-03",
+      "OPS-05",
+      "OPS-10"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-OPS-02",
+    "milestone": "M8",
+    "title": "Restore/migrate typed repository refs and registry artifacts; verify consistency with current secret and identity policy",
+    "status": "in_progress",
+    "wave": 7,
+    "blocked_by": [
+      "E-REL-02",
+      "QA-06"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-OPS-03",
+    "milestone": "M8",
+    "title": "Private signed packages and optional distribution adapter (evaluate OCI format)",
+    "status": "in_progress",
+    "wave": 9,
+    "blocked_by": [
+      "E-GIT-01",
+      "E-REG-03",
+      "REL-02"
+    ],
+    "gates": [
+      "api-unit",
+      "api-scope",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "GATE-06",
+    "milestone": "M9",
+    "title": "Verify the full declared release evidence packet",
+    "status": "not_started",
+    "wave": 7,
+    "blocked_by": [
+      "GATE-05",
+      "REL-03",
+      "REL-04"
+    ],
+    "gates": [
+      "plan",
+      "docs"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "REL-03",
+    "milestone": "M9",
+    "title": "Publish the documented scope and tested upgrade packet",
+    "status": "in_progress",
+    "wave": 5,
+    "blocked_by": [
+      "GATE-05"
+    ],
+    "gates": [
+      "docs",
+      "plan"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "REL-04",
+    "milestone": "M9",
+    "title": "Assemble and verify the integrated release candidate",
+    "status": "in_progress",
+    "wave": 6,
+    "blocked_by": [
+      "GATE-02",
+      "GATE-03",
+      "GATE-04",
+      "GATE-05",
+      "REL-03"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "docker",
+      "web",
+      "browser",
+      "live-model"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "E-GATE-05",
+    "milestone": "M9",
+    "title": "Integrated extension release readiness, docs and scope",
+    "status": "not_started",
+    "wave": 13,
+    "blocked_by": [
+      "E-GATE-03",
+      "E-GATE-04",
+      "E-OPS-01",
+      "E-OPS-02",
+      "E-OPS-03",
+      "GATE-06"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "browser",
+      "postgres"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  },
+  {
+    "id": "A-17",
+    "milestone": "M9",
+    "title": "Prove reliable mission delivery and English-only publication",
+    "status": "not_started",
+    "wave": 14,
+    "blocked_by": [
+      "A-12",
+      "A-13",
+      "A-14",
+      "A-15",
+      "A-16",
+      "E-GATE-05",
+      "GATE-06"
+    ],
+    "gates": [
+      "plan",
+      "docs",
+      "api-unit",
+      "api-scope",
+      "postgres",
+      "browser",
+      "docker",
+      "live-model"
+    ],
+    "disposition": "BLOCKED",
+    "acceptance_checks": "NOT_RUN",
+    "reason": "Canonical dependencies are open. Broad regression observations are separate."
+  }
+]

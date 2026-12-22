@@ -1,5 +1,7 @@
 # GATE-02 — Native request, output review and recovery
 
+[Integrated 5a0db1a verification](integrated-5a0db1a.md#gate-02-and-the-provider-response-contract) confirms the synthetic SSE contract and the current read-only state of both earlier reservations. Live delivery and independent acceptance are pending.
+
 **In progress.** [Individual prerequisite evidence](m2-delivery.md) covers the other 35 M2 cards. The final gate requires a separate integrated decision.
 
 ## Integrated browser follow-up on 93b90ea

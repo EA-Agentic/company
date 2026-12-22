@@ -1,0 +1,77 @@
+[
+  {
+    "Repository": "ac-5a0db1a-local-verification-advisory-worker",
+    "ID": "sha256:9d2807e2e27f62f0b0f9779615cd2f596d0666aa4e93a281a2ca633753fcaf01",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-api",
+    "ID": "sha256:b64d500ea7335b8566046091a582b8411c146aaab9852a72efa299e062df150e",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-chat-model-worker",
+    "ID": "sha256:2d575d7fb1814757cc9f64e88defe8f81ae28475e4edf4a685f516053bb8d257",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "public.ecr.aws/docker/library/postgres",
+    "ID": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c",
+    "Tag": ""
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-execution-worker",
+    "ID": "sha256:d09d625c42a0db889072be1dd69b20469c3cb61ed7e0c8d12f3f339a044adf25",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-patch-model-worker",
+    "ID": "sha256:6b904128488a2ba0890e902bf5625a406b24b15d56a83dd46437bcbe035ab4ac",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-patch-snapshot-worker",
+    "ID": "sha256:8e904461028f160327f79d54356c801c56c8703b01bfdb053bf4aa1d9a0027d4",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-planner-worker",
+    "ID": "sha256:f93441132a53abe72759b720ef5ed6c5d1ace42298f156f0d94c628a2580f424",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-qa-worker",
+    "ID": "sha256:9f2443fac9b25b20d3ae49a6a34f1b529d83c2d55a557fc2de180aa204fab521",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-task-coordinator",
+    "ID": "sha256:7d014d6f3185ce13606304aa2e2079ca8145b94f8b0db71ed39949a833364643",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-task-delivery-worker",
+    "ID": "sha256:a2f3d051d9b9b19f0269c1ba93c40c455077d37da252360910f5834353098912",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-task-dispatcher",
+    "ID": "sha256:7eb9b14b10c6fb99884a6810e4b9c0521bcc7d1c73ebed6c2e3b555152aabb7d",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-task-interaction-worker",
+    "ID": "sha256:31a19d836686b47bba634862f056138db3f2faa1128a592629dd39878b3a1b14",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-web",
+    "ID": "sha256:d91601d98a3c9d940c6b598088a015c115522b3cb68c450a0220b58d874d35dd",
+    "Tag": "latest"
+  },
+  {
+    "Repository": "ac-5a0db1a-local-verification-worker",
+    "ID": "sha256:0414f641351070dd5ae82ed1d46761f184efce727f077d0f5c3972916a18bbf6",
+    "Tag": "latest"
+  }
+]

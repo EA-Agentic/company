@@ -10037,7 +10037,7 @@
       "commit": "95b4b8e2592a71e3b431034d350f175a486794df",
       "local_reason": null,
       "evidence": [],
-      "notes": "Contextual read-only History tab in Agent Detail and exact comparison in Skill Builder; pagination, scope/hash checks and access/session invalidation. Full Workspace Version Control area and exact review/release journeys remain open. Codex browser/visual evidence pending.\nPR #61 adds the native Configuration Version Control Settings area for exact Agent/Skill tree editing, branch/history and candidate review. Visual acceptance, release and rollback UI remain open."
+      "notes": "Contextual read-only History tab in Agent Detail and exact comparison in Skill Builder; pagination, scope/hash checks and access/session invalidation. Full Workspace Version Control area and exact review/release journeys remain open. Codex browser/visual evidence pending.\nPR #61 adds the native Configuration Version Control Settings area for exact Agent/Skill tree editing, branch/history and candidate review. Visual acceptance, release and rollback UI remain open. Integrated 5a0db1a: Broader contextual history source and independent J14/S22 review outstanding. See docs/acceptance/integrated-5a0db1a.md."
     },
     "E-VER-05": {
       "status": "done",
@@ -10352,8 +10352,78 @@
       "pr": "https://github.com/ehsanasadi72/agentic-company/pull/64",
       "commit": "9c31ca6f73d8e57313c5559d62866ccec2526b6e",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Native repository now resolves exact immutable Routine versions with stable typed identity and server-verified Agent revision dependency; existing domain version remains authoritative. Broader model/tool/policy adapters and execution binding remain open."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "integrated-e-ver-06-5a0db1a",
+          "gate": "api-unit",
+          "status": "PARTIAL",
+          "evidence_class": "unit_fixture",
+          "commit": "5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3",
+          "source_tree": "f1d151957b29659f6407f33653ec4c0d9a29d909",
+          "tested_commit": "5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3",
+          "tested_tree": "f1d151957b29659f6407f33653ec4c0d9a29d909",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "integrated-e-ver-06",
+            "roles": [
+              "synthetic fixture"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/integrated-5a0db1a/results.json",
+          "reason": "Admin model and MCP immutable reference contract absent.",
+          "selected_checks": [
+            "apps/api/tests/test_m5_config_completion.py::test_shareable_references_portable_review_and_retirement_recovery",
+            "apps/api/tests/test_m5_config_completion.py::test_all_source_contributors_and_publisher_must_be_independent",
+            "apps/api/tests/test_m5_config_completion.py::test_git_object_proof_and_reviewed_import",
+            "e-ver-06-remaining-boundary"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_m5_config_completion.py::test_shareable_references_portable_review_and_retirement_recovery",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_m5_config_completion.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_m5_config_completion.py::test_all_source_contributors_and_publisher_must_be_independent",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_m5_config_completion.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_m5_config_completion.py::test_git_object_proof_and_reviewed_import",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_m5_config_completion.py"
+              ]
+            },
+            {
+              "id": "e-ver-06-remaining-boundary",
+              "status": "NOT_RUN",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/config_resource_adapters.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 1
+        }
+      ],
+      "notes": "Native repository now resolves exact immutable Routine versions with stable typed identity and server-verified Agent revision dependency; existing domain version remains authoritative. Broader model/tool/policy adapters and execution binding remain open. Integrated 5a0db1a: Admin model and MCP immutable reference contract absent. See docs/acceptance/integrated-5a0db1a.md."
     },
     "E-VER-07": {
       "status": "in_progress",
@@ -11034,8 +11104,60 @@
       "pr": "https://github.com/ehsanasadi72/agentic-company/pull/76",
       "commit": "257268fee27846ebfef0bfa13ab453f2e64c0895",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Partial source: native Run-bound authorized AG-UI STATE_SNAPSHOT SSE observer and reconnect, with live role/owner/Project checks and bounded streaming. Full agent lifecycle/message/tool and real client conformance remain open. No Codex acceptance evidence."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "integrated-e-int-04-5a0db1a",
+          "gate": "api-unit",
+          "status": "PARTIAL",
+          "evidence_class": "unit_fixture",
+          "commit": "5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3",
+          "source_tree": "f1d151957b29659f6407f33653ec4c0d9a29d909",
+          "tested_commit": "5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3",
+          "tested_tree": "f1d151957b29659f6407f33653ec4c0d9a29d909",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "integrated-e-int-04",
+            "roles": [
+              "synthetic fixture"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/integrated-5a0db1a/results.json",
+          "reason": "Independent client and packaged multi-process scope/revocation conformance outstanding.",
+          "selected_checks": [
+            "apps/api/tests/test_m6_interoperability.py::test_ag_ui_committed_events_reconnect_exact_cursor_and_revoke",
+            "e-int-04-remaining-boundary"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_m6_interoperability.py::test_ag_ui_committed_events_reconnect_exact_cursor_and_revoke",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_m6_interoperability.py"
+              ]
+            },
+            {
+              "id": "e-int-04-remaining-boundary",
+              "status": "NOT_RUN",
+              "executed": false,
+              "source_paths": [
+                "apps/api/agentic_company/m6_ag_ui.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 1
+        }
+      ],
+      "notes": "Partial source: native Run-bound authorized AG-UI STATE_SNAPSHOT SSE observer and reconnect, with live role/owner/Project checks and bounded streaming. Full agent lifecycle/message/tool and real client conformance remain open. No Codex acceptance evidence. Integrated 5a0db1a: Independent client and packaged multi-process scope/revocation conformance outstanding. See docs/acceptance/integrated-5a0db1a.md."
     },
     "E-INT-06": {
       "status": "in_progress",
@@ -11107,7 +11229,7 @@
       "commit": "cb22c3541b68f95f202cd8583148a0c9a0c66008",
       "local_reason": null,
       "evidence": [],
-      "notes": "Partial source: exact approved Task/Agent/contract/Project checkout/worktree/file binding, in-transaction guard on native proposal admission and bounded verified native patch diff/QA observation. ACP v1 stdio adapter for one ephemeral text session and explicit source consent, no IDE filesystem/terminal or review authority. Remote cancellation, full ACP prompt/progress lifecycle and real IDE interoperability remain open. No Codex acceptance evidence."
+      "notes": "Partial source: exact approved Task/Agent/contract/Project checkout/worktree/file binding, in-transaction guard on native proposal admission and bounded verified native patch diff/QA observation. ACP v1 stdio adapter for one ephemeral text session and explicit source consent, no IDE filesystem/terminal or review authority. Remote cancellation, full ACP prompt/progress lifecycle and real IDE interoperability remain open. No Codex acceptance evidence. Integrated 5a0db1a: Exact proposal receipt passes. Full IDE native patch/QA path and downstream cancellation are incomplete. See docs/acceptance/integrated-5a0db1a.md."
     },
     "E-INT-05": {
       "status": "in_progress",

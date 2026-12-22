@@ -1,0 +1,13 @@
+Source-start coverage only; actual implementation completion is not measured.
+M0 Foundation: source 13/13 (100.0%); canonical 14/14; accepted 14/14
+M1 Workspace UX: source 10/10 (100.0%); canonical 11/11; accepted 11/11
+M2 Verified Execution: source 35/35 (100.0%); canonical 36/36; accepted 35/36
+M3 Team & Identity: source 17/17 (100.0%); canonical 18/19; accepted 17/19
+M4 Automation: source 13/13 (100.0%); canonical 14/15; accepted 12/15
+M5 Workspace GitOps: source 16/16 (100.0%); canonical 17/18; accepted 6/18
+M6 Protocols & Ecosystem: source 17/17 (100.0%); canonical 17/18; accepted 0/18
+M7 Evaluation & Memory: source 11/11 (100.0%); canonical 11/12; accepted 1/12
+M8 Production Readiness: source 20/20 (100.0%); canonical 20/23; accepted 4/23
+M9 Release & Adoption: source 2/2 (100.0%); canonical 2/5; accepted 0/5
+Source coverage: 154/154 (100.0%)
+Canonical started: 160/171; accepted: 100/171
