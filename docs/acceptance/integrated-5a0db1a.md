@@ -69,7 +69,43 @@ The [mobile conflict](assets/integrated-5a0db1a/configuration-conflict-320-dark.
 - The first local browser matrix failed at `390x900/dark/home` in `scripts/smoke_workspace_recovery_browser.py` (`run`). The exact home heading did not become visible within the assertion deadline. Keep the candidate fixed and repeat with a quiet host before attributing it to application source.
 - The Docker CAP-03 host check denied `CLONE_NEWUSER` with errno 1 in the pinned base image under the documented no-network, read-only, dropped capabilities, no-new-privileges and seccomp profile. The slow browser package build was stopped after this check. Chromium isolation was kept enabled and the signed Docker capture was not executed. A-12 remains dependency-blocked, even if an earlier fixture displayed a synthetic snapshot.
 
-The first Local private-server rehearsal reached identity-fenced restore acknowledgement. Its target startup then correctly refused the checkout after evidence had been staged. The clean detached retry uses the same SHA/tree and verified API/Web image digests. This operator sequencing error is preserved in the failure record.
+The first Local private-server rehearsal reached identity-fenced restore acknowledgement. Its target startup then correctly refused the checkout after evidence had been staged. The clean detached retry reused the same SHA/tree and verified API/Web image digests. It reached the source restart and queue watch cases, then terminated with exit 143 before a final receipt. The exact-source hosted private-server job completed. Local restoration remains partial. [Capacity and CLI receipt](assets/integrated-5a0db1a/private-server-boundaries.json).
+
+## Confirmed production defect for ChatGPT
+
+**OPS-04, high severity.** A non-root host operator with Docker access loses
+normal Server CLI access after role-secret provisioning. The provisioner
+[`fix_secret_permissions`](https://github.com/EA-Agentic/company/blob/5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3/apps/api/agentic_company/deploy_check.py#L53)
+assigns the bind-mounted role URLs to container UID/GID 10001 and mode 0600.
+A fresh [`Deployment.__init__`](https://github.com/EA-Agentic/company/blob/5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3/scripts/deploy.py#L215)
+opens those same URLs as the host operator through
+[`validated_role_urls`](https://github.com/EA-Agentic/company/blob/5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3/apps/api/agentic_company/db_role_config.py#L35).
+
+1. On a disposable Docker host, install the exact candidate as a non-root operator
+   whose UID differs from 10001. Enable the existing Server DB role overlay.
+2. Confirm the application and restricted workers start. From a new process as
+   that operator, run `python scripts/deploy.py server config --env-file <private-fixture.env>`.
+   Repeat using `status` and `stop`, with the same environment.
+3. Expected: configuration validation, status and orderly stop are usable by the
+   installing operator while runtime secret files stay private.
+   Actual: all three exit 1 with `Each DB role URL must be a private regular file`.
+   The files are regular and mode 0600. A read-only descriptor open returned
+   EACCES (13). The Docker stop used for disposable cleanup did not change
+   permissions or credentials.
+4. Suggested correction: keep an operator-owned validated source directory and
+   mount a separate UID 10001 runtime copy, following the private Local role
+   pattern. Classify read-only and lifecycle operations by their actual credential
+   needs. Add a regression that starts a fresh operator process after provisioning
+   and covers config, status, stop, restart and recovery. Retain owner-only
+   permissions and exact role validation.
+
+[Sanitized reproduction](assets/integrated-5a0db1a/failures.txt) · [Machine receipt](assets/integrated-5a0db1a/private-server-boundaries.json).
+
+The final manual Task recovery retry passed **22** cases. M4 Routine, native
+output and two-file publication browser rechecks passed **six** views each.
+The completed Local source load sample handled 16 parallel clients, resulting
+in 25 durable tasks and 25 creation events after replay and distinct admissions.
+This bounded sample does not satisfy the separate supported-host capacity gate.
 
 ## Remaining development and verification
 

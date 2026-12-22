@@ -60,3 +60,16 @@ First local private-server rehearsal:
   ValueError: Server builds require a clean Git checkout
   This is a verification operator error. Preserve the guard. Retry from a
   second clean detached checkout at the same SHA, reusing both verified image IDs.
+
+Private-server detached retry:
+  Source startup, API restart and monitor outage/recovery reached the queue
+  recovery phase. Process exited 143 before the final receipt. Only the
+  generated fixture's running containers were stopped. Volumes were retained.
+
+OPS-04 production defect after restricted Server role initialization:
+  Independent invocations of server config, status and stop exited 1.
+  Each DB role URL must be a private regular file
+  File metadata: regular, 0600, UID 10001.
+  Non-root host operator UID differed from UID 10001.
+  Read-only open at apps/api/agentic_company/db_role_config.py:38 denied EACCES 13.
+  No file contents, secret values or environment variables were logged.

@@ -83353,8 +83353,89 @@
       "pr": "https://github.com/ehsanasadi72/agentic-company/pull/94",
       "commit": "e5e2f12174e3f9000691c3aaecd1b50f0eed3188",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Scoped DB-role and OIDC secret maintenance runbook; keeps owner credential private and defines interruption/rollback. Disposable rehearsals pending. Development checkpoint only. No acceptance claimed.\nDisposable role restore and real isolated Keycloak signing-key rotation passed. Full DB password and OIDC client-secret rotation plus interrupted apply remain open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Database/OIDC replacement, overlap, rollback and retired-secret denial on disposable deployed roles outstanding. See docs/acceptance/integrated-5a0db1a.md."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "integrated-nonroot-role-cli-5a0db1a",
+          "gate": "docker",
+          "status": "FAIL",
+          "evidence_class": "real_service",
+          "commit": "5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3",
+          "source_tree": "f1d151957b29659f6407f33653ec4c0d9a29d909",
+          "tested_commit": "5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3",
+          "tested_tree": "f1d151957b29659f6407f33653ec4c0d9a29d909",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "integrated-nonroot-role-cli",
+            "roles": [
+              "restricted postgres process roles"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/integrated-5a0db1a/results.json",
+          "reason": "Config, status and stop fail after runtime role URL ownership changes. Preserve owner-only files and split operator validation from runtime mounts.",
+          "selected_checks": [
+            "private-server-non-root-config-after-role-provisioning",
+            "private-server-non-root-status-after-role-provisioning",
+            "private-server-non-root-stop-after-role-provisioning"
+          ],
+          "checks": [
+            {
+              "id": "private-server-non-root-config-after-role-provisioning",
+              "status": "FAIL",
+              "executed": true,
+              "source_paths": [
+                "scripts/deploy.py",
+                "compose.db-roles.yml",
+                "apps/api/agentic_company/db_role_config.py",
+                "apps/api/agentic_company/deploy_check.py"
+              ]
+            },
+            {
+              "id": "private-server-non-root-status-after-role-provisioning",
+              "status": "FAIL",
+              "executed": true,
+              "source_paths": [
+                "scripts/deploy.py",
+                "compose.db-roles.yml",
+                "apps/api/agentic_company/db_role_config.py",
+                "apps/api/agentic_company/deploy_check.py"
+              ]
+            },
+            {
+              "id": "private-server-non-root-stop-after-role-provisioning",
+              "status": "FAIL",
+              "executed": true,
+              "source_paths": [
+                "scripts/deploy.py",
+                "compose.db-roles.yml",
+                "apps/api/agentic_company/db_role_config.py",
+                "apps/api/agentic_company/deploy_check.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 3,
+          "skipped": 0,
+          "not_run": 0,
+          "service": {
+            "kind": "native_stack",
+            "transport": "real_service",
+            "instance_id": "disposable private server with DB role overlay",
+            "configuration_sha256": "51d15c4ca578813521d14c980f322546ed665908a1e9314d2f1497e92f68b330",
+            "role_context": "restricted_database_roles",
+            "image_digests": [
+              "sha256:52c2e3de551c171a23ada097b7f154f6966a23bbc97a856c49d138d20e81d7de",
+              "sha256:a3aae8c03678958b6ef68d006bc275fb32eecf96721a54f96e2e26786c559e8d"
+            ]
+          }
+        }
+      ],
+      "notes": "Scoped DB-role and OIDC secret maintenance runbook; keeps owner credential private and defines interruption/rollback. Disposable rehearsals pending. Development checkpoint only. No acceptance claimed.\nDisposable role restore and real isolated Keycloak signing-key rotation passed. Full DB password and OIDC client-secret rotation plus interrupted apply remain open. See docs/acceptance/native-gates-20261206.md. Integrated 5a0db1a: Database/OIDC replacement, overlap, rollback and retired-secret denial on disposable deployed roles outstanding. See docs/acceptance/integrated-5a0db1a.md. Integrated 5a0db1a: Config, status and stop fail after runtime role URL ownership changes. Preserve owner-only files and split operator validation from runtime mounts. See docs/acceptance/integrated-5a0db1a.md."
     },
     "OPS-08": {
       "status": "in_progress",

@@ -1,0 +1,42 @@
+{
+  "source_commit": "5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3",
+  "source_tree": "f1d151957b29659f6407f33653ec4c0d9a29d909",
+  "full_local_recovery": "PARTIAL",
+  "disposable_http_capacity": {
+    "parallel_clients": 16,
+    "durable_tasks": 25,
+    "creation_events": 25,
+    "same_key_posts": {
+      "count": 24,
+      "p50_ms": 627.9,
+      "p95_ms": 4063.1,
+      "max_ms": 4072.3,
+      "requests_per_second": 5.9
+    },
+    "distinct_posts": {
+      "count": 24,
+      "p50_ms": 640.9,
+      "p95_ms": 3633.2,
+      "max_ms": 3633.4,
+      "requests_per_second": 6.6
+    },
+    "authenticated_reads": {
+      "count": 96,
+      "p50_ms": 318.9,
+      "p95_ms": 5730.0,
+      "max_ms": 5782.8,
+      "requests_per_second": 16.5
+    }
+  },
+  "cpu_count": 12,
+  "operator_cli": {
+    "config_exit": 1,
+    "status_exit": 1,
+    "stop_exit": 1,
+    "role_file_mode": "0600",
+    "role_file_owner_uid": 10001,
+    "caller_is_role_file_owner": false,
+    "open_errno": 13,
+    "error": "Each DB role URL must be a private regular file"
+  }
+}

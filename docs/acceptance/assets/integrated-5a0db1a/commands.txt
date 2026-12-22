@@ -105,3 +105,17 @@ python scripts/smoke_private_server.py --confirm DISPOSABLE_LOCAL --isolated-rol
   --prebuilt-api sha256:52c2e3de551c171a23ada097b7f154f6966a23bbc97a856c49d138d20e81d7de \
   --prebuilt-web sha256:a3aae8c03678958b6ef68d006bc275fb32eecf96721a54f96e2e26786c559e8d \
   --report private-server-clean.json
+
+Remaining browser checks:
+python -m pytest -q -rs --junitxml=manual-recovery-retry.xml docs/acceptance/assets/manual-task-recovery/test_browser.py
+python scripts/smoke_m4_routines.py --base-url <isolated-vite-origin> --chrome <pinned-chromium> --output <disposable-output>
+python scripts/smoke_m4_output.py --dist <exact-source-web-build> --chrome <pinned-chromium> --output <disposable-output>
+python scripts/smoke_m4_manifest.py --dist <exact-source-web-build> --chrome <pinned-chromium> --output <disposable-output>
+
+OPS-04 masked permission error observed in fresh non-root host processes after
+isolated Server install. The fixture env file remains private:
+python scripts/deploy.py server config --env-file <private-fixture.env>
+python scripts/deploy.py server status --env-file <private-fixture.env>
+python scripts/deploy.py server stop --env-file <private-fixture.env>
+Compare role file ownership and permissions with stat. Use os.open(O_RDONLY |
+O_NOFOLLOW | O_NONBLOCK) only to observe errno, without reading or logging data.

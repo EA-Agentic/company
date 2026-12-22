@@ -2288,9 +2288,9 @@
       "docker",
       "docs"
     ],
-    "disposition": "IMPLEMENTED_UNVERIFIED",
-    "observations": "scripts / postgres-roles / clean Local",
-    "reason": "Database/OIDC replacement, overlap, rollback and retired-secret denial on disposable deployed roles outstanding."
+    "disposition": "FAILED",
+    "observations": "non-root Server CLI after isolated role provisioning",
+    "reason": "Config, status and stop fail after runtime role URL ownership changes. Preserve owner-only files and split operator validation from runtime mounts."
   },
   {
     "id": "OPS-08",

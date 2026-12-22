@@ -1713,6 +1713,132 @@
         }
       ]
     },
+    "manual-recovery-retry": {
+      "reported_counts": [
+        {
+          "tests": "22",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "time": "312.137"
+        }
+      ],
+      "case_counts": {
+        "PASS": 22
+      },
+      "cases": [
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_original_session_selector",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_real_session_recovery_retains_uncertain_request",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_confirmed_scope_change_discards_private_form[revoked]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_confirmed_scope_change_discards_private_form[downgraded]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_confirmed_scope_change_discards_private_form[different_identity]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_access_refresh_while_save_is_in_flight",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_keyless_workshop_unlocks_only_after_report[1366-768-dark]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_keyless_workshop_unlocks_only_after_report[390-844-light]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_keyless_workshop_unlocks_only_after_report[320-740-dark]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_gate01_scoped_checks",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_gate01_entry[False-390-844-light]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_gate01_entry[True-1366-768-dark]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_gate01_entry[True-320-740-light]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_gate01_entry[False-1024-768-dark]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_gate01_chromium_zoom[light]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_gate01_chromium_zoom[dark]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_inspector_return_and_conflict[light-1366-768]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_inspector_return_and_conflict[light-390-844]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_inspector_return_and_conflict[light-320-740]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_inspector_return_and_conflict[dark-1366-768]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_inspector_return_and_conflict[dark-390-844]",
+          "status": "PASS"
+        },
+        {
+          "class": "docs.acceptance.assets.manual-task-recovery.test_browser",
+          "name": "test_inspector_return_and_conflict[dark-320-740]",
+          "status": "PASS"
+        }
+      ]
+    },
     "mcp-sdk": {
       "reported_counts": [
         {
@@ -6432,6 +6558,25 @@
     ],
     "m7-memory": [
       "6 memory review journeys passed"
+    ],
+    "m4-routines-ui": [
+      "320-light passed",
+      "320-dark passed",
+      "390-light passed",
+      "390-dark passed",
+      "1366-light passed",
+      "1366-dark passed"
+    ],
+    "m4-output-ui": [
+      "Native routine output scenarios passed 6"
+    ],
+    "m4-manifest-ui": [
+      "{\"width\": 320, \"theme\": \"light\", \"files\": 2, \"source_unchanged\": true, \"provider\": \"synthetic\", \"status\": \"PASS\"}",
+      "{\"width\": 320, \"theme\": \"dark\", \"files\": 2, \"source_unchanged\": true, \"provider\": \"synthetic\", \"status\": \"PASS\"}",
+      "{\"width\": 390, \"theme\": \"light\", \"files\": 2, \"source_unchanged\": true, \"provider\": \"synthetic\", \"status\": \"PASS\"}",
+      "{\"width\": 390, \"theme\": \"dark\", \"files\": 2, \"source_unchanged\": true, \"provider\": \"synthetic\", \"status\": \"PASS\"}",
+      "{\"width\": 1366, \"theme\": \"light\", \"files\": 2, \"source_unchanged\": true, \"provider\": \"synthetic\", \"status\": \"PASS\"}",
+      "{\"width\": 1366, \"theme\": \"dark\", \"files\": 2, \"source_unchanged\": true, \"provider\": \"synthetic\", \"status\": \"PASS\"}"
     ]
   },
   "systems": {
@@ -6642,9 +6787,23 @@
         }
       }
     },
+    "private-server": {
+      "source_commit": "5a0db1a477f03314ec2af9d6b3bc575bf1bb14c3",
+      "source_tree": "f1d151957b29659f6407f33653ec4c0d9a29d909",
+      "status": "BLOCKED",
+      "isolated_roles": true,
+      "real_idp": "NOT_RUN",
+      "tls": "NOT_RUN",
+      "live_model": "NOT_RUN"
+    },
     "managed_identity": {
       "status": "BLOCKED",
-      "reason": "Pinned fixture container setup did not complete"
+      "reason": "Pinned fixture image setup timed out. Separate registry pull returned HTTP 403."
+    },
+    "private-server-clean": {
+      "status": "PARTIAL",
+      "exit": 143,
+      "reason": "Rehearsal process terminated before producing a final receipt. Owned disposable stack stopped."
     }
   }
 }
