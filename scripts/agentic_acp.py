@@ -83,6 +83,29 @@ def native_id(value):
         r"[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}", value) is not None
 
 
+def evidence_view(value, proposal):
+    """Keep only the execution and report identities exposed by the native reader."""
+    if (not isinstance(value, dict) or not native_id(value.get("execution_id"))
+            or proposal["state"] != "accepted" or proposal["delivery_state"] != "functional_qa_required"
+            or value.get("source_sha256") != proposal["replacement_sha256"]):
+        raise ValueError("Execution does not match the accepted proposal")
+    receipt, verdict = value.get("functional_receipt_sha256"), value.get("review_verdict")
+    tests = proposal["functional_tests"]
+    if (tests not in ("not_run", "passed", "failed") or (receipt is None and tests != "not_run")
+            or verdict not in (None, "accepted", "changes_required")
+            or verdict and not receipt or verdict == "accepted" and tests != "passed"
+            or proposal["reviewed_functional_evidence"] != (verdict == "accepted")):
+        raise ValueError("Functional evidence is inconsistent")
+    for key in ("source_sha256", "static_report_sha256", "functional_receipt_sha256"):
+        if key == "functional_receipt_sha256" and receipt is None:
+            continue
+        if not isinstance(value.get(key), str) or not re.fullmatch(r"[a-f0-9]{64}", value[key]):
+            raise ValueError("Invalid evidence digest")
+    return {"execution_id": value["execution_id"], "source_sha256": value["source_sha256"],
+            "static_report_sha256": value["static_report_sha256"],
+            "functional_receipt_sha256": receipt, "review_verdict": verdict}
+
+
 def native_view(value, binding_sha, method):
     """Project only the exact authorized native ACP status/admission shape."""
     if (not isinstance(value, dict) or value.get("binding_sha256") != binding_sha
@@ -129,7 +152,12 @@ def native_view(value, binding_sha, method):
                        (not isinstance(proposal[key], str) or not re.fullmatch(r"[a-f0-9]{64}", proposal[key]))
                        for key in ("preimage_sha256", "replacement_sha256"))):
             raise ValueError("Incomplete proposal receipt")
+        evidence = proposal.get("evidence")
         proposal = {key: proposal[key] for key in props}
+        if evidence is not None:
+            proposal["evidence"] = evidence_view(evidence, proposal)
+        elif proposal["reviewed_functional_evidence"] or proposal["functional_tests"] != "not_run":
+            raise ValueError("Functional outcome requires an exact evidence receipt")
     out["proposal"] = proposal
     return out
 
