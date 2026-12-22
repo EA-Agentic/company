@@ -11,6 +11,13 @@ from fastapi.testclient import TestClient
 from agentic_company.main import create_app
 
 
+@pytest.fixture
+def organization_app(tmp_path):
+    # Lifespan workers and HTTP handlers need independent connections.
+    # An in-memory StaticPool shares a single transaction across threads.
+    return create_app(f"sqlite:///{tmp_path / 'organization.db'}")
+
+
 def workspace(client, name="Company"):
     return client.post("/api/workspaces", json={"name": name, "blueprint_id": "autonomous-company"}).json()["id"]
 
@@ -39,8 +46,8 @@ def request(key, ids, sender, recipient, *, kind="consult", mission=None, parent
     }
 
 
-def test_builtin_templates_are_real_data_and_install_in_one_workspace():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_builtin_templates_are_real_data_and_install_in_one_workspace(organization_app):
+    with TestClient(organization_app) as client:
         wid = workspace(client)
         base = org(wid)
         templates = client.get(base + "/templates").json()
@@ -73,8 +80,8 @@ def test_builtin_templates_are_real_data_and_install_in_one_workspace():
         assert client.post(org(second) + "/templates/company/apply", json={}).status_code == 201
 
 
-def test_preview_reports_conflicts_before_writing_any_team_or_agent():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_preview_reports_conflicts_before_writing_any_team_or_agent(organization_app):
+    with TestClient(organization_app) as client:
         base = org(workspace(client))
         saved = client.post(base + "/templates", json={"definition": {
             "name": "Duplicate roles", "team_name": "Review Team",
@@ -109,8 +116,8 @@ def test_concurrent_template_confirmation_creates_one_team(monkeypatch):
         assert len(client.get(base + "/agents").json()) == 5
 
 
-def test_reporting_cycle_and_single_manager_guards_and_editable_relations():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_reporting_cycle_and_single_manager_guards_and_editable_relations(organization_app):
+    with TestClient(organization_app) as client:
         wid = workspace(client)
         base = org(wid)
         ids = create_agents(client, base, ["Director", "Manager", "Developer"])
@@ -133,8 +140,8 @@ def test_reporting_cycle_and_single_manager_guards_and_editable_relations():
         }).status_code == 201
 
 
-def test_agent_profile_versioning_and_team_membership_updates():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_agent_profile_versioning_and_team_membership_updates(organization_app):
+    with TestClient(organization_app) as client:
         wid = workspace(client)
         base = org(wid)
         aid = create_agents(client, base, ["Researcher"])["Researcher"]
@@ -157,8 +164,8 @@ def test_agent_profile_versioning_and_team_membership_updates():
         assert client.get(base + "/teams").json()[0]["member_ids"] == []
 
 
-def test_disabling_agent_preserves_existing_membership_reporting_and_accountable_owner():
-    with TestClient(create_app('sqlite:///:memory:')) as client:
+def test_disabling_agent_preserves_existing_membership_reporting_and_accountable_owner(organization_app):
+    with TestClient(organization_app) as client:
         wid = workspace(client)
         base = org(wid)
         ids = create_agents(client, base, ['Researcher', 'Reviewer'])
@@ -237,8 +244,8 @@ def test_mission_owner_consultation_does_not_transfer_but_handoff_does(tmp_path)
         )).status_code == 409
 
 
-def test_nested_consults_enforce_hop_budget_and_no_cycles():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_nested_consults_enforce_hop_budget_and_no_cycles(organization_app):
+    with TestClient(organization_app) as client:
         wid = workspace(client)
         base = org(wid)
         ids = create_agents(client, base, ["A", "B", "C", "D", "E"])
@@ -260,8 +267,8 @@ def test_nested_consults_enforce_hop_budget_and_no_cycles():
         )).status_code == 409
 
 
-def test_escalation_needs_configured_manager_and_scope():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_escalation_needs_configured_manager_and_scope(organization_app):
+    with TestClient(organization_app) as client:
         wid = workspace(client)
         other = workspace(client, "Foreign Workspace")
         base = org(wid)
@@ -279,8 +286,8 @@ def test_escalation_needs_configured_manager_and_scope():
         assert client.get(org(other) + "/collaborations").json() == []
 
 
-def test_custom_templates_can_evolve_without_mutating_old_versions():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_custom_templates_can_evolve_without_mutating_old_versions(organization_app):
+    with TestClient(organization_app) as client:
         wid = workspace(client)
         base = org(wid)
         template = {
@@ -322,9 +329,9 @@ def example_blueprint():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_blueprint_example_preserves_authority_and_reviews_each_revision():
+def test_blueprint_example_preserves_authority_and_reviews_each_revision(organization_app):
     extension = example_blueprint()
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+    with TestClient(organization_app) as client:
         base = org(workspace(client))
         other = org(workspace(client, "Other workspace"))
         path = base + "/templates"
@@ -371,17 +378,17 @@ def test_blueprint_example_preserves_authority_and_reviews_each_revision():
     {"execution": "script"},
     {"grants": ["deploy"]},
 ])
-def test_blueprint_rejects_unsupported_contracts(overrides):
+def test_blueprint_rejects_unsupported_contracts(overrides, organization_app):
     extension = example_blueprint()
     extension["portable"]["manifest"].update(overrides)
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+    with TestClient(organization_app) as client:
         path = org(workspace(client)) + "/templates"
         assert client.post(path, json=extension).status_code == 422
         assert all(row["builtin"] for row in client.get(path).json())
 
 
-def test_portable_template_import_reviews_revisions_and_preserves_existing_team():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_portable_template_import_reviews_revisions_and_preserves_existing_team(organization_app):
+    with TestClient(organization_app) as client:
         base = org(workspace(client))
         path = base + "/templates"
         other = org(workspace(client, "Other workspace")) + "/templates"
@@ -430,8 +437,8 @@ def test_portable_template_import_reviews_revisions_and_preserves_existing_team(
         assert all(template["builtin"] for template in client.get(other).json())
 
 
-def test_portable_template_import_rejects_unknown_fields_and_invalid_reporting():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_portable_template_import_rejects_unknown_fields_and_invalid_reporting(organization_app):
+    with TestClient(organization_app) as client:
         path = org(workspace(client)) + "/templates"
         portable = portable_template({"name": "Review Pod", "team_name": "Review"})
         for invalid in [
@@ -480,8 +487,8 @@ def prepare_team_upgrade(client):
     return base, path, original, applied.json(), next_version.json()
 
 
-def test_team_template_upgrade_merges_nonoverlapping_changes_and_replays_once():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_team_template_upgrade_merges_nonoverlapping_changes_and_replays_once(organization_app):
+    with TestClient(organization_app) as client:
         base, path, original, team, next_version = prepare_team_upgrade(client)
         team_id = team["team_id"]
         lead = team["agent_ids"]["lead"]
@@ -520,8 +527,8 @@ def test_team_template_upgrade_merges_nonoverlapping_changes_and_replays_once():
         assert client.post(f"{path}/{original['id']}/apply", json={**body, "dry_run": True}).status_code == 409
 
 
-def test_team_upgrade_refuses_conflicting_role_or_unproven_lineage():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_team_upgrade_refuses_conflicting_role_or_unproven_lineage(organization_app):
+    with TestClient(organization_app) as client:
         base, path, _, team, next_version = prepare_team_upgrade(client)
         team_id = team["team_id"]
         lead = team["agent_ids"]["lead"]
@@ -540,8 +547,8 @@ def test_team_upgrade_refuses_conflicting_role_or_unproven_lineage():
         assert len(client.get(base + "/agents").json()) == 2
 
 
-def test_team_upgrade_preserves_relationships_and_shared_profiles():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_team_upgrade_preserves_relationships_and_shared_profiles(organization_app):
+    with TestClient(organization_app) as client:
         base, path, original, team, next_version = prepare_team_upgrade(client)
         shared_team = client.post(base + "/teams", json={"name": "Shared team"}).json()
         lead = team["agent_ids"]["lead"]
@@ -603,8 +610,8 @@ def test_concurrent_portable_import_saves_one_template_revision(monkeypatch):
         assert len([item for item in client.get(path).json() if not item["builtin"]]) == 1
 
 
-def test_auto_consult_chooses_capable_specialist_with_declared_relation():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_auto_consult_chooses_capable_specialist_with_declared_relation(organization_app):
+    with TestClient(organization_app) as client:
         wid = workspace(client, "Router Test")
         base = org(wid)
         def create(name, capabilities):
@@ -642,8 +649,8 @@ def test_auto_consult_chooses_capable_specialist_with_declared_relation():
         assert general != preferred
 
 
-def test_auto_consult_rejects_missing_skill_disabled_agent_and_cross_workspace():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_auto_consult_rejects_missing_skill_disabled_agent_and_cross_workspace(organization_app):
+    with TestClient(organization_app) as client:
         wid = workspace(client, "Primary")
         other = workspace(client, "Secondary")
         base = org(wid)
@@ -678,8 +685,8 @@ def test_auto_consult_rejects_missing_skill_disabled_agent_and_cross_workspace()
         assert foreign != local["id"]
 
 
-def test_auto_consult_respects_parent_lineage_and_hop_budget():
-    with TestClient(create_app("sqlite:///:memory:")) as client:
+def test_auto_consult_respects_parent_lineage_and_hop_budget(organization_app):
+    with TestClient(organization_app) as client:
         wid = workspace(client, "Nested")
         base = org(wid)
         ids = {}
