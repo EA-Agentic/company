@@ -26,9 +26,9 @@ def retention_preview(session, workspace_id: str, actor: str, older_than_days: i
     query = select(row.status, func.count(), func.coalesce(func.sum(row.size_bytes), 0)).where(
         row.workspace_id == workspace_id, row.owner_principal_id == actor,
         row.created_at <= cutoff).group_by(row.status)
-    groups = {name: {"count": 0, "bytes": 0} for name in ("active", "revoked", "other")}
+    groups = {name: {"count": 0, "bytes": 0} for name in ("active", "archived", "revoked", "other")}
     for state, count, size in session.execute(query):
-        name = state if state in ("active", "revoked") else "other"
+        name = state if state in ("active", "archived", "revoked") else "other"
         groups[name]["count"] += int(count)
         groups[name]["bytes"] += int(size)
     result = {"schema_version": 1, "scope": "current_owner_in_workspace", "cutoff_created_at": cutoff,
@@ -72,3 +72,96 @@ def archive_manifest(session, workspace_id, actor, cutoff, artifact_ids):
                 "size_bytes": sum(item["size_bytes"] for item in entries)}
     return {"manifest": manifest, "manifest_sha256": digest(manifest), "contains_content": False,
             "downloads_reauthorize": True, "physical_purge_available": False}
+
+
+def _assert_unreferenced(session, wid, aid):
+    """Conservatively block any use, including retired and in-flight work."""
+    from agentic_company.db import (ConversationMessageRow, KnowledgeImportRow, KnowledgeRevisionRow,
+                                    MissionTaskWorkReportRow, ModelRunRow, ModelRunCallRow)
+    from agentic_company.mission_delivery_models import MissionContractRevisionRow, MissionDocumentOutputRow
+    from agentic_company.routine_admission_models import RoutineOutputDecisionRow
+    from agentic_company.version_control_models import WorkspaceConfigReleaseRow
+    from agentic_company.work_discussion_models import WorkDiscussionRevisionRow
+    from agentic_company.workbench_job_models import WorkbenchJobRow
+
+    for model in (KnowledgeImportRow, KnowledgeRevisionRow, MissionDocumentOutputRow, MissionTaskWorkReportRow,
+                  RoutineOutputDecisionRow, WorkDiscussionRevisionRow, WorkbenchJobRow):
+        if session.scalar(select(model.artifact_id).where(
+                model.workspace_id == wid, model.artifact_id == aid).limit(1)):
+            raise HTTPException(409, "Retained artifact reference")
+    # Canonical UUIDs are serialized as unescaped ASCII. A match in unrelated
+    # text can only block the operation. Never reveal the referencing object.
+    for model, column in ((ConversationMessageRow, ConversationMessageRow.attachments_json),
+                          (MissionContractRevisionRow, MissionContractRevisionRow.contract_json),
+                          (ModelRunRow, ModelRunRow.reference_claims_json),
+                          (ModelRunCallRow, ModelRunCallRow.context_manifest_json),
+                          (WorkspaceConfigReleaseRow, WorkspaceConfigReleaseRow.manifest_json)):
+        if session.scalar(select(model.workspace_id).where(
+                model.workspace_id == wid, func.lower(column).contains(aid)).limit(1)):
+            raise HTTPException(409, "Retained artifact reference")
+
+
+def _owned(session, wid, aid, actor, *, lock):
+    query = select(ManagedArtifactRow).where(ManagedArtifactRow.workspace_id == wid,
+        ManagedArtifactRow.id == aid, ManagedArtifactRow.owner_principal_id == actor,
+        ManagedArtifactRow.visibility == "private", ManagedArtifactRow.media_type == "text/plain",
+        ManagedArtifactRow.status.in_(("active", "archived")))
+    row = session.scalar(query.with_for_update() if lock else query)
+    if not row:
+        raise HTTPException(404, "Private text upload unavailable")
+    verified_content(row)
+    return row
+
+
+def _review(session, row, days):
+    from agentic_company.db import ArtifactRetentionEventRow as Event
+
+    last = session.scalar(select(Event).where(Event.workspace_id == row.workspace_id,
+        Event.artifact_id == row.id).order_by(Event.generation.desc()).limit(1))
+    if ((row.status == "archived") != bool(last and last.action == "archive") or
+            last and (last.actor != row.owner_principal_id or last.content_sha256 != row.sha256)):
+        raise HTTPException(409, "Retention history differs from the selected upload")
+    if row.status == "active" and utc_timestamp(row.created_at) > datetime.now(timezone.utc) - timedelta(days=days):
+        raise HTTPException(409, "Upload is newer than the selected age")
+    _assert_unreferenced(session, row.workspace_id, row.id)
+    review = {"workspace_id": row.workspace_id, "artifact_id": row.id,
+              "generation": last.generation if last else 0, "content_sha256": row.sha256,
+              "action": "restore" if row.status == "archived" else "archive",
+              "size_bytes": row.size_bytes, "filename": row.filename, "older_than_days": days,
+              "created_at": utc_timestamp(row.created_at).isoformat(), "visibility": "private",
+              "bytes_deleted": 0, "backups_changed": False}
+    return {"review": review, "review_sha256": digest(review)}
+
+
+def review_retention(session, wid, aid, actor, days):
+    return _review(session, _owned(session, wid, aid, actor, lock=False), days)
+
+
+def apply_retention(session, wid, aid, actor, payload):
+    from agentic_company.db import ArtifactRetentionEventRow as Event
+
+    row = _owned(session, wid, aid, actor, lock=True)
+    prior = session.scalar(select(Event).where(Event.workspace_id == wid, Event.actor == actor,
+                                               Event.request_id == str(payload.request_id)))
+    if prior:
+        if (prior.artifact_id != aid or prior.action != payload.confirm_action or
+                prior.review_sha256 != payload.expected_review_sha256 or prior.older_than_days != payload.older_than_days
+                or prior.content_sha256 != row.sha256):
+            raise HTTPException(409, "Retention request identity already used")
+        event = prior
+    else:
+        current = _review(session, row, payload.older_than_days)
+        if (current["review_sha256"] != payload.expected_review_sha256
+                or current["review"]["action"] != payload.confirm_action):
+            raise HTTPException(409, "Review the current retention decision")
+        event = Event(workspace_id=wid, artifact_id=aid, actor=actor, request_id=str(payload.request_id),
+                      generation=current["review"]["generation"] + 1, action=payload.confirm_action,
+                      content_sha256=row.sha256, review_sha256=payload.expected_review_sha256,
+                      older_than_days=payload.older_than_days)
+        session.add(event)
+        row.status = "archived" if event.action == "archive" else "active"
+        session.flush()
+    return {"workspace_id": wid, "artifact_id": aid, "generation": event.generation,
+            "recorded_action": event.action, "request_id": event.request_id, "review_sha256": event.review_sha256,
+            "content_sha256": event.content_sha256, "current_status": row.status,
+            "bytes_deleted": 0, "backups_changed": False}

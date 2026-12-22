@@ -3,6 +3,7 @@ import {ActionButton, useAccess} from './Access';
 import {readContextVersion} from './pendingReads';
 import {api, ApiError, type MemberRole, type OperationsSnapshot, type WorkspaceAudit, type WorkspaceMember} from './api';
 import './WorkspaceAdministration.css';
+import RetentionReviewPanel from './RetentionReviewPanel';
 import SetupGuide from './SetupGuide';
 import WorkspaceInvitations from './WorkspaceInvitations';
 import IdentityMappingPreview from './IdentityMappingPreview';
@@ -316,6 +317,7 @@ function Snapshot({workspaceId}:{workspaceId:string}) {
       <p className="quiet">Observed <time dateTime={operations.observed_at}>{new Date(operations.observed_at).toLocaleString()}</time></p>
       {operations.failures.length>0&&<div><h4>Run diagnostics in the last 24 hours</h4><ul>{operations.failures.map(item=><li key={item.reason}><code>{item.reason}</code> · {item.count}</li>)}</ul></div>}</>}
     </section>
+    {operations&&<RetentionReviewPanel key={workspaceId} workspaceId={workspaceId}/>}
     <SetupGuide workspaceId={workspaceId}/>
   </div>;
 }
