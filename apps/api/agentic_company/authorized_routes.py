@@ -261,6 +261,7 @@ WORKSPACE_ROUTE_POLICY = {
     ("GET", "/api/workspaces/{}/routine-attention"): "read",
     ("PUT", "/api/workspaces/{}/routine-attention/{}/read"): "read",
     ("GET", "/api/workspaces/{}/version-control/extended-resources"): "read",
+    ("GET", "/api/workspaces/{}/version-control/contract-publications"): "read",
     ("GET", "/api/workspaces/{}/version-control/contract-candidates"): "admin",
     ("POST", "/api/workspaces/{}/version-control/contract-publications"): "admin",
     ("GET", "/api/workspaces/{}/version-control/commits/{}/portable"): "read",

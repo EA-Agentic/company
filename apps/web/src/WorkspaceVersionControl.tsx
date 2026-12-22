@@ -58,6 +58,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
   const [resources,setResources]=useState<{kind:'agent'|'skill';id:string;label:string}[]>([]),[resource,setResource]=useState(''),[versions,setVersions]=useState<ResourceRevisionRef[]>([]),[revision,setRevision]=useState('');
   const [target,setTarget]=useState('main'),[preview,setPreview]=useState<ConfigPreview|null>(null),[reason,setReason]=useState('');
   const [changes,setChanges]=useState<ConfigChange[]>([]),[changeBefore,setChangeBefore]=useState<string|null>(null),[detail,setDetail]=useState<ConfigChangeDetail|null>(null),[note,setNote]=useState('');
+  const [moreHistory,setMoreHistory]=useState(false),[compareId,setCompareId]=useState('');
   const [published,setPublished]=useState<PublishedContract[]>([]);
   const [candidates,setCandidates]=useState<ContractCandidate[]>([]);
   const [candidateId,setCandidateId]=useState('');
@@ -78,7 +79,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
   const validPreview=preview&&branch&&previewMatchesBranch(preview,branch,target);
   const writeDisabled=busy||needsRefresh;
   const alive=(ticket:number,ctx:number)=>ticket===sequence.current&&ctx===readContextVersion();
-  function clear(){sequence.current++;locked.current=false;setBusy(false);setNeedsRefresh(false);setBranches([]);setLoaded(false);setInitialized(false);setBranch(null);setEvents([]);setEventBefore(null);setCommit(null);setDraft([]);setUnavailableHead(false);setReplacementConfirmed(false);setResources([]);setResource('');setVersions([]);setRevision('');setPreview(null);setChanges([]);setChangeBefore(null);setDetail(null);setMessage('');setReason('');setNote('');setNewName('');setNotice('');setError('');setCandidates([]);setCandidateId('');setPublished([]);setContracts([]);setExtra([]);setExtraId('');setPortable('');setImportPreview(null);setReleases([]);setReleasesLoaded(false);setRelease(null);setRuntime(null);setSelection(null);setTag('');setReleaseNotes('');setArtifactRefs([]);setArtifactId('');setArtifactDigest('');}
+  function clear(){sequence.current++;locked.current=false;setBusy(false);setNeedsRefresh(false);setBranches([]);setLoaded(false);setInitialized(false);setBranch(null);setEvents([]);setEventBefore(null);setCommit(null);setDraft([]);setUnavailableHead(false);setReplacementConfirmed(false);setResources([]);setResource('');setVersions([]);setRevision('');setPreview(null);setChanges([]);setChangeBefore(null);setDetail(null);setMessage('');setReason('');setNote('');setNewName('');setNotice('');setError('');setCandidates([]);setCandidateId('');setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');setPortable('');setImportPreview(null);setReleases([]);setReleasesLoaded(false);setRelease(null);setRuntime(null);setSelection(null);setTag('');setReleaseNotes('');setArtifactRefs([]);setArtifactId('');setArtifactDigest('');}
   async function action(fn:(current:()=>boolean)=>Promise<void>, mutation=false) {
     if(locked.current)return;
     if(mutation&&needsRefresh){setError('Refresh and inspect the current recorded state before another change.');return;}
@@ -112,7 +113,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
     }
     if(!current())return;
     if(page.branch.name!==selected||(head&&(head.id!==page.branch.head_commit_id||head.tree.workspace_id!==workspaceId)))throw Error('Branch scope changed');
-    setName(selected);setBranch(page.branch);setEvents(page.items);setEventBefore(page.next_before);setCommit(head);setUnavailableHead(unavailable);setReplacementConfirmed(false);setDraft(head?.tree.entries.map(x=>exactRef(x.revision))??[]);setMessage('');setPreview(null);setVersions([]);setRevision('');setTarget(selected==='main'?'': 'main');setImportPreview(null);setDetail(null);setReason('');setNote('');setCandidates([]);setCandidateId('');setPublished([]);setContracts([]);setExtra([]);setExtraId('');
+    setName(selected);setBranch(page.branch);setEvents(page.items);setEventBefore(page.next_before);setCommit(head);setUnavailableHead(unavailable);setReplacementConfirmed(false);setDraft(head?.tree.entries.map(x=>exactRef(x.revision))??[]);setMessage('');setPreview(null);setVersions([]);setRevision('');setTarget(selected==='main'?'': 'main');setImportPreview(null);setDetail(null);setReason('');setNote('');setCandidates([]);setCandidateId('');setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');
   }
   useEffect(()=>{clear();void action(c=>refresh(c,'main'));const invalidate=()=>clear();window.addEventListener('agentic_company:permissions-refresh',invalidate);window.addEventListener('agentic_company:session-expired',invalidate);return()=>{sequence.current++;window.removeEventListener('agentic_company:permissions-refresh',invalidate);window.removeEventListener('agentic_company:session-expired',invalidate);};},[workspaceId]);
   function mutate(fn:()=>Promise<unknown>,selected=name){void action(async c=>{await fn();if(c()){await refresh(c,selected);if(c())setNotice('Recorded. No live configuration was activated.');}},true);}
@@ -122,9 +123,12 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
   const sharedKind=selectedExtra?.resource_kind==='model_contract'||selectedExtra?.resource_kind==='mcp_catalog';
   const shared=published.find(item=>item.revision.revision_id===extraId&&item.execution_authority===false&&
     item.revision.content_sha256===selectedExtra?.content_sha256&&item.revision.resource_id===selectedExtra?.resource_id);
-  const previous=shared&&published.filter(p=>p.revision.resource_id===shared.revision.resource_id&&
+  const earlier=shared?published.filter(p=>p.revision.resource_id===shared.revision.resource_id&&
     p.revision.resource_kind===shared.revision.resource_kind&&p.revision.revision_number<shared.revision.revision_number)
-    .sort((a,b)=>b.revision.revision_number-a.revision.revision_number)[0];
+    .sort((a,b)=>b.revision.revision_number-a.revision.revision_number):[];
+  const previous=earlier.find(p=>p.revision.revision_id===compareId)??earlier[0];
+  const diffKeys=shared&&previous?Array.from(new Set([...Object.keys(shared.definition),...Object.keys(previous.definition)]))
+    .filter(key=>JSON.stringify(shared.definition[key])!==JSON.stringify(previous.definition[key])):[];
   const contract=selectedExtra?.resource_kind==='tool_contract'?contracts.find(item=>
     item.revision.revision_id===extraId && item.revision.resource_id===selectedExtra.resource_id &&
     item.revision.content_sha256===selectedExtra.content_sha256 && item.definition.spec.key===selectedExtra.resource_id &&
@@ -188,19 +192,35 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
         <div className="resource-history-controls"><label>Resource<select value={resource} disabled={busy} onChange={e=>{setResource(e.target.value);setVersions([]);setRevision('');}}><option value="">Select</option>{resources.map(r=><option key={r.kind+':'+r.id} value={r.kind+':'+r.id}>{r.kind}: {r.label}</option>)}</select></label>
         <UiButton disabled={busy||!chosen} onClick={()=>{if(!chosen)return;void action(async c=>{const p=chosen.kind==='agent'?await api.agentProfileHistory(workspaceId,chosen.id):await api.skillResourceHistory(workspaceId,chosen.id);if(c()){setVersions(p.items.flatMap(r=>'revision_id' in r&&r.workspace_id===workspaceId&&r.resource_id===chosen.id&&r.resource_kind===chosen.kind?[exactRef(r)]:[]));setRevision('');}});}}>Load recent exact revisions</UiButton>
         <label>Revision<select value={revision} disabled={busy} onChange={e=>setRevision(e.target.value)}><option value="">Select</option>{versions.map(r=><option key={r.revision_id} value={r.revision_id}>{label(r)}</option>)}</select></label><UiButton disabled={busy||!ref} onClick={()=>{if(ref)stage(ref);}}>Add / replace reference</UiButton></div>
-        <UiButton disabled={busy} onClick={()=>void action(async c=>{setCandidates([]);setCandidateId('');setPublished([]);setContracts([]);setExtra([]);setExtraId('');
+        <UiButton disabled={busy} onClick={()=>void action(async c=>{setCandidates([]);setCandidateId('');setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');
           const p=await api.configExtendedResources(workspaceId);if(c()){
+          setMoreHistory((p.published_contracts?.length??0)===64&&p.truncated);
           setPublished((p.published_contracts??[]).filter(i=>i.revision.workspace_id===workspaceId&&i.execution_authority===false));
           setContracts((p.tool_contract_reviews??[]).filter(item=>item.revision.workspace_id===workspaceId));setExtra(p.items.filter(r=>r.workspace_id===workspaceId));setExtraId('');if(p.truncated)setNotice('Extended revision list is bounded.');}})}>Load additional versioned resources</UiButton>
-        <label>Extended revision<select value={extraId} disabled={busy} onChange={e=>setExtraId(e.target.value)}><option value="">Select</option>{extra.map(r=><option key={r.revision_id} value={r.revision_id}>{label(r)}</option>)}</select></label>
+        {moreHistory&&published.length>0&&<UiButton disabled={busy} onClick={()=>void action(async current=>{
+          const page=await api.olderPublications(workspaceId,published[published.length-1].revision.revision_id);
+          if(!current())return;
+          if(page.items.some(item=>item.execution_authority!==false||item.revision.workspace_id!==workspaceId))
+            throw Error('Publication scope changed. Reload the history.');
+          setPublished([...published,...page.items]);
+          setExtra([...extra,...page.items.map(item=>item.revision)]);
+          setMoreHistory(page.more);
+          setNotice(page.more?'Older publications loaded. More are available.':'All older publications loaded.');
+        })}>Load older model and MCP publications</UiButton>}
+        <label>Extended revision<select value={extraId} disabled={busy} onChange={e=>{setExtraId(e.target.value);setCompareId('');}}><option value="">Select</option>{extra.map(r=><option key={r.revision_id} value={r.revision_id}>{label(r)}</option>)}</select></label>
         {sharedKind&&(shared?<section aria-label="Published definition">
           <p>Historical snapshot only. No runtime permissions or active settings change.</p>
           <code>{shared.revision.content_sha256}</code>
           <pre>{JSON.stringify(shared.definition,null,2)}</pre>
+          {earlier.length>1&&<label>Compare with published version<select disabled={busy} value={previous?.revision.revision_id}
+            onChange={e=>setCompareId(e.target.value)}>
+            {earlier.map(item=><option key={item.revision.revision_id} value={item.revision.revision_id}>
+              v{item.revision.revision_number} · {item.revision.content_sha256.slice(0,12)}</option>)}
+          </select></label>}
           {previous&&<details><summary>Changes since published v{previous.revision.revision_number}</summary>
-            {Object.keys(shared.definition).filter(key=>JSON.stringify(shared.definition[key])!==JSON.stringify(previous.definition[key]))
+            {diffKeys
               .map(key=><div key={key}><strong>{key}</strong><pre>{JSON.stringify({before:previous.definition[key],after:shared.definition[key]},null,2)}</pre></div>)}
-            {JSON.stringify(shared.definition)===JSON.stringify(previous.definition)&&<p>No shared definition changes.</p>}
+            {!diffKeys.length&&<p>No shared definition changes.</p>}
           </details>}
         </section>:<p role="alert">Reload the published definition before staging.</p>)}
         {selectedExtra?.resource_kind==='tool_contract' &&(contract?

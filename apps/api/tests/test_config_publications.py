@@ -72,3 +72,28 @@ def test_publication_migration_preserves_history(migration_database):
     workspace_preserved(engine)
     with engine.connect() as connection:
         assert connection.scalar(text("SELECT count(*) FROM published_config_contracts")) == 1
+
+
+def test_history_cursor_does_not_lose_equal_timestamp_revisions(bundle):
+    from datetime import datetime, timezone
+    from agentic_company.config_publications import _review, Publication
+
+    client, wid = bundle["client"], bundle["wid"]
+    base = f"/api/workspaces/{wid}/version-control"
+    stamp = datetime.now(timezone.utc)
+    resource = str(uuid4())
+    with bundle["factory"].begin() as session:
+        for n in range(1, 132):
+            ref = _review(wid, "model_contract", resource, n, {})["revision"]
+            session.add(Publication(id=ref["revision_id"], workspace_id=wid, kind="model_contract",
+                version=n, resource_id=resource, created_at=stamp, content_sha256=ref["content_sha256"],
+                author="internal", definition_json="{}"))
+    items = client.get(base + "/extended-resources").json()["published_contracts"]
+    assert len(items) == 64
+    for remaining in (True, False):
+        response = client.get(base + "/contract-publications", params={"before": items[-1]["revision"]["revision_id"]})
+        assert response.headers["Cache-Control"] == "no-store" and "internal" not in response.text
+        assert response.json()["more"] is remaining
+        items.extend(response.json()["items"])
+    assert len(items) == 131
+    assert {i["revision"]["revision_number"] for i in items} == set(range(1, 132))
