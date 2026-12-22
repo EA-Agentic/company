@@ -1,0 +1,74 @@
+"""Only explicitly published immutable contract pins enter configuration history."""
+from uuid import uuid4
+
+from test_native_gate_migrations import migration_database  # noqa: F401
+from test_model_connections import master_key  # noqa: F401
+from test_run_capabilities import bundle  # noqa: F401
+
+
+def test_admin_model_contract_can_be_pinned_without_a_connection(bundle):
+    client, wid = bundle["client"], bundle["wid"]
+    repo = f"/api/workspaces/{wid}/version-control"
+    candidates = client.get(repo + "/contract-candidates")
+    assert candidates.status_code == 200, candidates.text
+    item = next(x for x in candidates.json()["items"] if x["source_id"] == bundle["model_record"])
+    review = item["review"]
+    ref = review["revision"]
+    assert ref["resource_kind"] == "model_contract" and review["execution_authority"] is False
+    body = {"kind": "model_contract", "source_id": item["source_id"], "version": ref["revision_number"],
+            "expected_sha256": ref["content_sha256"]}
+    publish = repo + "/contract-publications"
+    assert client.post(publish, json={**body, "expected_sha256": "0" * 64}).status_code == 409
+    assert client.post(publish, json={**body, "version": body["version"] + 1}).status_code == 409
+    assert client.post(publish, json={**body, "definition": {}}).status_code == 422
+    assert client.post(repo + "/initialize", json={"request_id": str(uuid4())}).status_code == 201
+    assert client.post(repo + "/branches", json={"request_id": str(uuid4()), "name": "contracts", "source": "main",
+                       "expected_source_generation": 1, "expected_source_head": None}).status_code == 201
+    commit = repo + "/branches/contracts/commits"
+    data = {"expected_generation": 1, "expected_head": None, "message": "Review model contract"}
+    def pin(revision):
+        return client.post(commit, json={**data, "entries": [revision], "request_id": str(uuid4())})
+    assert pin(ref).status_code == 404
+    for _ in range(2):
+        result = client.post(publish, json=body)
+        assert result.json() == review, result.text
+        assert item["source_id"] not in result.text and "connection_id" not in result.text
+    assert client.get(repo + "/extended-resources").json()["published_contracts"] == [review]
+    assert pin({**ref, "content_sha256": "0" * 64}).status_code == 409
+    saved = pin(ref)
+    assert saved.status_code == 201, saved.text
+    with bundle["factory"]() as session:
+        if session.get_bind().dialect.name == "sqlite":
+            from agentic_company.config_repository import RevisionRef, build_tree
+            from agentic_company.m7_evaluation_engine import SuiteDefinition, run_comparison
+            comparison = run_comparison(session, wid, build_tree(session, wid, []),
+                build_tree(session, wid, [RevisionRef.model_validate(ref)]), SuiteDefinition(), "a" * 64)
+            assert comparison["gate_passed"]
+            assert "resource.model_contract" in comparison["selection"]["required"]
+
+
+def test_publication_migration_preserves_history(migration_database):
+    import pytest
+    from alembic import command
+    from sqlalchemy import inspect, text
+    from test_native_gate_migrations import existing_workspace, workspace_preserved
+
+    config, engine = migration_database
+    previous = "0148_native_dependency_inputs"
+    command.upgrade(config, previous)
+    existing_workspace(engine)
+    command.upgrade(config, "0149_published_contracts")
+    command.downgrade(config, previous)
+    assert not inspect(engine).has_table("published_config_contracts")
+    command.upgrade(config, "0149_published_contracts")
+    with engine.begin() as connection:
+        connection.execute(text("""
+            INSERT INTO published_config_contracts
+              (id,workspace_id,kind,resource_id,version,definition_json,content_sha256,author,created_at)
+            VALUES ('fixture','legacy','model_contract','profile',1,'{}','fixture','operator',CURRENT_TIMESTAMP)
+        """))
+    with pytest.raises(RuntimeError, match="Preserve published"):
+        command.downgrade(config, previous)
+    workspace_preserved(engine)
+    with engine.connect() as connection:
+        assert connection.scalar(text("SELECT count(*) FROM published_config_contracts")) == 1

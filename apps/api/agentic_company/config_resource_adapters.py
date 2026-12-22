@@ -178,6 +178,13 @@ def resolve_extended_ref(session, wid, ref):
             raise HTTPException(404, "Shared configuration reference unavailable")
         actual, definition = _shared_ref(row, revision, ref.resource_kind), {}
         path = f"{CONTENT_KINDS[ref.resource_kind]}/{row.id}.json"
+    elif ref.resource_kind in {"model_contract", "mcp_catalog"}:
+        from agentic_company.config_publications import Publication, published
+        row = session.get(Publication, ref.revision_id, populate_existing=True)
+        if not row or row.workspace_id != wid or row.kind != ref.resource_kind:
+            raise HTTPException(404, "Published contract unavailable")
+        actual, definition = published(row)["revision"], {}
+        path = f"{row.kind}/{row.resource_id}.json"
     elif ref.resource_kind == "tool_contract":
         actual, definition = tool_contract_ref(wid, ref.resource_id), {}
         path = f"tool-contracts/{ref.resource_id}.json"
@@ -241,4 +248,12 @@ def extended_refs(session, wid):
         rows = session.execute(query.order_by(model.id).limit(65)).all()
         partial = partial or len(rows) > 64
         items.extend(_shared_ref(row, revision, kind) for row, revision in rows[:64])
-    return {"items": items, "truncated": partial, "tool_contract_reviews": reviews}
+    from agentic_company.config_publications import Publication, published
+    history = session.scalars(select(Publication).where(Publication.workspace_id == wid)
+        .order_by(Publication.created_at.desc(), Publication.id).limit(65)).all()
+    publications = [published(row) for row in history[:64]]
+    items.extend(review["revision"] for review in publications)
+    result = {"items": items, "truncated": partial or len(history) > 64, "tool_contract_reviews": reviews}
+    if publications:
+        result["published_contracts"] = publications
+    return result

@@ -138,6 +138,11 @@ def test_api_role_closes_unknown_reservation_without_model_role_access(monkeypat
         engine, factory = make_session_factory(api_url, expected_role="agentic_company_api")
         try:
             with factory.begin() as session:
+                for role, expected in (("agentic_company_api", (True, True, False, False)),
+                                       ("agentic_company_model_worker", (False,) * 4)):
+                    assert tuple(session.scalar(text(
+                        "select has_table_privilege(:role, 'published_config_contracts', :priv)"),
+                        {"role": role, "priv": op}) for op in ("SELECT", "INSERT", "UPDATE", "DELETE")) == expected
                 run_id = prepare_model_run(session, wid, str(uuid4()), agent, 40).id
         finally:
             engine.dispose()

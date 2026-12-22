@@ -117,6 +117,11 @@ def test_protected_runtime_activation_and_rollback(bundle, monkeypatch):
     result = checked(client.post(restore, json=rollback))
     assert result["generation"] == 3 and observed() == {r["id"] for r in old}
     assert checked(client.get(bundle["path"] + "/run"))["configuration_pin"] == pin
+    trace = checked(client.get(bundle["path"] + "/run/trace"))
+    assert trace["configuration"]["admission_sha256"] == pin["sha256"]
+    assert trace["configuration"]["activation"]["release_id"] == second["id"]
+    assert trace["configuration"]["activation"]["generation"] == 2
+    assert "skills" not in trace["configuration"]["activation"]
     target, stale = preview(second)
     checked(client.post(skills + "/incident-diagnosis/deactivate", json={"expected_generation": 3, "confirm": True}))
     assert client.post(target, json=stale).status_code == 409

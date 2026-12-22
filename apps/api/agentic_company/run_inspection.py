@@ -24,7 +24,7 @@ from agentic_company.research_briefs import research_brief
 from agentic_company.native_run_projection import model_run_scope, model_run_view, model_state_events
 from agentic_company.security import allowed
 from agentic_company.run_history import authorized_lineage, attempt_view, attempt_events, check_cursor
-from agentic_company.telemetry import run_trace
+from agentic_company.telemetry import run_trace, trace_configuration
 from agentic_company.task_native_admission import task_native_run_bound, task_native_run_inspection
 
 
@@ -202,6 +202,7 @@ def register_run_inspection_routes(app: FastAPI, factory: sessionmaker) -> None:
                 raise HTTPException(404, "Run trace unavailable")
             response.headers["Cache-Control"] = "no-store"
             return {**run_trace(session, selected), "scope": scope,
+                    "configuration": trace_configuration(session, selected),
                     "current_run_id": current.id, "resume_from_run_id": selected.resume_from_run_id}
 
     @app.get('/api/workspaces/{workspace_id}/conversations/{conversation_id}/turns/{turn_id}/run/history')

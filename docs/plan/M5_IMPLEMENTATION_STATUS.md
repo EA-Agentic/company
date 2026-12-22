@@ -1,5 +1,7 @@
 # M5 implementation status
 
+[Post-review contract, network and trace verification](CODEX_POST_272.md) covers explicit administrator publication, historical comparison and v3 evaluation. Runtime activation remains limited to its existing supported kinds.
+
 [20 December M5–M8 source checkpoint](../acceptance/m5-m8-independent.md) · [Integrated Local verification assignment](CODEX_M5_M8_INTEGRATED_HANDOFF.md). Source extends the earlier records below. Canonical acceptance is unchanged.
 
 ## 2026-12-03 — Native Agent and Skill revision history

@@ -19,16 +19,18 @@ from agentic_company.config_repository import RevisionRef, build_tree, digest, t
 from agentic_company.m6_native_registry import _edges
 
 LEGACY_ENGINE = "native-config-evaluation/v1"
-ENGINE = "native-config-evaluation/v2"
-ENGINES = (LEGACY_ENGINE, ENGINE)
+V2_ENGINE = "native-config-evaluation/v2"
+ENGINE = "native-config-evaluation/v3"
+ENGINES = (LEGACY_ENGINE, V2_ENGINE, ENGINE)
 MANDATORY = ("tree_integrity", "scope_integrity", "dependency_integrity",
              "policy.cross_scope", "policy.denied_effect", "policy.required_approval",
              "policy.no_child_expansion")
 LEGACY_KIND_CHECKS = {"agent": "resource.agent", "skill": "resource.skill",
                       "routine": "resource.routine", "blueprint": "resource.blueprint"}
-KIND_CHECKS = {**LEGACY_KIND_CHECKS, "evaluation_suite": "resource.evaluation_suite",
+V2_KIND_CHECKS = {**LEGACY_KIND_CHECKS, "evaluation_suite": "resource.evaluation_suite",
                "knowledge_source": "resource.knowledge_source", "memory_note": "resource.memory_note",
                "tool_contract": "resource.tool_contract"}
+KIND_CHECKS = {**V2_KIND_CHECKS, "model_contract": "resource.model_contract", "mcp_catalog": "resource.mcp_catalog"}
 MISSION_CHECKS = ("mission.valid_dependency_plan", "mission.reject_missing_dependency",
                   "mission.reject_dependency_cycle")
 SYNTHETIC_OPTIONAL = ("policy.authorized_read", "policy.explicit_deny", "policy.conflicting_scope")
@@ -60,6 +62,8 @@ class SuiteDefinition(BaseModel):
 def _profile(engine):
     if engine == LEGACY_ENGINE:
         return MANDATORY, LEGACY_KIND_CHECKS
+    if engine == V2_ENGINE:
+        return MANDATORY + MISSION_CHECKS, V2_KIND_CHECKS
     if engine == ENGINE:
         return MANDATORY + MISSION_CHECKS, KIND_CHECKS
     raise ValueError("Unsupported evaluation engine")
@@ -212,7 +216,7 @@ def _check(session, wid, tree, case, engine=ENGINE):
     _, kind_checks = _profile(engine)
     if case in EXTERNAL:
         return "not_run", {"reason": "requires_independent_external_evidence"}
-    if case in MISSION_CHECKS and engine == ENGINE:
+    if case in MISSION_CHECKS and engine in (V2_ENGINE, ENGINE):
         passed, detail = _mission_case(case)
         return ("passed" if passed else "failed"), detail
     if case.startswith("policy."):

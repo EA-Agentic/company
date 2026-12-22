@@ -253,3 +253,22 @@ class WorkspaceConfigActivationRow(Base):
     request_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     preview_json: Mapped[str] = mapped_column(Text, nullable=False)
     preview_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+
+
+class PublishedContractRow(Base):
+    """Explicitly shared, redacted configuration history, never runtime authority."""
+    __tablename__ = "published_config_contracts"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "kind", "resource_id", "version", name="uq_published_contract_version"),
+        ForeignKeyConstraint(["workspace_id"], ["workspaces.id"]),
+        CheckConstraint("kind IN ('model_contract', 'mcp_catalog') AND version >= 1", name="ck_contract_kind_version"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    workspace_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    resource_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    definition_json: Mapped[str] = mapped_column(Text, nullable=False)
+    content_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    author: Mapped[str] = mapped_column(String(255), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
