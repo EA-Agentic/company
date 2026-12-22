@@ -172,7 +172,7 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
                 event.preventDefault(); addFiles(files);
             }} onSubmit={event => {event.preventDefault(); navigate(workspaceAssistantPath(workspaceId));}}>
               <header><h2>What would you like to get done?</h2>
-                <p id="ux-overview-draft-help">Bring an outcome. Shape the request with your Assistant.</p></header>
+                <p id="ux-overview-draft-help">Start a draft here. Review the plan and cost before running it.</p></header>
               <RequestComposerLabel className="visually-hidden" htmlFor="ux-overview-draft">Ask the Assistant</RequestComposerLabel>
               <div className="overview-prompt">
                 <RequestComposerInput id="ux-overview-draft" textareaRef={promptField} dir="auto" rows={1} maxLength={5000}
@@ -223,7 +223,7 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
                   {!card.participants.length && <span>Open {card.kind}</span>}</span>
                   <span>{card.taskLabel}</span><Icon name="chevronRight" size={15}/></footer>
               </a>)}</div> : focusLoading ? <UiSectionState state="loading"/> : focusFailure
-                ? <UiSectionState state={state('tasks') === 'forbidden' && state('resources') === 'forbidden' ? 'forbidden' : 'error'} onRetry={sessionExpired ? undefined : refreshAll}/>
+                ? <UiSectionState subject="Work in focus" state={state('tasks') === 'forbidden' && state('resources') === 'forbidden' ? 'forbidden' : 'error'} onRetry={sessionExpired ? undefined : refreshAll}/>
                 : <div className="overview-empty-card"><Icon name="project" size={21}/><div><strong>{canStartWork ? 'Your next outcome starts here' : 'No work to show'}</strong>
                   <p>{canStartWork ? 'Bring a request to the Assistant or create your first task.'
                     : archived ? 'This workspace is archived.' : 'Work will appear here when an editor creates it.'}</p></div>
@@ -234,7 +234,7 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
             <div className="ux-dashboard-section-head"><h2>Next on your list</h2>
               {canStartWork && <a href={newManualTaskPath(workspaceId)} onClick={open(newManualTaskPath(workspaceId))}><Icon name="add" size={14}/>New task</a>}
               <a href={workspacePath(workspaceId, 'tasks')} onClick={open(workspacePath(workspaceId, 'tasks'))}>All tasks <Icon name="chevronRight" size={14}/></a></div>
-            {state('tasks') !== 'ready' ? <UiSectionState state={state('tasks')} onRetry={state('tasks') === 'forbidden' ? undefined : refreshAll}/> : <>
+            {state('tasks') !== 'ready' ? <UiSectionState subject="Next on your list" state={state('tasks')} onRetry={state('tasks') === 'forbidden' ? undefined : refreshAll}/> : <>
               {model.personalTasks.length ? <ul className="ux-dashboard-work-list">{model.personalTasks.map(task => {
                 const path = homeTaskPath(workspaceId, task), status = workItemStatus(task);
                 return <li key={task.id}><a href={path} onClick={open(path)}><Icon name="tasks" size={16}/><span><strong dir="auto">{task.title}</strong>
@@ -262,7 +262,7 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
         <aside className="overview-rail" aria-label="Workspace context">
           <section aria-label="Your team"><div className="ux-dashboard-section-head"><h2>Your team</h2>
             <a href={workspacePath(workspaceId, 'team')} onClick={open(workspacePath(workspaceId, 'team'))}>Meet the team <Icon name="chevronRight" size={14}/></a></div>
-            {state('agents') !== 'ready' ? <UiSectionState state={state('agents')} onRetry={state('agents') === 'forbidden' ? undefined : refreshAll}/>
+            {state('agents') !== 'ready' ? <UiSectionState subject="Your team" state={state('agents')} onRetry={state('agents') === 'forbidden' ? undefined : refreshAll}/>
               : team.length ? <ul className="overview-roster">{team.slice(0, 4).map(agent => {
                 const path = agentPath(workspaceId, agent.id);
                 return <li key={agent.id}><a href={path} onClick={open(path)}><span className="overview-agent-avatar" aria-hidden="true">{initials(agent.name)}</span>
@@ -275,7 +275,7 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
               <li><a href={workspacePath(workspaceId, 'knowledge')} onClick={open(workspacePath(workspaceId, 'knowledge'))}><Icon name="knowledge" size={16}/><span>Knowledge sources</span><strong>{resources.visible_knowledge_sources}</strong></a></li>
               <li><a href={workspacePath(workspaceId, 'conversations')} onClick={open(workspacePath(workspaceId, 'conversations'))}><Icon name="chat" size={16}/><span>Your conversations</span><strong>{resources.my_conversations}</strong></a></li>
               <li><a href={workspacePath(workspaceId, 'tasks')} onClick={open(workspacePath(workspaceId, 'tasks'))}><Icon name="tasks" size={16}/><span>Standalone tasks</span><strong>{resources.standalone_tasks}</strong></a></li>
-            </ul> : <UiSectionState state={state('resources')} onRetry={state('resources') === 'forbidden' ? undefined : refreshAll}/>}
+            </ul> : <UiSectionState subject="At a glance" state={state('resources')} onRetry={state('resources') === 'forbidden' ? undefined : refreshAll}/>}
           </section>
           {model.workSummary && <details className="overview-work-summary">
             <summary><span>Work at a glance</span><small>{workSummaryScopeLabel(model.workSummary)}</small></summary>

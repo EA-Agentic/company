@@ -93,7 +93,14 @@
   background: var(--ux-nav-selection);
   color: var(--ux-nav-accent);
 }
-.app-area-nav a[aria-current] { font-weight: 650; }
+.app-area-nav a[aria-current], .workspace-mobile-links a[aria-current] {
+  font-weight:650; box-shadow:inset 3px 0 var(--ux-nav-accent);
+}
+.workspace-sidebar .app-area-nav a {min-height:44px}
+.workspace-mobile-dialog {overscroll-behavior:contain}
+.workspace-mobile-links a {min-height:44px}
+.workspace-sidebar-account, .workspace-switcher-identity {overflow-wrap:anywhere}
+.app-section-nav a:focus-visible {outline-offset:-3px}
 .workspace-sidebar :focus-visible,
 .workspace-mobile-dialog :focus-visible { outline-color: var(--ux-nav-accent); }
 .workspace-project-shortcuts { display: grid; gap: 3px; }
@@ -139,7 +146,7 @@
 .workspace-mobile-dialog:not([open]) { display: none; }
 @media (min-width: 960px) {
   .app-workspace-shell[data-workspace="true"] { display: grid; grid-template-columns: 72px minmax(0, 1fr); }
-  .app-workspace-shell[data-workspace="true"][data-wide-navigation="true"] { grid-template-columns: 218px minmax(0, 1fr); }
+  .app-workspace-shell[data-workspace="true"][data-wide-navigation="true"] { grid-template-columns: 240px minmax(0, 1fr); }
   .app-workspace-shell[data-wide-navigation="false"] .workspace-sidebar { gap: 16px; padding-inline: 9px; }
   .app-workspace-shell[data-wide-navigation="false"] .workspace-sidebar > .brand { justify-content: center; padding: 0; }
   .app-workspace-shell[data-wide-navigation="false"] .workspace-sidebar :is(.brand-wordmark, .workspace-project-shortcuts, .workspace-sidebar-account > div) { display: none; }
@@ -168,7 +175,7 @@
   .workspace-breadcrumb > svg:nth-of-type(2) { display: none; }
   .agentic-company-ui .workspace-mobile-dialog {
     inset: 0 auto 0 0;
-    max-width: min(310px, 88vw);
+    max-width: min(288px, 90vw);
     max-height: 100dvh;
     width: 100%;
     height: 100dvh;
@@ -180,7 +187,7 @@
     color: var(--ux-nav-ink);
     overflow: auto;
   }
-  .workspace-mobile-dialog::backdrop { background: #070e0bc2; }
+  .workspace-mobile-dialog::backdrop { background: var(--ux-scrim); }
   .workspace-mobile-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
   .workspace-mobile-dialog header button {
     display: grid;

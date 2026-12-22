@@ -88,8 +88,10 @@
 .assistant-welcome {
   display: grid;
   align-content: start;
-  gap: 11px;
-  padding: clamp(13px, 1.65vw, 24px);
+  grid-template-columns:minmax(0,var(--ux-reading));
+  justify-content:center;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 40px);
   background: var(--paper);
 }
 .assistant-welcome-heading { display: flex; align-items: start; gap: 10px; }
@@ -191,7 +193,7 @@
 
 .assistant-desk .assistant-welcome .assistant-composer {
   width: 100%;
-  max-width: 760px;
+  max-width: var(--ux-reading);
   margin-top: 4px;
 }
 .assistant-composer {
@@ -200,8 +202,8 @@
   border-top: 1px solid var(--line);
 }
 .assistant-welcome .assistant-composer {
-  border: 1px solid var(--line);
-  border-radius: var(--ux-radius-control);
+  border: 1px solid var(--ux-control);
+  border-radius: var(--ux-radius-panel);
 }
 .assistant-composer textarea { min-height: 84px; max-height: 174px; }
 .assistant-desk .assistant-welcome textarea { min-height: 115px; }
@@ -251,7 +253,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  width: min(100%, 760px);
+  width: min(100%, var(--ux-reading));
 }
 .assistant-desk .assistant-starters button {
   display: inline-flex;
@@ -431,3 +433,11 @@
   outline: 2px solid var(--ux-focus);
   outline-offset: -2px;
 }
+
+.assistant-desk .assistant-welcome .assistant-composer:focus-within {border-color:var(--ux-accent);box-shadow:0 0 0 3px var(--ux-selection)}
+.assistant-desk .conversation-message {max-inline-size:var(--ux-reading);margin-inline:auto;overflow-wrap:anywhere}
+.assistant-desk .conversation-message :is(pre,table) {max-inline-size:100%;overflow:auto}
+.assistant-desk .assistant-context {overscroll-behavior:contain;overflow-wrap:anywhere}
+.assistant-desk .assistant-manual-task {font-size:var(--ux-type-label)}
+.assistant-desk .assistant-welcome > * {min-width:0}
+.assistant-desk .conversation-attachment-preview {overflow-wrap:anywhere;max-width:100%}
