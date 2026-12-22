@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import stat
 import subprocess
+import time
 from tempfile import TemporaryDirectory
 
 from agentic_company.db_role_config import DB_ROLE_FILES, validated_role_urls
@@ -38,12 +39,15 @@ def _ensure_helper_image(*, pull: bool) -> None:
     if available:
         return
     if pull:
-        try:
-            result = subprocess.run(["docker", "pull", IMAGE], capture_output=True, timeout=120, check=False)
-            if result.returncode == 0:
-                return
-        except subprocess.TimeoutExpired:
-            pass
+        for delay in (0, 2, 5):
+            if delay:
+                time.sleep(delay)
+            try:
+                result = subprocess.run(["docker", "pull", IMAGE], capture_output=True, timeout=120, check=False)
+                if result.returncode == 0:
+                    return
+            except subprocess.TimeoutExpired:
+                pass
     raise ValueError(f"Pull the pinned DB role helper image first: {IMAGE}")
 
 

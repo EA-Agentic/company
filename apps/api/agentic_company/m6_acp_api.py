@@ -196,6 +196,23 @@ def _status(session, binding, request):
               "functional_tests": native["functional_tests"],
               "reviewed_functional_evidence": native["reviewed_functional_evidence"],
               "diff": None, "diff_omitted": True, "release_ready": False}
+    if record.state == "functional_qa_required":
+        from agentic_company.task_qa_bridge import QAWorkflowBlocked, trusted_task_inputs
+        try:
+            expected = trusted_task_inputs(session, wid, mid, tid).expected
+        except (QAWorkflowBlocked, HTTPException):
+            raise HTTPException(409, "Current execution evidence unavailable") from None
+        if expected.source_sha256 != patch.replacement_sha256:
+            raise HTTPException(409, "Execution source changed")
+        functional = native["functional_qa"] or {}
+        verified = functional if functional.get("evidence_current") is True else {}
+        result["evidence"] = {
+            "execution_id": expected.execution_id,
+            "source_sha256": expected.source_sha256,
+            "static_report_sha256": expected.static_qa_evidence_sha256,
+            "functional_receipt_sha256": (verified.get("result") or {}).get("receipt_sha256"),
+            "review_verdict": (verified.get("review") or {}).get("verdict"),
+        }
     if patch.state == "proposed" and patch.snapshot_text is not None and patch.replacement is not None:
         try:
             before, after = patch.snapshot_text.encode("utf-8"), patch.replacement.encode("utf-8")

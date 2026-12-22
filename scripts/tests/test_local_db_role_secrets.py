@@ -64,10 +64,13 @@ def test_missing_helper_image_is_pulled_before_any_secret_mount(tmp_path, monkey
         return SimpleNamespace(returncode=1)
 
     monkeypatch.setattr(local_db_role_secrets.subprocess, "run", run)
+    delays = []
+    monkeypatch.setattr(local_db_role_secrets.time, "sleep", delays.append)
     with pytest.raises(ValueError, match="Pull the pinned"):
         prepare_runtime_copy(source, runtime)
     image = local_db_role_secrets.IMAGE
-    assert calls == [["docker", "image", "inspect", image], ["docker", "pull", image]]
+    assert calls == [["docker", "image", "inspect", image]] + [["docker", "pull", image]] * 3
+    assert delays == [2, 5]
     assert not runtime.exists()
 
 
@@ -100,3 +103,23 @@ def test_unexpected_role_is_rejected_before_mount(tmp_path, monkeypatch):
                         lambda **kwargs: pytest.fail("Unexpected helper invocation"))
     with pytest.raises(ValueError, match="inventory differs"):
         verify_runtime_copy(source, runtime)
+
+
+def test_transient_pull_failure_retries_only_identical_digest(monkeypatch):
+    calls = []
+    image = local_db_role_secrets.IMAGE
+
+    def run(argv, **kwargs):
+        calls.append(argv)
+        if len(calls) == 2:
+            raise local_db_role_secrets.subprocess.TimeoutExpired(argv, kwargs["timeout"])
+        return SimpleNamespace(returncode=int(len(calls) == 1))
+
+    monkeypatch.setattr(local_db_role_secrets.subprocess, "run", run)
+    monkeypatch.setattr(local_db_role_secrets.time, "sleep", lambda _: None)
+    local_db_role_secrets._ensure_helper_image(pull=True)
+    assert calls == [["docker", "image", "inspect", image]] + [["docker", "pull", image]] * 2
+    calls.clear()
+    with pytest.raises(ValueError, match="Pull the pinned"):
+        local_db_role_secrets._ensure_helper_image(pull=False)
+    assert calls == [["docker", "image", "inspect", image]]
