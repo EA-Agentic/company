@@ -19,3 +19,5 @@ python -m pytest -q "$EVIDENCE_FIXTURES/test_history_scope.py"
 python scripts/smoke_private_server.py --confirm DISPOSABLE_LOCAL --isolated-roles --capacity --report "$OUT/recovery.json"
 docker build --target server --build-arg "AGENTIC_COMPANY_REVISION=$(git rev-parse HEAD)" --tag "$EXACT_LOCAL_WEB_TAG" apps/web
 python scripts/smoke_private_server.py --confirm DISPOSABLE_LOCAL --isolated-roles --capacity --prebuilt-api "$VERIFIED_API_ID" --prebuilt-web "$VERIFIED_WEB_ID" --report "$OUT/recovery-retry.json"
+# Only for the failed rehearsal's own stopped disposable local deployment.
+python "$EVIDENCE_FIXTURES/schema_probe.py" "$REHEARSAL_SOURCE_ENV" "$OUT/schema-probe.json"

@@ -617,15 +617,6 @@
     "Source coverage: 154/154 (100.0%)",
     "Canonical started: 160/171; accepted: 100/171"
   ],
-  "recovery": {
-    "source_commit": "58ae640160ccadea5a4df64606f4ff8aab6665b3",
-    "source_tree": "267ebad4b11b29b86a6dc078a092b2d6c407e30c",
-    "status": "BLOCKED",
-    "isolated_roles": true,
-    "real_idp": "NOT_RUN",
-    "tls": "NOT_RUN",
-    "live_model": "NOT_RUN"
-  },
   "hosted": [
     {
       "name": "deploy",
@@ -635,8 +626,8 @@
     },
     {
       "name": "API and script tests",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "cancelled",
       "html_url": "https://github.com/EA-Agentic/company/actions/runs/51079495063/job/157720570027"
     },
     {
@@ -665,8 +656,8 @@
     },
     {
       "name": "Production React browser fixture",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "cancelled",
       "html_url": "https://github.com/EA-Agentic/company/actions/runs/51079495063/job/157720569238"
     },
     {
@@ -678,5 +669,85 @@
   ],
   "screenshot_sha256": {
     "publication-history-320-dark.png": "6915fcca91928451e35873acb03f8292b23e40b061d169b02b50c8fd3633e169"
-  }
+  },
+  "local_recovery_initial_build": {
+    "source_commit": "58ae640160ccadea5a4df64606f4ff8aab6665b3",
+    "source_tree": "267ebad4b11b29b86a6dc078a092b2d6c407e30c",
+    "status": "BLOCKED",
+    "isolated_roles": true,
+    "real_idp": "NOT_RUN",
+    "tls": "NOT_RUN",
+    "live_model": "NOT_RUN"
+  },
+  "local_recovery_retry": {
+    "source_commit": "58ae640160ccadea5a4df64606f4ff8aab6665b3",
+    "source_tree": "267ebad4b11b29b86a6dc078a092b2d6c407e30c",
+    "status": "BLOCKED",
+    "isolated_roles": true,
+    "real_idp": "NOT_RUN",
+    "tls": "NOT_RUN",
+    "live_model": "NOT_RUN",
+    "runtime_checks": [
+      {
+        "name": "workspace_disk_headroom",
+        "status": "PASS"
+      },
+      {
+        "name": "local_docker_context",
+        "status": "PASS"
+      },
+      {
+        "name": "containers_and_source_images",
+        "status": "PASS"
+      },
+      {
+        "name": "schema_parity",
+        "status": "BLOCKED"
+      },
+      {
+        "name": "http_and_anonymous_denial",
+        "status": "PASS"
+      },
+      {
+        "name": "worker_process_observations",
+        "status": "PASS"
+      },
+      {
+        "name": "queue_progress",
+        "status": "PASS"
+      },
+      {
+        "name": "lease_progress",
+        "status": "PASS"
+      },
+      {
+        "name": "reservation_integrity",
+        "status": "PASS"
+      }
+    ],
+    "disposition": "Local complete recovery remains blocked. Only schema parity was blocked in the failed runtime report. The same packaged read-only checker passed on the same database on a direct diagnostic retry. The initial trigger was not established."
+  },
+  "schema_probe": [
+    {
+      "deadline_seconds": 15,
+      "seconds": 10.768,
+      "exit": 0,
+      "status": "PASS",
+      "safe_message": null
+    },
+    {
+      "deadline_seconds": 15,
+      "seconds": 9.05,
+      "exit": 0,
+      "status": "PASS",
+      "safe_message": null
+    },
+    {
+      "deadline_seconds": 60,
+      "seconds": 7.197,
+      "exit": 0,
+      "status": "PASS",
+      "safe_message": null
+    }
+  ]
 }
