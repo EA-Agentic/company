@@ -21,7 +21,8 @@ import psycopg
 import yaml
 
 from agentic_company.checkpoint_schema import provision
-from agentic_company.db_role_config import DB_ROLE_FILES
+from agentic_company.db_role_config import DB_ROLE_FILES, validated_role_urls
+from agentic_company.db_role_policy import check_process_role_privileges
 from agentic_company.db_role_provision import provision_roles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -137,6 +138,62 @@ def approval_receipt(directory, engine, environment):
     return {"status": "PASS" if passed else "FAIL", "counts": counts, "cases": names}
 
 
+def rehearse_rotation(directory, owner, port, urls):
+    """Only called inside database() with a freshly generated disposable owner."""
+    from urllib.parse import urlsplit
+    if (urlsplit(owner).hostname != "127.0.0.1" or urlsplit(owner).port != port
+            or set(urls) != set(DB_ROLE_FILES.values())):
+        raise RuntimeError("Unexpected isolated role fixture")
+    role = DB_ROLE_FILES["model_url"]
+    replacement = f"postgresql+psycopg://{role}:{secrets.token_urlsafe(32)}@127.0.0.1:{port}/agentic_company"
+
+    def stage(label, values):
+        folder = directory / label
+        folder.mkdir(mode=0o700)
+        for filename, identity in DB_ROLE_FILES.items():
+            fd = os.open(folder / filename, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            with os.fdopen(fd, "w") as stream:
+                stream.write(values[identity] + "\n")
+        return validated_role_urls(folder, host="127.0.0.1", port=port)
+
+    def connect(url):
+        return psycopg.connect(url.replace("postgresql+psycopg://", "postgresql://", 1), connect_timeout=5)
+
+    def switch(values, retired):
+        # No generated password or DSN goes into a command line or report.
+        with connect(owner) as conn:
+            conn.execute("SELECT set_config('agentic_company.role_password', %s, true)",
+                         (urlsplit(values[role]).password,))
+            conn.execute("""
+                DO $rotation$
+                BEGIN
+                    EXECUTE format('ALTER ROLE agentic_company_model_worker PASSWORD %L',
+                                   current_setting('agentic_company.role_password'));
+                END
+                $rotation$
+            """)
+        with connect(values[role]) as conn:
+            if conn.execute("SELECT current_user").fetchone()[0] != role:
+                raise RuntimeError("Rotated worker identity mismatch")
+        try:
+            with connect(retired) as conn:
+                raise RuntimeError("Retired credential still accepted")
+        except psycopg.OperationalError as exc:
+            if exc.sqlstate != "28P01" and "password authentication failed" not in str(exc):
+                raise RuntimeError("Credential rejection could not be established") from None
+        for identity, url in values.items():
+            with connect(url) as conn, conn.cursor() as cursor:
+                if cursor.execute("SELECT current_user").fetchone()[0] != identity:
+                    raise RuntimeError("Database role changed unexpectedly")
+                check_process_role_privileges(cursor, identity)
+
+    original = stage("original", urls)
+    rotated = stage("rotated", {**urls, role: replacement})
+    switch(rotated, original[role])
+    switch(original, rotated[role])
+    return {"status": "PASS", "role_count": len(original), "fresh_login_and_rollback": True}
+
+
 def run(report):
     result = {"source_commit": command("git", "rev-parse", "HEAD"),
               "source_tree": command("git", "rev-parse", "HEAD^{tree}"), "status": "BLOCKED"}
@@ -159,6 +216,10 @@ def run(report):
             urls = {role: f"postgresql+psycopg://{role}:{secrets.token_urlsafe(32)}@127.0.0.1:{port}/agentic_company"
                     for role in DB_ROLE_FILES.values()}
             provision_roles(owner, urls, ROOT / "scripts/db_role_grants.sql")
+            step = "isolated_worker_rotation"
+            result["worker_rotation"] = rehearse_rotation(target, owner, port, urls)
+            print("Disposable worker rotation, retired credential rejection and rollback: PASS")
+            step = "schema_revision"
             with psycopg.connect(owner.replace("postgresql+psycopg://", "postgresql://", 1)) as connection:
                 installed = [row[0] for row in connection.execute("SELECT version_num FROM alembic_version")]
             if sorted(installed) != sorted(ScriptDirectory.from_config(Config(str(alembic))).get_heads()):
