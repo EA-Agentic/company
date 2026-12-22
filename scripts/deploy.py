@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, build_opener, urlopen
 
@@ -507,8 +508,31 @@ class Deployment:
                     if (data["revision"] != self.values["AGENTIC_COMPANY_RELEASE"] or
                             (expected_image and expected_image != data["image"])):
                         raise ValueError("Runtime source differs")
+        schema_probe = {"outcome": "NOT_RUN", "deadline_seconds": 15}
+
         def schema():
-            self.compose("exec", "-T", "api", "python", "-m", "agentic_company.deploy_check", "ready", capture=True, timeout=15)
+            # Never serialize a subprocess exception, command, output or environment.
+            start = time.monotonic_ns()
+            try:
+                self.compose("exec", "-T", "api", "python", "-m", "agentic_company.deploy_check",
+                             "ready", capture=True, timeout=schema_probe["deadline_seconds"])
+            except subprocess.TimeoutExpired:
+                schema_probe["outcome"] = "TIMEOUT"
+                raise
+            except subprocess.CalledProcessError as exc:
+                schema_probe.update(outcome="NONZERO_EXIT", exit_code=exc.returncode)
+                raise
+            except OSError:
+                schema_probe["outcome"] = "OS_ERROR"
+                raise
+            except (ValueError, KeyError, TypeError, subprocess.SubprocessError, AssertionError):
+                schema_probe["outcome"] = "CHECK_ERROR"
+                raise
+            else:
+                schema_probe["outcome"] = "PASS"
+            finally:
+                schema_probe["elapsed_ms"] = (time.monotonic_ns() - start) // 1_000_000
+
         def workers():
             nonlocal observations
             code = (
@@ -565,7 +589,7 @@ class Deployment:
                 "source_revision": self.values.get("AGENTIC_COMPANY_RELEASE"),
                 "status": "RUNTIME_CHECKS_PASS" if passed else "BLOCKED", "checks": checks,
                 "images": images, "workers": observations, "worker_inventory_version": WORKER_INVENTORY_VERSION,
-                "resources": resources, "work": work, "release_ready": False,
+                "resources": resources, "work": work, "schema_probe": schema_probe, "release_ready": False,
                 "real_identity_acceptance": "NOT_RUN", "real_model_uat": "NOT_RUN"}
 
     def runtime_report(self, destination: Path | None):

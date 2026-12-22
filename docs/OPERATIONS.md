@@ -91,3 +91,10 @@ The receipt records exact source and image identities, backup and restored artif
 ### Restored authority review (source change, validation pending)
 
 The supported server restore path leaves writers stopped, revokes transient restored identities, disables restored service grants and creates a private per-project review marker. A partial restore remains blocked. Before starting any application writer, verify the restored source, schema, artifacts and provider envelope integrity offline; reconcile current IdP/manual membership, service permissions, queued work, unknown effects, routine consent and credentials. Disable automatic routine admission. Only after actual review, run `python3 scripts/deploy.py server restore-review --confirm REVIEW_RESTORED_<printed-marker-sha256>` using the exact restored release and Compose project. The acknowledgement does not certify live authority or release readiness. Do not bypass this fence via direct Compose commands or marker editing. See [Codex validation](plan/CODEX_PR108_HANDOFF.md).
+
+
+## Diagnosing a blocked schema check
+
+For a disposable Server rehearsal, inspect the private runtime-source.json or runtime-restored.json written at the failing stage. Record only the schema_probe outcome, deadline_seconds, elapsed_ms when attempted and exit_code when present. TIMEOUT means the Compose invocation exceeded the existing 15-second deadline. NONZERO_EXIT covers both Compose and application failures and alone cannot establish schema drift. OS_ERROR and CHECK_ERROR identify host or check failures. NOT_RUN means the local context guard prevented invocation. A failed check still blocks recovery.
+
+Keep the first receipt before any independent read-only probe. Record source SHA, tree and image identity separately. Keep the checkout clean throughout a full isolated rerun following [OPS-04](plan/OPS04_RECHECK.md). A later successful probe cannot replace that run or establish what caused the [earlier local stop](acceptance/post-272-d37498b.md). Never publish raw command output or private paths.
