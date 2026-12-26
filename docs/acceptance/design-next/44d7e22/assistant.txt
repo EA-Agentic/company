@@ -1,0 +1,6 @@
+1360px: Overview entry, editable draft roundtrip, explicit intake, reviewed actions and receipts PASS
+1360px: unresolved earlier run explains the hold, opens a separate draft and preserves the message PASS
+1360px: scoped evidence, selected mission, same-request retry and reloaded model quote PASS
+390px: Overview entry, editable draft roundtrip, explicit intake, reviewed actions and receipts PASS
+390px: unresolved earlier run explains the hold, opens a separate draft and preserves the message PASS
+390px: scoped evidence, selected mission, same-request retry and reloaded model quote PASS

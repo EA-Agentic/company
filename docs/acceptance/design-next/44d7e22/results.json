@@ -1,0 +1,3133 @@
+{
+  "cases": [
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-02-overview-light-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-03-assistant-light-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-05-tasks-light-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-16-reviews-light-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-02-overview-dark-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-03-assistant-dark-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-05-tasks-dark-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-16-reviews-dark-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        768,
+        1024
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-02-overview-light-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-03-assistant-light-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-05-tasks-light-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-16-reviews-light-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-02-overview-dark-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-03-assistant-dark-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-05-tasks-dark-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "artifact": "fixture-16-reviews-dark-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "01-directory",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "02-overview",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "03-assistant",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "04-conversations",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "05-tasks",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "06-missions",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "07-missions",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "08-missions",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "09-projects",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "10-projects",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "11-goals",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "12-goals",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "13-team",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "14-team",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "15-knowledge",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "16-reviews",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "intercepted_synthetic_reads",
+      "route": "17-settings",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "alert_count": 0,
+      "script_errors": 0,
+      "unmatched_fixture_reads": 0,
+      "status": "PASS"
+    }
+  ],
+  "artifacts": {
+    "fixture-02-overview-light-390.png": "24ed6a3b51c0d2e7cf6c6dadcc6c2b78bd11c32ab43f7ac5fd4c35787a5cd032",
+    "fixture-03-assistant-dark-390.png": "e338730e0c3b909a097c36aa76783db56f582fcdd660fd99485f1d011e2144ca",
+    "fixture-05-tasks-light-1366.png": "82d80acc130955c5b6704ab51fc7dbe73d0294564cb915ae0e5cac58c5727bb9",
+    "fixture-16-reviews-light-1366.png": "e72f0f8abbbb4a590ed5f5b1c2d87a7824d9ccc641c8dc9e4644a4e88e69d7ae",
+    "fixture-16-reviews-dark-390.png": "d704b9335163c55943edba4486d4420e392cb77e43951813379e5057acddc2a6",
+    "fixture-03-assistant-dark-1366.png": "133ffa5a3be7569e77d41852ae9916e94b9f73b7730bae7e214a08c8fb331304",
+    "fixture-02-overview-light-1366.png": "fb616ba84d6d41798b474ebe82dec8742575dd66ec1de2b7372214b55b71f578",
+    "fixture-05-tasks-light-390.png": "aa0cceddb9d988203f2ca4ff763256e31efd06f26f509f22ecdc5ed48cc72856",
+    "fixture-16-reviews-dark-1366.png": "d403acff545105642d97e09bd5fdb60804fae41857d86d10a0cc3b78f32deb5c",
+    "fixture-03-assistant-light-1366.png": "e7a8e3954c876e6e5209d44e739325609ee4857f8bf38bdafedc03954d3f4faa",
+    "fixture-02-overview-dark-390.png": "4f57ed971bed9019e171ab9f23cdd7649a2a9f6a770a57008ce74fa49c4b3bba",
+    "fixture-03-assistant-light-390.png": "74511ee84011e8c22c528e466694f42ef9c1d50b0fa56cd2a870a4af4db6ce39",
+    "fixture-05-tasks-dark-1366.png": "f80f7626446541ea8d9858360f237c31d3a893113946d8a90f2866db0339efe2",
+    "fixture-16-reviews-light-390.png": "d0c175bc1528d72d329f790ff4539edc9dfed82a8190b46b6ee6071e2bb3147a",
+    "fixture-02-overview-dark-1366.png": "1f0eb188bc6b3c9b84371c29b5ae70a6746b11cdc239e1c886373116d6bf84eb",
+    "fixture-05-tasks-dark-390.png": "55a143b6a30d164cacd32b7462bb35e7f66587945b2184c8dfab8fc6a0e3c776"
+  },
+  "counts": {
+    "PASS": 204
+  },
+  "recovery": {
+    "status": "PASS",
+    "passed": 160,
+    "failed": 0,
+    "skipped": 0,
+    "source": {
+      "submitted_sha": "dbff75acd469c57c5b58e20316f6b00a88c68363",
+      "tested_sha": "dbff75acd469c57c5b58e20316f6b00a88c68363",
+      "tested_tree_sha": "8466ed64702f9b851d9de60bb519a25e46820174",
+      "event_sha": "dbff75acd469c57c5b58e20316f6b00a88c68363",
+      "parents": [
+        "cd6bdb7e55b94efa0e0034d5f2f98464bca9e297"
+      ],
+      "tracked_source_clean": true,
+      "repository": null,
+      "event": null,
+      "run_id": null,
+      "run_attempt": null
+    },
+    "fixture_sha256": "865521f3c3d872e3fcd8b443008de9597d41060aea17db744d88c001186c23af",
+    "runtime": {
+      "python": "3.12.16",
+      "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "node": "v24.24.0",
+      "playwright": "1.62.0",
+      "browser": "138.0.7204.0",
+      "browser_executable": "/tmp/chromium"
+    },
+    "fixture_id": "workspace-recovery-v3",
+    "role": "synthetic local operator; edit/review enabled; manage disabled; no mutation operations"
+  },
+  "index_sha256": "80219cbf408df0b3a7f1ab327657663eddd8c111b0ccfa08da3cbf512cdecc5d"
+}
