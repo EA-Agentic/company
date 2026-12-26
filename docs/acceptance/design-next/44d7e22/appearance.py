@@ -20,10 +20,10 @@ with sync_playwright() as pw:
       data=e.evaluate("""el=>{const s=getComputedStyle(el),r=document.documentElement;return [r.dataset.appearance,r.dataset.density,r.scrollWidth-r.clientWidth,s.fontSize,s.color,s.transitionDuration]}""")
       assert data[:3]==[theme,density,0], data
       if route=='assistant':
-       e.fill('Brief برای سیستم '+('abc'*30))
+       e.fill('Brief \u0628\u0631\u0627\u06cc \u0633\u06cc\u0633\u062a\u0645 '+('abc'*30))
        p.get_by_role('button',name='Review agents').click()
        expect(e).to_be_focused(timeout=3000)
-       assert e.input_value().startswith('Brief برای سیستم') and e.evaluate('el=>el===document.activeElement')
+       assert e.input_value().startswith('Brief \u0628\u0631\u0627\u06cc \u0633\u06cc\u0633\u062a\u0645') and e.evaluate('el=>el===document.activeElement')
        assert p.evaluate("document.documentElement.scrollWidth===document.documentElement.clientWidth")
       out.append([route,w,*data])
       print(out[-1],flush=True)
