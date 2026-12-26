@@ -1,0 +1,160 @@
+{
+  "axe": [
+    {
+      "width": 390,
+      "section": "overview",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "assistant",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "conversations",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "tasks",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "missions",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "missions/00000000-0000-4000-8000-000000005103",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "missions/00000000-0000-4000-8000-000000005103/tasks/00000000-0000-4000-8000-000000005104",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "projects",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "projects/00000000-0000-4000-8000-000000005105",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "goals",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "goals/00000000-0000-4000-8000-000000005106",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "team",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "team/agents/00000000-0000-4000-8000-000000005101",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "knowledge",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".knowledge-intro"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "form > label"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "section": "reviews",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 390,
+      "section": "settings",
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "interaction": [
+    {
+      "width": 390,
+      "keyboard_journeys": 5,
+      "drawer_and_modal": "pass",
+      "reduced_motion": "pass",
+      "bidi": "pass",
+      "writes": 0,
+      "pageerrors": 0
+    }
+  ],
+  "contrast_ratios": {
+    "light": {
+      "text/page": 13.93,
+      "text/surface": 14.97,
+      "text/raised": 13.35,
+      "muted/page": 5.46,
+      "muted/surface": 5.87,
+      "muted/raised": 5.24,
+      "primary": 7.11,
+      "primary-hover": 6.0,
+      "input-boundary": 3.77,
+      "focus": 6.34,
+      "map-label": 5.87,
+      "map-boundary": 4.05
+    },
+    "dark": {
+      "text/page": 15.78,
+      "text/surface": 14.05,
+      "text/raised": 11.89,
+      "muted/page": 8.92,
+      "muted/surface": 7.94,
+      "muted/raised": 6.72,
+      "primary": 6.5,
+      "primary-hover": 9.9,
+      "input-boundary": 5.79,
+      "focus": 9.4,
+      "map-label": 7.94,
+      "map-boundary": 5.16
+    }
+  }
+}
