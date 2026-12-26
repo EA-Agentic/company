@@ -1,0 +1,26 @@
+[
+  {
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "status": "PASS",
+    "profile": "intercepted OIDC session read",
+    "protected_reads": 0,
+    "sign_in_attempts": 0,
+    "artifact": "synthetic-secured-entry-light-390.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "status": "PASS",
+    "profile": "intercepted OIDC session read",
+    "protected_reads": 0,
+    "sign_in_attempts": 0,
+    "artifact": "synthetic-secured-entry-dark-390.png"
+  }
+]
