@@ -1,0 +1,30 @@
+Tested ab7220da3353e022f21704135a96cd2318265545
+Tree aecf17fcedd7e82eb0686366ec881d3b0b50d6c0
+Base aca78f514517a2ad4769334544dc2f40af781b24
+Run from the tested repository root. OUT is a private absolute directory.
+Provide newly provisioned disposable role URLs and only the schema-only legacy
+copy. Never point recovery-test fixtures or preview config at the original stack.
+
+export PYTHONPATH=apps/api:apps/api/tests:scripts
+(cd apps/web && npm ci && npm test && VITE_AGENTIC_COMPANY_REVISION=$(git rev-parse HEAD) npm run build)
+# Initial combined check inherited bootstrap=false. Keep SQLite defaults on retry.
+env -u AGENTIC_COMPANY_DB_BOOTSTRAP python -m pytest -q -ra   apps/api/tests/test_local_bootstrap_schema_drift.py   apps/api/tests/test_workspace_work_summary_postgres.py   apps/api/tests/test_database_process_role.py apps/api/tests/test_workspace_work_summary.py   docs/acceptance/assets/local-test-schema/test_migrated_reads.py
+python -m pytest -q -ra apps/api/tests/test_workspace_work_summary.py   apps/api/tests/test_task_inbox.py apps/api/tests/test_chat_transcript.py apps/api/tests/test_security.py
+python -m pytest -q -ra docs/acceptance/assets/p07-local-ab7220d/fixtures/test_p07_recovery.py
+# preview.py reads the scoped API URL from OUT/db.json. The file stays private.
+python docs/acceptance/assets/p07-local-ab7220d/fixtures/preview.py "$OUT" seed
+python docs/acceptance/assets/p07-local-ab7220d/fixtures/preview.py "$OUT" 5173
+curl --noproxy '*' -fsS http://127.0.0.1:5173/__p07_build
+python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --chrome /usr/bin/google-chrome --output "$OUT/recovery-browser"
+python scripts/smoke_workspace_journeys_browser.py --port 5536 --chrome /usr/bin/google-chrome --output "$OUT/workspace-journeys"
+for width in 390 1440; do
+  python scripts/smoke_ux1_accessibility_browser.py --base-url http://127.0.0.1:5173 --workspace-id 12345678-1234-4123-8123-123456789abc --width "$width" --report "$OUT/axe-$width.json"
+done
+for name in screen_matrix actual_zoom advanced_screens; do
+  python "docs/acceptance/assets/p07-local-ab7220d/fixtures/$name.py" "$OUT"
+done
+make check
+python scripts/implementation_plan.py validate
+python scripts/program_plan.py validate
+python scripts/check_public_language.py
+git diff --check

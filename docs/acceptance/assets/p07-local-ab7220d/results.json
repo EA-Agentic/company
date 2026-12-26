@@ -1,0 +1,1516 @@
+{
+  "snapshot-tests": {
+    "counts": {
+      "PASS": 63,
+      "FAIL": 1
+    },
+    "cases": [
+      {
+        "id": "tests.test_local_bootstrap_schema_drift::test_local_bootstrap_rejects_existing_column_drift",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_local_bootstrap_schema_drift::test_local_bootstrap_accepts_fresh_and_compatible_unversioned_data",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary_postgres::test_work_summary_uses_one_repeatable_read_snapshot",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary_postgres::test_summary_can_start_on_a_fresh_restricted_connection",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_role_guard_rejects_invalid_role_name",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_role_guard_cannot_be_satisfied_by_sqlite",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_api_role_cannot_write_migration_history",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_api_role_cannot_read_archive_bytes_or_write_operator_evidence",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_snapshot_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_patch_model_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_denies_missing_read_or_extra_write",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_native_task_scope_is_reserved_for_the_model_worker",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant0]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant1]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant2]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant3]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_executor_role_rejects_schema_create_or_model_secret_read",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_git_role_rejects_model_read_and_unowned_job_creation",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_qa_role_cannot_approve_or_modify_mission",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_snapshot_role_cannot_read_model_secrets_or_create_drafts",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_planner_role_reads_only_the_settled_plan_projection",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_dispatcher]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_coordinator]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_delivery]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_interactions]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_planner_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_advisory_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_patch_model_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_candidates]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_decisions]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[mission_task_document_returns]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-denied-native_origin_pin]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-extra-native_direct_sources]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_model_worker-extra-native_origin_pin]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_executor-extra-native_direct_sources]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_api-denied-parent_doc_proof(text,text,text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_advisory_worker-denied-parent_doc_context(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-denied-parent_doc_current(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-extra-parent_doc_context(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_advisory_worker-extra-parent_doc_proof(text,text,text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-extra-claim_advisory_without_document(text,text,text,text,text,integer,integer)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_api-denied-INSERT]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_api-extra-UPDATE]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_advisory_worker-extra-SELECT]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_model_worker-extra-SELECT]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_api-denied-public.agentic_company_synthesis_material(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_model_worker-denied-public.agentic_company_synthesis_material(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_advisory_worker-extra-public.agentic_company_synthesis_material(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_api-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_model_worker-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_dispatcher-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_mission_links-mission_id-agentic_company_dispatcher]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_mission_links-mission_id-agentic_company_interactions]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_mission_links-mission_id-agentic_company_advisory_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_task_links-task_id-agentic_company_dispatcher]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_task_links-task_id-agentic_company_interactions]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_task_links-task_id-agentic_company_advisory_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_summary_matches_filtered_work_and_preserves_recorded_outcomes",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_bounded_summary_is_not_a_workspace_total",
+        "status": "FAIL"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_summary_uses_existing_workspace_authorization",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_summary_rechecks_current_workspace_role_for_project_runs",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_projection_precedence_matches_current_work_board",
+        "status": "PASS"
+      },
+      {
+        "id": "::test_restricted_migrated_home_task_list_and_assistant",
+        "status": "PASS"
+      },
+      {
+        "id": "::test_restricted_migrated_reads_follow_workspace_and_conversation_authority",
+        "status": "PASS"
+      }
+    ]
+  },
+  "snapshot-tests-retry": {
+    "counts": {
+      "PASS": 64
+    },
+    "cases": [
+      {
+        "id": "tests.test_local_bootstrap_schema_drift::test_local_bootstrap_rejects_existing_column_drift",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_local_bootstrap_schema_drift::test_local_bootstrap_accepts_fresh_and_compatible_unversioned_data",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary_postgres::test_work_summary_uses_one_repeatable_read_snapshot",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary_postgres::test_summary_can_start_on_a_fresh_restricted_connection",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_role_guard_rejects_invalid_role_name",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_role_guard_cannot_be_satisfied_by_sqlite",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_api_role_cannot_write_migration_history",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_api_role_cannot_read_archive_bytes_or_write_operator_evidence",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_snapshot_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_patch_model_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_denies_missing_read_or_extra_write",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_native_task_scope_is_reserved_for_the_model_worker",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant0]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant1]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant2]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant3]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_executor_role_rejects_schema_create_or_model_secret_read",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_git_role_rejects_model_read_and_unowned_job_creation",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_qa_role_cannot_approve_or_modify_mission",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_snapshot_role_cannot_read_model_secrets_or_create_drafts",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_planner_role_reads_only_the_settled_plan_projection",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_dispatcher]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_coordinator]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_delivery]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_interactions]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_planner_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_advisory_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_patch_model_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_candidates]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_decisions]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[mission_task_document_returns]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-denied-native_origin_pin]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-extra-native_direct_sources]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_model_worker-extra-native_origin_pin]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_executor-extra-native_direct_sources]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_api-denied-parent_doc_proof(text,text,text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_advisory_worker-denied-parent_doc_context(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-denied-parent_doc_current(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-extra-parent_doc_context(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_advisory_worker-extra-parent_doc_proof(text,text,text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-extra-claim_advisory_without_document(text,text,text,text,text,integer,integer)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_api-denied-INSERT]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_api-extra-UPDATE]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_advisory_worker-extra-SELECT]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_model_worker-extra-SELECT]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_api-denied-public.agentic_company_synthesis_material(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_model_worker-denied-public.agentic_company_synthesis_material(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_advisory_worker-extra-public.agentic_company_synthesis_material(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_api-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_model_worker-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_dispatcher-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_mission_links-mission_id-agentic_company_dispatcher]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_mission_links-mission_id-agentic_company_interactions]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_mission_links-mission_id-agentic_company_advisory_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_task_links-task_id-agentic_company_dispatcher]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_task_links-task_id-agentic_company_interactions]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_database_process_role::test_delegation_roles_require_only_project_link_identity_columns[project_task_links-task_id-agentic_company_advisory_worker]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_summary_matches_filtered_work_and_preserves_recorded_outcomes",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_bounded_summary_is_not_a_workspace_total",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_summary_uses_existing_workspace_authorization",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_summary_rechecks_current_workspace_role_for_project_runs",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_projection_precedence_matches_current_work_board",
+        "status": "PASS"
+      },
+      {
+        "id": "::test_restricted_migrated_home_task_list_and_assistant",
+        "status": "PASS"
+      },
+      {
+        "id": "::test_restricted_migrated_reads_follow_workspace_and_conversation_authority",
+        "status": "PASS"
+      }
+    ]
+  },
+  "recovery-tests": {
+    "counts": {
+      "PASS": 3
+    },
+    "cases": [
+      {
+        "id": "test_p07_recovery::test_catalog_copy_rejects_bootstrap_before_serving",
+        "status": "PASS"
+      },
+      {
+        "id": "test_p07_recovery::test_versioned_upgrade_preserves_workspace_and_adds_both_columns",
+        "status": "PASS"
+      },
+      {
+        "id": "test_p07_recovery::test_concurrent_home_and_assistant_and_restart",
+        "status": "PASS"
+      }
+    ]
+  },
+  "sqlite-focused": {
+    "counts": {
+      "PASS": 66
+    },
+    "cases": [
+      {
+        "id": "tests.test_workspace_work_summary::test_summary_matches_filtered_work_and_preserves_recorded_outcomes",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_bounded_summary_is_not_a_workspace_total",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_summary_uses_existing_workspace_authorization",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_summary_rechecks_current_workspace_role_for_project_runs",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_workspace_work_summary::test_projection_precedence_matches_current_work_board",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_task_inbox::test_attention_read_is_private_and_resets_for_a_new_cue",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_task_inbox::test_inbox_paginates_both_task_kinds_and_rejects_cross_workspace_cursor",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_task_inbox::test_task_tag_editor_permissions",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_task_inbox::test_work_and_task_detail_follow_current_repair_assignment_and_plan",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_chat_transcript::test_transcript_interleaves_only_settled_replies_and_blocks_unresolved_history",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_every_registered_business_route_requires_identity",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_workspace_routes_have_explicit_inventory_and_unknown_paths_are_denied",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_local_operator_does_not_bypass_missing_route_policy",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_invalid_signed_tokens_are_rejected[changes0]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_invalid_signed_tokens_are_rejected[changes1]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_invalid_signed_tokens_are_rejected[changes2]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_invalid_signed_tokens_are_rejected[changes3]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_invalid_signed_tokens_are_rejected[changes4]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_invalid_signed_tokens_are_rejected[changes5]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_missing_required_claim_and_wrong_algorithm_are_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_workspace_rbac_filters_lists_and_both_path_parameter_styles",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_token_role_claims_do_not_create_membership",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[viewer-GET-/api/workspaces/{wid}/missions-True]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[viewer-POST-/api/workspaces/{wid}/missions-False]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[editor-POST-/api/workspaces/{wid}/missions/{mid}/approve-False]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[reviewer-POST-/api/workspaces/{wid}/missions/{mid}/approve-True]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[reviewer-POST-/api/workspaces/{wid}/missions-False]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[editor-POST-/api/workspaces/{wid}/skills/{slug}/activate-False]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[reviewer-PUT-/api/workspaces/{wid}/organization/agents/{agent_id}-False]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[admin-PUT-/api/workspaces/{wid}/members-True]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[viewer-GET-/api/workspaces/{wid}/knowledge/sources/{source_id}-True]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[viewer-POST-/api/workspaces/{wid}/knowledge/sources-False]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[editor-DELETE-/api/workspaces/{wid}/knowledge/sources/{source_id}-True]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[editor-POST-/api/workspaces/{wid}/model-connections-False]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[admin-POST-/api/workspaces/{wid}/model-connections-True]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_role_permissions[admin-POST-/api/workspaces/{wid}/unreviewed-False]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_membership_revocation_takes_effect_immediately",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_workspace_editor_cannot_borrow_global_git_credential_profiles[False]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_workspace_editor_cannot_borrow_global_git_credential_profiles[True]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_browser_login_pkce_csrf_logout_and_session_hash",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_browser_session_inventory_and_targeted_revocation",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_browser_session_inventory_pages_active_same_issuer_sessions",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_browser_session_management_is_unavailable_in_local_mode",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_callback_is_browser_bound_and_one_use",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_callback_rejects_wrong_nonce_and_authorized_party[override0]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_callback_rejects_wrong_nonce_and_authorized_party[override1]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_callback_rejects_wrong_nonce_and_authorized_party[override2]",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_session_expiration_and_ambiguous_credentials_fail_closed",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_audit_has_identity_and_no_tokens_or_payload",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_audit_history_filters_past_legacy_limit_and_scopes_cursors",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_audit_export_is_bounded_filtered_scoped_and_recorded",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_mutation_is_blocked_when_audit_is_unavailable",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_login_rate_limit_is_durable",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_discovery_cannot_redirect_secret_to_other_origin",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_secret_files_reject_symlinks_permissions_and_conflicts",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_oidc_startup_rejects_unmigrated_configuration",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_membership_changes_record_the_target_and_role",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_denied_review_audit_binds_exact_mission_and_task_ids",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_unknown_global_resource_is_denied_even_to_admin",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_query_secrets_are_removed_from_uvicorn_access_log",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_provider_outage_fails_closed_without_exposing_token",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_unknown_or_ambiguous_signing_keys_are_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_secure_settings_reject_bad_origins_and_shared_audience",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_secret_files_reject_oversized_and_empty_values",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_store_inventory_and_catalog_require_scoped_roles",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security::test_project_execution_membership_does_not_follow_workspace_editor_role",
+        "status": "PASS"
+      }
+    ]
+  },
+  "candidate": {
+    "source_commit": "ab7220da3353e022f21704135a96cd2318265545",
+    "source_tree": "aecf17fcedd7e82eb0686366ec881d3b0b50d6c0",
+    "index_sha256": "612bdac2b739f838fba50fd0a1d12cc05945f89bc6e8a99d749116afbfc7cee8",
+    "database": "isolated synthetic fixture",
+    "version": "0150_retention_events"
+  },
+  "viewport_cases": {
+    "PASS": 241
+  },
+  "zoom_percent_counts": {
+    "200": {
+      "PASS": 6
+    },
+    "400": {
+      "PASS": 6
+    }
+  },
+  "advanced_entry_counts": {
+    "PASS": 16
+  },
+  "initial_transport_run": {
+    "FAIL": 241
+  },
+  "initial_zoom_counts": {
+    "PASS": 6,
+    "FAIL": 6
+  },
+  "real_browser_workspace_journeys": {
+    "status": "PASS",
+    "executed": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+  },
+  "synthetic_recovery_browser": {
+    "status": "PASS",
+    "executed": 160,
+    "passed": 160,
+    "failed": 0,
+    "skipped": 0
+  },
+  "recovery_checks": [
+    {
+      "id": "1366x768/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1366x768/light/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1440x900/light/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "1024x768/light/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "390x900/light/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/access-failure",
+      "status": "PASS"
+    }
+  ],
+  "web": {
+    "passed": 147,
+    "failed": 0,
+    "skipped": 0,
+    "build": "PASS"
+  },
+  "paid_requests": 0,
+  "amount_reserved_previously_usd": "0.019815",
+  "reservation_mutations": 0,
+  "original_db_schema_copy": "definitions_only",
+  "original_db_rows_exported": false,
+  "human_visual_review": "NOT_RUN",
+  "representative_research": "NOT_RUN"
+}
