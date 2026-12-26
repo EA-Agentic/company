@@ -803,12 +803,14 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
           {latestTurn?.response_available && <button type="button" onClick={() => jumpToTurn(latestTurn.id, true)}>View latest reply ↑</button>}
         </div>
         <RequestComposerInput dir="auto" id="assistant-message" textareaRef={composer} value={content} maxLength={messageLimit} required
-          placeholder="What do you need help with?" disabled={pendingMessage || !!assistantDesk?.archived}
+          placeholder={newAssistantDraft ? 'For example, draft a launch brief with risks and next steps…' : 'What do you need help with?'} disabled={pendingMessage || !!assistantDesk?.archived}
           onChange={updateAssistantDraft}/>
-        {newAssistantDraft && onNewAssistantProjectChange && canEdit &&
+        {newAssistantDraft ? <div className="assistant-request-tools">
+          {onNewAssistantProjectChange && canEdit &&
           <AssistantProjectContext workspaceId={workspaceId} project={newAssistantProject ?? null}
             onChange={onNewAssistantProjectChange} disabled={awaitingWrite}/>}
-        {attachmentPicker}
+          {attachmentPicker}
+        </div> : attachmentPicker}
         <div className="assistant-composer-bar">
           <small>{needsAssistantAgent ? <>Enable an agent in <a href={workspacePath(workspaceId, 'team')}>Team</a> to save this request.</>
             : 'Review model setup and cost after saving.'}</small>
@@ -997,13 +999,14 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
     </> : assistantDesk && startNew ? <div className="assistant-welcome">
       <div className="assistant-welcome-heading"><span className="assistant-emblem"><Icon name="agent" size={18}/></span>
         <div><h2>What would you like to get done?</h2>
-          <p>Describe the outcome to get a plan or consult a specialist.</p></div>
+          <p>Describe the result you need. You can review the plan before anything runs.</p></div>
       </div>
       {assistantDesk.archived ? <p>This workspace is archived. Open a saved conversation from History.</p> : assistantComposer}
       {!assistantDesk.archived && canEdit && <p className="assistant-manual-task">
         <a href={newManualTaskPath(workspaceId)}>Create a task manually</a> without a model connection.
       </p>}
-      {!assistantDesk.archived && <div className="assistant-starters" role="group" aria-label="Example requests">
+      {!assistantDesk.archived && canEdit && <div className="assistant-starters" role="group" aria-label="Example requests">
+        <span className="assistant-starter-label">Add to your draft</span>
         <ActionButton disabled={awaitingWrite} type="button" onClick={()=>appendContext('Create a task to ')}><Icon name="tasks" size={16}/> Draft a task</ActionButton>
         <ActionButton disabled={awaitingWrite} type="button" onClick={()=>appendContext('Which agents are available, and what work can they handle?')}><Icon name="agent" size={16}/> Review agents</ActionButton>
         <ActionButton disabled={awaitingWrite} type="button" onClick={()=>appendContext('Help me create an agent for ')}><Icon name="add" size={16}/> Design an agent</ActionButton>

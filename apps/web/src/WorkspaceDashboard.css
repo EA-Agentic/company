@@ -4,3 +4,28 @@
 .overview-work-summary>summary small{color:var(--ux-muted);font-size:11px;font-weight:400}
 .overview-work-summary .work-summary-body{margin-top:10px}
 .dashboard-warning{color:var(--ux-text);background:var(--ux-danger-surface);border:1px solid var(--ux-danger-border);border-radius:9px;padding:10px 13px;font-size:12px}
+
+.overview-projects .overview-work-summary { padding: 0 14px; background: transparent; }
+.overview-work-summary > summary { min-height: 44px; align-items: center; justify-content: flex-start; font-size: 13px; }
+.overview-work-summary > summary span { display: inline-flex; gap: 8px; align-items: center; }
+.overview-work-summary > summary small { font-size: 12px; }
+.overview-work-summary > summary > svg { margin-inline-start: auto; color: var(--ux-accent); }
+.overview-work-summary[open] > summary > svg { transform: rotate(90deg); }
+.overview-work-summary[open] { padding-block-end: 14px; }
+.overview-projects .overview-project-card[data-kind="task"] {
+  grid-template-rows: auto auto 1fr auto;
+  gap: 8px;
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+}
+.overview-project-card[data-kind="task"] .overview-project-card-top > span:first-child {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+}
+.overview-project-card[data-kind="task"] .overview-card-outcome {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.overview-project-card[data-kind="task"] .overview-card-outcome > svg { display: none; }
