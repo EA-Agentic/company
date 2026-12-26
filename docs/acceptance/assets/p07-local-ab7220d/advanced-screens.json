@@ -1,0 +1,258 @@
+[
+  {
+    "screen": "S16",
+    "route": "knowledge",
+    "state": "read-only entry",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s16-light.png",
+    "sha256": "956b995a994c57ca944a49981ff96e421ae3f9e7763bb89c2f85f745047f1f78",
+    "status": "PASS"
+  },
+  {
+    "screen": "S17",
+    "route": "team",
+    "state": "read-only entry",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s17-light.png",
+    "sha256": "c80c44c9bd2ebad84a401f32d18f816ac8e173484d6ab3e06de19ffcceff1184",
+    "status": "PASS"
+  },
+  {
+    "screen": "S19",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s19-light.png",
+    "sha256": "9eaf9c6e7c43c0f6b27e0335a82ec08550dc26111e6d9bc0076f80da8956cb29",
+    "status": "PASS"
+  },
+  {
+    "screen": "S20",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s20-light.png",
+    "sha256": "935db495a486b381249392ca1941197a23d568a0abe562c40c46caeae11d0ff8",
+    "status": "PASS"
+  },
+  {
+    "screen": "S21",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s21-light.png",
+    "sha256": "a831c48dea0758e872efc9daf775849be0548375e7283add944edfbf0d88ed1f",
+    "status": "PASS"
+  },
+  {
+    "screen": "S22",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s22-light.png",
+    "sha256": "9d7d36b68e872e8b3c751592489301ad58b9bc51d33ddb0d865a7d7ab6e65234",
+    "status": "PASS"
+  },
+  {
+    "screen": "S24",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s24-light.png",
+    "sha256": "6d8031c74ced053d34c2bbeda25fe2061519b2eb54dab51e65c37a93f0f95e46",
+    "status": "PASS"
+  },
+  {
+    "screen": "S25",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s25-light.png",
+    "sha256": "aa0e50838880bf498743f1b6d1fd2e04ec9dc64293920a5f7e7eed8dee7c29c0",
+    "status": "PASS"
+  },
+  {
+    "screen": "S16",
+    "route": "knowledge",
+    "state": "read-only entry",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s16-dark.png",
+    "sha256": "78df005fad08df624d4e2cd9e844bccb4c8faaf8c3e24b3bbcc205e465d702ff",
+    "status": "PASS"
+  },
+  {
+    "screen": "S17",
+    "route": "team",
+    "state": "read-only entry",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s17-dark.png",
+    "sha256": "9f0fefb78eb95500d35f72ceb1bff19a90e79e18460910f94a93a4feb0f665b3",
+    "status": "PASS"
+  },
+  {
+    "screen": "S19",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s19-dark.png",
+    "sha256": "6f4b578e796ee2afe7e9936dda2d3a3c8acd739977fe7ff843e6a8915b093582",
+    "status": "PASS"
+  },
+  {
+    "screen": "S20",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s20-dark.png",
+    "sha256": "70c73bd2357de048d1594b9a2a1f5be5607ffb2d5f47443345d0a27d9c767319",
+    "status": "PASS"
+  },
+  {
+    "screen": "S21",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s21-dark.png",
+    "sha256": "29ef16df250a15b69793cd156b55557247e628d9565f6594380b258777c1691e",
+    "status": "PASS"
+  },
+  {
+    "screen": "S22",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s22-dark.png",
+    "sha256": "99a9f4de61f40f1ef2cc3855eb8c120212f1f4b2c175fc6582250be28370a49b",
+    "status": "PASS"
+  },
+  {
+    "screen": "S24",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s24-dark.png",
+    "sha256": "624a66362ce1c3f0cd28488496a90c430acfc3e4593c3e25deb5273c8727508a",
+    "status": "PASS"
+  },
+  {
+    "screen": "S25",
+    "route": "settings",
+    "state": "read-only entry",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "evidence_class": "real_disposable_restricted_api",
+    "http_5xx": 0,
+    "overflow_css_px": 0,
+    "artifact": "advanced-s25-dark.png",
+    "sha256": "2686e6d2569a90664eb7fc2b671bd665807ad4f31b8670895743ba1f22dc42e2",
+    "status": "PASS"
+  }
+]

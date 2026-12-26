@@ -100,6 +100,10 @@ def create_app(database_url: str | None = None, *, security_settings: SecuritySe
             raise RuntimeError("AGENTIC_COMPANY_DB_BOOTSTRAP must be true or false")
         if bootstrap_schema == "true":
             with engine.begin() as connection:
+                if connection.dialect.name == "postgresql":
+                    from agentic_company.migration_check import verify_bootstrap_columns
+
+                    verify_bootstrap_columns(connection, Base.metadata)
                 Base.metadata.create_all(connection)
                 if connection.dialect.name == "postgresql":
                     # Local metadata bootstrap does not run the view migration.

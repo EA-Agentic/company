@@ -9,6 +9,22 @@ from sqlalchemy import MetaData, String, create_engine, inspect
 from agentic_company.schema_metadata import metadata as packaged_metadata
 
 
+def verify_bootstrap_columns(connection, metadata: MetaData) -> None:
+    """Reject missing columns on existing tables before metadata bootstrap."""
+    tables = inspect(connection).get_multi_columns(filter_names=list(metadata.tables))
+    missing = []
+    for (_, name), fields in tables.items():
+        existing = {field["name"] for field in fields}
+        missing.extend(f"{name}.{column}" for column in set(metadata.tables[name].columns.keys()) - existing)
+    if missing:
+        detail = ", ".join(sorted(missing))
+        raise RuntimeError(
+            f"Local PostgreSQL schema has missing columns in existing tables: {detail}. "
+            "Metadata bootstrap cannot upgrade those tables. Preserve this database and see "
+            "the Local schema drift procedure in docs/OPERATIONS.md."
+        )
+
+
 def verify_schema(engine, *, metadata: MetaData | None = None) -> int:
     inspector = inspect(engine)
     tables = (packaged_metadata if metadata is None else metadata).tables
