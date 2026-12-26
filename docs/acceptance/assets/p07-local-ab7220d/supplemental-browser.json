@@ -1,0 +1,121 @@
+{
+  "candidate": "ab7220da3353e022f21704135a96cd2318265545",
+  "tree": "aecf17fcedd7e82eb0686366ec881d3b0b50d6c0",
+  "suites": {
+    "m4-routines": {
+      "script": "scripts/smoke_m4_routines.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 6,
+      "scope": "Intercepted reviewed definitions, conflicts, occurrence outcomes and attention updates.",
+      "artifact": "screenshots/supplemental-m4-routines.png",
+      "artifact_sha256": "2acc9879b1f127617c1b0905fb68d5731821802a41d59d58dd6ba01ad2c940a7"
+    },
+    "m3-team": {
+      "script": "scripts/smoke_m3_team.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 6,
+      "scope": "Intercepted roster filtering, assignment preview and permission fixtures.",
+      "artifact": "screenshots/supplemental-m3-team.png",
+      "artifact_sha256": "c9b8cda3db7a24dfab6c2f647a985b0433ed84d9d9231b3330ce90f5d4696368"
+    },
+    "m4-output": {
+      "script": "scripts/smoke_m4_output.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 6,
+      "scope": "Local API on synthetic output records, exact download bytes and local confirmation.",
+      "artifact": "screenshots/supplemental-m4-output.png",
+      "artifact_sha256": "5be474fd0a934f656119b4248907add012c563190f7e8ec5889547bbbc57ad36"
+    },
+    "m3-studio": {
+      "script": "scripts/smoke_m3_studio.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 24,
+      "scope": "Intercepted setup, disabled states, stale responses and return-to-draft.",
+      "artifact": "screenshots/supplemental-m3-studio.png",
+      "artifact_sha256": "c7b0fe85258564e516e76bba93840eb3e4d009e42c6db938b60186f36339875e"
+    },
+    "m3-memory_skills": {
+      "script": "scripts/smoke_m3_memory_skills.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 6,
+      "scope": "Intercepted exact Skill revisions, stale conflicts, versioned memory correction and deletion, viewer and archived states.",
+      "artifact": "screenshots/supplemental-m3-memory-skills.png",
+      "artifact_sha256": "cd1a872dc0e0e706bb4715db94b3877047c77fc358a72397b244723f25df789d"
+    },
+    "m4-manifest": {
+      "script": "scripts/smoke_m4_manifest.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 6,
+      "scope": "Synthetic provider transport and local API, inspected candidate paths and unchanged source.",
+      "artifact": "screenshots/supplemental-m4-manifest.png",
+      "artifact_sha256": "b6f5d9cde8e5b504b75453a630ddfc7a9fea16bc36b669137a5121ce711a2414"
+    },
+    "m3-knowledge": {
+      "script": "scripts/smoke_m3_knowledge.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 6,
+      "scope": "Intercepted failed import, pinned revisions, draft conflicts, focus restoration and access denial.",
+      "artifact": "screenshots/supplemental-m3-knowledge.png",
+      "artifact_sha256": "e29fda8f112f0a1f4b1f0507fdf4abcc31c4d6808bad4e2caa92df0de999e77c"
+    },
+    "m6-registry": {
+      "script": "scripts/smoke_m6_registry_browser.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": null,
+      "scope": "Local registry fixture and advisory archive inspection, viewport and permission refresh."
+    },
+    "m3-settings": {
+      "script": "scripts/smoke_m3_settings.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 6,
+      "scope": "Intercepted Settings navigation, unknown outcomes, Operations and authorization states.",
+      "artifact": "screenshots/supplemental-m3-settings.png",
+      "artifact_sha256": "4915362fc871e63732d2a9ff6e4f7f81f792e10ac86ae97b6681b5cf75200e43"
+    },
+    "m6-protocol": {
+      "script": "scripts/smoke_m6_protocol_studio.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 3,
+      "scope": "Local API with intentionally invalid protocol configuration and quarantined A2A state.",
+      "artifact": "screenshots/supplemental-m6-protocol.png",
+      "artifact_sha256": "d9c393c7f70b846daa50050167af1a336745edd4f067544811c6d7c47c26f7a7"
+    },
+    "m3-native-studio": {
+      "script": "scripts/smoke_m3_native_studio.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 6,
+      "scope": "Local API with synthetic recorded test-session evidence.",
+      "artifact": "screenshots/supplemental-m3-native-studio.png",
+      "artifact_sha256": "8ef9d335cb7bf595384fd3bbc3370268e0036d474e4773e2f83612eb7517586b"
+    },
+    "m7-evaluation": {
+      "script": "scripts/smoke_m7_evaluation.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 6,
+      "scope": "Local API with recorded synthetic cases. The live quality check stays required and not run.",
+      "artifact": "screenshots/supplemental-m7-evaluation.png",
+      "artifact_sha256": "6b84b77d3f12b349dbae77ac0067bcb39bb0e95607385da6e31908f667a59fbe"
+    },
+    "m7-memory": {
+      "script": "scripts/smoke_m7_memory.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "reported_scenarios": 6,
+      "scope": "Local review fixture and lifecycle checks for the current Memory surface.",
+      "artifact": "screenshots/supplemental-m7-memory.png",
+      "artifact_sha256": "75e6679a984e14f968004ace201f9eae308c6d230801f9f11f5c0ae89fc47c72"
+    }
+  }
+}

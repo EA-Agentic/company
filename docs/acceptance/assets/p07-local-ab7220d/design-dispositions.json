@@ -1369,7 +1369,7 @@
         {
           "criterion": "A user can identify a suitable specialist and see actual missing setup.",
           "status": "PARTIAL",
-          "observation": "Team route rendered with populated synthetic roster across measured profiles."
+          "observation": "Team route rendered with populated synthetic roster across measured profiles. Roster filter and role-specific assignment preview passed across both themes and three widths with intercepted records."
         },
         {
           "criterion": "Agent enablement/profile presence is not depicted as live activity.",
@@ -1440,17 +1440,17 @@
         "DSN-04-04"
       ],
       "gate": "DSN-G06",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "criteria": [
         {
           "criterion": "Agent identity, configured abilities, grants and actual readiness are separately understandable.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Synthetic Studio fixture displayed readiness and setup separately. Isolated native API displayed recorded test-session evidence."
         },
         {
           "criterion": "Setup return and stale test responses preserve current identity/generation guards.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Intercepted stale configuration refresh and return-to-draft cases passed."
         }
       ],
       "failure_cases": [
@@ -1477,17 +1477,17 @@
         "DSN-02-07"
       ],
       "gate": "DSN-G06",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "criteria": [
         {
           "criterion": "User can inspect the exact active behavior and draft a revision without accidental activation.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Exact active/selected Skill revision comparison and stale activation confirmation passed in intercepted cases."
         },
         {
           "criterion": "History access rechecks current authority and preserves missing legacy provenance honestly.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Archived and viewer modes remove activation controls. Persistence and legacy provenance remain unverified."
         }
       ],
       "failure_cases": [
@@ -1557,12 +1557,12 @@
         {
           "criterion": "Authorized sources and citations can be found and read without losing query context.",
           "status": "PARTIAL",
-          "observation": "Knowledge sources rendered. Automated contrast for some labels/headings remained incomplete."
+          "observation": "Knowledge sources rendered. Automated contrast for some labels/headings remained incomplete. Synthetic source search, pinned revision and return focus/query passed."
         },
         {
           "criterion": "Hidden titles/counts/snippets never enter visible search state.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Synthetic stale and forbidden responses cleared source text and stale search results."
         }
       ],
       "failure_cases": [
@@ -1589,17 +1589,17 @@
         "DSN-02-02"
       ],
       "gate": "DSN-G07",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "criteria": [
         {
           "criterion": "Import progress is derived from real jobs and supported parser profiles.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Intercepted import failure and displayed activity observed. Real parser job lifecycle remains unverified."
         },
         {
           "criterion": "Replacement failure does not hide the prior usable source or fabricate indexing completion.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Intercepted edit conflict preserved the draft and previously usable source. Full failed replacement recovery remains unverified."
         }
       ],
       "failure_cases": [
@@ -1625,12 +1625,12 @@
         "DSN-02-08"
       ],
       "gate": "DSN-G07",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "criteria": [
         {
           "criterion": "User can inspect/edit/forget supported memory through current authority.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Current Memory simulated versioned correction, deletion, viewer/archive restrictions and local review passed."
         },
         {
           "criterion": "Graph/source views do not imply broader memory support or new knowledge truth.",
@@ -1700,17 +1700,17 @@
         "DSN-02-07"
       ],
       "gate": "DSN-G08",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "criteria": [
         {
           "criterion": "A user can understand exact recurring authority before enabling it.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Reviewed schedule and disabled automatic scheduling shown in synthetic Routine journeys."
         },
         {
           "criterion": "Editing produces the actual new version/review behavior.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Synthetic version-edit conflict preserved draft; actual scheduling and reviewed enablement are unverified."
         }
       ],
       "failure_cases": [
@@ -1739,17 +1739,17 @@
         "DSN-05-06"
       ],
       "gate": "DSN-G08",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "criteria": [
         {
           "criterion": "Each occurrence links to real supported Run/output history.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Local synthetic occurrence linked to its recorded Run and exact downloadable bytes."
         },
         {
           "criterion": "Unknown cost/effect cannot be presented as a routine success or offered blind replay.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Fixture shows an unknown outcome and distinguishes local publication confirmation from independent review."
         }
       ],
       "failure_cases": [
@@ -1859,7 +1859,7 @@
         {
           "criterion": "Admin can locate the relevant setting without traversing unrelated expanded panels.",
           "status": "PARTIAL",
-          "observation": "Settings opened on the real disposable workspace and sections were sampled read-only."
+          "observation": "Settings opened on the real disposable workspace and sections were sampled read-only. Settings fixture exercised Operations and role-gated sections across three widths and two themes."
         },
         {
           "criterion": "Existing hashes/direct links remain valid; no invented nested-route contract.",
@@ -1930,12 +1930,12 @@
         "DSN-04-04"
       ],
       "gate": "DSN-G09",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "criteria": [
         {
           "criterion": "User can tell actual spend from reserved maximum and unknown usage.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Synthetic Settings displayed the unknown charge state. No live cost or inflight reconciliation ran."
         },
         {
           "criterion": "Reconciliation never implies the provider answer or external effect succeeded.",
@@ -2045,17 +2045,17 @@
         "DSN-02-05"
       ],
       "gate": "DSN-G10",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "criteria": [
         {
           "criterion": "A catalog entry is never interpreted as an execution grant or general protocol conformance.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Synthetic registry package remained advisory. Invalid local Protocol Studio configuration disabled eligibility."
         },
         {
           "criterion": "Diagnostics disclose redacted current evidence and supported next action.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Studio redacted the sentinel and labeled quarantined A2A observations as native completion unverified. External transports were untested."
         }
       ],
       "failure_cases": [
@@ -2155,12 +2155,12 @@
         "DSN-06-05"
       ],
       "gate": "DSN-G10",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "criteria": [
         {
           "criterion": "Failed, missing, skipped and incomparable results visibly block the relevant decision.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Local evaluation recheck preserved the exact prior receipt and kept review disabled when the live quality requirement was missing."
         },
         {
           "criterion": "A synthetic classification score is never a universal model-quality badge.",
@@ -2193,12 +2193,12 @@
         "DSN-02-05"
       ],
       "gate": "DSN-G10",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "criteria": [
         {
           "criterion": "A heartbeat is not universal readiness and absent telemetry is not healthy zero.",
-          "status": "NOT_RUN",
-          "observation": "No end-to-end receipt for this criterion on the candidate."
+          "status": "PARTIAL",
+          "observation": "Operations rendered stable, unknown and denied variants in synthetic Settings; live telemetry and recovery are unverified."
         },
         {
           "criterion": "Recovery guidance matches supported actions and preserves unresolved reservations/effects.",
@@ -2335,7 +2335,7 @@
         {
           "criterion": "No code-only claim that WCAG, zoom or visual inspection passed.",
           "status": "PARTIAL",
-          "observation": "Axe, keyboard and actual zoom scopes are recorded separately from coverage still awaiting evidence."
+          "observation": "Axe, keyboard and actual zoom scopes are recorded separately from coverage still awaiting evidence. Twelve true Chromium zoom views and full physical-frame captures passed. Twenty-four flat contrast pairs passed and four narrow-layout graph selectors were absent. This is scoped browser evidence."
         }
       ],
       "failure_cases": [
@@ -2995,8 +2995,8 @@
     }
   ],
   "card_counts": {
-    "PARTIAL": 24,
-    "NOT_RUN": 40
+    "PARTIAL": 34,
+    "NOT_RUN": 30
   },
   "gate_counts": {
     "BLOCKED": 12

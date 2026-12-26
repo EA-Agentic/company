@@ -28,3 +28,15 @@ python scripts/implementation_plan.py validate
 python scripts/program_plan.py validate
 python scripts/check_public_language.py
 git diff --check
+
+# Supplemental checks on the same built assets and disposable environment.
+CHROME=/usr/bin/google-chrome
+for name in m3_team m3_studio m3_memory_skills m3_knowledge m3_settings m4_routines; do
+  python "scripts/smoke_$name.py" --base-url http://127.0.0.1:5173 --chrome "$CHROME" --output "$OUT/extra-$name"
+done
+for name in m3_native_studio m4_output m4_manifest m7_evaluation m7_memory; do
+  python "scripts/smoke_$name.py" --chrome "$CHROME" --output "$OUT/extra-$name"
+done
+python scripts/smoke_m6_registry_browser.py --chrome "$CHROME"
+python scripts/smoke_m6_protocol_studio.py --chrome "$CHROME" --screenshots "$OUT/extra-protocol"
+python docs/acceptance/assets/p07-local-ab7220d/fixtures/contrast_probe.py "$OUT"

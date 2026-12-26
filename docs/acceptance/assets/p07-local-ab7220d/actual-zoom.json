@@ -7,12 +7,17 @@
     "theme": "light",
     "route": "overview",
     "zoom_percent": 200,
+    "actual_theme": "light",
     "measured_zoom_factor": 2,
     "css_width": 683,
     "outer_width": 1366,
     "dpr": 2,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1366,
+      681
+    ],
     "artifact": "zoom-overview-light-200.png",
     "status": "PASS"
   },
@@ -24,12 +29,17 @@
     "theme": "light",
     "route": "tasks",
     "zoom_percent": 200,
+    "actual_theme": "light",
     "measured_zoom_factor": 2,
     "css_width": 683,
     "outer_width": 1366,
     "dpr": 2,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1366,
+      681
+    ],
     "artifact": "zoom-tasks-light-200.png",
     "status": "PASS"
   },
@@ -41,12 +51,17 @@
     "theme": "light",
     "route": "assistant",
     "zoom_percent": 200,
+    "actual_theme": "light",
     "measured_zoom_factor": 2,
     "css_width": 683,
     "outer_width": 1366,
     "dpr": 2,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1366,
+      681
+    ],
     "artifact": "zoom-assistant-light-200.png",
     "status": "PASS"
   },
@@ -58,12 +73,17 @@
     "theme": "dark",
     "route": "overview",
     "zoom_percent": 200,
+    "actual_theme": "dark",
     "measured_zoom_factor": 2,
     "css_width": 683,
     "outer_width": 1366,
     "dpr": 2,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1366,
+      681
+    ],
     "artifact": "zoom-overview-dark-200.png",
     "status": "PASS"
   },
@@ -75,12 +95,17 @@
     "theme": "dark",
     "route": "tasks",
     "zoom_percent": 200,
+    "actual_theme": "dark",
     "measured_zoom_factor": 2,
     "css_width": 683,
     "outer_width": 1366,
     "dpr": 2,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1366,
+      681
+    ],
     "artifact": "zoom-tasks-dark-200.png",
     "status": "PASS"
   },
@@ -92,12 +117,17 @@
     "theme": "dark",
     "route": "assistant",
     "zoom_percent": 200,
+    "actual_theme": "dark",
     "measured_zoom_factor": 2,
     "css_width": 683,
     "outer_width": 1366,
     "dpr": 2,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1366,
+      681
+    ],
     "artifact": "zoom-assistant-dark-200.png",
     "status": "PASS"
   },
@@ -109,12 +139,17 @@
     "theme": "light",
     "route": "overview",
     "zoom_percent": 400,
+    "actual_theme": "light",
     "measured_zoom_factor": 3.9999999999999996,
     "css_width": 320,
     "outer_width": 1280,
     "dpr": 4,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1280,
+      813
+    ],
     "artifact": "zoom-overview-light-400.png",
     "status": "PASS"
   },
@@ -126,12 +161,17 @@
     "theme": "light",
     "route": "tasks",
     "zoom_percent": 400,
+    "actual_theme": "light",
     "measured_zoom_factor": 3.9999999999999996,
     "css_width": 320,
     "outer_width": 1280,
     "dpr": 4,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1280,
+      813
+    ],
     "artifact": "zoom-tasks-light-400.png",
     "status": "PASS"
   },
@@ -143,12 +183,17 @@
     "theme": "light",
     "route": "assistant",
     "zoom_percent": 400,
+    "actual_theme": "light",
     "measured_zoom_factor": 3.9999999999999996,
     "css_width": 320,
     "outer_width": 1280,
     "dpr": 4,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1280,
+      813
+    ],
     "artifact": "zoom-assistant-light-400.png",
     "status": "PASS"
   },
@@ -160,12 +205,17 @@
     "theme": "dark",
     "route": "overview",
     "zoom_percent": 400,
+    "actual_theme": "dark",
     "measured_zoom_factor": 3.9999999999999996,
     "css_width": 320,
     "outer_width": 1280,
     "dpr": 4,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1280,
+      813
+    ],
     "artifact": "zoom-overview-dark-400.png",
     "status": "PASS"
   },
@@ -177,12 +227,17 @@
     "theme": "dark",
     "route": "tasks",
     "zoom_percent": 400,
+    "actual_theme": "dark",
     "measured_zoom_factor": 3.9999999999999996,
     "css_width": 320,
     "outer_width": 1280,
     "dpr": 4,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1280,
+      813
+    ],
     "artifact": "zoom-tasks-dark-400.png",
     "status": "PASS"
   },
@@ -194,12 +249,17 @@
     "theme": "dark",
     "route": "assistant",
     "zoom_percent": 400,
+    "actual_theme": "dark",
     "measured_zoom_factor": 3.9999999999999996,
     "css_width": 320,
     "outer_width": 1280,
     "dpr": 4,
     "visual_scale": 1,
     "overflow": 0,
+    "capture_physical_pixels": [
+      1280,
+      813
+    ],
     "artifact": "zoom-assistant-dark-400.png",
     "status": "PASS"
   }
