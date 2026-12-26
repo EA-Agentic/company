@@ -441,3 +441,62 @@
 .assistant-desk .assistant-manual-task {font-size:var(--ux-type-label)}
 .assistant-desk .assistant-welcome > * {min-width:0}
 .assistant-desk .conversation-attachment-preview {overflow-wrap:anywhere;max-width:100%}
+
+/* The first request shares one writing surface with its optional inputs. */
+.assistant-desk .assistant-welcome:has(.assistant-composer) {
+  background: var(--ux-page);
+  gap: 14px;
+}
+.assistant-desk .assistant-welcome .assistant-composer {
+  background: var(--ux-surface);
+  margin: 0;
+}
+.assistant-desk .assistant-welcome .assistant-composer textarea {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 8px 4px;
+  min-height: clamp(88px, 15vh, 156px);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.assistant-desk .assistant-welcome .assistant-composer textarea:focus-visible {
+  outline: 2px solid var(--ux-focus);
+  outline-offset: 1px;
+}
+.assistant-request-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  min-width: 0;
+}
+.assistant-request-tools > * { min-width: 0; max-width: 100%; }
+.assistant-request-tools .assistant-project-context { flex: 1 1 19rem; }
+.assistant-request-tools .conversation-attachments { flex: 1 1 16rem; }
+.assistant-welcome .assistant-composer-bar {
+  padding-top: 12px;
+  border-top: 1px solid var(--ux-line);
+  flex-wrap: wrap;
+}
+.assistant-welcome .assistant-composer-bar small { flex: 1 1 10rem; }
+.assistant-welcome .assistant-send { margin-inline-start: auto; }
+.assistant-starter-label {
+  flex-basis: 100%;
+  color: var(--ux-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.assistant-desk .assistant-starters button {
+  background: transparent;
+  border-color: var(--ux-line);
+  min-height: 44px;
+}
+.assistant-desk .assistant-starters button:enabled:hover {
+  background: var(--ux-selection);
+  border-color: var(--ux-accent);
+}
+@media (max-width: 480px) {
+  .assistant-desk .assistant-welcome:has(.assistant-composer) { padding: 12px; }
+  .assistant-desk .assistant-starters button { flex: 1 1 8rem; }
+}

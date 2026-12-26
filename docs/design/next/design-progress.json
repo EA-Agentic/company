@@ -14,56 +14,60 @@
     {
       "id": "DSN-00-01",
       "kind": "source_development",
-      "state": "source_integrated",
+      "state": "accepted",
       "owner": "ChatGPT",
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
-      "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "NOT_RUN",
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "PASS",
       "evidence": [
-        "P07-IMPLEMENTATION.md · base, three observed screens and unresolved 500"
+        "P07-IMPLEMENTATION.md · base, three observed screens and unresolved 500",
+        "../../acceptance/design-next/44d7e22/README.md"
       ],
       "blockers": []
     },
     {
       "id": "DSN-00-02",
       "kind": "source_development",
-      "state": "source_integrated",
+      "state": "accepted",
       "owner": "ChatGPT",
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
-      "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "NOT_RUN",
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "PASS",
       "evidence": [
-        "P07-IMPLEMENTATION.md · screen and journey coverage in dependency order"
+        "P07-IMPLEMENTATION.md · screen and journey coverage in dependency order",
+        "../../acceptance/design-next/44d7e22/README.md"
       ],
       "blockers": []
     },
     {
       "id": "DSN-00-03",
       "kind": "source_development",
-      "state": "source_integrated",
+      "state": "accepted",
       "owner": "ChatGPT",
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
-      "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "NOT_RUN",
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "PASS",
       "evidence": [
-        "p07/ · light, dark and narrow native reference captures for review"
+        "p07/ · light, dark and narrow native reference captures for review",
+        "../../acceptance/design-next/44d7e22/README.md"
       ],
       "blockers": []
     },
     {
       "id": "DSN-00-04",
       "kind": "source_development",
-      "state": "source_integrated",
+      "state": "accepted",
       "owner": "ChatGPT",
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
-      "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "NOT_RUN",
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "PASS",
       "evidence": [
-        "P07-IMPLEMENTATION.md · authorization and action boundaries"
+        "P07-IMPLEMENTATION.md · authorization and action boundaries",
+        "../../acceptance/design-next/44d7e22/README.md"
       ],
       "blockers": []
     },
@@ -910,146 +914,205 @@
     {
       "id": "DSN-G00",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "accepted",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "PASS",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
       "blockers": []
     },
     {
       "id": "DSN-G01",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "in_progress",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "PARTIAL",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "Q16 assistive technology, Q17 contrast and zoom matrix, Q18 participant evidence"
+      ]
     },
     {
       "id": "DSN-G02",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "blocked",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "BLOCKED",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "DSN-G01"
+      ]
     },
     {
       "id": "DSN-G03",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "blocked",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "BLOCKED",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "DSN-G02"
+      ]
     },
     {
       "id": "DSN-G04",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "blocked",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "BLOCKED",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "DSN-G03"
+      ]
     },
     {
       "id": "DSN-G05",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "blocked",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "BLOCKED",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "DSN-G04"
+      ]
     },
     {
       "id": "DSN-G06",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "blocked",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "BLOCKED",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "DSN-G03"
+      ]
     },
     {
       "id": "DSN-G07",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "blocked",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "BLOCKED",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "DSN-G04"
+      ]
     },
     {
       "id": "DSN-G08",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "blocked",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "BLOCKED",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "DSN-G05"
+      ]
     },
     {
       "id": "DSN-G09",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "blocked",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "BLOCKED",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "DSN-G03",
+        "DSN-G06"
+      ]
     },
     {
       "id": "DSN-G10",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "blocked",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "BLOCKED",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "DSN-G05",
+        "DSN-G06",
+        "DSN-G09"
+      ]
     },
     {
       "id": "DSN-G11",
       "kind": "validation_gate",
-      "state": "planned",
+      "state": "blocked",
       "owner": "Codex",
-      "source_sha": null,
+      "source_sha": "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
       "source_pr": null,
-      "reference_decision": null,
-      "acceptance": "NOT_RUN",
-      "evidence": [],
-      "blockers": []
+      "reference_decision": "P07-REFERENCE.md",
+      "acceptance": "BLOCKED",
+      "evidence": [
+        "../../acceptance/design-next/44d7e22/README.md"
+      ],
+      "blockers": [
+        "DSN-G00",
+        "DSN-G01",
+        "DSN-G02",
+        "DSN-G03",
+        "DSN-G04",
+        "DSN-G05",
+        "DSN-G06",
+        "DSN-G07",
+        "DSN-G08",
+        "DSN-G09",
+        "DSN-G10"
+      ]
     }
   ],
   "implementation_record": "P07-IMPLEMENTATION.md",

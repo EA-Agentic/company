@@ -164,13 +164,14 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
     const leadWithDecision = focus.kind === 'review' || focus.kind === 'mission';
     const nextAction = showFocus && <section className="overview-focus" aria-label="Next action" data-kind={focus.kind}>
             <span className="overview-focus-icon"><Icon name={focus.kind === 'review' ? 'review' : 'activity'} size={18}/></span>
-            <div><h2>{focus.kind === 'review' ? 'Your perspective is needed' : focus.title}</h2>
-              <p dir="auto">{focus.kind === 'review' && model.reviewCount !== null
-                ? `${model.reviewCount} ${model.reviewCount === 1 ? 'decision is' : 'decisions are'} waiting in your review queue.` : focus.description}</p></div>
+            <div><h2>{focus.kind === 'review' && model.reviewCount !== null
+              ? `${model.reviewCount} ${model.reviewCount === 1 ? 'decision needs' : 'decisions need'} review` : focus.title}</h2>
+              <p dir="auto">{focus.description}</p></div>
             <a className="ux-dashboard-primary" href={focus.path} onClick={open(focus.path)}>{focus.action}<Icon name="chevronRight" size={15}/></a>
           </section>;
     return <section className="workspace-dashboard ux-dashboard" aria-label="Workspace overview">
-      {heading(model.subtitle)}
+      {heading(showFocus && focus.kind === 'review' && model.reviewCount !== null
+        ? 'Check the result and its evidence before you decide.' : model.subtitle)}
       <div className="overview-home-grid">
         <div className="overview-console">
           {leadWithDecision && nextAction}
@@ -215,16 +216,16 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
             <div className="ux-dashboard-section-head"><h2 id="overview-projects-title">Work in focus</h2>
               <a href={workspacePath(workspaceId, 'tasks')} onClick={open(workspacePath(workspaceId, 'tasks'))}>View all work <Icon name="chevronRight" size={14}/></a></div>
             {model.cards.length ? <div className="overview-project-grid">{model.cards.map(card =>
-              <a className="overview-project-card" key={`${card.kind}:${card.id}`} href={card.path} onClick={open(card.path)}>
+              <a className="overview-project-card" data-kind={card.kind} key={`${card.kind}:${card.id}`} href={card.path} onClick={open(card.path)}>
                 <div className="overview-project-card-top"><span><Icon name={card.kind === 'mission' ? 'mission' : card.kind === 'project' ? 'project' : 'tasks'} size={18}/></span>
                   <UiBadge tone={card.tone}>{card.status}</UiBadge></div>
-                <div className="overview-project-intro"><h3 dir="auto">{card.title}</h3><p dir="auto">{card.description}</p></div>
+                <div className="overview-project-intro"><h3 dir="auto">{card.title}</h3>{(card.kind !== 'task' || card.description !== 'Task') && <p dir="auto">{card.description}</p>}</div>
                 <div className="overview-card-outcome"><Icon name="knowledge" size={15}/><div><small>{card.outcomeLabel}</small><p dir="auto">{card.outcome}</p></div></div>
                 <footer><span className="overview-participants" aria-label="Assigned participants">
                   {card.participants.slice(0, 3).map(person => <span className="overview-agent-avatar" key={person.id} title={person.name} aria-label={person.name}>{initials(person.name)}</span>)}
                   {card.participants.length > 3 && <span className="overview-participant-more">+{card.participants.length - 3}</span>}
                   {!card.participants.length && <span>Open {card.kind}</span>}</span>
-                  <span>{card.taskLabel}</span><Icon name="chevronRight" size={15}/></footer>
+                  {(card.kind !== 'task' || card.participants.length > 0) && <span>{card.taskLabel}</span>}<Icon name="chevronRight" size={15}/></footer>
               </a>)}</div> : focusLoading ? <UiSectionState state="loading"/> : focusFailure
                 ? <UiSectionState subject="Work in focus" state={state('tasks') === 'forbidden' && state('resources') === 'forbidden' ? 'forbidden' : 'error'} onRetry={sessionExpired ? undefined : refreshAll}/>
                 : <div className="overview-empty-card"><Icon name="project" size={21}/><div><strong>{canStartWork ? 'Your next outcome starts here' : 'No work to show'}</strong>
@@ -232,6 +233,10 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
                     : archived ? 'This workspace is archived.' : 'Work will appear here when an editor creates it.'}</p></div>
                   {canStartWork && <a href={newManualTaskPath(workspaceId)} onClick={open(newManualTaskPath(workspaceId))}>Create a task<Icon name="chevronRight" size={14}/></a>}</div>}
             {model.cards.length > 0 && (model.taskPagePartial || model.projectPreviewPartial) && <p className="overview-preview-note">This preview uses loaded work. Open a project or mission for its full details.</p>}
+          {model.workSummary && <details className="overview-work-summary">
+            <summary><span><Icon name="tasks" size={16}/>Task breakdown</span><small>{workSummaryScopeLabel(model.workSummary)}</small><Icon name="chevronRight" size={16}/></summary>
+            <WorkSummaryBody summary={model.workSummary}/>
+          </details>}
           </section>
           <section id="workspace-activity" tabIndex={-1} aria-label="Your open tasks">
             <div className="ux-dashboard-section-head"><h2>Next on your list</h2>
@@ -273,17 +278,13 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
               })}</ul> : <p className="overview-empty">{access?.manage && !archived ? 'Add an agent profile to bring your team into this workspace.' : 'No agent profiles are available in this workspace.'}</p>}
             <a className="overview-architecture-link" href="#workspace-architecture" onClick={() => {if (architectureDisclosure.current) architectureDisclosure.current.open = true;}}>Explore architecture <Icon name="chevronRight" size={14}/></a>
           </section>
-          <section aria-label="Workspace resources"><div className="ux-dashboard-section-head"><h2>At a glance</h2></div>
+          <section aria-label="Workspace resources"><div className="ux-dashboard-section-head"><h2>Workspace resources</h2></div>
             {resources ? <ul className="overview-context-list">
               <li><a href={workspacePath(workspaceId, 'knowledge')} onClick={open(workspacePath(workspaceId, 'knowledge'))}><Icon name="knowledge" size={16}/><span>Knowledge sources</span><strong>{resources.visible_knowledge_sources}</strong></a></li>
               <li><a href={workspacePath(workspaceId, 'conversations')} onClick={open(workspacePath(workspaceId, 'conversations'))}><Icon name="chat" size={16}/><span>Your conversations</span><strong>{resources.my_conversations}</strong></a></li>
               <li><a href={workspacePath(workspaceId, 'tasks')} onClick={open(workspacePath(workspaceId, 'tasks'))}><Icon name="tasks" size={16}/><span>Standalone tasks</span><strong>{resources.standalone_tasks}</strong></a></li>
-            </ul> : <UiSectionState subject="At a glance" state={state('resources')} onRetry={state('resources') === 'forbidden' ? undefined : refreshAll}/>}
+            </ul> : <UiSectionState subject="Workspace resources" state={state('resources')} onRetry={state('resources') === 'forbidden' ? undefined : refreshAll}/>}
           </section>
-          {model.workSummary && <details className="overview-work-summary">
-            <summary><span>Work at a glance</span><small>{workSummaryScopeLabel(model.workSummary)}</small></summary>
-            <WorkSummaryBody summary={model.workSummary}/>
-          </details>}
           {needsYou.length > 0 && <details className="overview-activity"><summary>More to check · {needsYou.length}</summary>
             <UiPanel className="ux-dashboard-attention" aria-label="More to check"><ul>{needsYou.map(item => <li key={item.path}>
               <a href={item.path} onClick={open(item.path)}><strong>{item.title}</strong><small dir="auto">{item.description}</small><small>{item.action}</small></a>
