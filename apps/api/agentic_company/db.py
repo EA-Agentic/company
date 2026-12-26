@@ -761,19 +761,16 @@ def make_session_factory(database_url: str, *, expected_role: str | None = None)
 
         @event.listens_for(engine, "connect")
         def verify_database_role(connection, _record):
-            cursor = connection.cursor()
             try:
-                cursor.execute("SELECT current_user")
-                actual = cursor.fetchone()[0]
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT current_user")
+                    if cursor.fetchone()[0] != expected_role:
+                        raise RuntimeError("Database connection has the wrong process role")
+                    check_process_role_privileges(cursor, expected_role)
             finally:
-                cursor.close()
-            if actual != expected_role:
-                raise RuntimeError("Database connection has the wrong process role")
-            cursor = connection.cursor()
-            try:
-                check_process_role_privileges(cursor, expected_role)
-            finally:
-                cursor.close()
+                # The guard's SELECTs start a DBAPI transaction before SQLAlchemy
+                # takes ownership. A fresh checkout must be free to set isolation.
+                connection.rollback()
     return engine, sessionmaker(engine, expire_on_commit=False)
 
 
