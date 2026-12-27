@@ -51,18 +51,23 @@ def test_handoff(tmp_path, monkeypatch, master_key, https_fixture):
                         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
                         file = f'handoff-{width}-{theme}.png'
                         page.screenshot(path=out / file)
-                        with context.expect_page() as opened:
-                            link.press('Enter')
+                        with context.expect_event("response", predicate=lambda r: r.url == origin + url) as observed:
+                            with context.expect_page() as opened:
+                                link.press('Enter')
                         view = opened.value
                         view.wait_for_load_state('domcontentloaded')
                         assert view.url == origin + url
-                        receipt = json.loads(view.locator('body').inner_text())
+                        assert observed.value.status == 200
+                        receipt = observed.value.json()
+                        assert expected['generation'] in view.locator('body').inner_text()
                         for field in ('generation', 'invocation_id', 'source_sha256', 'screenshot_sha256',
                                       'observed_at', 'target', 'redirect_chain'):
                             assert receipt[field] == expected[field], field
                         assert receipt['functional_qa'] is False
                         assert receipt['untrusted_page'] is True
-                        download = context.request.get(origin + url + '&download=true', max_redirects=0)
+                        pinned = receipt['handoff']
+                        assert pinned == expected['handoff'] and pinned.startswith(url + '?')
+                        download = context.request.get(origin + pinned + '&download=true', max_redirects=0)
                         assert download.status == 200
                         assert hashlib.sha256(download.body()).hexdigest() == expected['screenshot_sha256']
                         assert not errors
