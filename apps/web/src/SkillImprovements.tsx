@@ -118,7 +118,11 @@ function recordedCheck(evaluation: Evaluation, side: 'baseline' | 'candidate', i
 function hasCaseScores(evaluation: Evaluation, side: 'baseline' | 'candidate') {
     const ids = Object.keys(evaluation.scenarios);
     const result = evaluation[side];
+    const sameCases = (values: Record<string,unknown> | null | undefined) =>
+        !!values && Object.keys(values).length === ids.length &&
+        ids.every(id => Object.prototype.hasOwnProperty.call(values, id));
     return ids.length > 0 && ids.length === evaluation.case_count
+        && sameCases(evaluation.expected) && sameCases(result.outcomes) && sameCases(result.checks)
         && result.turn.state === 'completed'
         && ids.every(id => recordedCheck(evaluation, side, id) !== null)
         && result.score === ids.filter(id => result.checks?.[id]).length;
@@ -273,7 +277,10 @@ function ImprovementDetail({workspaceId, improvementId}: {workspaceId: string; i
     const reviewHash = item.review_sha256;
     const candidateHash = item.candidate_sha256;
     const evaluation = item.evaluation;
-    const scored = evaluation && hasCaseScores(evaluation, 'baseline') && hasCaseScores(evaluation, 'candidate');
+    const scored = evaluation && !!evaluation.baseline.turn.id && !!evaluation.candidate.turn.id &&
+        evaluation.baseline.turn.id !== evaluation.candidate.turn.id &&
+        (!evaluation.baseline.turn.run_id || evaluation.baseline.turn.run_id !== evaluation.candidate.turn.run_id) &&
+        hasCaseScores(evaluation, 'baseline') && hasCaseScores(evaluation, 'candidate');
     const canReview = item.state === 'ready' && !!reviewHash && !!candidateHash && scored &&
         evaluation.comparable && evaluation.improved && evaluation.candidate.score === evaluation.case_count &&
         evaluation.baseline.score !== null && evaluation.baseline.score < evaluation.candidate.score &&

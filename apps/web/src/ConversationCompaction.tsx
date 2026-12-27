@@ -42,6 +42,20 @@ function Editor({workspaceId,conversationId,targetId,messages,recorded,onRecorde
   const target=messages.find(item=>item.id===targetId);
   const choices=messages.filter(item=>item.sequence>1&&target&&item.sequence<=target.sequence);
   function invalidate(){setReview(null);setConfirmed(false);key.current=crypto.randomUUID();}
+  function matchesSource(next:CompactionPreview){
+    const summary=source?.native_summary;
+    const receipt=next.producer?.receipt;
+    return !!source && next.execution_authority===false && next.canonical_history_changed===false &&
+      next.source_sha256===source.source_sha256 && next.first_recent_sequence===source.first_recent_sequence &&
+      next.first_recent_sequence===choices.find(item=>item.id===cutoff)?.sequence &&
+      next.older_item_count===source.items.length && next.selected_excerpt_count===(useSummary?0:selected.length) &&
+      next.model_summary_generated===useSummary &&
+      (!useSummary || (!!summary && !!receipt && receipt.run_id===summary.run_id &&
+        receipt.turn_id===summary.turn_id && receipt.message_id===summary.message_id &&
+        receipt.context_sha256===summary.context_sha256 && receipt.response_sha256===summary.response_sha256 &&
+        receipt.call_manifest_sha256===summary.call_manifest_sha256 &&
+        receipt.input_selection_sha256===summary.input_selection_sha256));
+  }
   function selection():CompactionSelection{
     if(!source)throw Error('Load the exact history prefix first.');
     if(useSummary&&source.native_summary)return {first_recent_message_id:cutoff,excerpts:[],
@@ -70,8 +84,12 @@ function Editor({workspaceId,conversationId,targetId,messages,recorded,onRecorde
       <option value="">Choose cutoff</option>{choices.map(item=><option key={item.id} value={item.id}>Message {item.sequence}</option>)}
     </select></label>
     <button type="button" disabled={!cutoff||busy||disabled} onClick={()=>void action(async current=>{
+      invalidate();setSource(null);setSelected([]);setUseSummary(false);
       const next=await api.compactionSource(workspaceId,conversationId,targetId,cutoff);
-      if(current()){setSource(next);setSelected([]);setUseSummary(false);invalidate();}
+      if(!current())return;
+      if(next.execution_authority!==false||next.first_recent_sequence!==choices.find(item=>item.id===cutoff)?.sequence||
+         next.items.some((item,index)=>item.index!==index))throw Error('Source cutoff changed. Reload older source.');
+      setSource(next);
     })}>Load older source</button>
     {source&&<>
       {source.native_summary&&<label><input type="checkbox" checked={useSummary} disabled={busy||disabled}
@@ -90,20 +108,37 @@ function Editor({workspaceId,conversationId,targetId,messages,recorded,onRecorde
         disabled={busy||disabled} onChange={event=>{setConstraints(event.target.value);invalidate();}}/></label>
       <button type="button" disabled={busy||disabled||(!useSummary&&!selected.length)||!constraints.trim()}
         onClick={()=>void action(async current=>{
+          setConfirmed(false);setReview(null);
           const next=await api.previewCompaction(workspaceId,conversationId,targetId,selection());
-          if(current()){if(next.source_sha256!==source.source_sha256||next.model_summary_generated!==useSummary||
-             (useSummary&&(!source.native_summary||next.producer?.receipt?.run_id!==source.native_summary.run_id||
-             next.producer.receipt.response_sha256!==source.native_summary.response_sha256)))throw Error('History changed. Reload older source.');setReview(next);setConfirmed(false);}
+          if(!current())return;
+          if(!matchesSource(next))throw Error('History changed. Reload older source.');
+          setReview(next);
         })}>Preview exact derived context</button>
     </>}
     {review&&<><p>{review.original_utf8_bytes.toLocaleString()} → {review.derived_utf8_bytes.toLocaleString()} context bytes; recent items preserved: {review.recent_item_count}.</p>
-      <pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{review.derived_context}</pre>
+      <details><summary>Reviewed source and context</summary>
+        <p>From message {review.first_recent_sequence} · {review.selected_excerpt_count} older excerpts</p>
+        <p>Source <code dir="ltr">{review.source_sha256}</code></p>
+        <p>Context <code dir="ltr">{review.context_sha256}</code></p>
+      </details>
+      <pre dir="auto" style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{review.derived_context}</pre>
       <label><input type="checkbox" checked={confirmed} disabled={busy||disabled} onChange={event=>setConfirmed(event.target.checked)}/>
         I reviewed the {useSummary?'model summary':'excerpts'} and current constraints. Omitted older text will not be sent for this turn.</label>
       <ActionButton type="button" disabled={busy||disabled||!confirmed} onClick={()=>void action(async current=>{
+        if(!matchesSource(review)){
+          invalidate();throw Error('History changed. Reload older source.');
+        }
+        setConfirmed(false);
         const next=await api.confirmCompaction(workspaceId,conversationId,targetId,{...selection(),request_id:key.current,
           expected_selection_sha256:review.selection_sha256,confirm_current_constraints:true});
-        if(current()){setSaved(next.selection_sha256);setReview(null);setSource(null);onRecorded();}
+        if(!current())return;
+        if(!matchesSource(next)||next.selection_sha256!==review.selection_sha256||
+           next.profile!==review.profile||next.context_sha256!==review.context_sha256||
+           next.derived_context!==review.derived_context){
+          setReview(null);setSource(null);
+          throw Error('The saved selection could not be verified. Refresh the turn before continuing.');
+        }
+        setSaved(next.selection_sha256);setReview(null);setSource(null);onRecorded();
       })}>Pin reviewed compaction</ActionButton></>}
     {busy&&<p role="status">Reading or recording context…</p>}{error&&<p role="alert">{error}</p>}
   </details>;
