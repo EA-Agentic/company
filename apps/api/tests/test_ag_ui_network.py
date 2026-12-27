@@ -107,6 +107,18 @@ def test_network_revoke_closes_lease_and_reconnect_replays_only_unseen_events(tm
                 second = snapshot(lines, run_id, "dispatching")
                 final = snapshot(lines, run_id, "unknown")
                 assert len({cursor, second, final}) == 3 and not list(lines)
+            # A different process must resume from the durable cursor without
+            # process-local state, duplicating an event or replaying a model call.
+            with observer(database) as replica:
+                with replica.stream("GET", path, headers={"Last-Event-ID": second}) as resumed:
+                    lines = resumed.raise_for_status().iter_lines()
+                    assert snapshot(lines, run_id, "unknown") == final
+                    assert not list(lines)
+                assert replica.get(path, headers={"Last-Event-ID": final}).raise_for_status().content == b""
+                grant(False, 3)
+                assert replica.get(path, headers=resume).status_code == 404
+                assert peer.get(path, headers=resume).status_code == 404
+                grant(True, 4)
             assert peer.get(path, headers={"Last-Event-ID": final}).raise_for_status().content == b""
             # Regrant allows a new public-state lease. The original executor
             # generation no longer authorizes the private historical trace.
