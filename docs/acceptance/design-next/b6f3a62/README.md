@@ -37,3 +37,9 @@ python scripts/smoke_evaluation_drafts.py
 ```
 
 Continue the [ordered validation handoff](../../../design/next/CODEX_HANDOFF.md) from the first unmet prerequisite. Include the checks in the last column. Record pass, failure, blocked and unrun separately for the exact build. Preserve original data, credentials, volumes and the unsettled reservation. Use only disposable fixtures and avoid provider calls. Commit sanitized evidence to a separate develop PR. Preserve human review requirements.
+
+## Short drawer follow-up
+
+Source `52eddc3ae71a653e17cddf3a0222cd07056ef518`, tree `cd328837f0cc5c83ab1ad9542cccb2ea70049aed`. The [local finding in PR 291](https://github.com/EA-Agentic/company/pull/291) reproduced in both themes at 390 × 440. Two outlines per theme extended five CSS pixels past the bottom edge. The mobile drawer now reserves eight CSS pixels of scroll padding.
+
+The production build passed. The navigation smoke check now covers Tab and Shift+Tab at 390 × 440, 320 × 225 and 683 × 384, plus Escape and trigger focus. [All 16 geometry samples](drawer.json) passed with 224 target measurements on Chromium 138.0.7204.0. The comparison used the [local geometry probe](https://github.com/EA-Agentic/company/blob/163a0c7c4082e1964f8cce9aa50c8d65ebb5d7ea/docs/acceptance/design-next/e47ca8b/navigation_geometry.py) with its 12 non-extension cases and four additional short viewports at 100%. For Codex Local, rerun the original extension-based real 200% and 400% zoom cases on the integrated revision and report them separately. Browser zoom remains unverified on this change.
