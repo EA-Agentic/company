@@ -1,0 +1,704 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Close sections",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Find a page or action",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Home",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Assistant",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Work",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Inbox",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Team",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Knowledge",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Settings",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Agent Chat",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Projects",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Missions",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "Goals",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "target": "All workspaces",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Close sections",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Find a page or action",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Home",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Assistant",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Work",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Inbox",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Team",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Knowledge",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Settings",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Agent Chat",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Projects",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Missions",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "Goals",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "target": "All workspaces",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Close sections",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Find a page or action",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Home",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Assistant",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Work",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Inbox",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Team",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Knowledge",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Settings",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Agent Chat",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Projects",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Missions",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "Goals",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "target": "All workspaces",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Close sections",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Find a page or action",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Home",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Assistant",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Work",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Inbox",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Team",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Knowledge",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Settings",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Agent Chat",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Projects",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Missions",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "Goals",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "target": "All workspaces",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Agentic Company, all workspaces",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Switch workspace, current:\nD\nDemo\nCompany workspace",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Home",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Assistant",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Work",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Inbox",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Team",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Knowledge",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Settings",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Preview service release",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "target": "Community workshop",
+    "outline": "#c0efd6",
+    "background": "#142321",
+    "ratio": 12.8153,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Agentic Company, all workspaces",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Switch workspace, current:\nD\nDemo\nCompany workspace",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Home",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Assistant",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Work",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Inbox",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Team",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Knowledge",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Settings",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Preview service release",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "target": "Community workshop",
+    "outline": "#c0efd6",
+    "background": "#101b19",
+    "ratio": 13.8819,
+    "passed": true
+  }
+]

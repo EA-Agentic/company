@@ -222,7 +222,7 @@
 .agentic-company-ui .company-logo { object-fit:contain; flex:none; }
 .agentic-company-ui .ux-button svg { flex:none; vertical-align:middle; }
 .agentic-company-ui :focus-visible { outline:2px solid var(--ux-focus); outline-offset:3px; }
-.agentic-company-ui .workspace-sidebar :focus-visible { outline-color:var(--ux-nav-accent); }
+.agentic-company-ui :is(.workspace-sidebar, .workspace-mobile-dialog) :focus-visible { outline-color:var(--ux-nav-accent); }
 @media (prefers-reduced-motion:reduce) {
   .agentic-company-ui *, .agentic-company-ui *::before, .agentic-company-ui *::after {
     scroll-behavior:auto !important; transition-duration:0s !important; animation-duration:.01ms !important; animation-iteration-count:1 !important;

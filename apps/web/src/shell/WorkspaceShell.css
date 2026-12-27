@@ -101,8 +101,6 @@
 .workspace-mobile-links a {min-height:44px}
 .workspace-sidebar-account, .workspace-switcher-identity {overflow-wrap:anywhere}
 .app-section-nav a:focus-visible {outline-offset:-3px}
-.workspace-sidebar :focus-visible,
-.workspace-mobile-dialog :focus-visible { outline-color: var(--ux-nav-accent); }
 .workspace-project-shortcuts { display: grid; gap: 3px; }
 .workspace-project-shortcuts p {
   margin: 4px 12px;

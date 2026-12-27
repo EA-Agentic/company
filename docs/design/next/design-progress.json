@@ -87,7 +87,8 @@
       "evidence": [
         "ui/tokens.css · proposed color roles and legacy aliases",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/4b9181e/README.md"
+        "../../acceptance/design-next/4b9181e/README.md",
+        "../../acceptance/design-next/2e0ff01/README.md"
       ],
       "blockers": []
     },
@@ -297,7 +298,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "shell/WorkspaceShell.css · compact rail, touch targets and drawer",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/2e0ff01/README.md"
       ],
       "blockers": []
     },
@@ -1011,7 +1013,8 @@
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/4b9181e/README.md"
+        "../../acceptance/design-next/4b9181e/README.md",
+        "../../acceptance/design-next/2e0ff01/README.md"
       ],
       "blockers": [
         "Q16 real assistive-technology participant session not run",
