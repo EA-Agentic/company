@@ -185,7 +185,7 @@ export default function GoalsPanel({archived, workspaceId,goalId,navigate,missio
         <p>Open a report to see its review history and supporting evidence.</p></div></div>
       {goal.status==='active'&&<ActionForm className="goal-form goal-report-form" onSubmit={event=>{void report(event);}}><h4>Add a reported value</h4>
         <label>Measured value<input required inputMode="decimal" value={observationValue} onChange={event=>setObservationValue(event.target.value)} placeholder={`In ${goal.metric_unit}`}/></label>
-        <label>Basis for this report<textarea required minLength={10} maxLength={1000} rows={3} value={observationNote} onChange={event=>setObservationNote(event.target.value)} placeholder="Where did this value come from?"/></label>
+        <label>Basis for this report<textarea dir="auto" required minLength={10} maxLength={1000} rows={3} value={observationNote} onChange={event=>setObservationNote(event.target.value)} placeholder="Where did this value come from?"/></label>
         <p className="goal-form-note">This note is saved as unverified. A later independent review must check its source.</p>
         <button type="submit" disabled={busy}>{busy?'Saving…':'Save reported value'}</button></ActionForm>}
       {observations.length?<ul className="goal-observations">{observations.map(item=><li key={item.id} id={`goal-observation-${item.id}`}><div><strong>{item.measured_value} {goal.metric_unit}</strong>

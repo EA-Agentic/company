@@ -244,8 +244,8 @@ export default function ProjectsPanel({archived,  workspaceId, projectId, missio
         <ActionButton permission="edit" type="button" onClick={() => { setEditing(value => !value); setActionError(''); }}>{editing ? 'Cancel' : 'Edit project'}</ActionButton></div>
       {actionError && <p role="alert" className="project-alert">{actionError}</p>}
       {editing && <ActionForm className="project-create" onSubmit={event => { event.preventDefault(); void save(project.status); }}><h3>Edit project</h3>
-        <label>Project name<input required minLength={2} maxLength={120} value={editName} onChange={event => setEditName(event.target.value)}/></label>
-        <label>Description <span>(optional)</span><textarea rows={3} maxLength={500} value={editDescription} onChange={event => setEditDescription(event.target.value)}/></label>
+        <label>Project name<input dir="auto" required minLength={2} maxLength={120} value={editName} onChange={event => setEditName(event.target.value)}/></label>
+        <label>Description <span>(optional)</span><textarea dir="auto" rows={3} maxLength={500} value={editDescription} onChange={event => setEditDescription(event.target.value)}/></label>
         <label>Alternate names <span>(one per line)</span><textarea dir="auto" rows={2} maxLength={1451}
           value={editAliases} onChange={event => setEditAliases(event.target.value)}/></label>
         <div className="project-form-actions"><button type="submit" disabled={busy || editName.trim().length < 2}>{busy ? 'Saving…' : 'Save changes'}</button>

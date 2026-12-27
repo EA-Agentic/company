@@ -398,7 +398,7 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
     </div></div>
     {editorMode!=='none'&&<div className="knowledge-editor"><div className="knowledge-editor-heading"><h4>{editorMode==='create'?'New source':editorMode==='replace'?'Replace source from file':'Import a file'}</h4><button type="button" onClick={()=>{resetImportDraft();setEditorMode('none');}} disabled={busy}>Cancel</button></div>
       {editorMode==='create'?<ActionForm permission="edit" onSubmit={event=>{event.preventDefault();void create();}}>
-        <label>Title<input required maxLength={120} value={title} onChange={event=>setTitle(event.target.value)}/></label>
+        <label>Title<input dir="auto" required maxLength={120} value={title} onChange={event=>setTitle(event.target.value)}/></label>
         <label>Format<select value={format} onChange={event=>setFormat(event.target.value as 'text'|'markdown')}><option value="text">Text</option><option value="markdown">Markdown</option></select></label>
         <label>Access<select value={visibility} onChange={event=>setVisibility(event.target.value as 'private'|'workspace')}><option value="private">Only me</option><option value="workspace">Workspace members</option></select></label>
         <label className="knowledge-editor-text">Source text<textarea dir="auto" required maxLength={60000} value={content} onChange={event=>setContent(event.target.value)}/></label>

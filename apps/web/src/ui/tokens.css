@@ -246,3 +246,12 @@
 .agentic-company-ui .ux-badge {font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
 .agentic-company-ui .ux-entity-inspector-dialog :is(dt,dd) {margin-inline:0;overflow-wrap:anywhere}
 .agentic-company-ui .ux-entity-inspector-dialog dd {font-variant-numeric:tabular-nums}
+
+.agentic-company-ui .ux-writing-hint {
+  display:block;
+  color:var(--ux-muted);
+  font-size:var(--ux-type-label);
+  font-weight:400;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}

@@ -1,3 +1,4 @@
+import { GuidedTextarea } from './ui/GuidedTextarea';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ActionButton, useAccess } from './Access';
 import { api, type ConversationTurn, type OrgAgent, type SkillImprovement, type SkillImprovementSummary, type SkillSummary, type ConfigBranch, type SkillImprovementStage } from './api';
@@ -70,7 +71,7 @@ export function SkillImprovementDraft({workspaceId, missionId, taskId, feedbackV
             </div>
             {skills?.length === 0 && <p role="status">Activate a Skill in Team before proposing a revision.</p>}
             <label>Shareable feedback summary
-                <textarea required dir="auto" rows={3} minLength={15} maxLength={800} value={summary}
+                <GuidedTextarea minimum={15} required dir="auto" rows={3} minLength={15} maxLength={800} value={summary}
                     placeholder="Describe the change the Skill should make in similar tasks."
                     onChange={event => setSummary(event.target.value)} disabled={busy}/>
             </label>
@@ -203,7 +204,7 @@ function StageConfigurationChange({workspaceId,item,refresh}:{workspaceId:string
         {loaded&&!clean.length&&<p>No clean unprotected branch at the protected head. Create one in <a href={workspacePath(workspaceId,'settings')}>Configuration repository settings</a>.</p>}
         {clean.length>0&&<label>Native branch<select value={selected} disabled={busy} onChange={e=>{setSelected(e.target.value);setConfirmed(false)}}><option value="">Select a branch</option>{clean.map(b=><option key={b.name} value={b.name}>{b.name} · generation {b.generation}</option>)}</select></label>}
         {branch&&<p>Exact base: <code>{branch.head_commit_id}</code></p>}
-        <label>Shareable change reason<textarea value={reason} maxLength={1000} disabled={busy} onChange={e=>{setReason(e.target.value);setConfirmed(false)}}/></label>
+        <label>Shareable change reason<GuidedTextarea minimum={10} dir="auto" value={reason} maxLength={1000} disabled={busy} onChange={e=>{setReason(e.target.value);setConfirmed(false)}}/></label>
         <label><input type="checkbox" checked={confirmed} disabled={busy} onChange={e=>setConfirmed(e.target.checked)}/> Publish the exact reviewed candidate instructions to the workspace configuration repository.</label>
         <ActionButton permission="manage" disabled={busy||!branch||!confirmed||reason.trim().length<10} onClick={()=>void stage()}>Stage evaluated configuration change</ActionButton>
         {error&&<p role="alert">{error}</p>}

@@ -184,9 +184,9 @@ export default function MissionTaskBoard({ ownershipSlot, planSha, workspaceId, 
       {!taskId && !loading && !error && <details className="custom-task-details"><summary>Add a custom Task</summary>
       <ActionForm permission="edit" className="mission-task-create" onSubmit={e => { void createManual(e); }}>
         <p>Use this when the approved Plan needs an additional bounded Task.</p>
-        <label>Task title <input required maxLength={160} minLength={3} value={taskTitle}
+        <label>Task title <input dir="auto" required maxLength={160} minLength={3} value={taskTitle}
           onChange={e => setTaskTitle(e.target.value)} placeholder="Investigate the API failure" /></label>
-        <label>Expected result <input required maxLength={600} minLength={10} value={expectedResult}
+        <label>Expected result <input dir="auto" required maxLength={600} minLength={10} value={expectedResult}
           onChange={e => setExpectedResult(e.target.value)}
           placeholder="A grounded, reviewable recommendation or test result" /></label>
         {tasks.length > 0 && <label>Prerequisite <select value={dependsOn}
@@ -385,9 +385,9 @@ export default function MissionTaskBoard({ ownershipSlot, planSha, workspaceId, 
                   <option value="">Choose a specialist</option>
                   {availableSpecialists.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
                 </select></label>
-                <label>Question <textarea rows={2} maxLength={800} value={purpose}
+                <label>Question <textarea dir="auto" rows={2} maxLength={800} value={purpose}
                   onChange={e => setConsultPurpose(v => ({ ...v, [task.id]: e.target.value }))}/></label>
-                <label>Expected advice <textarea rows={2} maxLength={800} value={expected}
+                <label>Expected advice <textarea dir="auto" rows={2} maxLength={800} value={expected}
                   onChange={e => setConsultResult(v => ({ ...v, [task.id]: e.target.value }))}/></label>
                 <ActionButton permission="edit" disabled={busy || !consultAgent ||
                   (task.consultation_id !== null && task.attempts <= 1 && !selectedReturn) ||
@@ -414,7 +414,7 @@ export default function MissionTaskBoard({ ownershipSlot, planSha, workspaceId, 
             </>}
             {task.state === 'active' && !unknownConsultation && ['blocked', 'invalid'].includes(task.consultation_state ?? '') && <>
               <p>Consultation is unusable. Explicit rework is required; no fake response is accepted.</p>
-              <label>Rework reason <textarea rows={2} value={note} maxLength={1000}
+              <label>Rework reason <textarea dir="auto" rows={2} value={note} maxLength={1000}
                 onChange={e => setReviewNotes(v => ({ ...v, [task.id]: e.target.value }))}/></label>
               <ActionButton permission="edit" disabled={busy || note.trim().length < 10 ||
                 task.attempts >= task.attempt_limit}
@@ -431,9 +431,9 @@ export default function MissionTaskBoard({ ownershipSlot, planSha, workspaceId, 
                 <option value="">Choose an enabled Agent</option>
                 {availableSpecialists.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
               </select></label>
-              <label>Child scope <textarea value={delegatedPurpose} maxLength={800} rows={2}
+              <label>Child scope <textarea dir="auto" value={delegatedPurpose} maxLength={800} rows={2}
                 onChange={e => setDelegatePurpose(v => ({ ...v, [task.id]: e.target.value }))}/></label>
-              <label>Expected return <textarea value={delegatedResult} maxLength={800} rows={2}
+              <label>Expected return <textarea dir="auto" value={delegatedResult} maxLength={800} rows={2}
                 onChange={e => setDelegateResult(v => ({ ...v, [task.id]: e.target.value }))}/></label>
               <ActionButton permission="edit" disabled={busy || !sendTo ||
                 (task.delegation_depth ?? 0) >= (task.delegation_hop_limit ?? 3) ||

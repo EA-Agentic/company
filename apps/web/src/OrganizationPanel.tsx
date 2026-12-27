@@ -360,8 +360,8 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
                 event.preventDefault();
                 void act(async () => { await api.orgCreateAgent(workspaceId, agentName.trim(), agentRole.trim(), agentSkill ? [agentSkill] : []); setAgentName(''); setAgentRole(''); });
             }}>
-            <label>New Agent profile <input required minLength={2} maxLength={120} value={agentName} onChange={e => setAgentName(e.target.value)} placeholder="Agent name"/></label>
-            <label>Specialty <input required minLength={2} maxLength={120} value={agentRole} onChange={e => setAgentRole(e.target.value)} placeholder="Researcher, QA, DevOps…"/></label>
+            <label>New Agent profile <input dir="auto" required minLength={2} maxLength={120} value={agentName} onChange={e => setAgentName(e.target.value)} placeholder="Agent name"/></label>
+            <label>Specialty <input dir="auto" required minLength={2} maxLength={120} value={agentRole} onChange={e => setAgentRole(e.target.value)} placeholder="Researcher, QA, DevOps…"/></label>
             <label>Optional active advice skill <select value={agentSkill} onChange={e => setAgentSkill(e.target.value)}>
               <option value="">No skill</option>
               {availableSkills.filter(skill => skill.active).map(skill => <option key={skill.slug} value={skill.slug}>{skill.slug}</option>)}
@@ -422,8 +422,8 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
             {collabKind === 'consult' && autoSpecialist ? (<label>Required capability <input aria-label="Required capability" value={capability} maxLength={60} onChange={e => setCapability(e.target.value)} placeholder="research, debugging, php…"/></label>) : (<label>Recipient <select aria-label="Recipient" value={toId} onChange={e => setTarget(e.target.value)}>
                 {choices.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
               </select></label>)}
-            <label>Purpose <input value={collabPurpose} maxLength={800} onChange={e => setCollabPurpose(e.target.value)} placeholder="Describe the blocker or question"/></label>
-            <label>Expected result <input value={collabExpected} maxLength={800} onChange={e => setCollabExpected(e.target.value)} placeholder="What should the specialist return?"/></label>
+            <label>Purpose <input dir="auto" value={collabPurpose} maxLength={800} onChange={e => setCollabPurpose(e.target.value)} placeholder="Describe the blocker or question"/></label>
+            <label>Expected result <input dir="auto" value={collabExpected} maxLength={800} onChange={e => setCollabExpected(e.target.value)} placeholder="What should the specialist return?"/></label>
             <ActionButton permission="edit" type="button" disabled={busy ||
                     (collabKind === 'consult' && autoSpecialist
                         ? !/^[a-zA-Z][a-zA-Z0-9_.:-]{1,59}$/.test(capability.trim())

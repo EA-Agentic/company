@@ -146,8 +146,8 @@ function Registry({wid,edit,review,approve,manage}:{wid:string;edit:boolean;revi
             <option value="native">Native package</option><option value="agent_skills">Agent Skills ZIP</option></select></label>
           <label>Skill archive<input ref={fileInput} type="file" accept=".zip,application/zip" disabled={busy} onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
           <details><summary>Detached signature (if required by policy)</summary>
-            <label>Signer key ID<input maxLength={64} value={signatureKey} disabled={busy} onChange={e=>setSignatureKey(e.target.value)}/></label>
-            <label>Signature<input maxLength={88} value={signatureValue} disabled={busy} onChange={e=>setSignatureValue(e.target.value)}/></label>
+            <label>Signer key ID<input dir="ltr" spellCheck={false} maxLength={64} value={signatureKey} disabled={busy} onChange={e=>setSignatureKey(e.target.value)}/></label>
+            <label>Signature<input dir="ltr" spellCheck={false} maxLength={88} value={signatureValue} disabled={busy} onChange={e=>setSignatureValue(e.target.value)}/></label>
           </details>
           <UiButton disabled={busy||!file||Boolean(signatureKey)!==Boolean(signatureValue)} onClick={()=>file&&void action(async c=>{
             const sha=await archiveDigest(file);if(!c())return;
@@ -175,8 +175,8 @@ function Registry({wid,edit,review,approve,manage}:{wid:string;edit:boolean;revi
             <ul className="resource-history-list">{detail.files.map(f=><li key={f.path}><strong>{f.path}</strong><span>{f.size_bytes} bytes</span><code>{f.sha256}</code></li>)}</ul>
           </details>
           {detail.import?<p>Imported as pending Skill revision v{detail.import.revision_version}. Activation is separate.</p>:approve&&<>
-            <label>Native Skill title<input value={mapping.title} maxLength={100} disabled={busy} onChange={e=>updateMapping({title:e.target.value})}/></label>
-            <label>Native Skill description<textarea value={mapping.description} maxLength={600} disabled={busy} onChange={e=>updateMapping({description:e.target.value})}/></label>
+            <label>Native Skill title<input dir="auto" value={mapping.title} maxLength={100} disabled={busy} onChange={e=>updateMapping({title:e.target.value})}/></label>
+            <label>Native Skill description<textarea dir="auto" value={mapping.description} maxLength={600} disabled={busy} onChange={e=>updateMapping({description:e.target.value})}/></label>
             <label>Advisory scope<select value={mapping.scope} disabled={busy} onChange={e=>updateMapping({scope:e.target.value as RegistrySkillMapping['scope']})}>
               <option value="consultation">Consultation</option><option value="conversation">Conversation</option><option value="planning">Planning</option></select></label>
             <UiButton disabled={busy||!detail.signature_policy_satisfied||mapping.title.trim().length<3||mapping.description.trim().length<10}
@@ -207,7 +207,7 @@ function Registry({wid,edit,review,approve,manage}:{wid:string;edit:boolean;revi
         <label>Export format<select value={exportFormat} disabled={busy} onChange={e=>setExportFormat(e.target.value as RegistryPackageFormat)}>
           <option value="native">Native package</option><option value="agent_skills">Agent Skills ZIP</option></select></label>
         <label>License<input value={exportLicense} maxLength={120} disabled={busy} onChange={e=>setExportLicense(e.target.value)}/></label>
-        <label>Provenance<input value={exportProvenance} maxLength={500} disabled={busy} onChange={e=>setExportProvenance(e.target.value)}/></label>
+        <label>Provenance<input dir="auto" value={exportProvenance} maxLength={500} disabled={busy} onChange={e=>setExportProvenance(e.target.value)}/></label>
         <UiButton disabled={busy||!selectedRevision||!exportLicense.trim()||!exportProvenance.trim()} onClick={()=>selectedRevision&&void action(async c=>{
           const blob=await api.registrySkillExport(wid,selectedRevision,exportFormat,exportLicense,exportProvenance);
           if(!c())return;

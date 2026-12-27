@@ -105,7 +105,7 @@ export default function GoalSchedulePanel({ workspaceId, goal, onOpenReport }: {
             <h4>Report scheduled measurement</h4>
             <label>Check-in value<input inputMode="decimal" required value={value}
                 onChange={event => setValue(event.target.value)}/></label>
-            <label>Measurement evidence<textarea rows={3} required minLength={10} maxLength={1000} value={note}
+            <label>Measurement evidence<textarea dir="auto" rows={3} required minLength={10} maxLength={1000} value={note}
                 onChange={event => setNote(event.target.value)}/></label>
             <button type="submit" disabled={busy}>Save for review</button>
         </ActionForm>}

@@ -1,3 +1,4 @@
+import { GuidedTextarea } from './ui/GuidedTextarea';
 import CodeDiff from './CodeDiff';
 import { ActionButton, ActionForm } from './Access';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -132,12 +133,12 @@ export default function PatchProposalPanel({ workspaceId, missionId, onQueued }:
           </select>
         </label>
         <label>Relative source files, one path per line
-          <textarea aria-label="Patch file path" value={filePath} maxLength={2407} rows={2}
+          <textarea dir="ltr" spellCheck={false} aria-label="Patch file path" value={filePath} maxLength={2407} rows={2}
             placeholder="src/example.py" onChange={e => { setFilePath(e.target.value); setConsent(false); }} />
           {invalidFiles && <span role="alert">Use up to eight different paths of 300 characters or fewer.</span>}
         </label>
         <label>Requested change
-          <textarea aria-label="Patch instruction" value={instruction} rows={3} minLength={10} maxLength={1200}
+          <GuidedTextarea minimum={10} dir="auto" aria-label="Patch instruction" value={instruction} rows={3} minLength={10} maxLength={1200}
             placeholder="Describe the exact changes and what to preserve."
             onChange={e => setInstruction(e.target.value)} />
         </label>

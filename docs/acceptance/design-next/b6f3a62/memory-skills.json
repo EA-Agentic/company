@@ -1,0 +1,56 @@
+[
+  {
+    "width": 320,
+    "height": 740,
+    "theme": "light",
+    "status": "PASS",
+    "forwarded_writes": 0,
+    "intercepted_deletes": 2,
+    "intercepted_activations": 2
+  },
+  {
+    "width": 320,
+    "height": 740,
+    "theme": "dark",
+    "status": "PASS",
+    "forwarded_writes": 0,
+    "intercepted_deletes": 2,
+    "intercepted_activations": 2
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "status": "PASS",
+    "forwarded_writes": 0,
+    "intercepted_deletes": 2,
+    "intercepted_activations": 2
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "status": "PASS",
+    "forwarded_writes": 0,
+    "intercepted_deletes": 2,
+    "intercepted_activations": 2
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "light",
+    "status": "PASS",
+    "forwarded_writes": 0,
+    "intercepted_deletes": 2,
+    "intercepted_activations": 2
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "dark",
+    "status": "PASS",
+    "forwarded_writes": 0,
+    "intercepted_deletes": 2,
+    "intercepted_activations": 2
+  }
+]

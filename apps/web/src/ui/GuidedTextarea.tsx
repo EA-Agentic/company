@@ -1,0 +1,21 @@
+import { useId, type ComponentPropsWithRef } from 'react';
+
+type Props = Omit<ComponentPropsWithRef<'textarea'>, 'value'> & {
+    value: string;
+    minimum: number;
+};
+
+// Mirror the existing trimmed draft checks without changing native form validation.
+export function GuidedTextarea({ minimum, value, dir = 'auto', ...props }: Props) {
+    const id = useId();
+    const missing = Math.max(0, minimum - value.trim().length);
+    const description = [props['aria-describedby'], id].filter(Boolean).join(' ');
+    return <>
+        <textarea {...props} dir={dir} value={value} aria-describedby={description}/>
+        <small id={id} className="ux-writing-hint" aria-hidden="true">
+            {missing > 0
+                ? `Add ${missing} more character${missing === 1 ? '' : 's'} (minimum ${minimum} after trimming spaces).`
+                : `Minimum length met (${minimum} characters).`}
+        </small>
+    </>;
+}

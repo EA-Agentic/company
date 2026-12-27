@@ -1,3 +1,4 @@
+import { GuidedTextarea } from './ui/GuidedTextarea';
 import { ActionButton, ActionForm, useAccess } from './Access';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { api, ApiError, type SkillManifest, type SkillRevision, type SkillSummary } from './api';
@@ -223,18 +224,18 @@ export default function SkillBuilderPanel({ workspaceId, onSkillsChange }: {
     </div>}
     {access?.edit&&<details className="skill-propose"><summary>Propose a new skill or revision</summary>
     <ActionForm permission="edit" className="skill-builder-form" onSubmit={e => { void propose(e); }}>
-      <label>Skill ID <input value={slug} pattern="[a-z][a-z0-9-]{2,63}" required
+      <label>Skill ID <input dir="ltr" spellCheck={false} value={slug} pattern="[a-z][a-z0-9-]{2,63}" required
         maxLength={64} placeholder="incident-diagnosis" onChange={e => setSlug(e.target.value)} /></label>
-      <label>Title <input value={title} required minLength={3} maxLength={100}
+      <label>Title <input dir="auto" value={title} required minLength={3} maxLength={100}
         placeholder="Incident Diagnosis" onChange={e => setTitle(e.target.value)} /></label>
-      <label>Description <textarea value={description} required minLength={10} maxLength={600}
+      <label>Description <GuidedTextarea minimum={10} dir="auto" value={description} required minLength={10} maxLength={600}
         rows={2} onChange={e => setDescription(e.target.value)} /></label>
       <label>Execution scope <select value={scope} onChange={event=>setScope(event.currentTarget.value as SkillManifest['scope'])}>
         <option value="consultation">Specialist consultation</option>
         <option value="conversation">Assistant and Agent Chat</option>
         <option value="planning">Mission planning</option>
       </select></label>
-      <label>Guidance <textarea value={instructions} required
+      <label>Guidance <GuidedTextarea minimum={20} dir="auto" value={instructions} required
         minLength={20} maxLength={4000} rows={4}
         placeholder="Identify uncertainty and propose a safe next diagnostic."
         onChange={e => setInstructions(e.target.value)} /></label>

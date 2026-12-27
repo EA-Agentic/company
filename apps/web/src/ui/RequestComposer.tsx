@@ -9,7 +9,7 @@ export function RequestComposerLabel({htmlFor, children, className}: {
 }
 
 export function RequestComposerInput({id, value, onChange, placeholder, maxLength, rows = 2,
-    required = false, disabled = false, dir, textareaRef, describedBy}: {
+    required = false, disabled = false, dir = 'auto', textareaRef, describedBy}: {
     id: string;
     value: string;
     onChange: (value: string) => void;

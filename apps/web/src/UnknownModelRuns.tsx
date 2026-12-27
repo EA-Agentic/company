@@ -94,7 +94,7 @@ function ReceiptForm({workspaceId, run, busy, save}:{workspaceId:string;run:Unkn
       void save(()=>api.reconcileUnknownModelRun(workspaceId,run.run_id,{...data,request_id})).catch(cause=>
         setError(cause instanceof Error ? cause.message : 'Reviewed usage could not be recorded.'));
     }}>
-      <label>Evidence SHA-256 <input name="digest" pattern="[0-9a-fA-F]{64}" required/></label>
+      <label>Evidence SHA-256 <input dir="ltr" spellCheck={false} name="digest" pattern="[0-9a-fA-F]{64}" required/></label>
       {!run.receipt_has_call_fences&&<label>Number of calls <select value={count} onChange={event=>setCount(Number(event.target.value))}>
         {Array.from({length:run.receipt_call_limit ?? 0},(_, index)=><option key={index+1}>{index+1}</option>)}
       </select></label>}

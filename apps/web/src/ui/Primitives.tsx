@@ -12,10 +12,10 @@ export function UiEmpty({icon,title,children,action}:{icon?:IconName;title:strin
 }
 export function UiSectionState({state,children,onRetry,subject}:{subject?:string;state:'loading'|'error'|'forbidden'|'empty'|'ready'|'stale';children?:ReactNode;onRetry?:()=>void}){
   if(state==='ready')return <>{children}</>;
-  if(state==='loading')return <p className="ux-section-state" role="status" aria-busy="true">Loading…</p>;
+  if(state==='loading')return <p className="ux-section-state" role="status">{subject ? `Loading ${subject}…` : 'Loading…'}</p>;
   if(state==='error')return <div className="ux-section-state" role="alert"><span>Could not load this section.</span> {onRetry&&<UiButton aria-label={subject ? `Try again: ${subject}` : undefined} onClick={onRetry}>Try again</UiButton>}</div>;
   if(state==='forbidden')return <p className="ux-section-state" role="status">This section is unavailable for your access.</p>;
-  if(state==='stale')return <div className="ux-section-state" role="status">Showing previously loaded information. {onRetry&&<UiButton onClick={onRetry}>Refresh</UiButton>}</div>;
+  if(state==='stale')return <div className="ux-section-state" role="status">Showing previously loaded information. {onRetry&&<UiButton aria-label={subject ? `Refresh: ${subject}` : undefined} onClick={onRetry}>Refresh</UiButton>}</div>;
   return <p className="ux-section-state" role="status">Nothing here yet.</p>;
 }
 export function UiPanel({children,className='',...props}:HTMLAttributes<HTMLElement>){return <section {...props} className={`ux-panel ${className}`}>{children}</section>;}

@@ -97,7 +97,7 @@ export default function GoalMissionsPanel({ workspaceId, goal, missions, onMissi
     </div>
     {mode && canEdit && <ActionForm className="goal-form" onSubmit={event => { void submit(event); }}>
       {mode === 'create'
-        ? <label>Mission objective<textarea required minLength={10} maxLength={5000} rows={3}
+        ? <label>Mission objective<textarea dir="auto" required minLength={10} maxLength={5000} rows={3}
           value={objective} onChange={event => setObjective(event.target.value)}/></label>
         : <label>Existing mission<select required value={selected} onChange={event => setSelected(event.target.value)}>
           <option value="">Choose a mission</option>

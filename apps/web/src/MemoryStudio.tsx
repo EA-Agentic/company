@@ -93,7 +93,7 @@ function ProposalReview({workspaceId,proposal,onDecision}:{workspaceId:string;pr
     {pending&&<pre dir="auto">{proposal.content}</pre>}
     {access.edit&&(pending||proposal.state==='source_unavailable')&&<>
       {pending&&<>
-        <label>Optional correction<textarea maxLength={2000} value={edited} disabled={busy} onChange={event=>setEdited(event.target.value)}/></label>
+        <label>Optional correction<textarea dir="auto" maxLength={2000} value={edited} disabled={busy} onChange={event=>setEdited(event.target.value)}/></label>
         <label><input type="checkbox" checked={sharing} disabled={busy} onChange={event=>{setSharing(event.target.checked);setConfirm(false);}}/>Share saved memory with Workspace</label>
         {sharing&&<label><input type="checkbox" checked={confirm} disabled={busy} onChange={event=>setConfirm(event.target.checked)}/>I explicitly approve sharing this source-derived note.</label>}
         <label>Expires (optional)<input type="datetime-local" value={expiry} disabled={busy} onChange={event=>setExpiry(event.target.value)}/></label>
@@ -193,7 +193,7 @@ function Studio({workspaceId,onOpen,onSaved}:{workspaceId:string;onOpen:(id:stri
         setGraph(null);if(value.memory_record_id)onSaved(value.memory_record_id);}}/>)}</ul>:<p>No proposals.</p>)}
     {cursor&&<button type="button" disabled={busy} onClick={()=>void loadProposals(cursor)}>More proposals</button>}
     <h4>Current visible relationships</h4>
-    <label>Optional search query<input maxLength={120} value={query} disabled={busy} onChange={event=>{setQuery(event.target.value);setGraph(null);}}/></label>
+    <label>Optional search query<input dir="auto" maxLength={120} value={query} disabled={busy} onChange={event=>{setQuery(event.target.value);setGraph(null);}}/></label>
     <button type="button" disabled={busy} onClick={()=>void loadGraph()}>Load relationship graph</button>
     {busy&&<p role="status">Loading…</p>}{error&&<p role="alert">{error}</p>}
     {graph&&<><p>{graph.nodes.length} visible nodes · {graph.edges.length} relationships{graph.truncated?' · bounded result':''}</p>

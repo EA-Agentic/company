@@ -64,6 +64,7 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
   const previewTicket=useRef(0);
   const [searching,setSearching]=useState(false);
   const searchTicket=useRef(0);
+  const searchField=useRef<HTMLInputElement>(null);
   const [attemptedCreate,setAttemptedCreate]=useState(false);
   const [attemptedRevision,setAttemptedRevision]=useState(false);
   const createKey=useRef(crypto.randomUUID());
@@ -109,7 +110,7 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
       if(row.workspace_id!==workspaceId||row.id!==id||row.revision!==(revision??row.current_revision))
         throw new Error('This memory revision is unavailable. Refresh the list.');
       if(expected&&(row.revision!==expected.revision||row.content_sha256!==expected.content_sha256||row.expired||row.source_unavailable)){
-        setSelected(null);setHits(null);setPreview(null);setSearchError('This memory is no longer available at that revision. Search again.');return;
+        setSelected(null);clearResults();setSearchError('This memory is no longer available at that revision. Search again.');return;
       }
       setSelected(row);setRevisingSummary(false);setRevisionText(row.content);setRevisionExpiry(localExpiry(row.expires_at));
       setAttemptedRevision(false);revisionKey.current=crypto.randomUUID();setError('');}
@@ -123,6 +124,14 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
     window.addEventListener('agentic_company:permissions-refresh',clear);window.addEventListener('agentic_company:session-expired',clear);
     return()=>{context.current++;listTicket.current++;detailTicket.current++;searchTicket.current++;previewTicket.current++;window.removeEventListener('agentic_company:permissions-refresh',clear);window.removeEventListener('agentic_company:session-expired',clear);};},[workspaceId]);
 
+  function clearResults(){
+    searchTicket.current++;
+    previewTicket.current++;
+    setSearching(false);
+    setHits(null);
+    setPreview(null);
+    setSearchError('');
+  }
   async function search(){
     const ticket=++searchTicket.current;previewTicket.current++;setSearching(true);setSearchError('');setHits(null);setPreview(null);
     try {const result=await api.searchMemory(workspaceId,query.trim());if(ticket===searchTicket.current)setHits(result.items);}
@@ -150,7 +159,7 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
       source_turn_id:null,expires_at:utcExpiry(expiry)});
       if(epoch!==context.current||row.workspace_id!==workspaceId)return;
       setVisibility('private');createKey.current=crypto.randomUUID();setAttemptedCreate(false);setContent('');setExpiry('');setConfirmed(false);setCreating(false);
-      searchTicket.current++;previewTicket.current++;setHits(null);setPreview(null);setStudioEpoch(value=>value+1);await load();if(epoch===context.current)await open(row.id);}
+      clearResults();setStudioEpoch(value=>value+1);await load();if(epoch===context.current)await open(row.id);}
     catch(cause){if(epoch===context.current)setError(cause instanceof Error?cause.message:'Could not save memory');}
     finally{if(epoch===context.current)setBusy(false);}
   }
@@ -163,7 +172,7 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
       expected_version:selected.version,content:revisionText,source_turn_id:null,
       expires_at:utcExpiry(revisionExpiry)});
       if(epoch!==context.current||ticket!==detailTicket.current||row.id!==selected.id||row.workspace_id!==workspaceId)return;
-      revisionKey.current=crypto.randomUUID();setAttemptedRevision(false);searchTicket.current++;previewTicket.current++;setHits(null);setPreview(null);setStudioEpoch(value=>value+1);await load();if(epoch===context.current)await open(row.id);}
+      revisionKey.current=crypto.randomUUID();setAttemptedRevision(false);clearResults();setStudioEpoch(value=>value+1);await load();if(epoch===context.current)await open(row.id);}
     catch(cause){if(epoch===context.current)setError(cause instanceof Error?cause.message:'Could not save memory revision');}
     finally{if(epoch===context.current)setBusy(false);}
   }
@@ -194,18 +203,23 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
 
   function summarySaved(row:MemoryRecord, ticket:number){
     if(ticket!==detailTicket.current)return;
-    setRevisingSummary(false);searchTicket.current++;previewTicket.current++;
-    setHits(null);setPreview(null);setStudioEpoch(value=>value+1);void load();void open(row.id);
+    setRevisingSummary(false);clearResults();setStudioEpoch(value=>value+1);void load();void open(row.id);
   }
   const summaryTicket=detailTicket.current;
 
   return <section className="memory-panel" aria-label="Workspace memory">
     <p>Store a note you reviewed. Private is the default. Model suggestions keep their source label. Only explicitly selected notes enter Agent context.</p>
-    <form className="memory-search" onSubmit={event=>{event.preventDefault();void search();}}><label>Search memory<input required maxLength={120} value={query} placeholder="Find a note or preference" onChange={event=>setQuery(event.target.value)}/></label><button type="submit" disabled={searching||!query.trim()}>Search</button></form>
+    <form className="memory-search" onSubmit={event=>{event.preventDefault();void search();}}><label>Search memory<input ref={searchField} dir="auto" required maxLength={120} value={query} placeholder="Find a note or preference" onChange={event=>{clearResults();setQuery(event.target.value);}}/></label><button type="submit" disabled={searching||!query.trim()}>Search</button></form>
     {searching&&<p role="status">Searching memories…</p>}{searchError&&<p role="alert">{searchError}</p>}
-    {hits&&(hits.length===0?<p>No matching memory.</p>:<ul>{hits.map(hit=><li key={hit.record_id}><button type="button" onClick={()=>void open(hit.record_id,undefined,hit)}>{memoryKind(hit.kind)} · revision {hit.revision} · {memoryBasis(hit.confidence_basis)}</button><button type="button" onClick={()=>void previewHit(hit)}>Preview reference</button><p>{hit.snippet}</p></li>)}</ul>)}
-    {preview&&<div role="status"><p>Reference preview only. This text was not sent to a model.</p><pre>{preview.items[0].text}</pre></div>}
-    <MemoryStudioPanel key={workspaceId+':'+studioEpoch} workspaceId={workspaceId} onOpen={id=>void open(id)} onSaved={id=>{searchTicket.current++;previewTicket.current++;setHits(null);setPreview(null);void load();void open(id);}}/>
+    {hits && <div className="knowledge-hit-summary">
+      <span role="status">{hits.length ? `${hits.length} ${hits.length===1?'match':'matches'} shown` : 'No matching memory.'}</span>
+      <button type="button" className="text-button" onClick={()=>{
+        clearResults();setQuery('');searchField.current?.focus();
+      }}>Clear memory search</button>
+    </div>}
+    {hits&&hits.length>0&&(<ul>{hits.map(hit=><li key={hit.record_id}><button type="button" onClick={()=>void open(hit.record_id,undefined,hit)}>{memoryKind(hit.kind)} · revision {hit.revision} · {memoryBasis(hit.confidence_basis)}</button><button type="button" onClick={()=>void previewHit(hit)}>Preview reference</button><p dir="auto">{hit.snippet}</p></li>)}</ul>)}
+    {preview&&<div role="status"><p>Reference preview only. This text was not sent to a model.</p><pre dir="auto">{preview.items[0].text}</pre></div>}
+    <MemoryStudioPanel key={workspaceId+':'+studioEpoch} workspaceId={workspaceId} onOpen={id=>void open(id)} onSaved={id=>{clearResults();void load();void open(id);}}/>
     <div className="memory-toolbar"><div><h3 tabIndex={-1} ref={heading}>Saved memories</h3><p>Current notes you can read in this workspace.</p></div><div><ActionButton permission="edit" type="button" className="memory-new-button" aria-expanded={creating} disabled={busy} onClick={()=>{
         if(creating&&!attemptedCreate){setVisibility('private');setConfirmed(false);setContent('');setExpiry('');}
         setCreating(value=>!value);
@@ -220,7 +234,7 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
         <label>Access<select value={visibility} disabled={attemptedCreate} onChange={event=>{setVisibility(event.target.value as MemoryRecord['visibility']);setConfirmed(false);}}>
           <option value="private">Only me</option><option value="workspace">Workspace members</option></select></label>
         {visibility==='workspace'&&<label className="memory-create-share"><input type="checkbox" checked={confirmed} disabled={attemptedCreate} onChange={event=>setConfirmed(event.target.checked)}/> I approve sharing this memory with Workspace members.</label>}
-        <label className="memory-create-main">Memory text<textarea required maxLength={2000} value={content} disabled={attemptedCreate} onChange={event=>setContent(event.target.value)}/></label>
+        <label className="memory-create-main">Memory text<textarea dir="auto" required maxLength={2000} value={content} disabled={attemptedCreate} onChange={event=>setContent(event.target.value)}/></label>
         <label>Expires (optional)<input type="datetime-local" value={expiry} disabled={attemptedCreate} onChange={event=>setExpiry(event.target.value)}/></label>
         <ActionButton permission="edit" type="submit" disabled={busy||visibility==='workspace'&&!confirmed}>{attemptedCreate?'Retry same save':'Save memory'}</ActionButton>
       </ActionForm>
@@ -259,7 +273,7 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
             conversationId={selected.source_conversation_id} revision={selected} onSaved={row=>summarySaved(row,summaryTicket)}/>}
         </>:<>
         <ActionForm permission="edit" onSubmit={event=>{event.preventDefault();void revise();}}>
-          <label>Correct memory<textarea required maxLength={2000} value={revisionText} disabled={attemptedRevision} onChange={event=>setRevisionText(event.target.value)}/></label>
+          <label>Correct memory<textarea dir="auto" required maxLength={2000} value={revisionText} disabled={attemptedRevision} onChange={event=>setRevisionText(event.target.value)}/></label>
           <label>Expires (optional)<input type="datetime-local" value={revisionExpiry} disabled={attemptedRevision} onChange={event=>setRevisionExpiry(event.target.value)}/></label>
           <p>A correction creates a new self-reported revision and supersedes the current one.</p>
           <ActionButton permission="edit" type="submit" disabled={busy}>{attemptedRevision?'Retry same correction':'Save correction'}</ActionButton>

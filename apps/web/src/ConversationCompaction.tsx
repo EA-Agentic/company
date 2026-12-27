@@ -86,7 +86,7 @@ function Editor({workspaceId,conversationId,targetId,messages,recorded,onRecorde
           onChange={event=>{setSelected(old=>event.target.checked?[...old,item.index]:old.filter(value=>value!==item.index));invalidate();}}/>
         {item.role} #{item.index}: {item.preview}
       </label>)}</div></>}
-      <label>Current constraints to preserve<textarea rows={4} maxLength={2000} value={constraints}
+      <label>Current constraints to preserve<textarea dir="auto" rows={4} maxLength={2000} value={constraints}
         disabled={busy||disabled} onChange={event=>{setConstraints(event.target.value);invalidate();}}/></label>
       <button type="button" disabled={busy||disabled||(!useSummary&&!selected.length)||!constraints.trim()}
         onClick={()=>void action(async current=>{

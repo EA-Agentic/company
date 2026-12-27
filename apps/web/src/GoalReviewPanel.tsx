@@ -1,3 +1,4 @@
+import { GuidedTextarea } from './ui/GuidedTextarea';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {ActionForm,useAccess} from './Access';
 import {api,type GoalProgress,type GoalReview,type KnowledgeHit} from './api';
@@ -97,9 +98,9 @@ export default function GoalReviewPanel({workspaceId,goalId,observationId,indepe
       <label>Decision<select value={verdict} disabled={busy} onChange={event=>setVerdict(event.target.value as GoalReview['verdict'])}>
         <option value="accepted">Accept with evidence</option><option value="rejected">Reject report</option>
       </select></label>
-      <label>Reason<textarea required rows={3} minLength={20} maxLength={1000} value={reason} disabled={busy} onChange={event=>setReason(event.target.value)}/></label>
+      <label>Reason<GuidedTextarea minimum={20} dir="auto" required rows={3} minLength={20} maxLength={1000} value={reason} disabled={busy} onChange={event=>setReason(event.target.value)}/></label>
       {verdict==='accepted'&&<div>
-        <label>Find a shared citation<input type="search" maxLength={120} value={query} disabled={busy||searching} onChange={event=>setQuery(event.target.value)}/></label>
+        <label>Find a shared citation<input dir="auto" type="search" maxLength={120} value={query} disabled={busy||searching} onChange={event=>setQuery(event.target.value)}/></label>
         <button type="button" disabled={busy||searching||!query.trim()} onClick={()=>void search()}>{searching?'Searching…':'Search shared sources'}</button>
         {!!results?.length&&<ul className="goal-review-citations">{results.map(hit=><li key={hit.source_id}>
           <button type="button" disabled={busy} aria-pressed={citation?.source_id===hit.source_id} onClick={()=>setCitation(hit)}>{hit.source_title}</button>

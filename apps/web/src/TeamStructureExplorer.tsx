@@ -38,7 +38,7 @@ export default function TeamStructureExplorer({workspaceId,agents,teams,relation
     {stale&&<p role="status">Showing the last loaded structure. Refresh activity before relying on changes.</p>}
     {projection.omittedReferences>0&&<p role="status">Some references are outside the loaded Workspace data and are not shown.</p>}
     {(view==='list'||visible.nodes.length>80)&&<div className="ux-team-roster-tools">
-      <label>Find an Agent<input type="search" value={query} onChange={event=>{setQuery(event.target.value);setPage(0);}} placeholder="Name, role or team…"/></label>
+      <label>Find an Agent<input dir="auto" type="search" value={query} onChange={event=>{setQuery(event.target.value);setPage(0);}} placeholder="Name, role or team…"/></label>
       <label>Profile status<select aria-label="Profile status" value={status} onChange={event=>{setStatus(event.target.value);setPage(0);}}><option value="">All profiles</option><option value="enabled">Enabled</option><option value="disabled">Disabled</option></select></label>
       <span role="status">{filtered.length} of {agents.length} profiles</span>
     </div>}

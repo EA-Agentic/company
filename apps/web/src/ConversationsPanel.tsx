@@ -1,3 +1,4 @@
+import { GuidedTextarea } from './ui/GuidedTextarea';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ClipboardEvent } from 'react';
 import { ActionButton, ActionForm, useAccess } from './Access';
 import { api, ApiError, type AssistantSettings, type Conversation, type ConversationMessage, type ConversationReadiness as ConversationReadinessData, type ConversationTurn, type MessageAttachmentRef, type OrgAgent, type Project, type ProjectExecution, type ProjectContext, type SelectedReferences, type ToolGrant } from './api';
@@ -1335,7 +1336,7 @@ function TaskFromResponse({ workspaceId, conversationId, turnId, savedTaskId, re
       <p>Review this draft before saving. Tasks are visible to workspace members; this response is private.</p>
       <ActionForm permission="edit" onSubmit={event => { event.preventDefault(); void create(); }}>
         <label>Task title<input dir="auto" required minLength={3} maxLength={400} value={title} disabled={attempted} onChange={event => setTitle(event.target.value)}/></label>
-        <label>Expected result<textarea dir="auto" required minLength={10} maxLength={600} value={expectedResult} disabled={attempted} onChange={event => setExpectedResult(event.target.value)}/></label>
+        <label>Expected result<GuidedTextarea minimum={10} dir="auto" required minLength={10} maxLength={600} value={expectedResult} disabled={attempted} onChange={event => setExpectedResult(event.target.value)}/></label>
         <p>Owner: you. The task is saved as pending; no Agent work starts automatically.</p>
         <ActionButton permission="edit" type="submit" disabled={busy}>{busy ? 'Saving…' : attempted ? 'Retry same request' : 'Save task'}</ActionButton>
       </ActionForm>
@@ -1379,7 +1380,7 @@ function RememberResponse({ workspaceId, turnId, responseText }: {
     {saved ? <p>Private memory saved as a model suggestion. <a href={workspacePath(workspaceId, 'knowledge')}>Open Knowledge → Memory</a></p> : <>
       <p>Review and correct the text. This stays private and unverified; it is not added to Agent context automatically.</p>
       <ActionForm permission="edit" onSubmit={event => { event.preventDefault(); void remember(); }}>
-        <label>Memory text<textarea required maxLength={2000} value={content} disabled={attempted} onChange={event => setContent(event.target.value)}/></label>
+        <label>Memory text<textarea dir="auto" required maxLength={2000} value={content} disabled={attempted} onChange={event => setContent(event.target.value)}/></label>
         <ActionButton permission="edit" type="submit" disabled={busy}>{attempted ? 'Retry same save' : 'Save private memory'}</ActionButton>
       </ActionForm>
       {error && <p role="alert">{error}</p>}
