@@ -662,7 +662,8 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
             'items': [{'cursor': i, 'run_id': rid, 'run_version': i, 'state': state,
                        'occurred_at': '2026-01-01T00:00:00Z'} for i, state in enumerate(['queued', 'cancelled'], 1)]}
         # An incomplete history envelope must not expose unrelated attempts.
-        load_attempts = details.get_by_role('button', name='Load recorded attempts')
+        attempts_panel = details.get_by_role('region', name='Recorded Run attempts')
+        load_attempts = attempts_panel.get_by_role('button', name='Load recorded attempts')
         read_events = details.get_by_role('button', name='Read state events')
         load_attempts.press('Enter')
         expect(details).to_contain_text('Current Run changed. Refresh Run details first.')
@@ -687,9 +688,9 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
         projected[events_path + '?after=1'] = dict(full, items=full['items'][1:])
         read_events.press('Enter')
         expect(replay).to_contain_text('1 of 1 on this page · queued')
-        details.get_by_role('button', name='Next events', exact=True).press('Enter')
+        attempts_panel.get_by_role('button', name='Next events', exact=True).press('Enter')
         expect(replay).to_contain_text('1 of 1 on this page · cancelled')
-        details.get_by_role('button', name='Previous events', exact=True).press('Enter')
+        attempts_panel.get_by_role('button', name='Previous events', exact=True).press('Enter')
         expect(replay).to_contain_text('1 of 1 on this page · queued')
         assert len(stops) == 1
         details.locator('summary').first.press('Enter')

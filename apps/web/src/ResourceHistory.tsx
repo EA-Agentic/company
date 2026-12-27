@@ -36,6 +36,10 @@ export default function ResourceHistory({workspaceId, resourceId, kind, refreshV
     sequence.current++; setRows([]); setNext(null); setCurrent(null); setFrom(''); setTo('');
     setDiff(null); setDefinition(null); setDeps(null); setError(''); setBusy(false); setLoaded(false);
   }
+  function withdraw(message:string) {
+    clear();
+    setError(message);
+  }
   async function load(before?:number) {
     const ticket=++sequence.current, context=readContextVersion();
     setBusy(true);setError('');setDiff(null);setDefinition(null);setDeps(null);
@@ -47,13 +51,25 @@ export default function ResourceHistory({workspaceId, resourceId, kind, refreshV
         const ref=reference(row);
         return ref===null || belongs(ref,scope);
       });
-      if (incoming.length!==page.items.length) throw Error('Unexpected resource scope');
-      setRows(prior=>before===undefined?incoming:[...prior,...incoming.filter(item=>!prior.some(p=>p.revision_number===item.revision_number))]);
+      const existing=before===undefined?[]:rows;
+      const seen=new Set(existing.map(reference).map(ref=>ref?.revision_id));
+      let upper=before??Infinity;
+      if(incoming.length!==page.items.length)throw Error('Unexpected resource scope');
+      for(const row of incoming){
+        const ref=reference(row);
+        if(!Number.isSafeInteger(row.revision_number)||row.revision_number<1||row.revision_number>=upper||
+           (ref&&seen.has(ref.revision_id)))throw Error('Inconsistent revision history');
+        if(ref)seen.add(ref.revision_id);
+        upper=row.revision_number;
+      }
+      if(page.next_before_version!==null&&(!incoming.length||page.next_before_version!==upper))
+        throw Error('Invalid history cursor');
+      setRows([...existing,...incoming]);
       setNext(page.next_before_version);
       if ('current_profile_version' in page) setCurrent({version:page.current_profile_version,recorded:page.current_recorded});
       setLoaded(true);
       if (before===undefined) {setFrom('');setTo('');}
-    } catch { if(ticket===sequence.current&&context===readContextVersion()) setError('History unavailable. Refresh to recheck access and integrity.'); }
+    } catch { if(ticket===sequence.current&&context===readContextVersion()) withdraw('History unavailable. Refresh to recheck access and integrity.'); }
     finally {if(ticket===sequence.current)setBusy(false);}
   }
   useEffect(()=>{
@@ -79,9 +95,15 @@ export default function ResourceHistory({workspaceId, resourceId, kind, refreshV
       if(ticket!==sequence.current||context!==readContextVersion())return;
       if(!belongs(profile,scope)||profile.revision_id!==target.revision_id||profile.content_sha256!==target.content_sha256||
          dependencies.agent_revision.revision_id!==target.revision_id||dependencies.agent_revision.content_sha256!==target.content_sha256||
-         !belongs(dependencies.agent_revision,scope))throw Error('Revision changed');
+         !belongs(dependencies.agent_revision,scope)||profile.revision_number!==target.revision_number||
+         dependencies.agent_revision.revision_number!==target.revision_number||
+         dependencies.resolution!=='current_not_historical_lock'||
+         dependencies.items.some(item=>item.state==='unavailable'?item.revision!==null:
+           item.state!=='active'||!item.revision||item.revision.workspace_id!==workspaceId||
+           item.revision.resource_kind!=='skill'||item.revision.resource_id!==item.slug))
+        throw Error('Revision changed');
       setDefinition(profile.definition);setDeps(dependencies);
-    } catch {if(ticket===sequence.current&&context===readContextVersion())setError('Exact revision or dependencies unavailable.');}
+    } catch {if(ticket===sequence.current&&context===readContextVersion())withdraw('Exact revision or dependencies unavailable. Refresh history.');}
     finally {if(ticket===sequence.current)setBusy(false);}
   }
   async function compare() {
@@ -94,9 +116,10 @@ export default function ResourceHistory({workspaceId, resourceId, kind, refreshV
       if(ticket!==sequence.current||context!==readContextVersion())return;
       if(!belongs(result.from,scope)||!belongs(result.to,scope)||result.from.revision_id!==left.revision_id||
          result.to.revision_id!==right.revision_id||result.from.content_sha256!==left.content_sha256||
-         result.to.content_sha256!==right.content_sha256)throw Error('Revision changed');
+         result.to.content_sha256!==right.content_sha256||result.from.revision_number!==left.revision_number||
+         result.to.revision_number!==right.revision_number)throw Error('Revision changed');
       setDiff(result);
-    }catch{if(ticket===sequence.current&&context===readContextVersion())setError('Exact comparison unavailable. Refresh history.');}
+    }catch{if(ticket===sequence.current&&context===readContextVersion())withdraw('Exact comparison unavailable. Refresh history.');}
     finally{if(ticket===sequence.current)setBusy(false);}
   }
   function change(setter:(value:string)=>void,value:string) {
