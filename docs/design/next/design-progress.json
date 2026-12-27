@@ -163,7 +163,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/Primitives.tsx · destructive variant, disabled actions and invalid fields",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -178,7 +179,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/Primitives.tsx · busy and scope-specific retry states",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -314,7 +316,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "App.tsx · current count and separate workspace category even without description",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -344,7 +347,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/CommandMenu.css · selected option and scoped search labels",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -375,7 +379,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkspaceDashboard.tsx · pending decision precedes the request",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -421,7 +426,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "AssistantDesk.css · distinct context panel and wrapping attachments",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -466,7 +472,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ManualTasks.css · reading order, optional fields and failure recovery",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -526,7 +533,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ProjectsPanel.css + GoalsPanel.css · separate purpose from supporting work",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -586,7 +594,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "SkillBuilderPanel.css · revision reading and active comparison",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -602,7 +611,8 @@
       "evidence": [
         "SkillImprovements.css · responsive side-by-side comparison",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/445e094/README.md"
+        "../../acceptance/design-next/445e094/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": [
         "Integrated service review and independent evaluation evidence pending. G06 requires G03."
@@ -649,7 +659,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "MemoryPanel.css · proposal, relationship and removal presentation",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -709,7 +720,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkbenchJobsPanel.tsx · operator transfer and completed output",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -724,7 +736,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "CodeDiff.tsx + PatchProposalPanel.css · LTR diff, static and functional evidence",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -754,7 +767,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ModelConnections.css · endpoint, profiles and budget details",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -799,7 +813,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkspaceFlow.css · bound lifecycle and isolate repository references",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -859,7 +874,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "NativeEvaluationPanel.tsx · table semantics, changed checks without declaring success",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -904,7 +920,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkspaceDashboard.tsx · failed-read recovery, no automatic write replay",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": []
     },
@@ -920,7 +937,8 @@
       "evidence": [
         "ui/Primitives.tsx · keyboard restoration, focus and narrow reflow",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/4b9181e/README.md"
+        "../../acceptance/design-next/4b9181e/README.md",
+        "../../acceptance/design-next/b6f3a62/README.md"
       ],
       "blockers": [
         "P07-F01 scoped reproduction passed. Integrated accessibility and reflow coverage remains open."
