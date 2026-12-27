@@ -137,20 +137,29 @@ def verify_retention_history(row, events):
         generation += 1
     if (row.status == "archived") != bool(generation % 2):
         raise ValueError("Archive state differs from retention history")
+    return generation
+
+
+def _verified_generation(session, row):
+    from agentic_company.db import ArtifactRetentionEventRow as Event
+
+    # A matching last action cannot establish that the earlier chain is intact.
+    events = session.scalars(select(Event).where(Event.workspace_id == row.workspace_id,
+        Event.artifact_id == row.id).order_by(Event.generation).execution_options(yield_per=128))
+    try:
+        return verify_retention_history(row, events)
+    except ValueError:
+        raise HTTPException(409, "Retention history differs from the selected upload") from None
+    finally:
+        events.close()
 
 
 def _review(session, row, days):
-    from agentic_company.db import ArtifactRetentionEventRow as Event
-
-    last = session.scalar(select(Event).where(Event.workspace_id == row.workspace_id,
-        Event.artifact_id == row.id).order_by(Event.generation.desc()).limit(1))
-    if ((row.status == "archived") != bool(last and last.action == "archive") or
-            last and (last.actor != row.owner_principal_id or last.content_sha256 != row.sha256)):
-        raise HTTPException(409, "Retention history differs from the selected upload")
+    generation = _verified_generation(session, row)
     if row.status == "active" and utc_timestamp(row.created_at) > datetime.now(timezone.utc) - timedelta(days=days):
         raise HTTPException(409, "Upload is newer than the selected age")
     _assert_unreferenced(session, row.workspace_id, row.id)
-    review = _decision(row, last.generation if last else 0,
+    review = _decision(row, generation,
                        "restore" if row.status == "archived" else "archive", days)
     return {"review": review, "review_sha256": digest(review)}
 
@@ -170,6 +179,7 @@ def apply_retention(session, wid, aid, actor, payload):
                 prior.review_sha256 != payload.expected_review_sha256 or prior.older_than_days != payload.older_than_days
                 or prior.content_sha256 != row.sha256):
             raise HTTPException(409, "Retention request identity already used")
+        _verified_generation(session, row)
         event = prior
     else:
         current = _review(session, row, payload.older_than_days)

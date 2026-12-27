@@ -616,8 +616,14 @@ def acceptance(source, target, directory, *, prebuilt=False, capacity=False):
     target.up()
     target.smoke()
     startup_seconds = time.monotonic() - started
-    api(target, "GET", path, 401, admin)
+    for old_identity in identities.values():
+        api(target, "GET", path, 401, old_identity)
     renewed = seed_sessions(target)
+    # A restored session and an old version must never reactivate a disabled connection.
+    enable_path = path + "/model-connections/" + str(UUID(disabled["id"])) + "/enable"
+    api(target, "POST", enable_path, 401, admin, {"expected_version": disabled["version"]})
+    api(target, "POST", enable_path, 403, renewed["editor"], {"expected_version": disabled["version"]})
+    api(target, "POST", enable_path, 409, renewed["admin"], {"expected_version": disabled["version"] - 1})
     # Idempotent create checks the restored envelope without enabling it or contacting a provider.
     assert api(target, "POST", path + "/model-connections", 201, renewed["admin"], updated) == disabled
     print("Synthetic credential replacement, disable and restored envelope: PASS")
@@ -671,6 +677,7 @@ def capacity_receipt(metrics):
         fields = ("p50_ms", "p95_ms", "max_ms", "requests_per_second")
         if (not isinstance(sample, dict) or type(sample.get("count")) is not int or sample["count"] != count
                 or any(type(sample.get(k)) not in (float, int) or not 0 <= sample[k] < math.inf for k in fields)
+                or sample["requests_per_second"] <= 0
                 or not sample["p50_ms"] <= sample["p95_ms"] <= sample["max_ms"]):
             raise ValueError("Invalid capacity sample")
         result[key] = {"count": count, **{k: sample[k] for k in fields}}
@@ -710,13 +717,17 @@ def recovery_receipt(directory, revision, *, capacity):
                    "reject_nonempty_database", "restored_sessions_invalid", "restored_invitation_revoked",
                    "restore_review_fence", "disabled_provider_recovery", "archived_upload_recovery", "restored_scope", "restored_http_smoke"],
     }
+    if any(type(value) not in (float, int) or not 0 <= value < math.inf
+           for value in report["timings_seconds"].values()):
+        raise ValueError("Invalid recovery timing")
     if capacity:
         report["checks"].extend(("watch_recovery", "expired_planner_claim", "bounded_http_concurrency"))
         metrics = json.loads((directory / "capacity-restored.json").read_text())
         report["capacity"] = capacity_receipt(metrics)
         replay = metrics["post_restore_replay"]
-        if (replay.get("requests") != 24 or not 0 <= replay["p95_ms"] <= replay["max_ms"] < math.inf
-                or any(type(replay[k]) not in (int, float) for k in ("p95_ms", "max_ms"))):
+        if (not isinstance(replay, dict) or type(replay.get("requests")) is not int or replay["requests"] != 24
+                or any(type(replay.get(k)) not in (int, float) for k in ("p95_ms", "max_ms"))
+                or not 0 <= replay["p95_ms"] <= replay["max_ms"] < math.inf):
             raise ValueError("Invalid restored replay sample")
         report["capacity"]["post_restore_replay"] = {k: replay[k] for k in ("requests", "p95_ms", "max_ms")}
         report["checks"].append("post_restore_idempotency")

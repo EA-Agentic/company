@@ -90,6 +90,13 @@ def test_recovery_receipt_keeps_only_the_synthetic_result_and_checks_source(monk
         "database_revision": "fixture-schema", "api_image_id": image["image_id"],
         "files": {"database.dump": "c" * 64},
     })
+    timing_path = tmp_path / "recovery-timings.json"
+    original = timing_path.read_text()
+    for bad in (-1, True, float("inf"), "2"):
+        timing_path.write_text(json.dumps({**json.loads(original), "empty_restore_seconds": bad}))
+        with pytest.raises(ValueError, match="Invalid recovery timing"):
+            rehearsal.recovery_receipt(tmp_path, revision, capacity=False)
+    timing_path.write_text(original)
     report = rehearsal.recovery_receipt(tmp_path, revision, capacity=False)
     assert report["status"] == "PASS"
     assert "archived_upload_recovery" in report["checks"]
@@ -109,6 +116,6 @@ def test_capacity_receipt_rejects_partial_batches_and_misordered_percentiles():
                "authenticated_reads": {**sample, "count": 96}}
     report = rehearsal.capacity_receipt(metrics)
     assert "private-fixture" not in json.dumps(report)
-    for change in ({"count": 95}, {"max_ms": 1}, {"p50_ms": True}, {"p95_ms": float("nan")}):
+    for change in ({"requests_per_second": 0}, {"count": 95}, {"max_ms": 1}, {"p50_ms": True}, {"p95_ms": float("nan")}):
         with pytest.raises(ValueError):
             rehearsal.capacity_receipt({**metrics, "authenticated_reads": {**metrics["authenticated_reads"], **change}})
