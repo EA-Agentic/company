@@ -1,0 +1,156 @@
+{
+  "clipped-scroll-dark-390.png": {
+    "sha256": "a2bc27b1be2d8e4664ae0b4490d27f9cdb730f1f7415e18898fa240472d13929",
+    "physical_pixels": [
+      390,
+      440
+    ]
+  },
+  "clipped-scroll-light-390.png": {
+    "sha256": "27202b5f91e32258f9c3ce138c8892780514e3656066c960eae936b0cb6dd296",
+    "physical_pixels": [
+      390,
+      440
+    ]
+  },
+  "clipped-zoom-200-dark-683.png": {
+    "sha256": "e0ba53691e81ec05a9d5f495fa821e1cae9fcaff3d857083b62c8016d731734b",
+    "physical_pixels": [
+      1366,
+      681
+    ]
+  },
+  "clipped-zoom-200-light-683.png": {
+    "sha256": "6e7f7c21142453e499dd9c6b9204a3f416f0b293d07681fc679c30525ad5ed7a",
+    "physical_pixels": [
+      1366,
+      681
+    ]
+  },
+  "clipped-zoom-400-dark-320.png": {
+    "sha256": "90d106cc5efb2e69732e07a7b23523228e07c40c15fb526370579311f63426e9",
+    "physical_pixels": [
+      1280,
+      813
+    ]
+  },
+  "clipped-zoom-400-light-320.png": {
+    "sha256": "c07fe87dfe4983d5e51a21b172bf493089a5045088cc92a0253770715e1e27d5",
+    "physical_pixels": [
+      1280,
+      813
+    ]
+  },
+  "drawer-forced-colors-dark-320.png": {
+    "sha256": "0f19d31ceef8c240541acfc7c42e95b71f7e360751b8ee8fbefbc36add8e9926",
+    "physical_pixels": [
+      320,
+      740
+    ]
+  },
+  "drawer-forced-colors-light-320.png": {
+    "sha256": "7fcaa0a615ba5cb8820cd97f32c8fbf42fb95679b519bb35671ecf7132a7324a",
+    "physical_pixels": [
+      320,
+      740
+    ]
+  },
+  "drawer-normal-dark-320.png": {
+    "sha256": "0215aff8814184a72a3f3ab653ea98766df81e84f8efd447796c60228fdd38ac",
+    "physical_pixels": [
+      320,
+      740
+    ]
+  },
+  "drawer-normal-dark-390.png": {
+    "sha256": "c148ed1865ee54f8a366bfcaab5c04abba1fa6fb4ac1155ee53f3cb108b8d217",
+    "physical_pixels": [
+      390,
+      844
+    ]
+  },
+  "drawer-normal-light-320.png": {
+    "sha256": "992ddb2635fdabb29d0c35ca467f2a446163ee1fe1dc2673b0ccb611c74554c1",
+    "physical_pixels": [
+      320,
+      740
+    ]
+  },
+  "drawer-normal-light-390.png": {
+    "sha256": "3fa0e2acfcfe2b9f9e2792c7841a1a64a1dc911bcbd63a2a9482b3cd2449333c",
+    "physical_pixels": [
+      390,
+      844
+    ]
+  },
+  "drawer-scroll-dark-390.png": {
+    "sha256": "483abda0ad87ee090e571ef917d4e8586cb4cf2c97971991f99fa5eebe29711c",
+    "physical_pixels": [
+      390,
+      440
+    ]
+  },
+  "drawer-scroll-light-390.png": {
+    "sha256": "c29324497fadb2713ecfb4d350f302d0fbced90b9f9cdcbd8603076370ea0f53",
+    "physical_pixels": [
+      390,
+      440
+    ]
+  },
+  "drawer-text-spacing-dark-320.png": {
+    "sha256": "7887cfcfcacb555754b0f3c5ec1a51b9a957427462c6f13a810e11af1cf5140f",
+    "physical_pixels": [
+      320,
+      740
+    ]
+  },
+  "drawer-text-spacing-dark-390.png": {
+    "sha256": "b4bf56765aad67739084bcb8d7168d7d64bec20178174c6a8ba7e0068e3b973c",
+    "physical_pixels": [
+      390,
+      844
+    ]
+  },
+  "drawer-text-spacing-light-320.png": {
+    "sha256": "d81a4c9c0d0bc690622f4524179de100842391d995cb20d7c8114596c754e2ba",
+    "physical_pixels": [
+      320,
+      740
+    ]
+  },
+  "drawer-text-spacing-light-390.png": {
+    "sha256": "4dca88f9c53ad37ec9444d2946370f269826a138bc9d7d01ee774d04d940dbe4",
+    "physical_pixels": [
+      390,
+      844
+    ]
+  },
+  "drawer-zoom-200-dark-683.png": {
+    "sha256": "805900a17d1d21a5c1b71b3d15ae37ba1eaaa71e33f363058e72099a4779f919",
+    "physical_pixels": [
+      1366,
+      681
+    ]
+  },
+  "drawer-zoom-200-light-683.png": {
+    "sha256": "5a8c3718dea29a8d535f36baf0edab1ea69e5197fd9d531cee0f4a20a305b523",
+    "physical_pixels": [
+      1366,
+      681
+    ]
+  },
+  "drawer-zoom-400-dark-320.png": {
+    "sha256": "551c1b71a8e70c712b97d58339b6c36d94f7288c22148c065c17c1cdc88f6432",
+    "physical_pixels": [
+      1280,
+      813
+    ]
+  },
+  "drawer-zoom-400-light-320.png": {
+    "sha256": "e70df2f2e98714969fab7f27374c37282e5af3775940a84091193949b5d67774",
+    "physical_pixels": [
+      1280,
+      813
+    ]
+  }
+}

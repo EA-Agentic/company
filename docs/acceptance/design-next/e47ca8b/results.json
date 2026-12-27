@@ -1,0 +1,59 @@
+{
+  "timestamp_utc": "2026-12-27T05:16:52.936869+00:00",
+  "candidate": {
+    "source_commit": "e47ca8b9dce12821cb1418a3c027dc76de37652a",
+    "source_tree": "349557a145fd62063d40b6f5e420f540623ceb77",
+    "index_sha256": "b3d2b488c363626fb2a8a89e3d542342e1230cd38131130483d9f525b6cfb9ee",
+    "database": "isolated synthetic fixture",
+    "version": "0150_retention_events"
+  },
+  "reference_source": "ab7220da3353e022f21704135a96cd2318265545",
+  "target": "DSN-G01 / Q17 / S02",
+  "receipt_class": "local production build, synthetic intercepted browser reads and separate restricted PostgreSQL preview health",
+  "web": {
+    "passed": 149,
+    "skipped": 0,
+    "build": "PASS",
+    "exit_code": 0,
+    "locked_dependencies": "npm ci"
+  },
+  "browser_builds": {
+    "navigation_probe": "Google Chrome for Testing 151.0.7922.34",
+    "normal_and_forced": "158.0.8127.88",
+    "zoom": "Chromium full browser from Playwright"
+  },
+  "navigation_contrast": {
+    "passed": 78,
+    "below_threshold": 0,
+    "exit_code": 0,
+    "minimum_ratio": {
+      "light": 12.8153,
+      "dark": 13.8819
+    }
+  },
+  "geometry": {
+    "exit_code": 1,
+    "passed_profiles": 10,
+    "failed_profiles": 6,
+    "targets": 224,
+    "below_threshold": 0,
+    "clipped_outlines": 16,
+    "fully_occluded_controls": 0,
+    "escape_and_focus_return": 16,
+    "captures": 22
+  },
+  "recovery": {
+    "status": "PASS",
+    "passed": 160,
+    "failed": 0,
+    "skipped": 0,
+    "executed": 160
+  },
+  "entry_assets": {
+    "/assets/index-CGYqsDJN.js": "333a31dc5c3a04768393d4c957b1574a5a2d563312999116e809294746180dc0",
+    "/assets/index-BhW9K_F3.css": "cb6194047fd649ec923132e914be4b564a70e0af2f44371f568e3c50596118bf"
+  },
+  "human_screen_reader": "NOT_RUN",
+  "representative_participants": "NOT_RUN",
+  "acceptance_changes": 0
+}
