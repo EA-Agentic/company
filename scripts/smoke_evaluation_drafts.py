@@ -46,6 +46,12 @@ def check(page):
     button('Refresh evaluation').click()
     expect(page.get_by_text('receipt-3')).to_be_visible()
     expect(run).to_have_value('')
+    button('Refresh evaluation').click()
+    expect(page.get_by_text('Fixture refresh unavailable.')).to_be_visible()
+    expect(run).to_have_count(0)
+    button('Refresh evaluation').click()
+    expect(page.get_by_text('receipt-4')).to_be_visible()
+    expect(run).to_have_value('')
     expect(button('Request evaluation changes')).to_be_disabled()
 
 

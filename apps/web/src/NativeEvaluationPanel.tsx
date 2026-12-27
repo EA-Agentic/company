@@ -58,8 +58,14 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
   const reviewable=!!access?.review&&!archived;
   const manageable=!!access?.manage&&!archived;
 
-  function clear(){++ticket.current;locked.current=false;setBusy(false);setLoaded(false);setRun(null);setRecheck(null);
-    setSuites([]);setSelected('');setHistory([]);setHistoryLoaded(false);setSuiteCursor(null);setHistoryCursor(null);}
+  function withdrawEvaluation(){
+    setLoaded(false);setRun(null);setRecheck(null);
+    setSuites([]);setSelected('');setSuiteCursor(null);
+  }
+  function clear(){
+    ++ticket.current;locked.current=false;setBusy(false);withdrawEvaluation();
+    setHistory([]);setHistoryLoaded(false);setHistoryCursor(null);
+  }
   async function action(fn:(current:()=>boolean)=>Promise<void>){
     if(locked.current)return;locked.current=true;
     const id=++ticket.current,ctx=readContextVersion(),current=()=>id===ticket.current&&ctx===readContextVersion();
@@ -68,13 +74,15 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
     finally{if(current()){locked.current=false;setBusy(false);}}
   }
   async function refresh(current:()=>boolean){
-    const [page,detail]=await Promise.all([api.evaluationSuites(workspaceId),api.changeEvaluation(workspaceId,change.id)]);
+    const [page,detail]=await Promise.all([api.evaluationSuites(workspaceId),api.changeEvaluation(workspaceId,change.id)])
+      .catch(cause=>{
+        if(current())withdrawEvaluation();
+        throw cause;
+      });
     if(!current())return;
     if(detail.evaluation&&(detail.evaluation.change_id!==change.id||
-      detail.evaluation.receipt.candidate_tree_sha256!==change.candidate_tree_sha256))
-    {
-      setRun(null);setRecheck(null);setLoaded(false);
-      setSuites([]);setSelected('');setSuiteCursor(null);
+      detail.evaluation.receipt.candidate_tree_sha256!==change.candidate_tree_sha256)){
+      withdrawEvaluation();
       throw Error('Evaluation candidate changed. Refresh evaluation before reviewing.');
     }
     setSuites(page.items);setSuiteCursor(page.next_cursor);setRun(detail.evaluation);setRecheck(null);
