@@ -36,6 +36,17 @@ def check(page):
     expect(page.get_by_text('receipt-1')).to_be_visible()
     expect(run).to_have_value('')
     expect(button('Request evaluation changes')).to_be_disabled()
+    expect(page.get_by_text('Required checks block acceptance.', exact=False)).to_be_visible()
+    run.fill('Draft for the second receipt')
+    button('Refresh evaluation').click()
+    expect(page.get_by_text('Evaluation candidate changed.', exact=False)).to_be_visible()
+    expect(run).to_have_count(0)
+    expect(button('Review exact evaluation')).to_have_count(0)
+    expect(button('Request evaluation changes')).to_have_count(0)
+    button('Refresh evaluation').click()
+    expect(page.get_by_text('receipt-3')).to_be_visible()
+    expect(run).to_have_value('')
+    expect(button('Request evaluation changes')).to_be_disabled()
 
 
 if __name__ == '__main__':
