@@ -1,0 +1,1356 @@
+{
+  "source": "4b9181e2995d7426e2d32ca5f1052bf7160fb7a7",
+  "source_tree": "2d626bfd18077ee399c4ad51876dfbe80c351e28",
+  "index_sha256": "ce3713276ffab7c729be633e06ef756e78401056a5557d400548fee47b5cbc5b",
+  "screenshots": {
+    "assistant-light.png": "6d4985c76bdafaf890e3afdd4905da1dc65a1e59ec450f765eb6b407936c559e",
+    "home-dark.png": "87a60319c68efe729cfb1ede802d522b24da1f7ff55a45bf62a0c3253381ac94",
+    "assistant-dark.png": "2c05458a50f6c4cbbd64ad09e0a709b17e04cf7cd88883e1e806abf424c32d0b",
+    "home-light.png": "cfc6bb7b8d4917a52aa7ed1db3d75bbccd0160273bd91be90cc775b905534814"
+  },
+  "before": [
+    {
+      "profile": "review",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 115.1875,
+        "width": 726,
+        "y": 167.84375,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "review",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "partial",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "failed-review",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 126.59375,
+        "width": 306,
+        "y": 92,
+        "outline": "2px",
+        "visibleSamples": 6,
+        "occluders": [
+          [
+            "A",
+            null
+          ],
+          [
+            "NAV",
+            "app-section-nav"
+          ],
+          [
+            "NAV",
+            "app-section-nav"
+          ]
+        ],
+        "direction": "ltr"
+      },
+      "status": "FAIL",
+      "error_class": "AssertionError",
+      "write_attempts": 0
+    },
+    {
+      "profile": "viewer",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "archived",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "review",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 111,
+        "width": 236,
+        "y": 278.234375,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        390,
+        440
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 88,
+        "width": 306,
+        "y": 152,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "review",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 115.1875,
+        "width": 726,
+        "y": 167.84375,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "review",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "partial",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "failed-review",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 126.59375,
+        "width": 306,
+        "y": 92,
+        "outline": "2px",
+        "visibleSamples": 6,
+        "occluders": [
+          [
+            "A",
+            null
+          ],
+          [
+            "NAV",
+            "app-section-nav"
+          ],
+          [
+            "NAV",
+            "app-section-nav"
+          ]
+        ],
+        "direction": "ltr"
+      },
+      "status": "FAIL",
+      "error_class": "AssertionError",
+      "write_attempts": 0
+    },
+    {
+      "profile": "viewer",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "archived",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "review",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 111,
+        "width": 236,
+        "y": 278.234375,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        390,
+        440
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 88,
+        "width": 306,
+        "y": 152,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    }
+  ],
+  "after": [
+    {
+      "profile": "review",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 115.1875,
+        "width": 726,
+        "y": 167.84375,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "review",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "partial",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "failed-review",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 126.59375,
+        "width": 306,
+        "y": 359,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "viewer",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "archived",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "review",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 111,
+        "width": 236,
+        "y": 278.234375,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        390,
+        440
+      ],
+      "theme": "light",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 88,
+        "width": 306,
+        "y": 152,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "review",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 115.1875,
+        "width": 726,
+        "y": 167.84375,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "review",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "partial",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "failed-review",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 126.59375,
+        "width": 306,
+        "y": 359,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "viewer",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "archived",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "review",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 111,
+        "width": 236,
+        "y": 278.234375,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    },
+    {
+      "profile": "handoff",
+      "viewport": [
+        390,
+        440
+      ],
+      "theme": "dark",
+      "evidence_class": "intercepted_synthetic_reads",
+      "focused_composer": {
+        "height": 88,
+        "width": 306,
+        "y": 152,
+        "outline": "2px",
+        "visibleSamples": 9,
+        "occluders": [],
+        "direction": "ltr"
+      },
+      "draft_preserved_after_return": true,
+      "status": "PASS",
+      "write_attempts": 0
+    }
+  ],
+  "recovery": {
+    "source": {
+      "submitted_sha": "4b73b196962252e3186c18086e73f2bcacc83ac0",
+      "tested_sha": "4b73b196962252e3186c18086e73f2bcacc83ac0",
+      "tested_tree_sha": "2d626bfd18077ee399c4ad51876dfbe80c351e28",
+      "event_sha": "4b73b196962252e3186c18086e73f2bcacc83ac0",
+      "parents": [
+        "54e2eeab37c51802131059982d73dde28393e277"
+      ],
+      "tracked_source_clean": true,
+      "repository": null,
+      "event": null,
+      "run_id": null,
+      "run_attempt": null
+    },
+    "fixture_id": "workspace-recovery-v3",
+    "runtime": {
+      "python": "3.12.16",
+      "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "node": "v24.24.0",
+      "playwright": "1.62.0",
+      "browser": "138.0.7204.0",
+      "browser_executable": "/tmp/chromium"
+    },
+    "status": "PASS",
+    "passed": 160,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "id": "1366x768/dark/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/dark/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1366x768/light/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/dark/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1440x900/light/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/dark/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/home",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "1024x768/light/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/home",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/dark/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/home",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "390x900/light/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/home",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/dark/access-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/component-sheet",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/navigation",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/home",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/home-partial-failure",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/home-empty",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/command-menu",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work-filter",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work-empty-search",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work-pagination",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work-board",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/work-recovery",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/mission-results",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/mission",
+        "status": "PASS"
+      },
+      {
+        "id": "320x900/light/access-failure",
+        "status": "PASS"
+      }
+    ]
+  }
+}

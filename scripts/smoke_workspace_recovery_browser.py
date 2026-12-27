@@ -209,6 +209,62 @@ def source_provenance(root=REPOSITORY, environment=None):
         'run_id': environment.get('GITHUB_RUN_ID'), 'run_attempt': environment.get('GITHUB_RUN_ATTEMPT')}
 
 
+def check_draft_focus(page, base):
+    """Cover P07-F01 and F02 with the sticky section tabs and a real image preview."""
+    from playwright.sync_api import expect
+    from smoke_workspace_assistant_browser import PNG
+
+    original = page.viewport_size
+    page.set_viewport_size({'width': 390, 'height': 844})
+    try:
+        page.goto(base + 'overview', wait_until='networkidle')
+        draft = page.get_by_role('textbox', name='Ask the Assistant')
+        page.get_by_role('button', name='Prepare a brief', exact=True).press('Enter')
+        expect(draft).to_have_value('Help me prepare a brief for ')
+        text = 'Prepare the rollout\nReview the project notes.'
+        draft.fill(text)
+        page.get_by_role('button', name='Plan a project', exact=True).press('Enter')
+        expect(draft).to_be_focused()
+        expect(draft).to_have_value(text)
+        notice = page.locator('#ux-overview-draft-help')
+        expect(notice).to_have_attribute('role', 'status')
+        expect(notice).to_contain_text('Your draft is unchanged')
+        expect(notice).to_contain_text('Plan a project')
+        draft.fill(text + ' More context.')
+        expect(notice).not_to_contain_text('unchanged')
+        draft.fill(text)
+        page.locator('.overview-context > summary').press('Enter')
+        page.get_by_label('Project context', exact=True).select_option(PROJECT)
+        page.locator('input[type=file]').set_input_files({
+            'name': 'launch-fixture.png', 'mimeType': 'image/png', 'buffer': PNG})
+        page.get_by_role('button', name='Continue in Assistant', exact=True).press('Enter')
+        field = page.get_by_role('textbox', name='Message the Assistant')
+        expect(field).to_have_value(text)
+        expect(page.get_by_label('Project context', exact=True)).to_have_value(PROJECT)
+        expect(page.get_by_role('list', name='Draft attachments')).to_contain_text('launch-fixture.png')
+        page.evaluate('document.fonts.ready')
+        page.get_by_role('button', name='Review agents', exact=True).press('Enter')
+        expect(field).to_be_focused()
+        updated = text + '\n\nWhich agents are available, and what work can they handle?'
+        expect(field).to_have_value(updated)
+        bounds = field.evaluate("""el => {
+            const r = el.getBoundingClientRect(), style = getComputedStyle(el);
+            const ring = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth);
+            const nav = document.querySelector('.app-section-nav').getBoundingClientRect();
+            const hits = [.1,.5,.9].flatMap(x => [.1,.5,.9].map(y =>
+                el.contains(document.elementFromPoint(r.left+r.width*x, r.top+r.height*y))));
+            return {top: r.top-ring, bottom: r.bottom+ring, nav: nav.bottom,
+                    height: innerHeight, visible: hits.every(Boolean)};
+        }""")
+        assert bounds['visible'] and bounds['top'] >= bounds['nav'] and bounds['bottom'] <= bounds['height'], bounds
+        page.go_back(wait_until='networkidle')
+        expect(draft).to_have_value(updated)
+        expect(page.locator('.overview-context-selection')).to_contain_text('1 attachment')
+        expect(page.locator('.overview-context-selection')).to_contain_text('Preview service release')
+    finally:
+        page.set_viewport_size(original)
+
+
 def assert_mobile_prompt_layout(page, width):
     """Keep the Home request field full-width and separate from its submit action on narrow screens."""
     if width > 360:
@@ -571,6 +627,8 @@ def run(args):
                             expect(page.locator('.overview-context-selection')).to_contain_text('Preview service release')
                             expect(page.locator('.overview-context-selection')).to_contain_text('1 attachment')
                             capture('home-return')
+                            if width == 390:
+                                check_draft_focus(page, base)
                             report.passed()
 
                             report.begin(width, height, appearance, 'work-filter')

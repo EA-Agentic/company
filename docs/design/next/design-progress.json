@@ -86,7 +86,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/tokens.css · proposed color roles and legacy aliases",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/4b9181e/README.md"
       ],
       "blockers": []
     },
@@ -356,7 +357,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkspaceDashboard.tsx · draft, authorization and cost guidance",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/4b9181e/README.md"
       ],
       "blockers": []
     },
@@ -386,7 +388,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "AssistantDesk.css · centered reading column and send state",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/4b9181e/README.md"
       ],
       "blockers": []
     },
@@ -908,12 +911,15 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "FAIL",
+      "acceptance": "PARTIAL",
       "evidence": [
         "ui/Primitives.tsx · keyboard restoration, focus and narrow reflow",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/4b9181e/README.md"
       ],
-      "blockers": []
+      "blockers": [
+        "P07-F01 scoped reproduction passed. Integrated accessibility and reflow coverage remains open."
+      ]
     },
     {
       "id": "DSN-11-03",
@@ -1001,11 +1007,12 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/4b9181e/README.md"
       ],
       "blockers": [
         "Q16 real assistive-technology participant session not run",
-        "Q17 integrated contrast/reflow and focus matrix remains incomplete; see P07-F01",
+        "Q17 integrated contrast/reflow and focus matrix remains incomplete after the scoped P07-F01 correction",
         "Q18 formative participants not run; the baseline decision is recorded separately"
       ]
     },

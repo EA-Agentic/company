@@ -513,7 +513,20 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
         updateAssistantDraft(next);
         setError('');
         setMobileContextOpen(false);
-        window.requestAnimationFrame(()=> (composer.current ?? agentSelect.current)?.focus());
+        window.requestAnimationFrame(() => {
+            const field = composer.current ?? agentSelect.current;
+            field?.focus();
+            // Native focus can leave a partly visible draft behind the sticky tabs.
+            if (!newAssistantDraft || !field || field !== composer.current) return;
+            const tabs = field.closest('.app-shell')?.querySelector('.app-section-nav');
+            const top = tabs?.getBoundingClientRect().bottom ?? 0;
+            const bounds = field.getBoundingClientRect();
+            const style = getComputedStyle(field);
+            const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+            if (bounds.top - ring < top || bounds.bottom + ring > window.innerHeight) {
+                field.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});
+            }
+        });
     }
     const selectedRepair = !startNew && repairTarget?.conversationId === selected?.id ? repairTarget : null;
     const newAssistantDraft = !!assistantDesk && !!startNew;
