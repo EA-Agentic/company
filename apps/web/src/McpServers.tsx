@@ -78,7 +78,7 @@ function Registry({workspaceId}:{workspaceId:string}) {
       event.preventDefault();if(name.trim()&&endpoint.trim())void change('register',()=>api.addMcpServer(workspaceId,name.trim(),endpoint.trim()));
     }}>
       <label>MCP endpoint <input type="url" value={endpoint} required maxLength={500} onChange={event=>setEndpoint(event.target.value)}/></label>
-      <label>Server name <input value={name} required minLength={2} maxLength={120} onChange={event=>setName(event.target.value)}/></label>
+      <label>Server name <input dir="auto" value={name} required minLength={2} maxLength={120} onChange={event=>setName(event.target.value)}/></label>
       <button type="submit" disabled={unavailable||servers===null}>Register server</button>
     </form>
     <ProtocolStudio workspaceId={workspaceId} servers={servers}/>

@@ -82,7 +82,7 @@ export default function ModelConnections({workspaceId}: {workspaceId: string}) {
       {' · '}<a href="#model-budget" onClick={() => setBudgetOpen(true)}>Workspace model budget</a>
     </p>}
     {creating&&<ActionForm permission="manage" className="model-connection-form" onSubmit={event => {event.preventDefault(); void create();}}>
-      <label>Connection name <input required minLength={2} maxLength={120} value={name} disabled={attempted} onChange={event => setName(event.target.value)}/></label>
+      <label>Connection name <input dir="auto" required minLength={2} maxLength={120} value={name} disabled={attempted} onChange={event => setName(event.target.value)}/></label>
       <label>Provider type <select value={kind} disabled={attempted} onChange={event => setKind(event.target.value)}>
         <option value="nine_router">9Router</option><option value="openai_compatible">OpenAI compatible</option>
       </select></label>
@@ -103,7 +103,7 @@ export default function ModelConnections({workspaceId}: {workspaceId: string}) {
         <div className="model-connection-actions"><ActionButton permission="manage" type="button" disabled={busy} onClick={() => void setEnabled(item)}>{item.enabled ? 'Disable' : 'Enable'}</ActionButton>
           {item.enabled && editing?.id !== item.id && <ActionButton permission="manage" type="button" disabled={busy} onClick={() => {setReplacementKey(''); setEditing(item);}}>Edit connection</ActionButton>}</div>
         {editing?.id === item.id && <ActionForm className="model-connection-form" permission="manage" onSubmit={event => {event.preventDefault(); void saveReplacement();}}>
-          <label>Edit connection name <input required minLength={2} maxLength={120} value={editing.name} onChange={event => setEditing({...editing, name:event.target.value})}/></label>
+          <label>Edit connection name <input dir="auto" required minLength={2} maxLength={120} value={editing.name} onChange={event => setEditing({...editing, name:event.target.value})}/></label>
           <label>Edit base URL <input type="url" required maxLength={500} value={editing.base_url} onChange={event => setEditing({...editing, base_url:event.target.value})}/></label>
           <label>Replacement API key <input type="password" required autoComplete="off" maxLength={4096} value={replacementKey} onChange={event => setReplacementKey(event.target.value)}/></label>
           <ActionButton permission="manage" type="submit" disabled={busy}>Save replacement</ActionButton>

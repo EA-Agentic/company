@@ -45,7 +45,7 @@ export default function PlanQuestions({workspaceId,missionId,editable,canRevise,
     {!data?.plan_sha256&&<ul>{fallbackQuestions.map((question,index)=><li key={index}>{question}</li>)}</ul>}
     {!data&&!error&&<p role="status">Loading saved answers…</p>}
     {data?.questions.map(q=>{const saved=q.revisions.at(-1);return <div className="clarification" key={q.index}><strong>{q.question}</strong><p>{saved?'Saved answer (v'+saved.version+'): '+saved.answer:'No answer recorded.'}</p>
-      {editable&&access?.edit&&<><label htmlFor={'answer-'+missionId+'-'+q.index}>Clarification {q.index+1}</label><textarea id={'answer-'+missionId+'-'+q.index} rows={2} maxLength={2000} value={drafts[q.index]??saved?.answer??''} onChange={e=>setDrafts(v=>({...v,[q.index]:e.target.value}))}/><ActionButton type="button" disabled={busy||!drafts[q.index]?.trim()||(saved?.version??0)>=20} onClick={()=>{void save(q.index);}}>Save clarification {q.index+1}</ActionButton></>}
+      {editable&&access?.edit&&<><label htmlFor={'answer-'+missionId+'-'+q.index}>Clarification {q.index+1}</label><textarea dir="auto" id={'answer-'+missionId+'-'+q.index} rows={2} maxLength={2000} value={drafts[q.index]??saved?.answer??''} onChange={e=>setDrafts(v=>({...v,[q.index]:e.target.value}))}/><ActionButton type="button" disabled={busy||!drafts[q.index]?.trim()||(saved?.version??0)>=20} onClick={()=>{void save(q.index);}}>Save clarification {q.index+1}</ActionButton></>}
       {q.revisions.length>1&&<details><summary>Previous answer versions</summary>{q.revisions.slice(0,-1).map(r=><p key={r.version}>v{r.version}: {r.answer}</p>)}</details>}
     </div>;})}
     {editable && canRevise && allAnswered && !hasDrafts &&

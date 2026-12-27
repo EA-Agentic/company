@@ -57,7 +57,7 @@ export default function RunReferencePicker({workspaceId,conversationId,projectSc
     <p>Optional. Search, review the exact text, then explicitly approve sending it to the configured model. References may contain private Workspace data.</p>
     <form onSubmit={event=>{event.preventDefault();void search();}}>
       {!projectScoped&&<label>Reference type<select value={kind} disabled={busy} onChange={event=>{ticket.current++;setKind(event.target.value as 'knowledge'|'memory');setSearched(false);setResults({knowledge:[],memory:[]});}}><option value="knowledge">Knowledge</option><option value="memory">Memory</option></select></label>}
-      <label>Search phrase<input required maxLength={120} value={query} onChange={event=>setQuery(event.target.value)}/></label>
+      <label>Search phrase<input dir="auto" required maxLength={120} value={query} onChange={event=>setQuery(event.target.value)}/></label>
       <button type="submit" disabled={busy||!query.trim()}>Find references</button>
     </form>
     {error&&<p role="alert">{error}</p>}

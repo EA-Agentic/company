@@ -45,18 +45,17 @@ export default function WorkspaceSwitcher({workspaces,blueprints,selected,identi
     </button>
     <UiDialog ref={dialog} returnFocusRef={trigger} shouldReturnFocus={()=>!navigating.current} onClose={()=>{navigating.current=false;}} className="workspace-switcher-dialog" aria-labelledby="switcher-heading">
       <header><h2 id="switcher-heading">Switch workspace</h2><button type="button" onClick={close} aria-label="Close workspace switcher"><Icon name="close"/></button></header>
-      <UiField id="workspace-switcher-search" label="Find a workspace"><input ref={input} id="workspace-switcher-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by name"/></UiField>
-      {!query.trim()&&recent.length>0&&<><p className="workspace-switcher-label">Recent</p><ul className="workspace-switcher-recent">{recent.map(w=><li key={w.id}><a href={workspacePath(w.id)} onClick={e=>navigate(workspacePath(w.id),e)} aria-current={selected?.id===w.id?'page':undefined}>{w.name}</a></li>)}</ul></>}
-      <p className="workspace-switcher-label">Active workspaces · {filtered.length}</p>
+      <UiField id="workspace-switcher-search" label="Find a workspace"><input dir="auto" ref={input} id="workspace-switcher-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by name"/></UiField>
+      {!query.trim()&&recent.length>0&&<><p className="workspace-switcher-label">Recent</p><ul className="workspace-switcher-recent">{recent.map(w=><li key={w.id}><a href={workspacePath(w.id)} onClick={e=>navigate(workspacePath(w.id),e)} aria-current={selected?.id===w.id?'page':undefined}><bdi>{w.name}</bdi></a></li>)}</ul></>}
+      <p className="workspace-switcher-label" role="status">{filtered.length ? `Active workspaces · ${filtered.length}` : 'No matching workspace. Try another name.'}</p>
       <ul className="workspace-switcher-results">
         {filtered.map(w=>{
           const model=blueprints.find(b=>b.id===w.blueprint_id)?.operating_model??'custom';
           const path=workspacePath(w.id);
           return <li key={w.id}><a href={path} title={w.name} onClick={e=>navigate(path,e)} aria-current={selected?.id===w.id?'page':undefined}>
-            <Icon name={operatingModelIcon[model]}/><span>{w.name}</span></a></li>;
+            <Icon name={operatingModelIcon[model]}/><span dir="auto">{w.name}</span></a></li>;
         })}
       </ul>
-      {!filtered.length&&<p>No matching workspace. Try another name.</p>}
       <a href="/" onClick={e=>navigate('/',e)}>All workspaces</a>
     </UiDialog>
   </>;

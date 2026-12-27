@@ -237,7 +237,7 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
                   {card.participants.length > 3 && <span className="overview-participant-more">+{card.participants.length - 3}</span>}
                   {!card.participants.length && <span>Open {card.kind}</span>}</span>
                   {(card.kind !== 'task' || card.participants.length > 0) && <span>{card.taskLabel}</span>}<Icon name="chevronRight" size={15}/></footer>
-              </a>)}</div> : focusLoading ? <UiSectionState state="loading"/> : focusFailure
+              </a>)}</div> : focusLoading ? <UiSectionState subject="Work in focus" state="loading"/> : focusFailure
                 ? <UiSectionState subject="Work in focus" state={state('tasks') === 'forbidden' && state('resources') === 'forbidden' ? 'forbidden' : 'error'} onRetry={sessionExpired ? undefined : refreshAll}/>
                 : <div className="overview-empty-card"><Icon name="project" size={21}/><div><strong>{canStartWork ? 'Your next outcome starts here' : 'No work to show'}</strong>
                   <p>{canStartWork ? 'Bring a request to the Assistant or create your first task.'

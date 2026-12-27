@@ -30,6 +30,7 @@ def check(browser, base, output, width, height, theme):
     case = f"{width}-{theme}"
     records = recovery_records()
     records["capabilities"].update(edit=True, manage=True, operations=[
+        dict(method="POST", route=ROOT + "context-preview"),
         dict(method="DELETE", route=ROOT + "memory/{record_id}"),
         dict(method="POST", route=ROOT + "skills/{slug}/activate")])
     note = dict(id=NOTE, workspace_id=WORKSPACE, kind="fact", visibility="private", version=8,
@@ -54,6 +55,11 @@ def check(browser, base, output, width, height, theme):
     page.on("pageerror", lambda e: errors.append(str(e)))
     deletes, activations = [], []
     mode = "active"
+    delayed = []
+    example = "\u0633\u0644\u0627\u0645 sample"
+    hit = dict(record_id=NOTE, kind="fact", revision=2, content_sha256=note["content_sha256"],
+               confidence_basis=note["confidence_basis"], visibility="private",
+               start=0, end=len(example), quote=example, snippet=example)
 
     def intercept(route):
         req = route.request
@@ -61,6 +67,15 @@ def check(browser, base, output, width, height, theme):
         if req.method == "GET" and mode == "archived" and url.path == "/api/workspaces":
             return route.fulfill(json=[dict(id=WORKSPACE, name="Inventory", blueprint_id="fixture-company",
                 created_at="2026-01-01T10:00:00Z", archived_at="2026-01-02T10:00:00Z")])
+        if req.method == "GET" and url.path == ROOT + "memory/search":
+            if url.query == "q=delayed":
+                delayed.append(route)
+                return
+            return route.fulfill(json=dict(items=[hit]))
+        if req.method == "POST" and url.path == ROOT + "context-preview":
+            assert req.post_data_json["memory"][0]["record_id"] == NOTE
+            return route.fulfill(json=dict(items=[dict(hit, kind="memory_note", text=example)],
+                utf8_bytes=len(example.encode()), sha256="d" * 64, model_context_granted=False))
         if req.method == "DELETE" and url.path == ROOT + "memory/" + NOTE:
             deletes.append(url.query)
             if len(deletes) == 1:
@@ -97,6 +112,28 @@ def check(browser, base, output, width, height, theme):
         item = memory()
         forget = button("Forget and delete revisions")
         capture("note")
+        search = page.get_by_label("Search memory", exact=True)
+        search.fill("delayed")
+        with page.expect_request("**/memory/search?q=delayed"):
+            search.press("Enter")
+        expect(page.get_by_text("Searching memories…")).to_be_visible()
+        search.fill(example)
+        expect(search).to_have_css("direction", "rtl")
+        expect(page.get_by_text("Searching memories…")).to_have_count(0)
+        delayed.pop().fulfill(json=dict(items=[]))
+        search.press("Enter")
+        expect(page.get_by_text("1 match shown", exact=True)).to_be_visible()
+        button("Preview reference").click()
+        preview = page.locator(".memory-panel pre").filter(has_text=example)
+        expect(preview).to_have_css("direction", "rtl")
+        search.fill("changed")
+        expect(preview).to_have_count(0)
+        expect(button("Preview reference")).to_have_count(0)
+        search.press("Enter")
+        button("Clear memory search").press("Enter")
+        expect(search).to_be_focused()
+        expect(search).to_have_value("")
+        expect(button("Preview reference")).to_have_count(0)
         button("＋ New memory").click()
         access = page.get_by_role("combobox", name="Access", exact=True)
         expect(access).to_have_value("private")
@@ -144,6 +181,18 @@ def check(browser, base, output, width, height, theme):
         expect(page.get_by_text("This check does not evaluate behavior.", exact=False)).to_be_visible()
         compare.scroll_into_view_if_needed()
         capture("compare")
+        proposal = page.locator(".skill-propose summary")
+        proposal.click()
+        guidance = page.get_by_role("textbox", name="Guidance", exact=True)
+        guidance.fill("  " + example + "  ")
+        expect(guidance).to_have_css("direction", "rtl")
+        expect(guidance).to_have_accessible_description("Add 9 more characters (minimum 20 after trimming spaces).")
+        guidance.fill("a" * 20)
+        expect(guidance).to_have_css("direction", "ltr")
+        expect(guidance).to_have_accessible_description("Minimum length met (20 characters).")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        guidance.fill("")
+        proposal.click()
         restore = button("Restore reviewed revision v1")
         restore.press("Enter")
         expect(page.get_by_text("This skill changed.", exact=False)).to_be_focused()

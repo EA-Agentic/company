@@ -113,8 +113,8 @@ export default function ModelProfiles({workspaceId, connection}: {workspaceId: s
         <ActionButton permission="manage" type="button" disabled={busy || attempted || !connection.enabled} onClick={()=>{setModelId(item.model_id);setName(('Model '+item.model_id).slice(0,120));setCreating(true);}}>Use model ID</ActionButton>}</li>)}</ul>}
     </div>}
     {creating&&<ActionForm permission="manage" className="model-profile-form" onSubmit={event => {event.preventDefault(); void create();}}>
-      <label>Model name <input required minLength={2} maxLength={120} value={name} disabled={attempted || !connection.enabled} onChange={event => setName(event.target.value)}/></label>
-      <label>Model ID <input required maxLength={200} value={modelId} disabled={attempted || !connection.enabled} placeholder="provider/model-id" onChange={event => setModelId(event.target.value)}/></label>
+      <label>Model name <input dir="auto" required minLength={2} maxLength={120} value={name} disabled={attempted || !connection.enabled} onChange={event => setName(event.target.value)}/></label>
+      <label>Model ID <input dir="ltr" spellCheck={false} required maxLength={200} value={modelId} disabled={attempted || !connection.enabled} placeholder="provider/model-id" onChange={event => setModelId(event.target.value)}/></label>
       <label>Reasoning effort <select value={reasoning} disabled={attempted || !connection.enabled} onChange={event => setReasoning(event.target.value)}>
         <option value="none">None</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="xhigh">Extra high</option>
       </select></label>
@@ -137,7 +137,7 @@ export default function ModelProfiles({workspaceId, connection}: {workspaceId: s
         <ActionButton permission="manage" type="button" disabled={busy || (!item.enabled && !connection.enabled)} onClick={() => void toggle(item)}>{item.enabled ? 'Disable model' : 'Enable model'}</ActionButton>
         {item.enabled && connection.enabled && editing?.id !== item.id && <ActionButton permission="manage" type="button" disabled={busy} onClick={() => setEditing(item)}>Edit model</ActionButton>}
         {editing?.id === item.id && <ActionForm permission="manage" onSubmit={event => {event.preventDefault(); void saveEdit();}}>
-          <label>Edit model name <input required minLength={2} maxLength={120} value={editing.name} onChange={event => setEditing({...editing,name:event.target.value})}/></label>
+          <label>Edit model name <input dir="auto" required minLength={2} maxLength={120} value={editing.name} onChange={event => setEditing({...editing,name:event.target.value})}/></label>
           <label>Edit reasoning effort <select value={editing.reasoning_effort} onChange={event => setEditing({...editing,reasoning_effort:event.target.value})}>
             <option value="none">None</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="xhigh">Extra high</option>
           </select></label>
@@ -150,7 +150,7 @@ export default function ModelProfiles({workspaceId, connection}: {workspaceId: s
               Allow approved Assistant image inputs</label>
             <label className="model-compatibility-checkbox"><input type="checkbox" checked={editing.tool_calling_enabled ?? false} onChange={event=>setEditing({...editing,tool_calling_enabled:event.target.checked})}/>This profile supports tool calling</label>
             <label className="model-compatibility-checkbox"><input type="checkbox" checked={editing.structured_output_enabled ?? false} onChange={event=>setEditing({...editing,structured_output_enabled:event.target.checked})}/>This profile supports structured output</label>
-            <label>Alternate model ID reported in responses <input maxLength={200}
+            <label>Alternate model ID reported in responses <input dir="ltr" spellCheck={false} maxLength={200}
               value={editing.response_model_id ?? ''} placeholder="Optional"
               onChange={event => setEditing({...editing,response_model_id:event.target.value})}/></label>
           </details>}

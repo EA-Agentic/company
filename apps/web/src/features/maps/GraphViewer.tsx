@@ -55,7 +55,7 @@ export default function GraphViewer({projection,selected,onSelect,ariaLabel,lege
   const term=query.trim().toLocaleLowerCase();
   const matches=term?projection.nodes.filter(node=>(node.label+' '+node.detail).toLocaleLowerCase().includes(term)):[];
   const matchIds=new Set(matches.map(node=>node.id));
-  return <div className="ux-graph-shell">{searchable&&<div className="ux-graph-search"><label>Search loaded map <input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Find a shown node"/></label>
+  return <div className="ux-graph-shell">{searchable&&<div className="ux-graph-search"><label>Search loaded map <input dir="auto" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Find a shown node"/></label>
     {term&&<span role="status">{matches.length} match{matches.length===1?'':'es'} in loaded map</span>}</div>}
     {term&&matches.length>0&&<div className="ux-graph-search-results" role="group" aria-label="Matching loaded nodes">{matches.slice(0,8).map(node=><button type="button" key={node.id} onClick={()=>{setSelectedEdge(null);onSelect(node.id);}}>{node.label}</button>)}
       {matches.length>8&&<span>Refine search for more results.</span>}</div>}

@@ -87,7 +87,7 @@ export default function WorkspaceCommandMenu({workspaceId, projects, archived, o
     }, [workspaceId, open]);
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
-            if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k' || open) return;
+            if (event.isComposing || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k' || open) return;
             const target = event.target as HTMLElement | null;
             if (target?.isContentEditable || target?.closest('input,textarea,select,[contenteditable="true"]')) return;
             event.preventDefault();
@@ -134,11 +134,12 @@ export default function WorkspaceCommandMenu({workspaceId, projects, archived, o
                 <p>Search only the pages, projects and actions available in this workspace.</p>
             </header>
             <label className="visually-hidden" htmlFor="workspace-command-search">Find a page or action</label>
-            <input ref={input} id="workspace-command-search" type="search" role="combobox" aria-expanded="true"
+            <input dir="auto" ref={input} id="workspace-command-search" type="search" role="combobox" aria-expanded="true"
                 aria-controls="workspace-command-results" aria-autocomplete="list"
                 aria-activedescendant={filtered[activeIndex] ? `workspace-command-${filtered[activeIndex].id}` : undefined}
                 value={query} onChange={event => {setQuery(event.target.value); setActiveIndex(0);}}
                 onKeyDown={event => {
+                    if (event.nativeEvent.isComposing) return;
                     if (event.key === 'Escape') {event.preventDefault(); onOpenChange(false);}
                     else if (event.key === 'ArrowDown') {event.preventDefault(); setActiveIndex(index => Math.max(0, Math.min(filtered.length - 1, index + 1)));}
                     else if (event.key === 'ArrowUp') {event.preventDefault(); setActiveIndex(index => Math.max(0, index - 1));}
@@ -150,7 +151,7 @@ export default function WorkspaceCommandMenu({workspaceId, projects, archived, o
                     filtered.length ? filtered.map((command, index) => <button key={command.id} type="button"
                         id={`workspace-command-${command.id}`} role="option" aria-selected={activeIndex === index}
                         onMouseMove={() => setActiveIndex(index)} onClick={() => void choose(command)}>
-                        <span><strong>{command.label}</strong><small>{command.detail}</small></span>
+                        <span><strong dir="auto">{command.label}</strong><small>{command.detail}</small></span>
                         <small className="workspace-command-kind">{command.kind === 'action' ? 'Action' : command.kind === 'record' ? 'Project' : 'Page'}</small>
                     </button>) : <p role="status">No matching pages or actions.</p>}
             </div>

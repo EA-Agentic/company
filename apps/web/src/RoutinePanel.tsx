@@ -1,3 +1,4 @@
+import { GuidedTextarea } from './ui/GuidedTextarea';
 import { useEffect, useRef, useState } from 'react';
 import {api,ApiError,type OrgAgent,type RoutineDefinition,type RoutineEvent,type RoutineRecord,type RoutineOccurrence,type RoutineOutput,type RoutineCuePage} from './api';
 import {useAccess} from './Access';
@@ -155,9 +156,9 @@ function Routines({workspaceId,edit,review,archived,local}:{workspaceId:string;e
     {next&&<UiButton disabled={busy} onClick={()=>void act(async live=>{const page=await api.routines(workspaceId,next);if(live()){setRows(old=>[...old,...page.items]);setNext(page.next_before);}})}>More routines</UiButton>}
     {formMode&&edit&&<form onSubmit={e=>{e.preventDefault();submit();}}><fieldset disabled={busy} className="permission-fields">
       <h3>{formMode==='new'?'New routine':'Create next draft version'}</h3>
-      <label>Title<input ref={draftTitle} required minLength={3} maxLength={120} value={draft.title} onChange={e=>patch('title',e.target.value)}/></label>
-      <label>Objective<textarea required minLength={10} maxLength={8000} value={draft.objective} onChange={e=>patch('objective',e.target.value)}/></label>
-      <label>Output contract<textarea required minLength={10} maxLength={2000} value={draft.output_contract} onChange={e=>patch('output_contract',e.target.value)}/></label>
+      <label>Title<input dir="auto" ref={draftTitle} required minLength={3} maxLength={120} value={draft.title} onChange={e=>patch('title',e.target.value)}/></label>
+      <label>Objective<textarea dir="auto" required minLength={10} maxLength={8000} value={draft.objective} onChange={e=>patch('objective',e.target.value)}/></label>
+      <label>Output contract<textarea dir="auto" required minLength={10} maxLength={2000} value={draft.output_contract} onChange={e=>patch('output_contract',e.target.value)}/></label>
       <div className="resource-history-controls"><label>Agent<select required value={draft.agent_id} onChange={e=>patch('agent_id',e.target.value)}><option value="">Select</option>{agents.filter(a=>a.enabled).map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
       <label>Model preset<select value={draft.model_preset} onChange={e=>patch('model_preset',e.target.value as RoutineDefinition['model_preset'])}>{(['default','economy','balanced','structured_output'] as const).map(x=><option key={x}>{x}</option>)}</select></label></div>
       <p>Workspace-only, text-only, no tool capabilities. Model configuration, confirmed price/capacity and budget are checked by the server before recording.</p>
@@ -225,10 +226,10 @@ function Routines({workspaceId,edit,review,archived,local}:{workspaceId:string;e
       {output&&<section aria-label="Routine occurrence output"><h4>Occurrence output</h4><p>State: {output.value.state}. A published response is not functional QA evidence.</p>
         {output.value.candidate_sha256&&<p>Candidate SHA-256: <code style={{overflowWrap:'anywhere'}}>{output.value.candidate_sha256}</code></p>}
         {output.value.output_contract&&<><h5>Reviewed output contract</h5><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{output.value.output_contract}</p></>}
-        {output.value.text!==undefined&&<><h5>Exact response (untrusted text)</h5><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{output.value.text}</pre></>}
+        {output.value.text!==undefined&&<><h5>Exact response (untrusted text)</h5><pre dir="auto" style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{output.value.text}</pre></>}
         {output.value.can_prepare&&<><label><input type="checkbox" disabled={busy} checked={outputConsent} onChange={e=>setOutputConsent(e.target.checked)}/> Share this exact response with current Workspace reviewers for a publication decision.</label><UiButton disabled={busy||!outputConsent} onClick={prepareOutput}>Share exact output for review</UiButton></>}
         {output.value.can_withdraw&&<UiButton disabled={busy} onClick={withdrawOutput}>Withdraw review consent permanently</UiButton>}
-        {output.value.can_review&&<><p>{local?'Local confirmation is not independent review.':'Independent reviewer: inspect the exact response and its contract.'}</p><label>Output decision note<textarea disabled={busy} maxLength={1000} value={outputNote} onChange={e=>setOutputNote(e.target.value)}/></label>
+        {output.value.can_review&&<><p>{local?'Local confirmation is not independent review.':'Independent reviewer: inspect the exact response and its contract.'}</p><label>Output decision note<GuidedTextarea minimum={10} dir="auto" disabled={busy} maxLength={1000} value={outputNote} onChange={e=>setOutputNote(e.target.value)}/></label>
           <label><input type="checkbox" disabled={busy} checked={outputConsent} onChange={e=>setOutputConsent(e.target.checked)}/> Confirm publication of these exact bytes as a Workspace-visible artifact.</label>
           <UiButton disabled={busy||!outputConsent||outputNote.trim().length<10} onClick={()=>decideOutput('accepted')}>Accept and publish exact output</UiButton><UiButton disabled={busy||outputNote.trim().length<10} onClick={()=>decideOutput('rejected')}>Reject output</UiButton></>}
         {output.value.review_authority&&<p>Review authority: {output.value.review_authority}</p>}
@@ -239,7 +240,7 @@ function Routines({workspaceId,edit,review,archived,local}:{workspaceId:string;e
       {moreEvents!==null&&<UiButton disabled={busy} onClick={()=>void act(async live=>{const page=await api.routineEvents(workspaceId,selected.id,moreEvents);if(live()){setEvents(old=>[...old,...page.items]);setMoreEvents(page.next_before);}})}>Older decisions</UiButton>}
       {historical&&<details open><summary>Historical v{historical.version}</summary><code>{historical.content_sha256}</code><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify(historical,null,2)}</pre></details>}
       {edit&&selected.state!=='archived'&&<UiButton disabled={busy} onClick={()=>{draftRequest.current=null;setDraft({...selected.definition,confirm_automatic_provider_send:false,schedule:{...selected.definition.schedule}});setVisible(false);setFormMode('revise');}}>New version (owner only)</UiButton>}
-      {((review&&selected.state==='draft')||(edit&&selected.state!=='archived'))&&<label>Decision note<textarea disabled={busy} maxLength={1000} value={note} onChange={e=>setNote(e.target.value)}/></label>}
+      {((review&&selected.state==='draft')||(edit&&selected.state!=='archived'))&&<label>Decision note<GuidedTextarea minimum={10} dir="auto" disabled={busy} maxLength={1000} value={note} onChange={e=>setNote(e.target.value)}/></label>}
       {review&&selected.state==='draft'&&<><p>{local?'Local confirmation is not independent review.':'Independent human review required.'}</p><UiButton disabled={busy||note.trim().length<10} onClick={()=>decision('accepted')}>{selected.definition.execution_profile==='automatic_schedule_native_v1'?'Approve exact schedule for automatic admission':'Accept exact definition (no automatic send)'}</UiButton><UiButton disabled={busy||note.trim().length<10} onClick={()=>decision('changes_required')}>Request changes</UiButton></>}
       {edit&&selected.state==='reviewed'&&<UiButton disabled={busy||note.trim().length<10} onClick={()=>decision('pause')}>Pause (owner only)</UiButton>}{edit&&selected.state!=='archived'&&<UiButton disabled={busy||note.trim().length<10} onClick={()=>decision('archive')}>Archive (owner only)</UiButton>}</>}
   </UiPanel>;

@@ -313,8 +313,8 @@ export default function App() {
           {!auth.platform_admin ? <p role="status">A platform administrator can create workspaces.</p>
             : <form onSubmit={event => { void createWorkspace(event); }} className="create-layout">
             <section className="form-panel form-details"><h2>Workspace details</h2>
-              <label htmlFor="workspace-name">Workspace name</label><input id="workspace-name" required minLength={2} maxLength={120} value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Product research"/>
-              <label htmlFor="workspace-description">Description <span>(optional)</span></label><textarea id="workspace-description" maxLength={500} value={description} onChange={e => setDescription(e.target.value)} rows={3}/>
+              <label htmlFor="workspace-name">Workspace name</label><input dir="auto" id="workspace-name" required minLength={2} maxLength={120} value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Product research"/>
+              <label htmlFor="workspace-description">Description <span>(optional)</span></label><textarea dir="auto" id="workspace-description" maxLength={500} value={description} onChange={e => setDescription(e.target.value)} rows={3}/>
               <p className="quiet">Suggested roles: {selectedBlueprint?.starter_roles.join(' · ') || 'Add roles when needed'}. Agent profiles are configured separately in Team.</p>
               <button className="primary-button wide" disabled={!auth?.platform_admin || !selectedBlueprint || saving || createOutcomeUnknown || name.trim().length < 2}>{saving ? 'Creating…' : createOutcomeUnknown ? 'Check workspaces before retrying' : 'Create workspace →'}</button>
               {createOutcomeUnknown && <a href="/">Check your workspaces</a>}</section>

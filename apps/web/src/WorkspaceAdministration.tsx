@@ -249,7 +249,7 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
             <option value="">All actions</option>
             {auditActions.map(([value, label])=><option key={value} value={value}>{label}</option>)}
           </select></label>
-          <label>Search loaded events <input type="search" value={query} onChange={event=>setQuery(event.target.value)}/></label>
+          <label>Search loaded events <input dir="auto" type="search" value={query} onChange={event=>setQuery(event.target.value)}/></label>
         </div>
         <p className="quiet">Each download includes up to 500 events for the selected action.</p>
         <ActionButton type="button" permission="manage" disabled={exporting} onClick={()=>void exportAudit()}>

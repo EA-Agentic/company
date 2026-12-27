@@ -1,3 +1,4 @@
+import { GuidedTextarea } from './ui/GuidedTextarea';
 import { useEffect, useRef, useState } from 'react';
 import { ActionButton, ActionForm } from './Access';
 import { api, type ManualTask, type ManualTaskProgress as ProgressEvent } from './api';
@@ -41,7 +42,7 @@ export default function ManualTaskProgress({workspaceId,task,onChanged}: {worksp
     </>}
     {owner && task.state==='human_reported_done' && !action && <ActionButton permission="edit" type="button" disabled={busy} onClick={()=>setAction('reopen')}>Reopen work</ActionButton>}
     {(action==='report_done' || action==='reopen') && <ActionForm permission="edit" className="manual-task-form" onSubmit={event=>{event.preventDefault();void submit(action);}}>
-      <label>{action==='report_done'?'What was completed?':'Why reopen?'}<textarea minLength={10} maxLength={1000} required value={note} disabled={pending} onChange={event=>setNote(event.target.value)}/></label>
+      <label>{action==='report_done'?'What was completed?':'Why reopen?'}<GuidedTextarea minimum={10} dir="auto" minLength={10} maxLength={1000} required value={note} disabled={pending} onChange={event=>setNote(event.target.value)}/></label>
       <ActionButton permission="edit" type="submit" disabled={busy || (!pending && action==='report_done' && waiting) || note.trim().length<10}>{pending?'Retry same report':action==='report_done'?'Save completion report':'Reopen task'}</ActionButton>
       {!pending && <button type="button" onClick={()=>{setAction(null);setNote('');}}>Cancel</button>}
     </ActionForm>}

@@ -175,9 +175,9 @@ function RelationshipEditor({workspaceId, task, saved, onClose, onReload, onSave
           onClick={() => setPrerequisites(rows => rows.filter(row => row.id !== item.id))}>Remove</button>
       </li>)}</ul>}
       <div className="manual-task-relationship-actions">
-        <label>Find a task <input value={search} maxLength={100} disabled={busy} onChange={event => setSearch(event.target.value)}
+        <label>Find a task <input dir="auto" value={search} maxLength={100} disabled={busy} onChange={event => setSearch(event.target.value)}
           onKeyDown={event => {
-            if (event.key === 'Enter') { event.preventDefault(); setSearchApplied(search.trim()); void loadTasks(search.trim()); }
+            if (!event.nativeEvent.isComposing && event.key === 'Enter') { event.preventDefault(); setSearchApplied(search.trim()); void loadTasks(search.trim()); }
           }}/></label>
         <button type="button" disabled={busy} onClick={() => { setSearchApplied(search.trim()); void loadTasks(search.trim()); }}>Search tasks</button>
       </div>

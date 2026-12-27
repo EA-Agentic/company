@@ -1,4 +1,5 @@
-import {useEffect,useRef,useState} from 'react';
+import { GuidedTextarea } from './ui/GuidedTextarea';
+import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {api,type ConfigChangeDetail,type NativeEvaluationSuite,type NativeEvaluationRun,type NativeEvaluationDefinition,type NativeEvaluationRecheck} from './api';
 import {useAccess} from './Access';
 import {readContextVersion} from './pendingReads';
@@ -16,6 +17,18 @@ export default function NativeEvaluationPanel({workspaceId,change,archived}:{
   if(!access)return null;
   return <Evaluation key={workspaceId+':'+change.id+':'+access.role+':'+access.mode}
     workspaceId={workspaceId} change={change} archived={archived}/>;
+}
+
+// Mount one draft per action and immutable target, including when both reviews are visible.
+function DecisionNote({label,busy,children}:{
+  label:string;busy:boolean;children:(note:string,blocked:boolean)=>ReactNode;
+}){
+  const [note,setNote]=useState('');
+  return <>
+    <label>{label}<GuidedTextarea minimum={10} value={note} maxLength={1000} disabled={busy}
+      onChange={event=>setNote(event.target.value)}/></label>
+    {children(note,busy||note.trim().length<10)}
+  </>;
 }
 
 function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:ConfigChangeDetail;archived:boolean}){
@@ -36,7 +49,6 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
   const [cohort,setCohort]=useState(100);
   const [checks,setChecks]=useState<string[]>(optional);
   const [requiredChecks,setRequiredChecks]=useState<string[]>([]);
-  const [note,setNote]=useState('');
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
   const ticket=useRef(0), locked=useRef(false);
@@ -46,7 +58,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
   const manageable=!!access?.manage&&!archived;
 
   function clear(){++ticket.current;locked.current=false;setBusy(false);setLoaded(false);setRun(null);setRecheck(null);
-    setSuites([]);setSelected('');setHistory([]);setHistoryLoaded(false);setSuiteCursor(null);setHistoryCursor(null);setNote('');}
+    setSuites([]);setSelected('');setHistory([]);setHistoryLoaded(false);setSuiteCursor(null);setHistoryCursor(null);}
   async function action(fn:(current:()=>boolean)=>Promise<void>){
     if(locked.current)return;locked.current=true;
     const id=++ticket.current,ctx=readContextVersion(),current=()=>id===ticket.current&&ctx===readContextVersion();
@@ -86,7 +98,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
     {loaded&&!run&&<p>No evaluation has run for this exact candidate.</p>}
     {manageable&&loaded&&<details>
       <summary>New immutable suite version</summary>
-      <label>Name <input value={name} maxLength={64} disabled={busy} onChange={e=>setName(e.target.value)}/></label>
+      <label>Name <input dir="auto" value={name} maxLength={64} disabled={busy} onChange={e=>setName(e.target.value)}/></label>
       <label>Expected latest version <input type="number" min={0} value={version} disabled={busy} onChange={e=>setVersion(Number(e.target.value))}/></label>
       <label>Mode <select value={mode} disabled={busy} onChange={e=>setMode(e.target.value as NativeEvaluationDefinition['mode'])}>
         <option value="isolated_preview">Isolated preview</option><option value="synthetic_shadow">Synthetic shadow cohort</option>
@@ -104,7 +116,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
           expected_latest_version:version,definition:{mode,optional_cases:checks,required_external:requiredChecks,
             cohort_percent:mode==='isolated_preview'?100:cohort,max_checks:32}}))}>Record suite version</UiButton>
     </details>}
-    {loaded&&<label>Suite version <select value={selected} disabled={busy} onChange={e=>{setSelected(e.target.value);setNote('');}}>
+    {loaded&&<label>Suite version <select value={selected} disabled={busy} onChange={e=>{setSelected(e.target.value);}}>
       <option value="">Select a recorded suite</option>{suites.map(item=><option key={item.id} value={item.id}>{item.name} v{item.version}
         {' · '}{item.stopped?'stopped':item.available_for_preview?'reviewed':item.review?.decision??'awaiting review'}</option>)}
     </select></label>}
@@ -113,14 +125,23 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
     })}>More suite versions</UiButton>}
     {suite&&<><code style={{overflowWrap:'anywhere'}}>{suite.definition_sha256}</code>
       <p>{suite.engine} · {suite.definition.mode} · {suite.definition.cohort_percent}% optional cohort</p>
-      {reviewable&&!suite.review&&!suite.stopped&&<><label>Suite review note<textarea value={note} maxLength={1000} disabled={busy} onChange={e=>setNote(e.target.value)}/></label>
-        {(['accepted','changes_required'] as const).map(decision=><UiButton key={decision} disabled={busy||note.trim().length<10}
-          onClick={()=>update(()=>api.reviewEvaluationSuite(workspaceId,suite.id,{request_id:crypto.randomUUID(),
-            definition_sha256:suite.definition_sha256,decision,note}))}>{decision==='accepted'?'Review exact suite':'Request suite changes'}</UiButton>)}</>}
-      {reviewable&&suite.available_for_preview&&<details><summary>Stop this suite version</summary><label>Reason<textarea value={note} disabled={busy} maxLength={1000}
-        onChange={e=>setNote(e.target.value)}/></label><UiButton disabled={busy||note.trim().length<10}
-          onClick={()=>update(()=>api.stopEvaluationSuite(workspaceId,suite.id,{request_id:crypto.randomUUID(),
-            definition_sha256:suite.definition_sha256,reason:note,confirm:true}))}>Stop future use</UiButton></details>}
+      {reviewable&&!suite.review&&!suite.stopped&&
+        <DecisionNote key={`review:${suite.id}:${suite.definition_sha256}`} label="Suite review note" busy={busy}>
+          {(note,blocked)=>(['accepted','changes_required'] as const).map(decision=>
+            <UiButton key={decision} disabled={blocked}
+              onClick={()=>update(()=>api.reviewEvaluationSuite(workspaceId,suite.id,{request_id:crypto.randomUUID(),
+                definition_sha256:suite.definition_sha256,decision,note}))}>
+              {decision==='accepted'?'Review exact suite':'Request suite changes'}
+            </UiButton>)}
+        </DecisionNote>}
+      {reviewable&&suite.available_for_preview&&
+        <details key={`stop:${suite.id}:${suite.definition_sha256}`}><summary>Stop this suite version</summary>
+          <DecisionNote label="Reason" busy={busy}>
+            {(reason,blocked)=><UiButton disabled={blocked}
+              onClick={()=>update(()=>api.stopEvaluationSuite(workspaceId,suite.id,{request_id:crypto.randomUUID(),
+                definition_sha256:suite.definition_sha256,reason,confirm:true}))}>Stop future use</UiButton>}
+          </DecisionNote>
+        </details>}
       {editable&&change.state==='open'&&!change.stale&&!run&&suite.available_for_preview&&
         <UiButton variant="primary" disabled={busy} onClick={()=>update(()=>api.runEvaluation(workspaceId,{
           request_id:crypto.randomUUID(),suite_id:suite.id,definition_sha256:suite.definition_sha256,change_id:change.id,
@@ -166,13 +187,16 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
         <ul className="resource-history-list">{comparison.impact.edges.map(edge=><li key={edge.source}><strong>{edge.source}</strong>
           <span>Before: {edge.before.join(', ')||'none'} · After: {edge.after.join(', ')||'none'}</span></li>)}</ul></details>
       {run.review&&<p>{run.review.decision} ({run.review.authority}): {run.review.note}</p>}
-      {reviewable&&!run.review&&!change.stale&&change.state!=='merged'&&<>
-        <label>Evaluation review note<textarea value={note} maxLength={1000} disabled={busy} onChange={e=>setNote(e.target.value)}/></label>
-        {(['accepted','changes_required'] as const).map(decision=><UiButton key={decision}
-          disabled={busy||note.trim().length<10||decision==='accepted'&&(!comparison.gate_passed||recheck?.matches_recorded===false)}
-          onClick={()=>update(()=>api.reviewEvaluation(workspaceId,run.id,{request_id:crypto.randomUUID(),
-            receipt_sha256:run.receipt_sha256,decision,note}))}>{decision==='accepted'?'Review exact evaluation':'Request evaluation changes'}</UiButton>)}
-      </>}
+      {reviewable&&!run.review&&!change.stale&&change.state!=='merged'&&
+        <DecisionNote key={`evaluation:${run.id}:${run.receipt_sha256}`} label="Evaluation review note" busy={busy}>
+          {(note,blocked)=>(['accepted','changes_required'] as const).map(decision=>
+            <UiButton key={decision}
+              disabled={blocked||decision==='accepted'&&(!comparison.gate_passed||recheck?.matches_recorded===false)}
+              onClick={()=>update(()=>api.reviewEvaluation(workspaceId,run.id,{request_id:crypto.randomUUID(),
+                receipt_sha256:run.receipt_sha256,decision,note}))}>
+              {decision==='accepted'?'Review exact evaluation':'Request evaluation changes'}
+            </UiButton>)}
+        </DecisionNote>}
       <p>Native candidate review and merge remain separate. This does not activate a release.</p>
     </section>}
     <details><summary>Evaluation history</summary>

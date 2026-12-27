@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { ActionButton, ActionForm, useAccess } from './Access';
 import { api, type Workspace, type WorkspaceLifecycleUpdate } from './api';
 
@@ -7,6 +7,7 @@ export default function WorkspaceLifecycle({ workspace, onChange }: {
     onChange: (workspace: Workspace) => void;
 }) {
     const access = useAccess();
+    const nameHint = useId();
     const [name, setName] = useState(workspace.name);
     const [description, setDescription] = useState(workspace.description);
     const [busy, setBusy] = useState(false);
@@ -58,9 +59,10 @@ export default function WorkspaceLifecycle({ workspace, onChange }: {
             event.preventDefault();
             if (dirty) void save({name: name.trim(), description: description.trim()});
         }}>
-            <label>Workspace name <input value={name} minLength={2} maxLength={120} required
+            <label>Workspace name <input aria-describedby={nameHint} dir="auto" value={name} minLength={2} maxLength={120} required
                 disabled={busy} onChange={event => setName(event.target.value)}/></label>
-            <label>Description <textarea value={description} maxLength={500} rows={3}
+            <small className="ux-writing-hint" id={nameHint}>{name.trim().length < 2 ? 'Enter at least 2 characters after trimming spaces.' : 'The name appears in the workspace switcher.'}</small>
+            <label>Description <textarea dir="auto" value={description} maxLength={500} rows={3}
                 disabled={busy} onChange={event => setDescription(event.target.value)}/></label>
             <ActionButton permission="manage" type="submit" className="primary-button"
                 disabled={busy || !dirty || name.trim().length < 2}>Save workspace settings</ActionButton>
