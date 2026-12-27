@@ -1,0 +1,23 @@
+{
+  "build": {
+    "source_commit": "66c1b5379ce03d9cf7447fa1032f40b01511e416",
+    "source_tree": "a4bf1575e7de935e2d0c13f352839ddb3754d420",
+    "index_sha256": "3d098dd7c6a6a5913f86d67b4e7e23beb6d8a8dd3ed0d08127d68753d8a2ebe3",
+    "database": "isolated synthetic fixture",
+    "version": "0150_retention_events"
+  },
+  "asset_sha256": {
+    "/assets/index-YH-3c1S-.js": "3de12d50e1a4c274d0b6905c2cc112baefed4fa4608d112926cfc73e2e75f016",
+    "/assets/index-C-8_I_sR.css": "dedc0d5a9c51cc544000b28d469d091dc8af7ca237f5fa338553e4ac06729948"
+  },
+  "verified_fixture_rows": {
+    "populated": {
+      "tasks": 2,
+      "assistant_threads": 1
+    },
+    "empty": {
+      "tasks": 0,
+      "assistant_threads": 0
+    }
+  }
+}

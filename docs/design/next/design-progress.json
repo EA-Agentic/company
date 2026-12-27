@@ -23,7 +23,8 @@
       "evidence": [
         "P07-IMPLEMENTATION.md · base, three observed screens and unresolved 500",
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -39,7 +40,8 @@
       "evidence": [
         "P07-IMPLEMENTATION.md · screen and journey coverage in dependency order",
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -55,7 +57,8 @@
       "evidence": [
         "p07/ · light, dark and narrow native reference captures for review",
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -71,7 +74,8 @@
       "evidence": [
         "P07-IMPLEMENTATION.md · authorization and action boundaries",
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -88,7 +92,8 @@
         "ui/tokens.css · proposed color roles and legacy aliases",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/4b9181e/README.md",
-        "../../acceptance/design-next/2e0ff01/README.md"
+        "../../acceptance/design-next/2e0ff01/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -103,7 +108,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/tokens.css · rem type, gutters, reading measure and control geometry",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -118,7 +124,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/BrandWeave.tsx · non-semantic linework beside existing BrandMark and Icon. Inter and Vazirmatn retain public/font-licenses notices",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -133,7 +140,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/AppearanceMenu.tsx · compact rows on desktop, system themes and reduced motion",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -148,7 +156,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/Primitives.tsx · read errors, prior data and guarded retry labels",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -164,7 +173,8 @@
       "evidence": [
         "ui/Primitives.tsx · destructive variant, disabled actions and invalid fields",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -180,7 +190,8 @@
       "evidence": [
         "ui/Primitives.tsx · busy and scope-specific retry states",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -195,7 +206,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/Primitives.tsx · filter hidden controls, restore a connected trigger",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -210,7 +222,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkInbox.tsx · collection context and stable filter/page behavior",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -225,7 +238,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/EntityInspector.css · insets and readable record metadata",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -240,7 +254,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/RequestComposer.tsx · preserve multiline entry and native source selection",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -255,7 +270,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ResponseEvidence.css · mark changed references and contain long excerpts",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -267,10 +283,11 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "PARTIAL",
+      "acceptance": "NOT_RUN",
       "evidence": [
         "TaskDependencyMap.tsx · isolated keys in the non-graph stages view",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -285,7 +302,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "shell/WorkspaceShell.css · expanded rail and active identity",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -302,7 +320,8 @@
         "shell/WorkspaceShell.css · compact rail, touch targets and drawer",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/2e0ff01/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -318,7 +337,8 @@
       "evidence": [
         "App.tsx · current count and separate workspace category even without description",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -333,7 +353,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkspaceFlow.css · role, sign-in and failure state wrapping",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -345,11 +366,12 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "PARTIAL",
+      "acceptance": "FAIL",
       "evidence": [
         "ui/CommandMenu.css · selected option and scoped search labels",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -365,7 +387,8 @@
       "evidence": [
         "WorkspaceDashboard.tsx · draft, authorization and cost guidance",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/4b9181e/README.md"
+        "../../acceptance/design-next/4b9181e/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -381,7 +404,8 @@
       "evidence": [
         "WorkspaceDashboard.tsx · pending decision precedes the request",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -397,7 +421,8 @@
       "evidence": [
         "AssistantDesk.css · centered reading column and send state",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/4b9181e/README.md"
+        "../../acceptance/design-next/4b9181e/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -412,7 +437,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "AssistantDesk.css · contain transcript content without hiding run inspection",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -428,7 +454,8 @@
       "evidence": [
         "AssistantDesk.css · distinct context panel and wrapping attachments",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -443,7 +470,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkInbox.tsx · one visible queue heading and scoped owners",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -455,10 +483,11 @@
       "source_sha": "aa4a6fe0c6ddd58d79d0905cdcef0d88a4701f85",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "PARTIAL",
+      "acceptance": "NOT_RUN",
       "evidence": [
         "WorkInbox.css · lane cues and keyboard scroll",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -474,7 +503,8 @@
       "evidence": [
         "ManualTasks.css · reading order, optional fields and failure recovery",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -486,10 +516,11 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "PARTIAL",
+      "acceptance": "NOT_RUN",
       "evidence": [
         "TaskDependencyMap.css · sequence and selected lens",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -501,10 +532,11 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "PARTIAL",
+      "acceptance": "NOT_RUN",
       "evidence": [
         "MissionDocuments.css · reading measure, exact hashes and action wrap",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -516,10 +548,11 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "PARTIAL",
+      "acceptance": "NOT_RUN",
       "evidence": [
         "ReviewInbox.tsx · preserve queue order and label distinct decision groups",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -535,7 +568,8 @@
       "evidence": [
         "ProjectsPanel.css + GoalsPanel.css · separate purpose from supporting work",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -550,7 +584,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "OrganizationPanel.tsx · clear search and restore focus",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -565,7 +600,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "OrganizationPanel.css · setup fields and exact template review",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -580,7 +616,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "AgentDetail.css · profile, scoped configuration and status",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -596,7 +633,8 @@
       "evidence": [
         "SkillBuilderPanel.css · revision reading and active comparison",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -608,12 +646,13 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "PARTIAL",
+      "acceptance": "NOT_RUN",
       "evidence": [
         "SkillImprovements.css · responsive side-by-side comparison",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/445e094/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "Integrated service review and independent evaluation evidence pending. G06 requires G03."
@@ -630,7 +669,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "KnowledgePanel.tsx · scoped results and reset",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -645,7 +685,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "KnowledgePanel.css · file containment and import actions",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -661,7 +702,8 @@
       "evidence": [
         "MemoryPanel.css · proposal, relationship and removal presentation",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -676,7 +718,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "P07-IMPLEMENTATION.md · disabled future capability contract",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -691,7 +734,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "RoutinePanel.css · separate allowance from cadence controls",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -706,7 +750,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "RoutinePanel.tsx · isolate titles and distinguish record history",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -722,7 +767,8 @@
       "evidence": [
         "WorkbenchJobsPanel.tsx · operator transfer and completed output",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -738,7 +784,8 @@
       "evidence": [
         "CodeDiff.tsx + PatchProposalPanel.css · LTR diff, static and functional evidence",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -753,7 +800,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkspaceView.tsx · mark current purpose including nested anchors",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -769,7 +817,8 @@
       "evidence": [
         "ModelConnections.css · endpoint, profiles and budget details",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -784,7 +833,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "UnknownModelRuns.tsx · declared maximum distinct from actual usage",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -799,7 +849,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkspaceAdministration.css · member actions and scoped audit records",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -815,7 +866,8 @@
       "evidence": [
         "WorkspaceFlow.css · bound lifecycle and isolate repository references",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -830,7 +882,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ProtocolStudio.tsx · distinguish source from conformance",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -845,7 +898,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ResourceHistory.css · hash containment and history controls",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -860,7 +914,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkspaceVersionControl.tsx · stale state, unsaved count and release identity",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -876,7 +931,8 @@
       "evidence": [
         "NativeEvaluationPanel.tsx · table semantics, changed checks without declaring success",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -891,7 +947,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkspaceAdministration.tsx · unresolved metrics and existing recovery path",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -906,7 +963,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/ActionReadiness.css · highlight already authorized remediation links",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -922,7 +980,8 @@
       "evidence": [
         "WorkspaceDashboard.tsx · failed-read recovery, no automatic write replay",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -939,7 +998,8 @@
         "ui/Primitives.tsx · keyboard restoration, focus and narrow reflow",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/4b9181e/README.md",
-        "../../acceptance/design-next/b6f3a62/README.md"
+        "../../acceptance/design-next/b6f3a62/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "P07-F01 scoped reproduction passed. Integrated accessibility and reflow coverage remains open."
@@ -956,7 +1016,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "ui/tokens.css · consolidate aliases and disabled action contrast",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -971,7 +1032,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "WorkspaceView.tsx · six optional panels loaded on demand",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -986,7 +1048,8 @@
       "acceptance": "PARTIAL",
       "evidence": [
         "README.md · current journey guide and reference gallery",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -998,10 +1061,11 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "PARTIAL",
+      "acceptance": "NOT_RUN",
       "evidence": [
         "P07-IMPLEMENTATION.md · replay, handoff and rollback boundaries",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -1016,7 +1080,8 @@
       "acceptance": "PASS",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": []
     },
@@ -1033,12 +1098,13 @@
         "../../acceptance/design-next/44d7e22/README.md",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/4b9181e/README.md",
-        "../../acceptance/design-next/2e0ff01/README.md"
+        "../../acceptance/design-next/2e0ff01/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
-        "Q16 real assistive-technology participant session not run",
-        "Q17 integrated contrast/reflow and focus matrix remains incomplete after the scoped P07-F01 correction",
-        "Q18 formative participants not run; the baseline decision is recorded separately"
+        "Q16 real assistive-technology session required",
+        "Q17 integrated accessibility checks still open",
+        "Q18 representative participant evidence required"
       ]
     },
     {
@@ -1052,7 +1118,8 @@
       "acceptance": "BLOCKED",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "DSN-G01"
@@ -1069,7 +1136,8 @@
       "acceptance": "BLOCKED",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "DSN-G02"
@@ -1086,7 +1154,8 @@
       "acceptance": "BLOCKED",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "DSN-G03"
@@ -1103,7 +1172,8 @@
       "acceptance": "BLOCKED",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "DSN-G04"
@@ -1120,7 +1190,8 @@
       "acceptance": "BLOCKED",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "DSN-G03"
@@ -1137,7 +1208,8 @@
       "acceptance": "BLOCKED",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "DSN-G04"
@@ -1154,7 +1226,8 @@
       "acceptance": "BLOCKED",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "DSN-G05"
@@ -1171,7 +1244,8 @@
       "acceptance": "BLOCKED",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "DSN-G03",
@@ -1189,7 +1263,8 @@
       "acceptance": "BLOCKED",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "DSN-G05",
@@ -1208,7 +1283,8 @@
       "acceptance": "BLOCKED",
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/66c1b53/README.md"
       ],
       "blockers": [
         "DSN-G00",

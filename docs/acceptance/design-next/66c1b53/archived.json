@@ -1,0 +1,35 @@
+{
+  "profile": "restricted PostgreSQL Local API",
+  "archived_write_status": 409,
+  "published_tasks": 0,
+  "cases": [
+    {
+      "screen": "overview",
+      "theme": "light",
+      "width": 390,
+      "status": "PASS",
+      "artifact": "archived-overview-light-390.png"
+    },
+    {
+      "screen": "assistant",
+      "theme": "light",
+      "width": 390,
+      "status": "PASS",
+      "artifact": "archived-assistant-light-390.png"
+    },
+    {
+      "screen": "overview",
+      "theme": "dark",
+      "width": 390,
+      "status": "PASS",
+      "artifact": "archived-overview-dark-390.png"
+    },
+    {
+      "screen": "assistant",
+      "theme": "dark",
+      "width": 390,
+      "status": "PASS",
+      "artifact": "archived-assistant-dark-390.png"
+    }
+  ]
+}

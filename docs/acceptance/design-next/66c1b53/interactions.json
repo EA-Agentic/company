@@ -1,0 +1,114 @@
+[
+  {
+    "case": "guidance",
+    "profile": "intercepted",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "status": "PASS",
+    "artifact": "interaction-guidance.png"
+  },
+  {
+    "case": "commands",
+    "profile": "intercepted",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "status": "FAIL",
+    "error_class": "AssertionError",
+    "observation": "Revocation blocks navigation and removes the option, but the access refresh clears its specific denial message.",
+    "artifact": "interaction-commands.png"
+  },
+  {
+    "case": "relationships",
+    "profile": "intercepted",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "status": "PASS",
+    "artifact": "interaction-relationships.png"
+  },
+  {
+    "case": "skill",
+    "profile": "intercepted",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "status": "PASS",
+    "artifact": "interaction-skill.png"
+  },
+  {
+    "case": "memory",
+    "profile": "intercepted",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "status": "PASS",
+    "artifact": "interaction-memory.png"
+  },
+  {
+    "case": "patch",
+    "profile": "intercepted",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "status": "PASS",
+    "artifact": "interaction-patch.png"
+  },
+  {
+    "case": "model",
+    "profile": "intercepted",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "status": "PASS",
+    "artifact": "interaction-model.png"
+  },
+  {
+    "case": "disabled",
+    "profile": "intercepted",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "status": "PASS",
+    "artifact": "interaction-disabled.png"
+  },
+  {
+    "case": "capacity-light",
+    "profile": "intercepted",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "status": "PASS",
+    "artifact": "interaction-capacity-light.png"
+  },
+  {
+    "case": "capacity-dark",
+    "profile": "intercepted",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "dark",
+    "status": "PASS",
+    "artifact": "interaction-capacity-dark.png"
+  }
+]

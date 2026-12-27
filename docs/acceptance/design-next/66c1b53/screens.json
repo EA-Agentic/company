@@ -1,0 +1,258 @@
+[
+  {
+    "screen": "S01",
+    "title": "Workspace directory and creation",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-01-directory-dark-390.png",
+    "observed_scope": "Workspace directory; real seeded entry across three browser profiles.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S02",
+    "title": "Workspace shell, navigation and global search",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/interaction-commands.png",
+    "observed_scope": "Global search, current Project scope and the stale access result. The denial explanation failed.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S03",
+    "title": "Home",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/followup-review-dark-390x844.png",
+    "observed_scope": "The first authorized review title and exact task link; empty and failed review cases captured separately.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S04",
+    "title": "Workspace Assistant",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/followup-handoff-dark-390x844-draft.png",
+    "observed_scope": "Home-to-Assistant Project and image handoff. At 390 px, nine outline samples were visible in both themes.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S05",
+    "title": "Specialist conversation and Run inspection",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/local-recorded-run.png",
+    "observed_scope": "Deterministic Local worker reply and persisted Run rendered through the real disposable SQLite service.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S06",
+    "title": "Work collection, list, board and search",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/service-populated-tasks-dark-390.png",
+    "observed_scope": "Work list with real restricted PostgreSQL fixtures. The board and filters use separate intercepted cases.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S07",
+    "title": "Task creation and detail",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/local-task.png",
+    "observed_scope": "Manual creation and detail on a disposable Local API. The approved target remains synthetic.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S08",
+    "title": "Mission creation, plan and detail",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-07-missions-dark-390.png",
+    "observed_scope": "Populated Mission plan and results. Full typed DAG behavior remains unverified.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S09",
+    "title": "Deliverable, revision, evidence and review",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-07-missions-dark-390.png",
+    "observed_scope": "Current synthetic Mission result surface and provenance context; independent exact review not run.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S10",
+    "title": "Project",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-10-projects-dark-390.png",
+    "observed_scope": "Project detail and scoped linked work; external execution not used.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S11",
+    "title": "Goals and Routines",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-12-goals-dark-390.png",
+    "observed_scope": "Goal detail with synthetic reads. Routine lifecycle is a separate suite.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S12",
+    "title": "Inbox and attention",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-16-reviews-dark-390.png",
+    "observed_scope": "Synthetic Inbox, authorized advice targets and their scope.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S13",
+    "title": "Team and organization",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/team-preview.png",
+    "observed_scope": "Roster and role-specific preview under supported fixture authority.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S14",
+    "title": "Agent profile and configuration",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/studio-draft.png",
+    "observed_scope": "Scoped Agent Studio configuration, draft and preparation gates. Native test-session acceptance remains open.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S15",
+    "title": "Knowledge sources and content",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/knowledge-revision.png",
+    "observed_scope": "Pinned source and revision read; denied and import-error states verified separately.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S16",
+    "title": "Memory and Memory Studio",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/advanced-s16-dark.png",
+    "observed_scope": "Scoped Memory interface and stale preview verification. The separate Memory lifecycle suite is tracked in checks.json.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S17",
+    "title": "Skills and improvement",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/skill-conflict.png",
+    "observed_scope": "Skill version comparison and stale activation conflict.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S18",
+    "title": "Settings purpose hub",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-17-settings-dark-390.png",
+    "observed_scope": "Settled Settings categories and current direct groups.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S19",
+    "title": "Models, capability and budgets",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/advanced-s19-dark.png",
+    "observed_scope": "Model configuration UI with synthetic policy. Actual cost settlement is outside this receipt.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S20",
+    "title": "People, identity and access",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/advanced-s20-dark.png",
+    "observed_scope": "Current access controls and denied variant. Real externally managed membership remains separate.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S21",
+    "title": "Tools, registry and Protocol Studio",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/advanced-s21-dark.png",
+    "observed_scope": "Tools and Protocol Studio configuration with synthetic traffic.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S22",
+    "title": "Repositories, history and native GitOps",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/advanced-s22-dark.png",
+    "observed_scope": "Current configuration versions and exact comparison context.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S23",
+    "title": "Evaluation, Arena and release comparison",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/candidate-evaluation.png",
+    "observed_scope": "Scoped candidate comparison. Longitudinal evaluation and live Arena results remain open.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S24",
+    "title": "Operations, diagnostics and recovery",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/advanced-s24-dark.png",
+    "observed_scope": "Operations and recovery entry with synthetic telemetry. Deployment actions were not invoked.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S25",
+    "title": "Workspace lifecycle",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/advanced-s25-dark.png",
+    "observed_scope": "Workspace lifecycle controls with authorized local role.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S26",
+    "title": "Authentication, session and global recovery",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/synthetic-secured-entry-dark-390.png",
+    "observed_scope": "Settled protected entry with an intercepted signed-out OIDC session, plus separate scoped account replacement and denied private route cases. No external IdP or human AT session.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S27",
+    "title": "Import, export, attachments and format boundaries",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/followup-handoff-light-390x844-draft.png",
+    "observed_scope": "Current image attachments and approved fixture export boundaries.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S28",
+    "title": "Code, Workbench, browser evidence and QA",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/interaction-patch.png",
+    "observed_scope": "Patch consent and frozen request with intercepted transport. Sandbox capture and exact independent QA remain separate.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S29",
+    "title": "Product identity, documentation and adoption surfaces",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-01-directory-dark-390.png",
+    "observed_scope": "Product mark and version in running UI. Documentation built separately from these captures.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S30",
+    "title": "Future capability presentation",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/interaction-disabled.png",
+    "observed_scope": "Disabled connection presentation. This is one capability state, not the complete future-capability contract.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S31",
+    "title": "Component inventory and handoff surface",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/component-sheet.png",
+    "observed_scope": "Public synthetic components, text and nominal states; actual journeys measured separately.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  },
+  {
+    "screen": "S32",
+    "title": "Cross-product edge states and continuity",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/archived-assistant-dark-390.png",
+    "observed_scope": "Archived Assistant on restricted PostgreSQL with denied writes. Other failure and continuity profiles have separate check receipts.",
+    "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
+  }
+]

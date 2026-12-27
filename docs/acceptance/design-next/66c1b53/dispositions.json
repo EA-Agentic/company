@@ -1,0 +1,2834 @@
+{
+  "candidate": {
+    "source_commit": "66c1b5379ce03d9cf7447fa1032f40b01511e416",
+    "source_tree": "a4bf1575e7de935e2d0c13f352839ddb3754d420",
+    "index_sha256": "3d098dd7c6a6a5913f86d67b4e7e23beb6d8a8dd3ed0d08127d68753d8a2ebe3",
+    "database": "isolated synthetic fixture",
+    "version": "0150_retention_events"
+  },
+  "cards": [
+    {
+      "id": "DSN-00-01",
+      "title": "Reconcile the execution baseline and concrete design defects",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PASS",
+      "accepted": true,
+      "gate": "DSN-G00",
+      "screens": [
+        "S01",
+        "S02",
+        "S06",
+        "S32"
+      ],
+      "journeys": [
+        "J01",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Every design defect states observed versus inferred evidence and an accountable card.",
+          "observed": "Baseline checker, merge ancestry, approved reference and canonical ledger checked on this source.",
+          "status": "PASS",
+          "receipt": "baseline"
+        },
+        {
+          "expected": "Historical #114/#139 and canonical accepted records remain intact.",
+          "observed": "Baseline checker, merge ancestry, approved reference and canonical ledger checked on this source.",
+          "status": "PASS",
+          "receipt": "baseline"
+        }
+      ],
+      "negative_cases": [
+        "Old screenshot treated as current output",
+        "Provisional Work acceptance interpreted as complete product acceptance"
+      ]
+    },
+    {
+      "id": "DSN-00-02",
+      "title": "Freeze route, screen and journey coverage",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PASS",
+      "accepted": true,
+      "gate": "DSN-G00",
+      "screens": [
+        "S01",
+        "S02",
+        "S30",
+        "S32"
+      ],
+      "journeys": [
+        "J01",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Every current destination and advanced surface has an owner, supported route and state map.",
+          "observed": "Baseline checker, merge ancestry, approved reference and canonical ledger checked on this source.",
+          "status": "PASS",
+          "receipt": "baseline"
+        },
+        {
+          "expected": "Existing direct links, Work-return fences and private conversation boundaries have an explicit compatibility requirement.",
+          "observed": "Baseline checker, merge ancestry, approved reference and canonical ledger checked on this source.",
+          "status": "PASS",
+          "receipt": "baseline"
+        }
+      ],
+      "negative_cases": [
+        "Invented nested routes",
+        "Settings hash lost",
+        "Hidden operation becomes globally discoverable"
+      ]
+    },
+    {
+      "id": "DSN-00-03",
+      "title": "Prepare and record a concrete visual direction decision",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PASS",
+      "accepted": true,
+      "gate": "DSN-G00",
+      "screens": [
+        "S03",
+        "S04",
+        "S06",
+        "S09"
+      ],
+      "journeys": [
+        "J01",
+        "J03",
+        "J05"
+      ],
+      "criteria": [
+        {
+          "expected": "Dependent screen migration names a concrete source-bound reference decision.",
+          "observed": "Baseline checker, merge ancestry, approved reference and canonical ledger checked on this source.",
+          "status": "PASS",
+          "receipt": "baseline"
+        },
+        {
+          "expected": "The decision covers hierarchy and work comprehension, not only color and empty screens.",
+          "observed": "Baseline checker, merge ancestry, approved reference and canonical ledger checked on this source.",
+          "status": "PASS",
+          "receipt": "baseline"
+        }
+      ],
+      "negative_cases": [
+        "No populated reference",
+        "Illustration mistaken for working UI",
+        "Generic redesign authorization treated as aesthetic acceptance"
+      ]
+    },
+    {
+      "id": "DSN-00-04",
+      "title": "Freeze UI data, action and capability contracts",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PASS",
+      "accepted": true,
+      "gate": "DSN-G00",
+      "screens": [
+        "S05",
+        "S07",
+        "S09",
+        "S30",
+        "S32"
+      ],
+      "journeys": [
+        "J03",
+        "J04",
+        "J05",
+        "J15"
+      ],
+      "criteria": [
+        {
+          "expected": "No planned screen requires fake data or a permission-changing UI shortcut.",
+          "observed": "Baseline checker, merge ancestry, approved reference and canonical ledger checked on this source.",
+          "status": "PASS",
+          "receipt": "baseline"
+        },
+        {
+          "expected": "Per-card packet can name a precise backend blocker and independent supported presentation work.",
+          "observed": "Baseline checker, merge ancestry, approved reference and canonical ledger checked on this source.",
+          "status": "PASS",
+          "receipt": "baseline"
+        }
+      ],
+      "negative_cases": [
+        "Unknown labeled failed",
+        "Question offered as deliverable",
+        "Candidate selection labeled activation"
+      ]
+    },
+    {
+      "id": "DSN-01-01",
+      "title": "Migrate semantic token roles with compatibility aliases",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G01",
+      "screens": [
+        "S02",
+        "S31"
+      ],
+      "journeys": [
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Light/dark and status roles have one owner with traceable consumer mapping.",
+          "observed": "Reran foundations on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "foundations"
+        },
+        {
+          "expected": "No parallel CSS theme, untracked literal palette or false new contrast result.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Dark action text becomes illegible",
+        "Broad selector overrides a quiet action"
+      ]
+    },
+    {
+      "id": "DSN-01-02",
+      "title": "Apply typography, spacing and responsive geometry",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G01",
+      "screens": [
+        "S02",
+        "S31"
+      ],
+      "journeys": [
+        "J01",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Shared values drive form, queue and reading surfaces.",
+          "observed": "Reran foundations on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "foundations"
+        },
+        {
+          "expected": "Long content, 320px and actual zoom have explicit layout contracts for Codex.",
+          "observed": "Reran zoom on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "zoom"
+        }
+      ],
+      "negative_cases": [
+        "Fixed min-width creates page overflow",
+        "Dense view makes touch targets too small",
+        "Persian line-height clips glyphs"
+      ]
+    },
+    {
+      "id": "DSN-01-03",
+      "title": "Unify icon, identity and brand asset usage",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G01",
+      "screens": [
+        "S02",
+        "S13",
+        "S29",
+        "S31"
+      ],
+      "journeys": [
+        "J01",
+        "J06"
+      ],
+      "criteria": [
+        {
+          "expected": "Brand, icon and avatar usage is consistent and licensed assets are attributable.",
+          "observed": "Reran matrix on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "matrix"
+        },
+        {
+          "expected": "Agent initials/role do not imply live execution or human identity.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Unlabeled icon-only action",
+        "Decorative avatars imply recorded activity",
+        "New external font request"
+      ]
+    },
+    {
+      "id": "DSN-01-04",
+      "title": "Define theme, motion and density preferences",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G01",
+      "screens": [
+        "S02",
+        "S31"
+      ],
+      "journeys": [
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Both themes have equivalent information and action hierarchy.",
+          "observed": "Reran foundations on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "foundations"
+        },
+        {
+          "expected": "A preference change does not lose drafts or turn animation into evidence.",
+          "observed": "Reran home-assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "home-assistant"
+        }
+      ],
+      "negative_cases": [
+        "Theme flash obscures text",
+        "Reduced motion ignored",
+        "Compact mode persists across wrong principal"
+      ]
+    },
+    {
+      "id": "DSN-01-05",
+      "title": "Apply shared product copy and state vocabulary",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G01",
+      "screens": [
+        "S05",
+        "S09",
+        "S19",
+        "S32"
+      ],
+      "journeys": [
+        "J03",
+        "J04",
+        "J11"
+      ],
+      "criteria": [
+        {
+          "expected": "Saved, running, reported, reviewed, QA and external effect states remain distinct.",
+          "observed": "Reran integration on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "integration"
+        },
+        {
+          "expected": "No paid or effectful action has an ambiguous generic retry label.",
+          "observed": "Reran assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "assistant"
+        }
+      ],
+      "negative_cases": [
+        "Success tone masks unknown result",
+        "Review label omits exact target",
+        "Currency merged into one total"
+      ]
+    },
+    {
+      "id": "DSN-02-01",
+      "title": "Complete button, field and form anatomy",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G02",
+      "screens": [
+        "S31",
+        "S32"
+      ],
+      "journeys": [
+        "J01",
+        "J11"
+      ],
+      "criteria": [
+        {
+          "expected": "One prominent action belongs to each active decision group; destructive actions stay explicit.",
+          "observed": "Reran home-assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "home-assistant"
+        },
+        {
+          "expected": "Forms expose precise errors without losing user-authored values or enabling duplicate submit.",
+          "observed": "Executed scoped subset. Trimmed minimum, stable label, threshold live region and repeat focus on the mounted source component.",
+          "status": "PARTIAL",
+          "receipt": "guidance"
+        }
+      ],
+      "negative_cases": [
+        "Enter submits wrong form",
+        "Pending button lacks durable feedback",
+        "Placeholder replaces label"
+      ]
+    },
+    {
+      "id": "DSN-02-02",
+      "title": "Complete loading, empty, stale and error sections",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G02",
+      "screens": [
+        "S31",
+        "S32"
+      ],
+      "journeys": [
+        "J04",
+        "J15"
+      ],
+      "criteria": [
+        {
+          "expected": "A partial/read failure never becomes an empty or zero-success state.",
+          "observed": "Reran matrix on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "matrix"
+        },
+        {
+          "expected": "Revoked protected content is removed even if a stale-data pattern would normally retain it.",
+          "observed": "Reran scoped-lists on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "scoped-lists"
+        }
+      ],
+      "negative_cases": [
+        "Cached private data survives revoke",
+        "Infinite skeleton hides final error",
+        "Toast is only result evidence"
+      ]
+    },
+    {
+      "id": "DSN-02-03",
+      "title": "Complete dialogs, drawers and disclosure behavior",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G02",
+      "screens": [
+        "S07",
+        "S09",
+        "S31"
+      ],
+      "journeys": [
+        "J05",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Keyboard detail/action/return is specified end-to-end.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        },
+        {
+          "expected": "Narrow screen uses one useful primary pane without losing exact review scope.",
+          "observed": "Reran zoom on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "zoom"
+        }
+      ],
+      "negative_cases": [
+        "Focus returns to removed unauthorized row",
+        "Double focus trap",
+        "Dismissal discards unsaved work silently"
+      ]
+    },
+    {
+      "id": "DSN-02-04",
+      "title": "Complete collection, toolbar and row patterns",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G02",
+      "screens": [
+        "S06",
+        "S12",
+        "S15",
+        "S31"
+      ],
+      "journeys": [
+        "J05",
+        "J07",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "A collection exposes content ahead of secondary administration.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        },
+        {
+          "expected": "Count, loaded depth and search scope remain truthful.",
+          "observed": "Reran home-assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "home-assistant"
+        }
+      ],
+      "negative_cases": [
+        "Misleading select-all",
+        "Duplicate global and local search stacks",
+        "Mobile hides review or owner"
+      ]
+    },
+    {
+      "id": "DSN-02-05",
+      "title": "Complete inspector, metadata and timeline patterns",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G02",
+      "screens": [
+        "S07",
+        "S08",
+        "S14",
+        "S31"
+      ],
+      "journeys": [
+        "J03",
+        "J04"
+      ],
+      "criteria": [
+        {
+          "expected": "Current work remains primary and exact provenance is discoverable.",
+          "observed": "Reran assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "assistant"
+        },
+        {
+          "expected": "No synthetic event, universal progress bar or guessed completion time.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Out-of-order events imply wrong state",
+        "Long hashes displace primary action"
+      ]
+    },
+    {
+      "id": "DSN-02-06",
+      "title": "Complete request composer and scoped source picker",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G02",
+      "screens": [
+        "S03",
+        "S04",
+        "S05",
+        "S31"
+      ],
+      "journeys": [
+        "J02",
+        "J03",
+        "J07"
+      ],
+      "criteria": [
+        {
+          "expected": "Compose/save/quote/send are understandable and correctly bound.",
+          "observed": "Reran assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "assistant"
+        },
+        {
+          "expected": "Attachment or context changes invalidate only the relevant reviewed admission, without a hidden send.",
+          "observed": "Reran home-assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "home-assistant"
+        }
+      ],
+      "negative_cases": [
+        "Late upload contaminates new workspace",
+        "Composer grows past mobile usable height",
+        "Enter conflicts with IME composition"
+      ]
+    },
+    {
+      "id": "DSN-02-07",
+      "title": "Complete result, evidence and exact-review patterns",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G02",
+      "screens": [
+        "S09",
+        "S22",
+        "S23",
+        "S31"
+      ],
+      "journeys": [
+        "J05",
+        "J10",
+        "J14"
+      ],
+      "criteria": [
+        {
+          "expected": "Reviewer sees what exact thing is being judged and what the decision means.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        },
+        {
+          "expected": "Stale/missing/forbidden evidence cannot look passed or be silently substituted.",
+          "observed": "Reran scope on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "scope"
+        }
+      ],
+      "negative_cases": [
+        "Approve button outlives revision",
+        "Document review looks like deployment approval"
+      ]
+    },
+    {
+      "id": "DSN-02-08",
+      "title": "Complete graphs and advanced-data alternatives",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "NOT_RUN",
+      "accepted": false,
+      "gate": "DSN-G02",
+      "screens": [
+        "S08",
+        "S16",
+        "S22",
+        "S31"
+      ],
+      "journeys": [
+        "J03",
+        "J08",
+        "J14"
+      ],
+      "criteria": [
+        {
+          "expected": "Every meaningful graph relation can be understood through a non-graph path.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        },
+        {
+          "expected": "Unknown/inaccessible nodes expose no private labels or invented topology.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Color-only edge meaning",
+        "Graph traps page scroll",
+        "Semantic contradiction inferred from decorative edge"
+      ]
+    },
+    {
+      "id": "DSN-03-01",
+      "title": "Migrate the desktop shell and workspace identity",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G03",
+      "screens": [
+        "S02"
+      ],
+      "journeys": [
+        "J01",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "The selected workspace and active area are always understandable.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        },
+        {
+          "expected": "A laptop retains useful primary workspace with optional context collapsed.",
+          "observed": "Reran matrix on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "matrix"
+        }
+      ],
+      "negative_cases": [
+        "Workspace switch preserves foreign detail",
+        "Active route label differs from content"
+      ]
+    },
+    {
+      "id": "DSN-03-02",
+      "title": "Migrate compact and narrow navigation",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G03",
+      "screens": [
+        "S02"
+      ],
+      "journeys": [
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Every main destination and relevant secondary destination remains reachable.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        },
+        {
+          "expected": "Compact icons remain understandable and touch targets retain product minimums.",
+          "observed": "Reran foundations on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "foundations"
+        }
+      ],
+      "negative_cases": [
+        "Navigation hides current identity",
+        "Menu remains over selected content",
+        "Breakpoints trap focus"
+      ]
+    },
+    {
+      "id": "DSN-03-03",
+      "title": "Migrate workspace directory and first-use setup",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G03",
+      "screens": [
+        "S01",
+        "S03",
+        "S25"
+      ],
+      "journeys": [
+        "J01",
+        "J02"
+      ],
+      "criteria": [
+        {
+          "expected": "First useful manual task does not require irrelevant model or Project setup.",
+          "observed": "Reran integration on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "integration"
+        },
+        {
+          "expected": "Empty, loading, forbidden and failure states offer the right next action.",
+          "observed": "Reran matrix on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "matrix"
+        }
+      ],
+      "negative_cases": [
+        "Fake demo success",
+        "Archived workspace appears writable"
+      ]
+    },
+    {
+      "id": "DSN-03-04",
+      "title": "Preserve session, role and scoped navigation recovery",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G03",
+      "screens": [
+        "S02",
+        "S26",
+        "S32"
+      ],
+      "journeys": [
+        "J12",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "A role or workspace change cannot reveal prior private detail.",
+          "observed": "Reran scope on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "scope"
+        },
+        {
+          "expected": "Recoverable same-identity refresh preserves safe work according to the existing draft contract.",
+          "observed": "Reran home-assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "home-assistant"
+        }
+      ],
+      "negative_cases": [
+        "Foreign draft restored",
+        "Stale async response repopulates denied view",
+        "Unknown login failure disguised as empty workspace"
+      ]
+    },
+    {
+      "id": "DSN-03-05",
+      "title": "Unify command entry and global versus local search",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "FAIL",
+      "accepted": false,
+      "gate": "DSN-G03",
+      "screens": [
+        "S02",
+        "S06",
+        "S15"
+      ],
+      "journeys": [
+        "J07",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Search results and counts reveal only currently permitted records.",
+          "observed": "The stale selection is rejected, but its access-changed explanation disappears after the capability refresh. See failures.md and interactions.json.",
+          "status": "FAIL",
+          "receipt": "commands"
+        },
+        {
+          "expected": "Work is not preceded by two permanently expanded search forms.",
+          "observed": "Reran topline on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "topline"
+        }
+      ],
+      "negative_cases": [
+        "Unloaded result set labeled complete",
+        "Archived command creates work",
+        "Denied result title leaks through history"
+      ]
+    },
+    {
+      "id": "DSN-04-01",
+      "title": "Migrate Home first-outcome composition",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G04",
+      "screens": [
+        "S03"
+      ],
+      "journeys": [
+        "J01",
+        "J02"
+      ],
+      "criteria": [
+        {
+          "expected": "User can state/save the intended request without irrelevant setup.",
+          "observed": "Reran integration on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "integration"
+        },
+        {
+          "expected": "No example creates fake work, payment or unsupported agent activity.",
+          "observed": "Reran topline on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "topline"
+        }
+      ],
+      "negative_cases": [
+        "Draft lost after choosing setup",
+        "Large empty hero displaces usable action"
+      ]
+    },
+    {
+      "id": "DSN-04-02",
+      "title": "Migrate returning Home and attention hierarchy",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G04",
+      "screens": [
+        "S03"
+      ],
+      "journeys": [
+        "J03",
+        "J05",
+        "J15"
+      ],
+      "criteria": [
+        {
+          "expected": "One unavailable review source does not erase other work or become a zero count.",
+          "observed": "Reran home-assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "home-assistant"
+        },
+        {
+          "expected": "Real outputs and next decisions lead over decorative metrics and graphs.",
+          "observed": "Reran home-assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "home-assistant"
+        }
+      ],
+      "negative_cases": [
+        "Task rows copied into fictional activity",
+        "Private counts leak into shared Home"
+      ]
+    },
+    {
+      "id": "DSN-04-03",
+      "title": "Migrate Assistant request and proposal flow",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G04",
+      "screens": [
+        "S04"
+      ],
+      "journeys": [
+        "J02",
+        "J03"
+      ],
+      "criteria": [
+        {
+          "expected": "Request saved, plan proposed and paid execution remain distinguishable.",
+          "observed": "Reran integration on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "integration"
+        },
+        {
+          "expected": "Draft/file/context handoff survives authorized navigation and setup.",
+          "observed": "Executed scoped subset. Input capacity at 101, 100, 1 and 0, real RTL text, and Home to Assistant to Back.",
+          "status": "PARTIAL",
+          "receipt": "capacity-light"
+        }
+      ],
+      "negative_cases": [
+        "Button label starts unreviewed spend",
+        "Unsupported proposal shown as persisted work"
+      ]
+    },
+    {
+      "id": "DSN-04-04",
+      "title": "Migrate conversations and native Run inspection",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G04",
+      "screens": [
+        "S05"
+      ],
+      "journeys": [
+        "J03",
+        "J04",
+        "J11"
+      ],
+      "criteria": [
+        {
+          "expected": "A missing-input question cannot appear as a finished attachable output.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        },
+        {
+          "expected": "Actual model and accounting state are inspectable without dominating prose.",
+          "observed": "Reran assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "assistant"
+        }
+      ],
+      "negative_cases": [
+        "Retry duplicates unknown send",
+        "History relabeled as fresh execution",
+        "Hidden technical block pushes composer offscreen"
+      ]
+    },
+    {
+      "id": "DSN-04-05",
+      "title": "Migrate context, attachments and compaction review",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G04",
+      "screens": [
+        "S04",
+        "S05"
+      ],
+      "journeys": [
+        "J02",
+        "J07",
+        "J08"
+      ],
+      "criteria": [
+        {
+          "expected": "User can inspect what enters a supported model request and why an item is excluded.",
+          "observed": "Reran assistant on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "assistant"
+        },
+        {
+          "expected": "Removing or changing input invalidates stale confirmations and inaccessible previews.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        }
+      ],
+      "negative_cases": [
+        "Background Project selection looks like execution grant",
+        "Compacted summary treated as trusted new memory"
+      ]
+    },
+    {
+      "id": "DSN-05-01",
+      "title": "Migrate the Work list and compact toolbar",
+      "source_sha": "aa4a6fe0c6ddd58d79d0905cdcef0d88a4701f85",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G05",
+      "screens": [
+        "S06"
+      ],
+      "journeys": [
+        "J05",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Populated Work foregrounds actual rows at 390px while retaining essential controls.",
+          "observed": "Reran topline on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "topline"
+        },
+        {
+          "expected": "Original route/query/scope and role semantics remain intact.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        }
+      ],
+      "negative_cases": [
+        "#114 hierarchy reproduced",
+        "First row displaced by optional global search",
+        "Loaded count reported as universal total"
+      ]
+    },
+    {
+      "id": "DSN-05-02",
+      "title": "Migrate the Work board and view continuity",
+      "source_sha": "aa4a6fe0c6ddd58d79d0905cdcef0d88a4701f85",
+      "status": "NOT_RUN",
+      "accepted": false,
+      "gate": "DSN-G05",
+      "screens": [
+        "S06",
+        "S07"
+      ],
+      "journeys": [
+        "J04",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Switching views preserves the same authorized work scope.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        },
+        {
+          "expected": "Board-only spatial layout has a clear non-drag path and contained horizontal region.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        }
+      ],
+      "negative_cases": [
+        "Task and Run states collapsed",
+        "Drag gesture invents status permission"
+      ]
+    },
+    {
+      "id": "DSN-05-03",
+      "title": "Migrate Task detail, input and recovery actions",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G05",
+      "screens": [
+        "S07"
+      ],
+      "journeys": [
+        "J01",
+        "J04",
+        "J10"
+      ],
+      "criteria": [
+        {
+          "expected": "Task can be understood and recovered without opening unrelated administration.",
+          "observed": "Reran integration on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "integration"
+        },
+        {
+          "expected": "Current quote, attempt, private output and discussion authority is preserved.",
+          "observed": "Executed scoped subset. Late relationship search and pagination, retry and unchanged saved prerequisites.",
+          "status": "PARTIAL",
+          "receipt": "relationships"
+        }
+      ],
+      "negative_cases": [
+        "Stale answer accepted for wrong Task",
+        "Unsupported RUN-06 resume offered",
+        "Unknown attempt falsely eligible for rework"
+      ]
+    },
+    {
+      "id": "DSN-05-04",
+      "title": "Migrate Mission outcome, plan and dependency views",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "NOT_RUN",
+      "accepted": false,
+      "gate": "DSN-G05",
+      "screens": [
+        "S08"
+      ],
+      "journeys": [
+        "J03",
+        "J04",
+        "J05"
+      ],
+      "criteria": [
+        {
+          "expected": "Current output or actionable blocker is easy to locate.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        },
+        {
+          "expected": "A dependency is satisfied only according to actual typed evidence.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        }
+      ],
+      "negative_cases": [
+        "Model completion text substitutes for proof",
+        "Plan revision inherits wrong approval"
+      ]
+    },
+    {
+      "id": "DSN-05-05",
+      "title": "Migrate document, evidence and exact review",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "NOT_RUN",
+      "accepted": false,
+      "gate": "DSN-G05",
+      "screens": [
+        "S09"
+      ],
+      "journeys": [
+        "J03",
+        "J05",
+        "J10"
+      ],
+      "criteria": [
+        {
+          "expected": "User knows the exact output, supporting evidence and decision effect before confirming.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        },
+        {
+          "expected": "A revised or revoked output cannot keep an old actionable approval.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Document preview leaks after revoke",
+        "QA receipt from different revision treated as current"
+      ]
+    },
+    {
+      "id": "DSN-05-06",
+      "title": "Migrate Inbox decision triage and return",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "NOT_RUN",
+      "accepted": false,
+      "gate": "DSN-G05",
+      "screens": [
+        "S12"
+      ],
+      "journeys": [
+        "J05",
+        "J09",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Reviewer can identify why they are needed and return to the same eligible queue.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        },
+        {
+          "expected": "Different approval types are never visually interchangeable.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        }
+      ],
+      "negative_cases": [
+        "Bulk approval bypass",
+        "Stale review badge opens foreign target"
+      ]
+    },
+    {
+      "id": "DSN-05-07",
+      "title": "Migrate Project and Goal work context",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G05",
+      "screens": [
+        "S10",
+        "S11"
+      ],
+      "journeys": [
+        "J01",
+        "J03",
+        "J09"
+      ],
+      "criteria": [
+        {
+          "expected": "Project and Goal help organize work without becoming universal prerequisites.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        },
+        {
+          "expected": "Related counts/history reflect actual scope and records.",
+          "observed": "Reran scoped-lists on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "scoped-lists"
+        }
+      ],
+      "negative_cases": [
+        "Project link implicitly shares private conversation",
+        "Goal schedule labeled active Routine"
+      ]
+    },
+    {
+      "id": "DSN-06-01",
+      "title": "Migrate Team roster and role discovery",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G06",
+      "screens": [
+        "S13"
+      ],
+      "journeys": [
+        "J06"
+      ],
+      "criteria": [
+        {
+          "expected": "A user can identify a suitable specialist and see actual missing setup.",
+          "observed": "Reran team on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "team"
+        },
+        {
+          "expected": "Agent enablement/profile presence is not depicted as live activity.",
+          "observed": "Reran team on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "team"
+        }
+      ],
+      "negative_cases": [
+        "Decorative team implies running work",
+        "Private work count leaks"
+      ]
+    },
+    {
+      "id": "DSN-06-02",
+      "title": "Migrate Agent creation and template setup",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G06",
+      "screens": [
+        "S13",
+        "S14"
+      ],
+      "journeys": [
+        "J06",
+        "J11"
+      ],
+      "criteria": [
+        {
+          "expected": "Template setup accurately previews bounded created configuration.",
+          "observed": "Reran team on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "team"
+        },
+        {
+          "expected": "No template metadata grants tool authority or automatically invokes a provider.",
+          "observed": "Executed scoped subset. Invalid Skill IDs disable the proposal without sending anything. Valid boundary cases enable the control.",
+          "status": "PARTIAL",
+          "receipt": "skill"
+        }
+      ],
+      "negative_cases": [
+        "Upgrade overwrites customization",
+        "Template appears to activate all Skills"
+      ]
+    },
+    {
+      "id": "DSN-06-03",
+      "title": "Migrate Agent Studio configuration and test-session view",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G06",
+      "screens": [
+        "S14"
+      ],
+      "journeys": [
+        "J06",
+        "J11",
+        "J13"
+      ],
+      "criteria": [
+        {
+          "expected": "Agent identity, configured abilities, grants and actual readiness are separately understandable.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "native-studio"
+        },
+        {
+          "expected": "Setup return and stale test responses preserve current identity/generation guards.",
+          "observed": "Reran studio on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "studio"
+        }
+      ],
+      "negative_cases": [
+        "Test starts without reviewed cost",
+        "Old result shown for new Agent version"
+      ]
+    },
+    {
+      "id": "DSN-06-04",
+      "title": "Migrate Skill library and authoring flow",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G06",
+      "screens": [
+        "S17"
+      ],
+      "journeys": [
+        "J06",
+        "J14"
+      ],
+      "criteria": [
+        {
+          "expected": "User can inspect the exact active behavior and draft a revision without accidental activation.",
+          "observed": "Reran memory-skills on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "memory-skills"
+        },
+        {
+          "expected": "History access rechecks current authority and preserves missing legacy provenance honestly.",
+          "observed": "Reran memory-skills on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "memory-skills"
+        }
+      ],
+      "negative_cases": [
+        "Latest revision labeled active",
+        "Private guidance exposed in shared preview"
+      ]
+    },
+    {
+      "id": "DSN-06-05",
+      "title": "Migrate Skill improvement review and provenance",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "NOT_RUN",
+      "accepted": false,
+      "gate": "DSN-G06",
+      "screens": [
+        "S17",
+        "S23"
+      ],
+      "journeys": [
+        "J06",
+        "J14"
+      ],
+      "criteria": [
+        {
+          "expected": "An improvement claim can be traced to real evidence and a specific candidate.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        },
+        {
+          "expected": "Model advice or a parsed schema cannot masquerade as evaluated improvement.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Private feedback silently published",
+        "Skipped cases appear green"
+      ]
+    },
+    {
+      "id": "DSN-07-01",
+      "title": "Migrate Knowledge discovery and source reading",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G07",
+      "screens": [
+        "S15"
+      ],
+      "journeys": [
+        "J07",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Authorized sources and citations can be found and read without losing query context.",
+          "observed": "Reran knowledge on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "knowledge"
+        },
+        {
+          "expected": "Hidden titles/counts/snippets never enter visible search state.",
+          "observed": "Reran knowledge on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "knowledge"
+        }
+      ],
+      "negative_cases": [
+        "Stale search result bypasses current ACL",
+        "Partial corpus called complete"
+      ]
+    },
+    {
+      "id": "DSN-07-02",
+      "title": "Migrate import, revision and export lifecycle",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G07",
+      "screens": [
+        "S15",
+        "S27"
+      ],
+      "journeys": [
+        "J07"
+      ],
+      "criteria": [
+        {
+          "expected": "Import progress is derived from real jobs and supported parser profiles.",
+          "observed": "Reran knowledge on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "knowledge"
+        },
+        {
+          "expected": "Replacement failure does not hide the prior usable source or fabricate indexing completion.",
+          "observed": "Reran knowledge on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "knowledge"
+        }
+      ],
+      "negative_cases": [
+        "File extension implies unsupported parsing",
+        "Download shown after revocation"
+      ]
+    },
+    {
+      "id": "DSN-07-03",
+      "title": "Migrate current Memory controls and Studio",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G07",
+      "screens": [
+        "S16"
+      ],
+      "journeys": [
+        "J08"
+      ],
+      "criteria": [
+        {
+          "expected": "User can inspect/edit/forget supported memory through current authority.",
+          "observed": "Executed scoped subset. Existing memory review journeys checked. Synthetic Tool/Skill fixture covered versioned correction and deletion.",
+          "status": "PARTIAL",
+          "receipt": "memory"
+        },
+        {
+          "expected": "Graph/source views do not imply broader memory support or new knowledge truth.",
+          "observed": "Executed scoped subset. Revision-bound preview state, stale requests and expired result handling.",
+          "status": "PARTIAL",
+          "receipt": "memory"
+        }
+      ],
+      "negative_cases": [
+        "Revoked source text survives preview",
+        "Private acceptance silently shares memory"
+      ]
+    },
+    {
+      "id": "DSN-07-04",
+      "title": "Specify capability-gated future Memory and context presentation",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G07",
+      "screens": [
+        "S16",
+        "S30"
+      ],
+      "journeys": [
+        "J08",
+        "J02"
+      ],
+      "criteria": [
+        {
+          "expected": "Current versus planned Memory capabilities are unambiguous.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        },
+        {
+          "expected": "This UI card neither starts paused MEM implementation nor counts it accepted.",
+          "observed": "Executed scoped subset. Only current supported Memory was exercised. The paused implementation stays outside the run.",
+          "status": "PARTIAL",
+          "receipt": "memory"
+        }
+      ],
+      "negative_cases": [
+        "Future mock control calls nonexistent API",
+        "Cache hit or semantic quality invented"
+      ]
+    },
+    {
+      "id": "DSN-08-01",
+      "title": "Migrate reviewed Routine builder",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G08",
+      "screens": [
+        "S11"
+      ],
+      "journeys": [
+        "J09"
+      ],
+      "criteria": [
+        {
+          "expected": "A user can understand exact recurring authority before enabling it.",
+          "observed": "Reran routines on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "routines"
+        },
+        {
+          "expected": "Editing produces the actual new version/review behavior.",
+          "observed": "Reran routines on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "routines"
+        }
+      ],
+      "negative_cases": [
+        "Schedule preview mistaken for active dispatch",
+        "Unsupported event trigger appears enabled"
+      ]
+    },
+    {
+      "id": "DSN-08-02",
+      "title": "Migrate occurrence, attention and publication history",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G08",
+      "screens": [
+        "S11",
+        "S12",
+        "S09"
+      ],
+      "journeys": [
+        "J09",
+        "J05"
+      ],
+      "criteria": [
+        {
+          "expected": "Each occurrence links to real supported Run/output history.",
+          "observed": "Reran output on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "output"
+        },
+        {
+          "expected": "Unknown cost/effect cannot be presented as a routine success or offered blind replay.",
+          "observed": "Reran routines on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "routines"
+        }
+      ],
+      "negative_cases": [
+        "Publication inferred from generated text",
+        "In-app receipt labeled external message delivered"
+      ]
+    },
+    {
+      "id": "DSN-08-03",
+      "title": "Migrate Workbench job inspection and output",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G08",
+      "screens": [
+        "S28"
+      ],
+      "journeys": [
+        "J10",
+        "J15"
+      ],
+      "criteria": [
+        {
+          "expected": "Operator can understand what actually ran and inspect the valid output.",
+          "observed": "Reran manifest on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "manifest"
+        },
+        {
+          "expected": "Unavailable or unverified artifact bytes do not appear as completed output.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Offline capture labeled live browsing",
+        "Configuration readiness labeled runner liveness"
+      ]
+    },
+    {
+      "id": "DSN-08-04",
+      "title": "Migrate code proposals, diffs and QA review",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G08",
+      "screens": [
+        "S28",
+        "S09"
+      ],
+      "journeys": [
+        "J10",
+        "J05"
+      ],
+      "criteria": [
+        {
+          "expected": "The inspected code and trusted QA identity can be compared before review.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        },
+        {
+          "expected": "No model report, fixture or selected test pass is presented as production release approval.",
+          "observed": "Executed scoped subset. Worktree, path and instruction each clear consent. Inputs freeze during the intercepted request.",
+          "status": "PARTIAL",
+          "receipt": "patch"
+        }
+      ],
+      "negative_cases": [
+        "QA receipt from wrong revision",
+        "Diff truncation hides missing coverage"
+      ]
+    },
+    {
+      "id": "DSN-09-01",
+      "title": "Migrate purpose-based Settings navigation",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G09",
+      "screens": [
+        "S18"
+      ],
+      "journeys": [
+        "J11",
+        "J12",
+        "J13",
+        "J15"
+      ],
+      "criteria": [
+        {
+          "expected": "Admin can locate the relevant setting without traversing unrelated expanded panels.",
+          "observed": "Reran settings on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "settings"
+        },
+        {
+          "expected": "Existing hashes/direct links remain valid; no invented nested-route contract.",
+          "observed": "Reran settings on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "settings"
+        }
+      ],
+      "negative_cases": [
+        "Hash selects hidden closed section",
+        "Viewer sees privileged capability metadata"
+      ]
+    },
+    {
+      "id": "DSN-09-02",
+      "title": "Migrate model connection, capability and assignment setup",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G09",
+      "screens": [
+        "S19"
+      ],
+      "journeys": [
+        "J02",
+        "J06",
+        "J11"
+      ],
+      "criteria": [
+        {
+          "expected": "Required setup is understandable and returns safely to the original request.",
+          "observed": "Reran studio on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "studio"
+        },
+        {
+          "expected": "Changing model/connection invalidates actual stale compatibility and quotes.",
+          "observed": "Executed scoped subset. Trimming, blank registration, disabled inputs and retry identity before any transport.",
+          "status": "PARTIAL",
+          "receipt": "model"
+        }
+      ],
+      "negative_cases": [
+        "Secret echoed in confirmation",
+        "Capability catalog treated as verified live support"
+      ]
+    },
+    {
+      "id": "DSN-09-03",
+      "title": "Migrate spend, capacity and unknown-request recovery",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G09",
+      "screens": [
+        "S19",
+        "S24"
+      ],
+      "journeys": [
+        "J11",
+        "J15"
+      ],
+      "criteria": [
+        {
+          "expected": "User can tell actual spend from reserved maximum and unknown usage.",
+          "observed": "Reran settings on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "settings"
+        },
+        {
+          "expected": "Reconciliation never implies the provider answer or external effect succeeded.",
+          "observed": "Reran settings on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "settings"
+        }
+      ],
+      "negative_cases": [
+        "Unknown usage shown zero",
+        "Currency totals conflated",
+        "Uncertain reconciliation duplicated"
+      ]
+    },
+    {
+      "id": "DSN-09-04",
+      "title": "Migrate members, invitations, identity and service grants",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G09",
+      "screens": [
+        "S20",
+        "S26"
+      ],
+      "journeys": [
+        "J12",
+        "J13"
+      ],
+      "criteria": [
+        {
+          "expected": "Manual membership, managed access, service principal and human review remain distinct.",
+          "observed": "Reran settings on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "settings"
+        },
+        {
+          "expected": "Admin can inspect actual effect before an access change without seeing secret material.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Mapping preview implies granted authority",
+        "Service token represented as human approver"
+      ]
+    },
+    {
+      "id": "DSN-09-05",
+      "title": "Migrate workspace lifecycle and sensitive transfer settings",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G09",
+      "screens": [
+        "S25",
+        "S27"
+      ],
+      "journeys": [
+        "J01",
+        "J12",
+        "J15"
+      ],
+      "criteria": [
+        {
+          "expected": "Operator can distinguish archive, revoke, export and physical deletion support.",
+          "observed": "Reran settings on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "settings"
+        },
+        {
+          "expected": "Unsupported restore/remote-sync behavior is not offered as a working control.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Archive hides unresolved work truth",
+        "Export implies full backup"
+      ]
+    },
+    {
+      "id": "DSN-10-01",
+      "title": "Migrate Tools, MCP and Protocol Studio",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G10",
+      "screens": [
+        "S21"
+      ],
+      "journeys": [
+        "J13"
+      ],
+      "criteria": [
+        {
+          "expected": "A catalog entry is never interpreted as an execution grant or general protocol conformance.",
+          "observed": "Reran registry on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "registry"
+        },
+        {
+          "expected": "Diagnostics disclose redacted current evidence and supported next action.",
+          "observed": "Reran protocol on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "protocol"
+        }
+      ],
+      "negative_cases": [
+        "Unsupported SSE/client matrix presented as complete",
+        "App widget smuggles approval"
+      ]
+    },
+    {
+      "id": "DSN-10-02",
+      "title": "Migrate native configuration history and dependency views",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G10",
+      "screens": [
+        "S22"
+      ],
+      "journeys": [
+        "J14"
+      ],
+      "criteria": [
+        {
+          "expected": "User can identify what changed without confusing stable resource and revision IDs.",
+          "observed": "Reran manifest on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "manifest"
+        },
+        {
+          "expected": "Unknown/missing history remains unavailable instead of reconstructed as evidence.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Private source revealed by dependency graph",
+        "Current mutable pointer treated as historical pin"
+      ]
+    },
+    {
+      "id": "DSN-10-03",
+      "title": "Migrate change review, release and rollback presentation",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G10",
+      "screens": [
+        "S22"
+      ],
+      "journeys": [
+        "J14",
+        "J05"
+      ],
+      "criteria": [
+        {
+          "expected": "Merge or validation selection never looks like a production configuration activation.",
+          "observed": "Reran manifest on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "manifest"
+        },
+        {
+          "expected": "Current reviewer/candidate and stale-target constraints remain explicit.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Rollback appears to restore revoked permissions",
+        "Reference-only export called portable full content"
+      ]
+    },
+    {
+      "id": "DSN-10-04",
+      "title": "Migrate evaluation, Arena and improvement decisions",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G10",
+      "screens": [
+        "S23"
+      ],
+      "journeys": [
+        "J14"
+      ],
+      "criteria": [
+        {
+          "expected": "Failed, missing, skipped and incomparable results visibly block the relevant decision.",
+          "observed": "Executed scoped subset. Candidate mismatch and refresh failure withdraw stale decision controls. A fresh receipt resets review drafts.",
+          "status": "PARTIAL",
+          "receipt": "evaluation-drafts"
+        },
+        {
+          "expected": "A synthetic classification score is never a universal model-quality badge.",
+          "observed": "Reran evaluation on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "evaluation"
+        }
+      ],
+      "negative_cases": [
+        "Aggregate score hides mandatory failure",
+        "Model evaluation duration confused with provider latency"
+      ]
+    },
+    {
+      "id": "DSN-10-05",
+      "title": "Migrate Operations diagnostics and recovery entry",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G10",
+      "screens": [
+        "S24"
+      ],
+      "journeys": [
+        "J15",
+        "J11"
+      ],
+      "criteria": [
+        {
+          "expected": "A heartbeat is not universal readiness and absent telemetry is not healthy zero.",
+          "observed": "Reran settings on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "settings"
+        },
+        {
+          "expected": "Recovery guidance matches supported actions and preserves unresolved reservations/effects.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Diagnostic page leaks private payload",
+        "Restart offered as proof of reconciliation"
+      ]
+    },
+    {
+      "id": "DSN-10-06",
+      "title": "Connect advanced evidence and capability discovery",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G10",
+      "screens": [
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S30"
+      ],
+      "journeys": [
+        "J13",
+        "J14",
+        "J15",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Advanced features are discoverable in relevant context rather than a new wall of admin controls.",
+          "observed": "Reran settings on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "settings"
+        },
+        {
+          "expected": "Every cross-domain link rechecks scope and reaches a real existing target.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Broken deep link silently returns to unrelated panel",
+        "Capability status inferred from installed package"
+      ]
+    },
+    {
+      "id": "DSN-11-01",
+      "title": "Resolve integrated authorization, draft and recovery defects",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G11",
+      "screens": [
+        "S26",
+        "S30",
+        "S32"
+      ],
+      "journeys": [
+        "J02",
+        "J04",
+        "J12",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Every critical source defect has a targeted correction and exact Codex reassignment.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        },
+        {
+          "expected": "Unresolved blockers remain visible; historical evidence is not overwritten.",
+          "observed": "Reran scope on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "scope"
+        }
+      ],
+      "negative_cases": [
+        "Making checks pass by removing authorization",
+        "Broad refactor obscures concrete issue"
+      ]
+    },
+    {
+      "id": "DSN-11-02",
+      "title": "Resolve responsive and accessible journey defects",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G11",
+      "screens": [
+        "S01",
+        "S02",
+        "S06",
+        "S09",
+        "S31",
+        "S32"
+      ],
+      "journeys": [
+        "J01",
+        "J05",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Critical paths have source corrections for every recorded accessibility/reflow blocker.",
+          "observed": "Executed scoped subset. Reran the exact historical clipping profiles with real zoom. See the before/after count rather than the prior disposition.",
+          "status": "PARTIAL",
+          "receipt": "drawer"
+        },
+        {
+          "expected": "No code-only claim that WCAG, zoom or visual inspection passed.",
+          "observed": "Reran zoom on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "zoom"
+        }
+      ],
+      "negative_cases": [
+        "400% ignored because200% passed",
+        "Overflow hidden clips action",
+        "Focus target removed"
+      ]
+    },
+    {
+      "id": "DSN-11-03",
+      "title": "Resolve visual inconsistency and retire superseded styles",
+      "source_sha": "aa4a6fe0c6ddd58d79d0905cdcef0d88a4701f85",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G11",
+      "screens": [
+        "S03",
+        "S04",
+        "S06",
+        "S09",
+        "S31"
+      ],
+      "journeys": [
+        "J01",
+        "J03",
+        "J05"
+      ],
+      "criteria": [
+        {
+          "expected": "Chosen visual direction is consistent through populated and failure paths.",
+          "observed": "Reran matrix on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "matrix"
+        },
+        {
+          "expected": "No competing theme or unexplained one-off component remains in the migrated scope.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        }
+      ],
+      "negative_cases": [
+        "Aesthetic fix changes button authority",
+        "Unused-style guess breaks unmigrated view"
+      ]
+    },
+    {
+      "id": "DSN-11-04",
+      "title": "Resolve measured frontend responsiveness and loading defects",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G11",
+      "screens": [
+        "S02",
+        "S04",
+        "S06",
+        "S24",
+        "S32"
+      ],
+      "journeys": [
+        "J02",
+        "J15",
+        "J16"
+      ],
+      "criteria": [
+        {
+          "expected": "Performance corrections address concrete measurements on the declared host/profile.",
+          "observed": "Reran performance on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "performance"
+        },
+        {
+          "expected": "Lazy or virtualized content does not lose keyboard focus, search truth or protected-data invalidation.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "recovery"
+        }
+      ],
+      "negative_cases": [
+        "Unmeasured speed claim",
+        "Virtualization loses row return",
+        "Aggressive caching bypasses current access"
+      ]
+    },
+    {
+      "id": "DSN-11-05",
+      "title": "Align documentation, brand surfaces and onboarding guidance",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "PARTIAL",
+      "accepted": false,
+      "gate": "DSN-G11",
+      "screens": [
+        "S29",
+        "S01",
+        "S03"
+      ],
+      "journeys": [
+        "J01"
+      ],
+      "criteria": [
+        {
+          "expected": "Docs and onboarding use the same names, supported actions and recognizable brand.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": null
+        },
+        {
+          "expected": "Published captures identify source and do not silently replace historical evidence.",
+          "observed": "Reran matrix on the new candidate. See the check and screenshot receipts for the tested subset.",
+          "status": "PARTIAL",
+          "receipt": "matrix"
+        }
+      ],
+      "negative_cases": [
+        "Prototype screenshot represented as shipping UI",
+        "Docs imply all futureMemory implemented"
+      ]
+    },
+    {
+      "id": "DSN-11-06",
+      "title": "Record migration closure, reversible rollout and remaining scope",
+      "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
+      "status": "NOT_RUN",
+      "accepted": false,
+      "gate": "DSN-G11",
+      "screens": [
+        "S29",
+        "S30",
+        "S32"
+      ],
+      "journeys": [
+        "J03",
+        "J05",
+        "J15"
+      ],
+      "criteria": [
+        {
+          "expected": "Source-integrated, verified, owner-accepted and deferred scopes are separately reportable.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "handoff"
+        },
+        {
+          "expected": "No automatic canonical acceptance, production rollout or main promotion occurs.",
+          "observed": "No successful exact-scope receipt for this criterion in the current pass. Historical evidence is retained.",
+          "status": "NOT_RUN",
+          "receipt": "handoff"
+        }
+      ],
+      "negative_cases": [
+        "Mixed-source screenshots declared one candidate",
+        "Remaining backend gaps hidden by polished UI"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "DSN-G00",
+      "title": "Verify evidence and design decisions",
+      "status": "PASS",
+      "blocked_on": [],
+      "scenarios": [
+        "Q01",
+        "Q04",
+        "Q06",
+        "Q18"
+      ],
+      "criteria": [
+        "The planning baseline, mapping, capability contracts and first reference decision are complete and internally consistent.",
+        "Q01, Q04 and Q06 have explicit baseline/reference coverage; current production defects may remain open with accountable cards and do not require completed redesigned runtime journeys at this gate.",
+        "Q18 records only the scoped reference-direction decision. Production behavior, accessibility, usability and final product acceptance remain NOT_RUN until their applicable implementation gates.",
+        "Missing source provenance, incomplete scope mapping, conflicting authority or an unrecorded concrete reference decision blocks this planning gate."
+      ],
+      "required_evidence": [
+        "Exact inspected source SHA and historical/current/reference artifact identities; a runtime build is not required for this planning gate",
+        "Complete current route/screen/journey mapping with supported capability and authority boundaries",
+        "Observable design findings with source/reference evidence labels, accountable cards and preserved historical records",
+        "Concrete owner decision on the first populated visual reference and a recorded reference revision",
+        "Bounded source packets with exact paths, dependencies, locks and Codex assignments; existing runtime defects remain explicitly recorded"
+      ],
+      "independent_checks": [
+        {
+          "name": "baseline",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G01",
+      "title": "Verify brand and visual foundations",
+      "status": "PARTIAL",
+      "blocked_on": [
+        "Q16 real assistive-technology session required",
+        "Q17 integrated accessibility checks still open",
+        "Q18 representative participant evidence required"
+      ],
+      "scenarios": [
+        "Q16",
+        "Q17",
+        "Q18"
+      ],
+      "criteria": [
+        "One deliberate semantic visual system with actual light/dark, contrast, density, typography and token-consumer evidence.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "navigation",
+          "status": "PASS"
+        },
+        {
+          "name": "drawer",
+          "status": "PASS"
+        },
+        {
+          "name": "zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "foundations",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G02",
+      "title": "Verify shared components and interaction states",
+      "status": "BLOCKED",
+      "blocked_on": [
+        "DSN-G01"
+      ],
+      "scenarios": [
+        "Q02",
+        "Q06",
+        "Q15",
+        "Q16",
+        "Q17"
+      ],
+      "criteria": [
+        "Reusable component anatomy with real state, keyboard, focus, access, long-content and responsive evidence.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "guidance",
+          "status": "PASS"
+        },
+        {
+          "name": "recovery",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G03",
+      "title": "Verify shell, navigation and first use",
+      "status": "BLOCKED",
+      "blocked_on": [
+        "DSN-G02"
+      ],
+      "scenarios": [
+        "Q01",
+        "Q12",
+        "Q15",
+        "Q16",
+        "Q17"
+      ],
+      "criteria": [
+        "Clear workspace identity, navigable seven-area shell, first-use/manual path and safe search/session/return behavior.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "commands",
+          "status": "FAIL"
+        },
+        {
+          "name": "scope",
+          "status": "PASS"
+        },
+        {
+          "name": "recovery",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G04",
+      "title": "Verify home and assistant",
+      "status": "BLOCKED",
+      "blocked_on": [
+        "DSN-G03"
+      ],
+      "scenarios": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q07",
+        "Q15",
+        "Q16",
+        "Q17"
+      ],
+      "criteria": [
+        "A request survives setup, uses exact consent, produces an inspectable supported response and recovers truthfully.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "capacity-light",
+          "status": "PASS"
+        },
+        {
+          "name": "capacity-dark",
+          "status": "PASS"
+        },
+        {
+          "name": "home-assistant",
+          "status": "PASS"
+        },
+        {
+          "name": "assistant",
+          "status": "PASS"
+        },
+        {
+          "name": "archived",
+          "status": "PASS"
+        },
+        {
+          "name": "integration",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G05",
+      "title": "Verify work, mission and review",
+      "status": "BLOCKED",
+      "blocked_on": [
+        "DSN-G04"
+      ],
+      "scenarios": [
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q15",
+        "Q16",
+        "Q17"
+      ],
+      "criteria": [
+        "Work can be found, followed and independently reviewed on exact evidence with preserved queue context.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "relationships",
+          "status": "PASS"
+        },
+        {
+          "name": "scope",
+          "status": "PASS"
+        },
+        {
+          "name": "topline",
+          "status": "PASS"
+        },
+        {
+          "name": "recovery",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G06",
+      "title": "Verify team, agent studio and skills",
+      "status": "BLOCKED",
+      "blocked_on": [
+        "DSN-G03"
+      ],
+      "scenarios": [
+        "Q08",
+        "Q12",
+        "Q15",
+        "Q16",
+        "Q17"
+      ],
+      "criteria": [
+        "Specialists and Skills can be prepared and inspected without confusing metadata, grants, test output and activation.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "skill",
+          "status": "PASS"
+        },
+        {
+          "name": "team",
+          "status": "PASS"
+        },
+        {
+          "name": "studio",
+          "status": "PASS"
+        },
+        {
+          "name": "native-studio",
+          "status": "FAIL"
+        },
+        {
+          "name": "memory-skills",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G07",
+      "title": "Verify knowledge and memory",
+      "status": "BLOCKED",
+      "blocked_on": [
+        "DSN-G04"
+      ],
+      "scenarios": [
+        "Q09",
+        "Q15",
+        "Q16",
+        "Q17"
+      ],
+      "criteria": [
+        "Sources and current Memory are understandable and private, with explicit future capability boundaries.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "memory",
+          "status": "PASS"
+        },
+        {
+          "name": "knowledge",
+          "status": "PASS"
+        },
+        {
+          "name": "scoped-lists",
+          "status": "PASS"
+        },
+        {
+          "name": "memory-skills",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G08",
+      "title": "Verify routines and workbench",
+      "status": "BLOCKED",
+      "blocked_on": [
+        "DSN-G05"
+      ],
+      "scenarios": [
+        "Q10",
+        "Q11",
+        "Q15",
+        "Q16",
+        "Q17"
+      ],
+      "criteria": [
+        "Reviewed routines and actual Workbench/code/QA outputs are understandable through supported ordinary paths.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "patch",
+          "status": "PASS"
+        },
+        {
+          "name": "routines",
+          "status": "PASS"
+        },
+        {
+          "name": "manifest",
+          "status": "PASS"
+        },
+        {
+          "name": "output",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G09",
+      "title": "Verify settings, models and access",
+      "status": "BLOCKED",
+      "blocked_on": [
+        "DSN-G03",
+        "DSN-G06"
+      ],
+      "scenarios": [
+        "Q03",
+        "Q12",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17"
+      ],
+      "criteria": [
+        "Configuration can be found and changed under current role/revision rules, with comprehensible cost and uncertainty.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "model",
+          "status": "PASS"
+        },
+        {
+          "name": "disabled",
+          "status": "PASS"
+        },
+        {
+          "name": "settings",
+          "status": "PASS"
+        },
+        {
+          "name": "scope",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G10",
+      "title": "Verify protocols, gitops, evaluation and operations",
+      "status": "BLOCKED",
+      "blocked_on": [
+        "DSN-G05",
+        "DSN-G06",
+        "DSN-G09"
+      ],
+      "scenarios": [
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17"
+      ],
+      "criteria": [
+        "Advanced protocol/configuration/evaluation/Operations states are discoverable, scoped and truthful.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "evaluation-drafts",
+          "status": "PASS"
+        },
+        {
+          "name": "evaluation",
+          "status": "PASS"
+        },
+        {
+          "name": "registry",
+          "status": "PASS"
+        },
+        {
+          "name": "protocol",
+          "status": "PASS"
+        },
+        {
+          "name": "manifest",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "DSN-G11",
+      "title": "Verify integrated product quality and rollout",
+      "status": "BLOCKED",
+      "blocked_on": [
+        "DSN-G01",
+        "DSN-G02",
+        "DSN-G03",
+        "DSN-G04",
+        "DSN-G05",
+        "DSN-G06",
+        "DSN-G07",
+        "DSN-G08",
+        "DSN-G09",
+        "DSN-G10"
+      ],
+      "scenarios": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18"
+      ],
+      "criteria": [
+        "The exact integrated candidate passes declared technical/journey criteria and explicit visual/brand review with honest limitations.",
+        "All required cases in the declared supported profile pass; unresolved critical vetoes block acceptance.",
+        "A source merge, rendered concept or green build alone cannot accept this gate."
+      ],
+      "required_evidence": [
+        "Exact candidate source/build/reference/fixture identities",
+        "Per-case PASS/FAIL/PARTIAL/BLOCKED/SKIPPED/NOT_RUN with commands/artifacts where executed",
+        "Applicable viewport/theme/role/access/keyboard/zoom matrix and no hidden critical failure",
+        "Fresh source corrections retested on exact integrated candidate",
+        "Backend-blocked future capability and representative-user/owner evidence recorded separately"
+      ],
+      "independent_checks": [
+        {
+          "name": "matrix",
+          "status": "PASS"
+        },
+        {
+          "name": "advanced-screens",
+          "status": "PASS"
+        },
+        {
+          "name": "secured-entry",
+          "status": "PASS"
+        },
+        {
+          "name": "recovery",
+          "status": "FAIL"
+        },
+        {
+          "name": "integration",
+          "status": "PASS"
+        },
+        {
+          "name": "performance",
+          "status": "PASS"
+        },
+        {
+          "name": "accessibility-390",
+          "status": "PASS"
+        },
+        {
+          "name": "accessibility-1440",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "card_counts": {
+    "PASS": 4,
+    "PARTIAL": 52,
+    "NOT_RUN": 7,
+    "FAIL": 1
+  },
+  "gate_counts": {
+    "PASS": 1,
+    "PARTIAL": 1,
+    "BLOCKED": 10
+  }
+}
