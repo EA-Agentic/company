@@ -103,6 +103,54 @@ const outcomeNames: Record<string, string> = {
     report_conflict:'Report conflict',seek_approval:'Seek approval',
 };
 
+type Evaluation = NonNullable<SkillImprovement['evaluation']>;
+
+function recordedCheck(evaluation: Evaluation, side: 'baseline' | 'candidate', id: string) {
+    const result = evaluation[side];
+    const expected = evaluation.expected?.[id];
+    const actual = result.outcomes?.[id];
+    const check = result.checks?.[id];
+    if (!expected || !actual || typeof check !== 'boolean' || check !== (expected === actual)) return null;
+    return check;
+}
+
+function hasCaseScores(evaluation: Evaluation, side: 'baseline' | 'candidate') {
+    const ids = Object.keys(evaluation.scenarios);
+    const result = evaluation[side];
+    return ids.length > 0 && ids.length === evaluation.case_count
+        && result.turn.state === 'completed'
+        && ids.every(id => recordedCheck(evaluation, side, id) !== null)
+        && result.score === ids.filter(id => result.checks?.[id]).length;
+}
+
+function ComparisonEvidence({evaluation}: {evaluation: Evaluation}) {
+    return <div className="skill-comparison">
+        <details>
+            <summary>Evaluation scenarios</summary>
+            <p>{evaluation.policy ?? 'Suite unavailable'} · {evaluation.suite_sha256 ?? 'No suite fingerprint'}</p>
+            {Object.entries(evaluation.scenarios).map(([id, scenario]) =>
+                <p key={id}><strong>{id.replaceAll('_', ' ')}</strong> · {scenario}</p>)}
+        </details>
+        {Object.keys(evaluation.scenarios).map(id => {
+            const expected = evaluation.expected?.[id];
+            return <section key={id} className="skill-case">
+                <h4>{id.replaceAll('_', ' ')}</h4>
+                <p>Expected · {expected ? outcomeNames[expected] ?? expected : 'Not recorded'}</p>
+                <dl>{(['baseline', 'candidate'] as const).map(side => {
+                    const result = evaluation[side];
+                    const outcome = result.outcomes?.[id];
+                    const check = recordedCheck(evaluation, side, id);
+                    return <div key={side}>
+                        <dt>{side === 'baseline' ? 'Baseline' : 'Candidate'}</dt>
+                        <dd>{outcome ? outcomeNames[outcome] ?? outcome : 'No result'}
+                            {' · '}{check === null ? 'Not scored' : check ? 'Passed' : 'Failed'}</dd>
+                    </div>;
+                })}</dl>
+            </section>;
+        })}
+    </div>;
+}
+
 function ImprovementRun({workspaceId, label, turn, outputTokens, refresh}: {
     workspaceId: string; label: string; turn: ConversationTurn; outputTokens?: number; refresh: () => void;
 }) {
@@ -223,14 +271,20 @@ function ImprovementDetail({workspaceId, improvementId}: {workspaceId: string; i
 
     const reviewHash = item.review_sha256;
     const candidateHash = item.candidate_sha256;
+    const evaluation = item.evaluation;
+    const scored = evaluation && hasCaseScores(evaluation, 'baseline') && hasCaseScores(evaluation, 'candidate');
+    const canReview = item.state === 'ready' && !!reviewHash && !!candidateHash && scored &&
+        evaluation.comparable && evaluation.improved && evaluation.candidate.score === evaluation.case_count &&
+        evaluation.baseline.score !== null && evaluation.baseline.score < evaluation.candidate.score &&
+        typeof item.suite_pinned === 'boolean' && (!item.suite_pinned || !!evaluation.suite_sha256);
     return <article className="skill-improvement-detail">
         <div className="skill-improvement-heading">
-            <div><h3>{item.slug}</h3><p role="status">{reviewStatus[item.state]}</p></div>
+            <div><h3>{item.slug}</h3><p role="status">{item.state === 'ready' && !canReview ? 'Review unavailable' : reviewStatus[item.state]}</p></div>
             <button type="button" onClick={refresh} disabled={busy}>Refresh status</button>
         </div>
+        {item.base_version != null && <p>Baseline · Skill version {item.base_version}</p>}
         {item.mission_id && item.task_id && <p>
             <a href={taskPath(workspaceId, item.mission_id, item.task_id)}>Task review v{item.feedback_version}</a>
-            {' · '}Skill version {item.base_version}
         </p>}
         {error && <p role="alert">{error}</p>}
         {item.state === 'awaiting_proposal' && item.proposal_turn &&
@@ -260,29 +314,36 @@ function ImprovementDetail({workspaceId, improvementId}: {workspaceId: string; i
                 Prepare comparisons
             </ActionButton>
         </div>}
-        {item.evaluation && <div className="skill-comparison">
-            <details>
-                <summary>Evaluation scenarios</summary>
-                <p>{item.evaluation.policy??'visual-intake-v1'} · {item.evaluation.suite_sha256??'legacy receipt'}</p>
-                {Object.entries(item.evaluation.scenarios).map(([id,scenario])=><p key={id}>{scenario}</p>)}
-            </details>
-            {(['baseline', 'candidate'] as const).map(key => {
-                const comparison = item.evaluation![key];
-                const title = key === 'baseline' ? 'Current version' : 'Proposed version';
-                return <section key={comparison.turn.id}>
-                    <h4>{title}</h4>
-                    <ImprovementRun workspaceId={workspaceId} turn={comparison.turn} label={title + ' evaluation'} refresh={refresh}/>
-                    {comparison.outcomes && <dl>
-                        {Object.entries(comparison.outcomes).map(([id,outcome])=><div key={id}><dt>{id.replaceAll('_',' ')}</dt>
-                            <dd>{outcomeNames[outcome]??outcome}{comparison.checks?.[id]===false?' · failed':comparison.checks?.[id]===true?' · passed':''}</dd></div>)}
-                        <div><dt>Cases passed</dt><dd>{comparison.score} of {item.evaluation?.case_count??2}</dd></div>
-                    </dl>}
-                </section>;
-            })}
-        </div>}
+        {candidateHash && <details className="skill-fingerprints">
+            <summary>Revision fingerprints</summary>
+            <p>Candidate SHA-256 <code>{candidateHash}</code></p>
+            {reviewHash && <p>Review SHA-256 <code>{reviewHash}</code></p>}
+        </details>}
+        {item.state === 'ready' && !canReview && <p role="alert">
+            The review evidence is incomplete or inconsistent. Refresh status before proceeding.
+        </p>}
+        {evaluation && <>
+            <h4>Evaluation comparison</h4>
+            {item.state !== 'evaluating' && !evaluation.comparable &&
+                <p>The runs are not comparable. Their scores cannot establish improvement.</p>}
+            <div className="skill-comparison">
+                {(['baseline', 'candidate'] as const).map(side => {
+                    const result = evaluation[side];
+                    const title = side === 'baseline' ? 'Baseline' : 'Candidate';
+                    return <section key={side}>
+                        <h4>{title}</h4>
+                        <ImprovementRun workspaceId={workspaceId} turn={result.turn} label={title + ' evaluation'} refresh={refresh}/>
+                        <strong>{hasCaseScores(evaluation, side)
+                            ? `${result.score} of ${evaluation.case_count} ${evaluation.case_count === 1 ? 'case' : 'cases'} passed` : 'Score unavailable'}</strong>
+                    </section>;
+                })}
+            </div>
+            <ComparisonEvidence evaluation={evaluation}/>
+        </>}
         {item.configuration_change&&<p>Native change <code>{item.configuration_change.change_id}</code> · {item.configuration_change.state}. <a href={workspacePath(workspaceId,'settings')}>Review in configuration repository</a>. Staging did not activate this Skill.</p>}
-        {item.state==='ready'&&reviewHash&&item.suite_pinned&&!item.configuration_change&&<StageConfigurationChange workspaceId={workspaceId} item={item} refresh={refresh}/>}
-        {item.state === 'ready' && reviewHash && !item.suite_pinned && !item.configuration_change && <div className="skill-improvement-actions">
+        {canReview && item.suite_pinned && !item.configuration_change &&
+            <StageConfigurationChange key={reviewHash} workspaceId={workspaceId} item={item} refresh={refresh}/>}
+        {canReview && reviewHash && !item.suite_pinned && !item.configuration_change && <div className="skill-improvement-actions">
             <label><input type="checkbox" checked={approvedHash === reviewHash} disabled={busy}
                 onChange={event => setApprovedHash(event.target.checked ? reviewHash : '')}/>
                 {' '}Share these instructions with the Workspace and activate this version
