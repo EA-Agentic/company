@@ -122,3 +122,13 @@ After integration, fetch develop into a clean, separate worktree. Record the exa
 The isolated Node 24 run of `node --test tests/reviewEvidence.test.mjs` passed three cases with zero skips on the production predicates from b31d68e5ea4cfac006306ec07c8bf6c07e593ddd. This checks the matched case sets, the manual source cutoff and the native summary producer. It does not cover browser interaction, a live model or human review.
 
 [PR #294 and hosted check results](https://github.com/EA-Agentic/company/pull/294/checks) provide the integrated status. Use the final tested head and its merge tree for follow-up, not earlier superseded attempts.
+
+## Integration review findings
+
+The [initial build](https://github.com/EA-Agentic/company/actions/runs/52072742201) found a missing import after extracting the Skill comparison checks. The [next build](https://github.com/EA-Agentic/company/actions/runs/52072892743) compiled and passed 152 Web tests. Its synthetic Run history response omitted both replay and reproduction flags returned by the real reader. The browser test now checks the negative case before populating those fields, then checks two pages in both directions. No access check was relaxed. ResourceHistory.tsx now clears stale selection and content on denied or inconsistent pages, mismatched Skill pointers or wrong comparison versions.
+
+- [M7: import the shared per-side score predicate in the comparison details](https://github.com/EA-Agentic/company/commit/a418eaf4fdb878662b88e5ef36869d25ecbdefe1)
+- [OPS-05: exercise incomplete history rejection and forward/backward cursor navigation on the API envelope](https://github.com/EA-Agentic/company/commit/66f610199733af3692bc212bf9f2c522c949829f)
+- [E-UX-01 and OPS-05: withdraw inconsistent history and isolate recording controls](https://github.com/EA-Agentic/company/commit/0458b31e0e82a6f7a47116b0fba4d3efbaaa50a6)
+
+A separate offline ACP check observed a queued proposal become ready after two synthetic status reads. The projected messages excluded the private diff. External IDE verification remains pending.
