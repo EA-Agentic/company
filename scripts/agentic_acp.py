@@ -248,7 +248,10 @@ class Adapter:
         instruction = "\n".join(item["text"] for item in prompt).strip()
         if len(instruction) > 1200 or len(instruction.encode("utf-8")) > 4800 or "\x00" in instruction:
             raise RpcFailure(-32602, "Instruction exceeds limit")
-        if instruction.lower().startswith("cancel"):
+        if instruction.lower().startswith("watch"):
+            if not instruction.startswith("watch ") or not native_id(instruction[6:]):
+                raise RpcFailure(-32602, "Use watch <exact patch UUID> for read-only observation")
+        elif instruction.lower().startswith("cancel"):
             if (not getattr(self.args, "allow_cancel_queued", False)
                     or not instruction.startswith("cancel queued ") or not native_id(instruction[14:])):
                 raise RpcFailure(-32602, "Use --allow-cancel-queued and cancel queued <exact patch UUID>")
@@ -257,13 +260,39 @@ class Adapter:
         with self.lock:
             if self.pending is not None:
                 raise RpcFailure(-32602, "A prompt is already pending")
-            state = {"cancelled": False, "network_started": False}
+            state = {"cancelled": False, "network_started": False, "stop": threading.Event()}
             self.pending = state
         self.executor.submit(self.prompt, ident, self.session, instruction, state)
 
     def check_task(self, value):
         if value.get("task_id") != self.bound_task_id:
             raise RpcFailure(-32603, "Native Task changed. Inspect the native UI before continuing.")
+
+    def watch(self, ident, session, patch_id, stop):
+        """Read only the exact admitted proposal. Stopping observation does not cancel native work."""
+        previous = None
+        for attempt in range(6):
+            if stop.wait(1 if attempt else 0):
+                break
+            value = self.request()
+            if stop.is_set():
+                break
+            self.check_task(value)
+            item = value.get("proposal")
+            if not item or item["id"] != patch_id:
+                raise RpcFailure(-32603, "Proposal changed. Inspect the exact native status.")
+            update = {key: item[key] for key in ("id", "state", "delivery_state",
+                                                 "functional_tests", "reviewed_functional_evidence")}
+            update["evidence"] = item.get("evidence")
+            if update != previous:
+                self.notify(session, "Native observation only. No completion or release decision.\n" +
+                            json.dumps(update, ensure_ascii=True, sort_keys=True))
+                previous = update
+            if item["delivery_state"] != "proposal_queued" or item["state"] in ("failed", "cancelled"):
+                break
+        else:
+            self.notify(session, "Observation ended. Inspect status again before taking action.")
+        self.result(ident, {"stopReason": "cancelled" if stop.is_set() else "end_turn"})
 
     def prompt(self, ident, session, instruction, state):
         try:
@@ -273,6 +302,9 @@ class Adapter:
                     state["network_started"] = True
             if cancelled:
                 self.result(ident, {"stopReason": "cancelled"})
+                return
+            if instruction.startswith("watch "):
+                self.watch(ident, session, instruction[6:], state["stop"])
                 return
             if instruction.startswith("cancel queued "):
                 patch = instruction[14:]
@@ -324,6 +356,8 @@ class Adapter:
             with self.lock:
                 if self.pending is not None and params.get("sessionId") == self.session:
                     self.pending["cancelled"] = True
+                    if "stop" in self.pending:
+                        self.pending["stop"].set()
             return
         if ident is None:
             return
@@ -363,6 +397,8 @@ class Adapter:
             with self.lock:
                 if self.pending is not None:
                     self.pending["cancelled"] = True
+                    if "stop" in self.pending:
+                        self.pending["stop"].set()
             self.executor.shutdown(wait=True, cancel_futures=False)
 
 

@@ -163,6 +163,21 @@ def test_model_worker_process_exit_preserves_call_and_budget(tmp_path, monkeypat
         observed = [line[4:] for line in replay.text.splitlines() if line.startswith("id: ")]
         assert observed == [event["ag_ui_cursor"] for event in timeline["state_events"][1:]]
         assert client.get(events_url, headers={"Last-Event-ID": observed[-1]}).raise_for_status().content == b""
+        # Exercise the historical reader after the process restart. A cursor
+        # from outside the SQL integer domain must fail before driver binding.
+        history_url = prefix + "/run/history/" + run_id + "/events"
+        assert client.get(history_url, params={"after": 2**31}).status_code == 409
+        replayed = []
+        after = 0
+        for _ in range(len(timeline["state_events"])):
+            page = client.get(history_url, params={"after": after, "limit": 1}).raise_for_status().json()
+            assert page["run_id"] == run_id and page["historical_only"]
+            replayed.extend(event["cursor"] for event in page["items"])
+            if page["next_cursor"] is None:
+                break
+            assert page["next_cursor"] > after
+            after = page["next_cursor"]
+        assert replayed == [event["id"] for event in timeline["state_events"]]
         inspection = client.get(prefix + "/run")
         assert inspection.status_code == 200
         payload = inspection.json()

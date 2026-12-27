@@ -75,6 +75,13 @@ def test_archive_and_recovery_require_fresh_review_and_preserve_content(secured)
         events[0].review_sha256 = "0" * 64
         with pytest.raises(ValueError):
             verify_retention_history(row, events)
+    # A valid final restore must not hide a changed first receipt.
+    with factory.begin() as session:
+        first = session.scalar(select(ArtifactRetentionEventRow).filter_by(artifact_id=aid, generation=1))
+        first.review_sha256 = "0" * 64
+    assert client.get(route, headers=owner).status_code == 409
+    assert client.post(route, headers=owner, json=restore).status_code == 409
+    assert client.get(file + "/content", headers=owner).content == b"Private synthetic evidence"
     assert client.delete(file, headers=owner).status_code == 204
     assert client.post(route, headers=owner, json=restore).status_code == 404
     with factory() as session:

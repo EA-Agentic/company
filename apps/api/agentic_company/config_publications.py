@@ -70,19 +70,30 @@ def register_publications(app, factory):
     base = "/api/workspaces/{wid}/version-control"
 
     @app.get(base + "/contract-candidates")
-    def candidates(wid: str, response: Response):
+    def candidates(wid: str, response: Response,
+                   source_kind: Literal["model_contract", "mcp_catalog"] | None = None,
+                   after: Identifier | None = None):
+        if after is not None and source_kind is None:
+            raise HTTPException(400, "A continuation requires its source kind")
         response.headers["Cache-Control"] = "no-store"
         items = []
-        truncated = False
+        continuations = {}
         with factory() as session:
             for kind, model in SOURCES.items():
+                if source_kind and kind != source_kind:
+                    continue
                 query = select(model).where(model.workspace_id == wid)
                 if model is McpServerRow:
                     query = query.where(model.catalog_json.is_not(None))
+                if after is not None:
+                    if session.scalar(query.where(model.id == after)) is None:
+                        raise HTTPException(409, "Source cursor unavailable. Reload private sources.")
+                    query = query.where(model.id > after)
                 rows = session.scalars(query.order_by(model.id).limit(33)).all()
-                truncated |= len(rows) > 32
+                if len(rows) > 32:
+                    continuations[kind] = rows[31].id
                 items.extend(_candidate(row, kind) for row in rows[:32])
-        return {"items": items, "truncated": truncated}
+        return {"items": items, "truncated": bool(continuations), "continuations": continuations}
 
     @app.get(base + "/contract-publications")
     def older(wid: str, before: Identifier, response: Response):

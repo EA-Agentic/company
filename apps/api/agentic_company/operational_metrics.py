@@ -32,6 +32,11 @@ def reservation_health(session) -> dict:
     run = ModelRunRow
     reservation = ModelBudgetReservationRow
     scope = and_(reservation.workspace_id == run.workspace_id, reservation.run_id == run.id)
+    # Detect malformed units even when the ledger and admission agree.
+    invalid_amount = or_(
+        and_(reservation.reserved_microcredits.is_(None), reservation.reserved_microusd <= 0),
+        and_(reservation.reserved_microcredits.is_not(None), or_(
+            reservation.reserved_microcredits <= 0, reservation.reserved_microusd != 0)))
     active = run.state.in_(("queued", "dispatching", "unknown"))
     # Missing, finalized or mismatched reservations are different from unknown
     # provider results that still own a valid outstanding reservation.
@@ -39,7 +44,7 @@ def reservation_health(session) -> dict:
         .outerjoin(reservation, scope).where(active, reservation.id.is_(None)))
     invalid = session.scalar(select(func.count()).select_from(run)
         .join(reservation, scope).where(active, or_(
-            reservation.state != "reserved",
+            reservation.state != "reserved", invalid_amount,
             reservation.reserved_microusd.is_distinct_from(run.budget_microusd),
             reservation.reserved_microcredits.is_distinct_from(run.budget_microcredits),
             reservation.actual_microusd.is_not(None),
@@ -52,7 +57,7 @@ def reservation_health(session) -> dict:
     # A settled row has exactly one charge in the unit of the original reservation.
     # Unknown outcomes remain outstanding and never enter this check.
     settled_invalid = session.scalar(select(func.count()).select_from(reservation)
-        .join(run, scope).where(reservation.state == "settled", or_(
+        .join(run, scope).where(reservation.state == "settled", or_(invalid_amount,
             reservation.reserved_microusd.is_distinct_from(run.budget_microusd),
             reservation.reserved_microcredits.is_distinct_from(run.budget_microcredits),
             and_(reservation.reserved_microcredits.is_(None), or_(

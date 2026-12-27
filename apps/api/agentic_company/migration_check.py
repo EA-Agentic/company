@@ -47,6 +47,8 @@ def verify_schema(engine, *, metadata: MetaData | None = None) -> int:
 # Explicit scoped constraints of the published schema. Compare structural
 # columns/targets, not generated constraint names or dialect-specific SQL.
 SCOPE_FOREIGN_KEYS = (
+    ("model_runs", ("workspace_id", "resume_from_run_id"), "model_runs", ("workspace_id", "id")),
+    ("model_profiles", ("workspace_id", "connection_id"), "model_connections", ("workspace_id", "id")),
     ("published_config_contracts", ("workspace_id",), "workspaces", ("id",)),
     ("model_run_calls", ("workspace_id", "run_id"), "model_runs", ("workspace_id", "id")),
     ("mission_task_deliveries", ("workspace_id", "mission_id", "worktree_id", "patch_id"),
@@ -96,6 +98,8 @@ SCOPE_FOREIGN_KEYS = (
      "mission_task_interactions", ("workspace_id", "mission_id", "task_id", "child_task_id", "collaboration_id")),
 )
 SCOPE_UNIQUES = (
+    ("model_runs", ("workspace_id", "request_key")),
+    ("model_profiles", ("workspace_id", "request_key")),
     ("model_run_calls", ("run_id", "sequence")),
     ("artifact_retention_events", ("workspace_id", "artifact_id", "generation")),
     ("artifact_retention_events", ("workspace_id", "actor", "request_id")),
@@ -127,7 +131,7 @@ REQUIRED_NONNULL = (
     ("artifact_retention_events", ("workspace_id", "artifact_id", "generation", "actor", "request_id",
                                    "action", "content_sha256", "review_sha256", "older_than_days", "created_at")),
     ("model_run_state_events", ("workspace_id", "run_id", "run_version", "state", "created_at")),
-    ("model_budget_reservations", ("workspace_id", "run_id", "state")),
+    ("model_budget_reservations", ("workspace_id", "run_id", "state", "reserved_microusd")),
     ("workspace_config_branches", ("workspace_id", "generation", "protected")),
     ("registry_skill_packages", ("workspace_id", "archive_sha256", "manifest_sha256", "package_format")),
     ("registry_skill_imports", ("workspace_id", "package_id", "revision_id")),

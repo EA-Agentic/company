@@ -132,3 +132,42 @@ def test_status_only_projects_exact_reviewed_receipts():
         item["evidence"] = bad
         with pytest.raises(ValueError):
             acp.native_view(value, "a"*64, "GET")
+
+
+def test_watch_observes_only_the_bound_patch_without_write_or_diff(monkeypatch):
+    status = native_status()
+    patch = status["proposal"]["id"]
+    adapter = acp.Adapter(SimpleNamespace(endpoint="https://fixture.example", binding_sha="a"*64,
+                                         cwd="/fixture", confirm_send_source=True))
+    messages, calls = [], []
+
+    def read_only():
+        calls.append("GET")
+        return status
+
+    monkeypatch.setattr(adapter, "request", read_only)
+    monkeypatch.setattr(adapter, "send", messages.append)
+    try:
+        session = adapter.new({"cwd": "/fixture"})["sessionId"]
+
+        def prompt(text):
+            adapter.start_prompt(1, {"sessionId": session, "prompt": [{"type": "text", "text": text}]})
+            adapter.executor.submit(lambda: None).result(timeout=5)
+
+        with pytest.raises(acp.RpcFailure):
+            prompt("watch malformed-patch")
+        prompt("watch " + patch)
+        assert patch in str(messages) and "+new" not in str(messages)
+        assert messages[-1]["result"]["stopReason"] == "end_turn"
+        prompt("watch " + str(uuid4()))
+        assert "error" in messages[-1] and calls == ["GET"] * 3
+
+        def stop_after_read():
+            adapter.receive({"jsonrpc": "2.0", "method": "session/cancel", "params": {"sessionId": session}})
+            return status
+
+        monkeypatch.setattr(adapter, "request", stop_after_read)
+        prompt("watch " + patch)
+        assert messages[-1]["result"]["stopReason"] == "cancelled"
+    finally:
+        adapter.executor.shutdown(wait=True)

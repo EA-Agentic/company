@@ -2,6 +2,7 @@ import { GuidedTextarea } from './ui/GuidedTextarea';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ActionButton, useAccess } from './Access';
 import { api, type ConversationTurn, type OrgAgent, type SkillImprovement, type SkillImprovementSummary, type SkillSummary, type ConfigBranch, type SkillImprovementStage } from './api';
+import { hasCaseScores, matchedScores, recordedCheck } from './reviewEvidence';
 import { AssistantQuote } from './AssistantFlow';
 import CodeDiff from './CodeDiff';
 import { conversationPath, skillImprovementPath, taskPath, workspacePath } from './routes';
@@ -105,24 +106,6 @@ const outcomeNames: Record<string, string> = {
 };
 
 type Evaluation = NonNullable<SkillImprovement['evaluation']>;
-
-function recordedCheck(evaluation: Evaluation, side: 'baseline' | 'candidate', id: string) {
-    const result = evaluation[side];
-    const expected = evaluation.expected?.[id];
-    const actual = result.outcomes?.[id];
-    const check = result.checks?.[id];
-    if (!expected || !actual || typeof check !== 'boolean' || check !== (expected === actual)) return null;
-    return check;
-}
-
-function hasCaseScores(evaluation: Evaluation, side: 'baseline' | 'candidate') {
-    const ids = Object.keys(evaluation.scenarios);
-    const result = evaluation[side];
-    return ids.length > 0 && ids.length === evaluation.case_count
-        && result.turn.state === 'completed'
-        && ids.every(id => recordedCheck(evaluation, side, id) !== null)
-        && result.score === ids.filter(id => result.checks?.[id]).length;
-}
 
 function ComparisonEvidence({evaluation}: {evaluation: Evaluation}) {
     return <div className="skill-comparison">
@@ -273,7 +256,7 @@ function ImprovementDetail({workspaceId, improvementId}: {workspaceId: string; i
     const reviewHash = item.review_sha256;
     const candidateHash = item.candidate_sha256;
     const evaluation = item.evaluation;
-    const scored = evaluation && hasCaseScores(evaluation, 'baseline') && hasCaseScores(evaluation, 'candidate');
+    const scored = evaluation && matchedScores(evaluation);
     const canReview = item.state === 'ready' && !!reviewHash && !!candidateHash && scored &&
         evaluation.comparable && evaluation.improved && evaluation.candidate.score === evaluation.case_count &&
         evaluation.baseline.score !== null && evaluation.baseline.score < evaluation.candidate.score &&

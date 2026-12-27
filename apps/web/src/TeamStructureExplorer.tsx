@@ -24,7 +24,23 @@ export default function TeamStructureExplorer({workspaceId,agents,teams,relation
   const projection=useMemo(()=>projectOrganization(workspaceId,agents,teams,relations),[workspaceId,agents,teams,relations]);
   const visible=useMemo(()=>({nodes:projection.nodes.filter(node=>lens==='teams'||node.kind==='agent'),
     edges:projection.edges.filter(edge=>lens==='teams'?edge.kind==='membership':edge.kind==='reports_to'),omittedReferences:projection.omittedReferences}),[projection,lens]);
-  const selected=agents.find(agent=>agent.id===selectedId);
+  const mapAvailable=visible.nodes.length<=80;
+  const showingMap=view==='map'&&mapAvailable;
+  const selected=(showingMap?agents:listed).find(agent=>agent.id===selectedId);
+  function showList(){
+    if(selectedId){
+      const index=filtered.findIndex(agent=>agent.id===selectedId);
+      if(index<0){
+        setQuery('');setStatus('');
+        setPage(Math.max(0,Math.floor(agents.findIndex(agent=>agent.id===selectedId)/12)));
+      }else setPage(Math.floor(index/12));
+    }
+    setView('list');
+  }
+  function changePage(next:number){
+    setSelectedId(null);
+    setPage(next);
+  }
   const memberships=selected?teams.filter(team=>team.member_ids.includes(selected.id)):[];
   const related=selected?relations.filter(relation=>relation.kind==='reports_to'&&(relation.source_id===selected.id||relation.target_id===selected.id)):[];
   const open=(path:string)=>(event:MouseEvent<HTMLAnchorElement>)=>{
@@ -34,25 +50,25 @@ export default function TeamStructureExplorer({workspaceId,agents,teams,relation
     <div className="ux-team-explorer-head"><div><p className="eyebrow">RECORDED STRUCTURE</p><h3>Teams and reporting</h3><p>Profiles, memberships and reporting links come from this Workspace.</p></div>
       <span>{agents.length} {agents.length===1?'profile':'profiles'} · {teams.length} {teams.length===1?'team':'teams'}</span></div>
     <div className="ux-team-explorer-controls"><div role="group" aria-label="Structure lens"><button type="button" aria-pressed={lens==='teams'} onClick={()=>{setLens('teams');setSelectedId(null);}}>Teams</button><button type="button" aria-pressed={lens==='reporting'} onClick={()=>{setLens('reporting');setSelectedId(null);}}>Reporting</button></div>
-      <div role="group" aria-label="Structure view"><button type="button" aria-pressed={view==='map'} onClick={()=>setView('map')}>Map</button><button type="button" aria-pressed={view==='list'} onClick={()=>setView('list')}>List</button></div></div>
+      <div role="group" aria-label="Structure view"><button type="button" aria-pressed={showingMap} disabled={!mapAvailable} onClick={()=>setView('map')}>Map</button><button type="button" aria-pressed={!showingMap} onClick={showList}>List</button></div></div>
     {stale&&<p role="status">Showing the last loaded structure. Refresh activity before relying on changes.</p>}
     {projection.omittedReferences>0&&<p role="status">Some references are outside the loaded Workspace data and are not shown.</p>}
-    {(view==='list'||visible.nodes.length>80)&&<div className="ux-team-roster-tools">
-      <label>Find an Agent<input dir="auto" type="search" value={query} onChange={event=>{setQuery(event.target.value);setPage(0);}} placeholder="Name, role or team…"/></label>
-      <label>Profile status<select aria-label="Profile status" value={status} onChange={event=>{setStatus(event.target.value);setPage(0);}}><option value="">All profiles</option><option value="enabled">Enabled</option><option value="disabled">Disabled</option></select></label>
+    {!showingMap&&<div className="ux-team-roster-tools">
+      <label>Find an Agent<input dir="auto" type="search" value={query} onChange={event=>{setQuery(event.target.value);changePage(0);}} placeholder="Name, role or team…"/></label>
+      <label>Profile status<select aria-label="Profile status" value={status} onChange={event=>{setStatus(event.target.value);changePage(0);}}><option value="">All profiles</option><option value="enabled">Enabled</option><option value="disabled">Disabled</option></select></label>
       <span role="status">{filtered.length} of {agents.length} profiles</span>
     </div>}
-    <div className={`ux-team-explorer-body ${selected?'has-selection':''}`}><div>{view==='map'&&visible.nodes.length<=80?<ChunkBoundary onFallback={()=>setView('list')}><Suspense fallback={<UiSectionState state="loading"/>}>
+    <div className={`ux-team-explorer-body ${selected?'has-selection':''}`}><div>{showingMap?<ChunkBoundary onFallback={showList}><Suspense fallback={<UiSectionState state="loading"/>}>
       <GraphViewer projection={visible} selected={selectedId?`agent:${selectedId}`:null} onSelect={id=>setSelectedId(id?.startsWith('agent:')?id.slice(6):null)}
         ariaLabel={lens==='teams'?'Recorded team memberships':'Recorded Agent reporting'} legend={lens==='teams'?'Team → member profile':'Arrow: Agent → manager'} searchable/>
     </Suspense></ChunkBoundary>:<><ul className="ux-team-explorer-list">{listed.map(agent=><li key={agent.id}><button type="button" aria-pressed={selectedId===agent.id} onClick={()=>setSelectedId(agent.id)}>
       <strong dir="auto">{agent.name}</strong><small dir="auto">{agent.role} · {agent.enabled?'Enabled':'Disabled'}</small>
       <span>{lens==='teams'?teams.filter(team=>team.member_ids.includes(agent.id)).map(team=>team.name).join(', ')||'Unassigned':
         relations.filter(relation=>relation.kind==='reports_to'&&relation.source_id===agent.id).map(relation=>agents.find(other=>other.id===relation.target_id)?.name??'Unavailable profile').join(', ')||'No manager recorded'}</span>
-    </button></li>)}</ul>{!filtered.length&&<p>No profiles match. <button type="button" onClick={()=>{setQuery('');setStatus('');setPage(0);}}>Clear filters</button></p>}
-    {filtered.length>12&&<div className="ux-team-roster-pages"><button type="button" disabled={pageIndex===0} onClick={()=>setPage(pageIndex-1)}>Previous profiles</button><span>Page {pageIndex+1} of {Math.ceil(filtered.length/12)}</span><button type="button" disabled={(pageIndex+1)*12>=filtered.length} onClick={()=>setPage(pageIndex+1)}>Next profiles</button></div>}</>}
-      {view==='map'&&visible.nodes.length>80&&<p>Map limit is 80 loaded nodes. Use the list to inspect these profiles.</p>}</div>
-      <EntityInspector className="ux-team-explorer-inspector" label="Selected profile" selected={!!selected} onDismiss={()=>setSelectedId(null)}>{selected?<><h4>{selected.name}</h4><p>{selected.role} · {selected.enabled?'Enabled':'Disabled'}</p>
+    </button></li>)}</ul>{!filtered.length&&<p>No profiles match. <button type="button" onClick={()=>{setQuery('');setStatus('');changePage(0);}}>Clear filters</button></p>}
+    {filtered.length>12&&<div className="ux-team-roster-pages"><button type="button" disabled={pageIndex===0} onClick={()=>changePage(pageIndex-1)}>Previous profiles</button><span role="status">Page {pageIndex+1} of {Math.ceil(filtered.length/12)}</span><button type="button" disabled={(pageIndex+1)*12>=filtered.length} onClick={()=>changePage(pageIndex+1)}>Next profiles</button></div>}</>}
+      {!mapAvailable&&<p>Map limit is 80 loaded nodes. Use the list to inspect these profiles.</p>}</div>
+      <EntityInspector className="ux-team-explorer-inspector" label="Selected profile" selected={!!selected} onDismiss={()=>setSelectedId(null)}>{selected?<><h4 dir="auto">{selected.name}</h4><p><bdi>{selected.role}</bdi> · {selected.enabled?'Enabled':'Disabled'}</p>
         <h5>Teams</h5><p>{memberships.length?memberships.map(team=>team.name).join(', '):'No team assignment recorded.'}</p>
         <h5>Reporting</h5>{related.length?<ul>{related.map(relation=><li key={relation.id}>{relation.source_id===selected.id?'Reports to':'Receives reports from'} {agents.find(agent=>agent.id===(relation.source_id===selected.id?relation.target_id:relation.source_id))?.name??'Unavailable profile'} · {relationshipLabel[relation.kind]}</li>)}</ul>:<p>No reporting link recorded.</p>}
         <a href={agentPath(workspaceId,selected.id)} onClick={open(agentPath(workspaceId,selected.id))}>Open Agent profile</a></>:<><h4>Select an Agent</h4><p>See the recorded membership and reporting links. This view does not show live execution.</p></>}</EntityInspector>
