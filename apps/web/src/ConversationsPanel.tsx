@@ -7,7 +7,7 @@ import './ConversationsPanel.css';
 import ConversationReadiness from './ConversationReadiness';
 import RunInspectionPanel from './RunInspectionPanel';
 import { addAttachmentFiles, ConversationAttachments, emptyAttachmentDraft, pastedFiles, SavedConversationAttachments, uploadDraftAttachments, type AttachmentDraft } from './ConversationAttachments';
-import {RequestComposerInput, RequestComposerLabel} from './ui/RequestComposer';
+import {DraftCapacity, RequestComposerInput, RequestComposerLabel} from './ui/RequestComposer';
 import { ConversationSummary } from './ConversationSummary';
 import ConversationCompaction, {summaryRequest} from './ConversationCompaction';
 import { MemoryProposalFromReply } from './MemoryStudio';
@@ -814,11 +814,12 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
           <button type="button" disabled={awaitingWrite} onClick={() => {setRepairTarget(null);saveDraft(selected?.id,{target:null});}}>Clear selection</button>
         </div>}
         <div className="assistant-message-label"><RequestComposerLabel htmlFor="assistant-message">Message the Assistant</RequestComposerLabel>
+          <DraftCapacity id="assistant-capacity" value={content} limit={messageLimit}/>
           {latestTurn?.response_available && <button type="button" onClick={() => jumpToTurn(latestTurn.id, true)}>View latest reply ↑</button>}
         </div>
         <RequestComposerInput dir="auto" id="assistant-message" textareaRef={composer} value={content} maxLength={messageLimit} required
           placeholder={newAssistantDraft ? 'For example, draft a launch brief with risks and next steps…' : 'What do you need help with?'} disabled={pendingMessage || !!assistantDesk?.archived}
-          onChange={updateAssistantDraft}/>
+          describedBy={content.length >= messageLimit - 100 ? "assistant-capacity" : undefined} onChange={updateAssistantDraft}/>
         {newAssistantDraft ? <div className="assistant-request-tools">
           {onNewAssistantProjectChange && canEdit &&
           <AssistantProjectContext workspaceId={workspaceId} project={newAssistantProject ?? null}

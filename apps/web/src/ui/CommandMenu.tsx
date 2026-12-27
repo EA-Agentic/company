@@ -48,7 +48,7 @@ export default function WorkspaceCommandMenu({workspaceId, projects, archived, o
         {id: 'action:new-assistant', label: 'Start an Assistant conversation', detail: 'Prepare a request for an Agent',
             path: workspaceAssistantPath(workspaceId), kind: 'action' as const},
     ] : [];
-    const commands = [...pages, ...secondary, ...actions];
+    const commands = access ? [...pages, ...secondary, ...actions] : [];
     const normalized = query.trim().toLocaleLowerCase();
     const filtered = commands.filter(command => !normalized ||
         `${command.label} ${command.detail}`.toLocaleLowerCase().includes(normalized));
@@ -84,7 +84,7 @@ export default function WorkspaceCommandMenu({workspaceId, projects, archived, o
         setChecking(false);
         setSelectionError('');
         return () => { ++requestVersion.current; };
-    }, [workspaceId, open]);
+    }, [workspaceId, open, access, archived]);
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.isComposing || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k' || open) return;
@@ -137,7 +137,13 @@ export default function WorkspaceCommandMenu({workspaceId, projects, archived, o
             <input dir="auto" ref={input} id="workspace-command-search" type="search" role="combobox" aria-expanded="true"
                 aria-controls="workspace-command-results" aria-autocomplete="list"
                 aria-activedescendant={filtered[activeIndex] ? `workspace-command-${filtered[activeIndex].id}` : undefined}
-                value={query} onChange={event => {setQuery(event.target.value); setActiveIndex(0);}}
+                value={query} onChange={event => {
+                    ++requestVersion.current;
+                    setChecking(false);
+                    setSelectionError('');
+                    setQuery(event.target.value);
+                    setActiveIndex(0);
+                }}
                 onKeyDown={event => {
                     if (event.nativeEvent.isComposing) return;
                     if (event.key === 'Escape') {event.preventDefault(); onOpenChange(false);}
@@ -146,14 +152,18 @@ export default function WorkspaceCommandMenu({workspaceId, projects, archived, o
                     else if (event.key === 'Enter' && filtered[activeIndex]) {event.preventDefault(); void choose(filtered[activeIndex]);}
                 }}
                 placeholder="Find a page or action…" autoComplete="off"/>
+            <p role="status" className={access && filtered.length ? 'visually-hidden' : undefined}>
+                {!access ? 'Checking workspace access…' : filtered.length
+                    ? `${filtered.length} ${filtered.length === 1 ? 'result' : 'results'}. Use the arrow keys to select.`
+                    : 'No matching pages or actions.'}
+            </p>
             <div id="workspace-command-results" className="workspace-command-results" role="listbox" aria-label="Available pages and actions">
-                {!access ? <p role="status">Checking workspace access…</p> :
-                    filtered.length ? filtered.map((command, index) => <button key={command.id} type="button"
-                        id={`workspace-command-${command.id}`} role="option" aria-selected={activeIndex === index}
+                {filtered.map((command, index) => <button key={command.id} type="button"
+                        id={`workspace-command-${command.id}`} role="option" tabIndex={-1} onMouseDown={event => event.preventDefault()} aria-selected={activeIndex === index}
                         onMouseMove={() => setActiveIndex(index)} onClick={() => void choose(command)}>
                         <span><strong dir="auto">{command.label}</strong><small>{command.detail}</small></span>
                         <small className="workspace-command-kind">{command.kind === 'action' ? 'Action' : command.kind === 'record' ? 'Project' : 'Page'}</small>
-                    </button>) : <p role="status">No matching pages or actions.</p>}
+                    </button>)}
             </div>
             {checking && <p role="status">Checking current access…</p>}
             {selectionError && <p role="alert">{selectionError}</p>}

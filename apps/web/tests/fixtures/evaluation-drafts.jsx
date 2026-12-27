@@ -11,21 +11,27 @@ const suites = ['approved', 'pending', 'another'].map((id, index) => ({
     definition: { mode: 'structural', cohort_percent: 100 },
 }));
 let receipt = 0;
+let reads = 0;
 api.capabilities = async () => ({ mode: 'local', role: 'reviewer', review: true });
 api.evaluationSuites = async () => ({ items: suites, next_cursor: null });
-api.changeEvaluation = async () => ({
-    evaluation: {
-        id: 'run', change_id: change.id, receipt_sha256: 'receipt-' + receipt++,
-        receipt: {
-            candidate_tree_sha256: change.candidate_tree_sha256,
-            comparison: {
-                results: { baseline: checks, candidate: checks }, gate_passed: false,
-                required_blockers: ['fixture'], regressions: [], failed_checks: [],
-                selection: { excluded_optional: [] }, impact: { affected_paths: [], edges: [] },
+// Return a mismatched candidate on the third read, then recover.
+api.changeEvaluation = async () => {
+    const read = ++reads;
+    if (read === 5) throw Error('Fixture refresh unavailable.');
+    return {
+        evaluation: {
+            id: 'run', change_id: change.id, receipt_sha256: 'receipt-' + receipt++,
+            receipt: {
+                candidate_tree_sha256: read === 3 ? 'superseded' : change.candidate_tree_sha256,
+                comparison: {
+                    results: { baseline: checks, candidate: checks }, gate_passed: false,
+                    required_blockers: ['fixture'], regressions: [], failed_checks: [],
+                    selection: { excluded_optional: [] }, impact: { affected_paths: [], edges: [] },
+                },
             },
         },
-    },
-});
+    };
+};
 createRoot(document.getElementById('root')).render(
     <AccessProvider workspaceId="test">
         <NativeEvaluationPanel workspaceId="test" change={change} archived={false}/>

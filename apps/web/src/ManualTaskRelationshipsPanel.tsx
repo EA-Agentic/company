@@ -91,7 +91,17 @@ function RelationshipEditor({workspaceId, task, saved, onClose, onReload, onSave
   const [taskChoices, setTaskChoices] = useState<ManualTask[]>([]);
   const [taskCursor, setTaskCursor] = useState<string | null>(null);
   const [search, setSearch] = useState('');
-  const [searchApplied, setSearchApplied] = useState('');
+  const [searchApplied, setSearchApplied] = useState<string | null>('');
+  function editSearch(value: string) {
+    setSearch(value);
+    if (value.trim() === searchApplied) return;
+    ++taskRequest.current;
+    setSearchApplied(null);
+    setTaskChoices([]);
+    setTaskCursor(null);
+    setTasksError('');
+    setLoadingTasks(false);
+  }
   const [loadingGoals, setLoadingGoals] = useState(true);
   const [loadingTasks, setLoadingTasks] = useState(false);
   const [goalsError, setGoalsError] = useState('');
@@ -175,13 +185,16 @@ function RelationshipEditor({workspaceId, task, saved, onClose, onReload, onSave
           onClick={() => setPrerequisites(rows => rows.filter(row => row.id !== item.id))}>Remove</button>
       </li>)}</ul>}
       <div className="manual-task-relationship-actions">
-        <label>Find a task <input dir="auto" value={search} maxLength={100} disabled={busy} onChange={event => setSearch(event.target.value)}
+        <label>Find a task <input dir="auto" value={search} maxLength={100} disabled={busy} onChange={event => editSearch(event.target.value)}
           onKeyDown={event => {
             if (!event.nativeEvent.isComposing && event.key === 'Enter') { event.preventDefault(); setSearchApplied(search.trim()); void loadTasks(search.trim()); }
           }}/></label>
         <button type="button" disabled={busy} onClick={() => { setSearchApplied(search.trim()); void loadTasks(search.trim()); }}>Search tasks</button>
       </div>
-      <label>Add prerequisite <select value="" disabled={busy || loadingTasks || selected.size >= saved.prerequisite_limit}
+      <p role="status">{searchApplied === null ? 'Search to update the available tasks.' :
+        loadingTasks ? 'Loading tasks…' : tasksError ? '' :
+        `${taskChoices.filter(item => !selected.has(item.id)).length} available on loaded pages.`}</p>
+      <label>Add prerequisite <select value="" disabled={busy || searchApplied === null || loadingTasks || selected.size >= saved.prerequisite_limit}
         onChange={event => {
           const item = taskChoices.find(row => row.id === event.target.value);
           if (item) setPrerequisites(rows => [...rows, {id: item.id, title: item.title}]);
@@ -190,8 +203,8 @@ function RelationshipEditor({workspaceId, task, saved, onClose, onReload, onSave
         {taskChoices.filter(item => !selected.has(item.id)).map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
       </select></label>
       {selected.size >= saved.prerequisite_limit && <p>Task prerequisite limit reached.</p>}
-      {tasksError && <p role="alert">{tasksError} <button type="button" onClick={() => void loadTasks(searchApplied, taskCursor ?? undefined)}>Retry</button></p>}
-      {taskCursor && !tasksError && <button type="button" disabled={busy || loadingTasks}
+      {searchApplied !== null && tasksError && <p role="alert">{tasksError} <button type="button" onClick={() => void loadTasks(searchApplied, taskCursor ?? undefined)}>Retry</button></p>}
+      {searchApplied !== null && taskCursor && !tasksError && <button type="button" disabled={busy || loadingTasks}
         onClick={() => void loadTasks(searchApplied, taskCursor)}>Load more tasks</button>}
     </div>}
     {error && <p role="alert">{error} <button type="button" onClick={() => void onReload()}>Reload saved relationships</button></p>}
