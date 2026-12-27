@@ -62,6 +62,7 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
   const [searchError,setSearchError]=useState('');
   const [preview,setPreview]=useState<Awaited<ReturnType<typeof api.previewReferences>>|null>(null);
   const previewTicket=useRef(0);
+  const [previewing,setPreviewing]=useState<string|null>(null);
   const [searching,setSearching]=useState(false);
   const searchTicket=useRef(0);
   const searchField=useRef<HTMLInputElement>(null);
@@ -82,7 +83,7 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
   useEffect(()=>{if(selected)detail.current?.focus();},[selected]);
   function clearRelatedMemory(){
     detailTicket.current++;searchTicket.current++;previewTicket.current++;setOpening(false);
-    setSelected(null);setHits(null);setPreview(null);setSearching(false);setSearchError('');
+    setSelected(null);setHits(null);setPreview(null);setPreviewing(null);setSearching(false);setSearchError('');
   }
 
   async function load(after?:string){
@@ -103,10 +104,12 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
   async function open(id:string,revision?:number,expected?:Awaited<ReturnType<typeof api.searchMemory>>['items'][number]){
     if(!revision && !busy)origin.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
     const ticket=++detailTicket.current;
+    const searchAtOpen=searchTicket.current;
+    const current=()=>ticket===detailTicket.current&&(!expected||searchAtOpen===searchTicket.current);
     setNotice('');setOpening(true);
     setSelected(null);setRevisionText('');setError('');
     try {const row=await api.memoryRecord(workspaceId,id,revision);
-      if(ticket!==detailTicket.current)return;
+      if(!current())return;
       if(row.workspace_id!==workspaceId||row.id!==id||row.revision!==(revision??row.current_revision))
         throw new Error('This memory revision is unavailable. Refresh the list.');
       if(expected&&(row.revision!==expected.revision||row.content_sha256!==expected.content_sha256||row.expired||row.source_unavailable)){
@@ -114,7 +117,7 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
       }
       setSelected(row);setRevisingSummary(false);setRevisionText(row.content);setRevisionExpiry(localExpiry(row.expires_at));
       setAttemptedRevision(false);revisionKey.current=crypto.randomUUID();setError('');}
-    catch(cause){if(ticket===detailTicket.current){clearRelatedMemory();setError(cause instanceof Error?cause.message:'Could not open memory');}}
+    catch(cause){if(current()){clearRelatedMemory();setError(cause instanceof Error?cause.message:'Could not open memory');}}
     finally{if(ticket===detailTicket.current)setOpening(false);}
   }
   useEffect(()=>{const clear=()=>{context.current++;setNotice('');setBusy(false);setAttemptedCreate(false);setAttemptedRevision(false);
@@ -127,19 +130,21 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
   function clearResults(){
     searchTicket.current++;
     previewTicket.current++;
+    setPreviewing(null);
     setSearching(false);
     setHits(null);
     setPreview(null);
     setSearchError('');
   }
   async function search(){
-    const ticket=++searchTicket.current;previewTicket.current++;setSearching(true);setSearchError('');setHits(null);setPreview(null);
+    const ticket=++searchTicket.current;previewTicket.current++;setPreviewing(null);setSearching(true);setSearchError('');setHits(null);setPreview(null);
     try {const result=await api.searchMemory(workspaceId,query.trim());if(ticket===searchTicket.current)setHits(result.items);}
     catch {if(ticket===searchTicket.current){setSelected(null);setSearchError('Memory search failed. Refresh and try again.');}}
     finally {if(ticket===searchTicket.current)setSearching(false);}
   }
   async function previewHit(hit:Awaited<ReturnType<typeof api.searchMemory>>['items'][number]){
     const ticket=++previewTicket.current;
+    setPreviewing(hit.record_id);
     setPreview(null);setSearchError('');
     try {const result=await api.previewReferences(workspaceId,[],[hit]);
       if(ticket!==previewTicket.current)return;
@@ -148,6 +153,7 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
          item.revision!==hit.revision||item.content_sha256!==hit.content_sha256)throw new Error('Memory changed');
       setPreview(result);}
     catch {if(ticket===previewTicket.current){setHits(null);setSearchError('This memory changed, expired, or is no longer readable. Search again.');}}
+    finally {if(ticket===previewTicket.current)setPreviewing(null);}
   }
 
   async function create(){
@@ -217,7 +223,8 @@ export default function MemoryPanel({workspaceId}:{workspaceId:string}) {
         clearResults();setQuery('');searchField.current?.focus();
       }}>Clear memory search</button>
     </div>}
-    {hits&&hits.length>0&&(<ul>{hits.map(hit=><li key={hit.record_id}><button type="button" onClick={()=>void open(hit.record_id,undefined,hit)}>{memoryKind(hit.kind)} · revision {hit.revision} · {memoryBasis(hit.confidence_basis)}</button><button type="button" onClick={()=>void previewHit(hit)}>Preview reference</button><p dir="auto">{hit.snippet}</p></li>)}</ul>)}
+    {hits&&hits.length>0&&(<ul>{hits.map(hit=><li key={hit.record_id}><button type="button" onClick={()=>void open(hit.record_id,undefined,hit)}>{memoryKind(hit.kind)} · revision {hit.revision} · {memoryBasis(hit.confidence_basis)}</button><button type="button" aria-busy={previewing===hit.record_id} onClick={()=>{if(previewing!==hit.record_id)void previewHit(hit);}}>Preview reference</button>
+      {previewing===hit.record_id&&<span role="status">Loading reference for revision {hit.revision}…</span>}<p dir="auto">{hit.snippet}</p></li>)}</ul>)}
     {preview&&<div role="status"><p>Reference preview only. This text was not sent to a model.</p><pre dir="auto">{preview.items[0].text}</pre></div>}
     <MemoryStudioPanel key={workspaceId+':'+studioEpoch} workspaceId={workspaceId} onOpen={id=>void open(id)} onSaved={id=>{clearResults();void load();void open(id);}}/>
     <div className="memory-toolbar"><div><h3 tabIndex={-1} ref={heading}>Saved memories</h3><p>Current notes you can read in this workspace.</p></div><div><ActionButton permission="edit" type="button" className="memory-new-button" aria-expanded={creating} disabled={busy} onClick={()=>{

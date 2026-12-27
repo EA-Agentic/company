@@ -1,6 +1,6 @@
 import { GuidedTextarea } from './ui/GuidedTextarea';
 import { ActionButton, ActionForm, useAccess } from './Access';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { api, ApiError, type SkillManifest, type SkillRevision, type SkillSummary } from './api';
 import './SkillBuilderPanel.css';
 import ResourceHistory from './ResourceHistory';
@@ -18,6 +18,8 @@ export default function SkillBuilderPanel({ workspaceId, onSkillsChange }: {
   const [revisions, setRevisions] = useState<SkillRevision[]>([]);
   const [history, setHistory] = useState<Awaited<ReturnType<typeof api.skillHistory>>>([]);
   const [slug, setSlug] = useState('');
+  const slugHint = useId();
+  const validSlug = /^[a-z][a-z0-9-]{2,63}$/.test(slug);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [instructions, setInstructions] = useState('');
@@ -113,6 +115,7 @@ export default function SkillBuilderPanel({ workspaceId, onSkillsChange }: {
   async function propose(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const epoch=scopeEpoch.current;
+    if (!validSlug) return;
     const normalized = slug.trim();
     const prior = skills.find(x => x.slug === normalized);
     await execute(async () => {
@@ -224,8 +227,9 @@ export default function SkillBuilderPanel({ workspaceId, onSkillsChange }: {
     </div>}
     {access?.edit&&<details className="skill-propose"><summary>Propose a new skill or revision</summary>
     <ActionForm permission="edit" className="skill-builder-form" onSubmit={e => { void propose(e); }}>
-      <label>Skill ID <input dir="ltr" spellCheck={false} value={slug} pattern="[a-z][a-z0-9-]{2,63}" required
+      <label>Skill ID <input dir="ltr" spellCheck={false} value={slug} aria-describedby={slugHint} aria-invalid={!!slug && !validSlug} required
         maxLength={64} placeholder="incident-diagnosis" onChange={e => setSlug(e.target.value)} /></label>
+      <small id={slugHint}>Use 3–64 characters. Start with a lowercase English letter, then use lowercase letters, digits or hyphens.</small>
       <label>Title <input dir="auto" value={title} required minLength={3} maxLength={100}
         placeholder="Incident Diagnosis" onChange={e => setTitle(e.target.value)} /></label>
       <label>Description <GuidedTextarea minimum={10} dir="auto" value={description} required minLength={10} maxLength={600}
@@ -239,7 +243,7 @@ export default function SkillBuilderPanel({ workspaceId, onSkillsChange }: {
         minLength={20} maxLength={4000} rows={4}
         placeholder="Identify uncertainty and propose a safe next diagnostic."
         onChange={e => setInstructions(e.target.value)} /></label>
-      <ActionButton permission="edit" disabled={busy || loading || !!error || slug.trim().length < 3 || instructions.trim().length < 20 ||
+      <ActionButton permission="edit" disabled={busy || loading || !!error || !validSlug || instructions.trim().length < 20 ||
         title.trim().length < 3 || description.trim().length < 10}>Propose immutable revision</ActionButton>
     </ActionForm>
     </details>}
