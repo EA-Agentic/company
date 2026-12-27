@@ -57,6 +57,14 @@ def test_outstanding_unknown_is_not_a_ledger_error(tmp_path, master_key):
         assert after["outstanding"] == 1
         assert session.get(ModelBudgetRow, wid).reserved_microusd == 40
         reservation.reserved_microusd -= 1
+        run = session.get(ModelRunRow, run_id)
+        for usd, credits in ((0, None), (-1, None), (40, 4), (0, 0)):
+            run.budget_microusd = reservation.reserved_microusd = usd
+            run.budget_microcredits = reservation.reserved_microcredits = credits
+            session.flush()
+            assert reservation_health(session)["active_invalid_reservation"] == 1
+        run.budget_microusd = reservation.reserved_microusd = 40
+        run.budget_microcredits = reservation.reserved_microcredits = None
         # A settled row is an accounting defect even if a matching reservation ID exists.
         reservation.state = "settled"
         session.flush()

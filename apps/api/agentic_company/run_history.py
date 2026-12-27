@@ -165,7 +165,7 @@ def attempt_view(session, run, turn, actor):
 
 
 def check_cursor(session, run, after):
-    if after and (after > 2**63 - 1 or session.scalar(select(ModelRunStateEventRow.id).where(
+    if after and (after > 2**31 - 1 or session.scalar(select(ModelRunStateEventRow.id).where(
             ModelRunStateEventRow.workspace_id == run.workspace_id,
             ModelRunStateEventRow.run_id == run.id,
             ModelRunStateEventRow.id == after)) is None):

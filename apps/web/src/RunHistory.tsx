@@ -10,6 +10,7 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
   const [selected,setSelected]=useState('');
   const [page,setPage]=useState<RunHistoryEventPage|null>(null);
   const [step,setStep]=useState(0);
+  const [pageStarts,setPageStarts]=useState<number[]>([0]);
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
   const generation=useRef(0);
@@ -26,20 +27,26 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
     try {
       const next=await api.conversationRunHistory(workspaceId,conversationId,turnId);
       if(ticket!==generation.current||context!==readContextVersion())return;
-      if(!next.historical_only||next.current_run_id!==currentRunId){setError('Current Run changed. Refresh Run details first.');return;}
+      if(!next.historical_only||next.current_run_id!==currentRunId||
+         next.replay_available!==false||next.reproduction_available!==false||
+         !next.attempts.some(item=>item.id===currentRunId)||
+         new Set(next.attempts.map(item=>item.id)).size!==next.attempts.length){setError('Current Run changed. Refresh Run details first.');return;}
       setHistory(next);
     } catch {if(ticket===generation.current&&context===readContextVersion())setError('Run history is unavailable with current access.');}
     finally{if(ticket===generation.current)setBusy(false);}
   }
-  async function events(id:string,after?:number){
+  async function events(id:string,starts:number[]=[0]){
+    const after=starts[starts.length-1];
     const ticket=++generation.current, context=readContextVersion();
     setBusy(true);setError('');setSelected(id);setPage(null);
     try {
       const next=await api.conversationRunHistoryEvents(workspaceId,conversationId,turnId,id,after);
       if(ticket===generation.current&&context===readContextVersion()){
-        if(!next.historical_only||next.run_id!==id||next.items.some((event,i)=>
+        if(!next.historical_only||next.run_id!==id||
+          (next.next_cursor!==null&&next.next_cursor!==next.items[next.items.length-1]?.cursor)||
+          next.items.some((event,i)=>!Number.isSafeInteger(event.cursor)||
           event.run_id!==id||event.cursor<=(i?next.items[i-1].cursor:(after??0))))throw new Error('Run changed');
-        setStep(0);setPage(next);
+        setPageStarts(starts);setStep(0);setPage(next);
       }
     } catch {if(ticket===generation.current&&context===readContextVersion()){setHistory(null);setError('Recorded events unavailable. Refresh Run history.');}}
     finally{if(ticket===generation.current)setBusy(false);}
@@ -53,6 +60,7 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
       <strong>{run.id===currentRunId?'Current Run':'Previous Run'} · {run.state}</strong>
       <p dir="ltr"><code>{run.id}</code> · v{run.version}</p>
       <p>{run.input_tokens_used??'Unknown'} input / {run.output_tokens_used??'unknown'} output tokens</p>
+      {run.resume_from_run_id&&<p>Continues recorded Run <code dir="ltr">{run.resume_from_run_id}</code></p>}
       {run.reservation&&<p>Reservation {run.reservation.state}: {formatModelAmount(run.reservation.reserved_microcredits??run.reservation.reserved_microusd,run.reservation.currency)}.
         Actual: {formatModelAmount(run.reservation.actual_microcredits??run.reservation.actual_microusd,run.reservation.currency)}.</p>}
       <details><summary>Recorded configuration and checkpoint</summary>
@@ -80,7 +88,10 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
           <button type="button" disabled={step+1>=page.items.length} onClick={()=>setStep(step+1)}>Next step</button>
         </div>}
         {page.items.length?<ol>{page.items.map((event,index)=><li key={event.cursor} aria-current={step===index?'step':undefined}>{event.state} · v{event.run_version} · <time dateTime={event.occurred_at}>{new Date(event.occurred_at).toLocaleString()}</time>{event.reason&&<> · {event.reason}</>}</li>)}</ol>:<p>No events in this page.</p>}
-        {page.next_cursor!==null&&<button type="button" disabled={busy} onClick={()=>void events(run.id,page.next_cursor!)}>Next events</button>}
+        {pageStarts.length>1&&<button type="button" disabled={busy}
+          onClick={()=>void events(run.id,pageStarts.slice(0,-1))}>Previous events</button>}
+        {page.next_cursor!==null&&<button type="button" disabled={busy}
+          onClick={()=>void events(run.id,[...pageStarts,page.next_cursor!])}>Next events</button>}
       </div>}
     </li>)}</ol>}
   </section>;
