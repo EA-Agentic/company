@@ -2,7 +2,7 @@ import { GuidedTextarea } from './ui/GuidedTextarea';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ActionButton, useAccess } from './Access';
 import { api, type ConversationTurn, type OrgAgent, type SkillImprovement, type SkillImprovementSummary, type SkillSummary, type ConfigBranch, type SkillImprovementStage } from './api';
-import { matchedScores, recordedCheck } from './reviewEvidence';
+import { hasCaseScores, matchedScores, recordedCheck } from './reviewEvidence';
 import { AssistantQuote } from './AssistantFlow';
 import CodeDiff from './CodeDiff';
 import { conversationPath, skillImprovementPath, taskPath, workspacePath } from './routes';

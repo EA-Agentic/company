@@ -11,7 +11,7 @@ export function recordedCheck(evaluation: Evaluation, side: 'baseline' | 'candid
     return check;
 }
 
-function hasCaseScores(evaluation: Evaluation, side: 'baseline' | 'candidate') {
+export function hasCaseScores(evaluation: Evaluation, side: 'baseline' | 'candidate') {
     const ids = Object.keys(evaluation.scenarios);
     const result = evaluation[side];
     const sameCases = (values: Record<string,unknown> | null | undefined) =>
