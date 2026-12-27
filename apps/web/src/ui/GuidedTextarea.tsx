@@ -9,6 +9,9 @@ type Props = Omit<ComponentPropsWithRef<'textarea'>, 'value'> & {
 export function GuidedTextarea({ minimum, value, dir = 'auto', ...props }: Props) {
     const id = useId();
     const missing = Math.max(0, minimum - value.trim().length);
+    const threshold = value.length === 0 ? '' : missing === 0
+        ? 'Minimum length met.'
+        : `At least ${minimum} characters required after trimming spaces.`;
     const description = [props['aria-describedby'], id].filter(Boolean).join(' ');
     return <>
         <textarea {...props} dir={dir} value={value} aria-describedby={description}/>
@@ -17,5 +20,6 @@ export function GuidedTextarea({ minimum, value, dir = 'auto', ...props }: Props
                 ? `Add ${missing} more character${missing === 1 ? '' : 's'} (minimum ${minimum} after trimming spaces).`
                 : `Minimum length met (${minimum} characters).`}
         </small>
+        <span className="visually-hidden" role="status" aria-atomic="true">{threshold}</span>
     </>;
 }

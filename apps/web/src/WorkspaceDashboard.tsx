@@ -14,7 +14,7 @@ import {Icon} from './ui/Icon';
 import AssistantProjectContext from './AssistantProjectContext';
 import {UiBadge, UiButton, UiPanel, UiSectionState} from './ui/Primitives';
 import {WorkSummaryBody} from './ui/WorkSummary';
-import {RequestComposerInput, RequestComposerLabel} from './ui/RequestComposer';
+import {DraftCapacity, RequestComposerInput, RequestComposerLabel} from './ui/RequestComposer';
 import {workSummaryScopeLabel} from './workInboxPresentation';
 import './WorkspaceDashboard.css';
 import './UX1Dashboard.css';
@@ -185,7 +185,8 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
               <header><h2>What would you like to get done?</h2>
                 <p id="ux-overview-draft-help" role="status">{preservedExample
                   ? `Your draft is unchanged. Clear it to use “${preservedExample}”.`
-                  : 'Start a draft here. Review the plan and cost before running it.'}</p></header>
+                  : 'Start a draft here. Review the plan and cost before running it.'}</p>
+                <DraftCapacity id="overview-capacity" value={assistantDraft} limit={5000}/></header>
               <RequestComposerLabel className="visually-hidden" htmlFor="ux-overview-draft">Ask the Assistant</RequestComposerLabel>
               <div className="overview-prompt">
                 <RequestComposerInput id="ux-overview-draft" textareaRef={promptField} dir="auto" rows={1} maxLength={5000}
@@ -193,7 +194,7 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
                     setPreservedExample('');
                     onAssistantDraftChange(value);
                   }}
-                  placeholder="Prepare a brief, plan a project…" describedBy="ux-overview-draft-help"/>
+                  placeholder="Prepare a brief, plan a project…" describedBy={assistantDraft.length >= 4900 ? 'ux-overview-draft-help overview-capacity' : 'ux-overview-draft-help'}/>
                 <UiButton variant="primary" type="submit">{assistantDraft.trim() || assistantProject || draftFiles.attachments.length ? 'Continue in Assistant' : 'Open Assistant'}<Icon name="chevronRight" size={16}/></UiButton>
               </div>
               <div className="overview-composer-footer">

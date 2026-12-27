@@ -331,7 +331,7 @@
   gap: 6px;
 }
 .assistant-toolbar .new-conversation-short { display: none; }
-.assistant-message-label { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.assistant-message-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
 .assistant-desk .assistant-return-to-draft,
 .assistant-desk .assistant-message-label button {
   color: var(--accent);
