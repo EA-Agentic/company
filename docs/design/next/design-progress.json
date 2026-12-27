@@ -596,12 +596,15 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "NOT_RUN",
+      "acceptance": "PARTIAL",
       "evidence": [
         "SkillImprovements.css · responsive side-by-side comparison",
-        "../../acceptance/design-next/8f757af/README.md"
+        "../../acceptance/design-next/8f757af/README.md",
+        "../../acceptance/design-next/445e094/README.md"
       ],
-      "blockers": []
+      "blockers": [
+        "Integrated service review and independent evaluation evidence pending. G06 requires G03."
+      ]
     },
     {
       "id": "DSN-07-01",

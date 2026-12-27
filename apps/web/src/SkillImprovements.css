@@ -88,3 +88,37 @@
 .skill-comparison > * {min-width:0;overflow-wrap:anywhere}
 .skill-comparison pre {white-space:pre-wrap;max-width:100%}
 .skill-improvement-actions {padding-block:var(--ux-row-space);flex-wrap:wrap}
+
+.skill-fingerprints, .skill-improvement-detail code { overflow-wrap: anywhere; }
+.skill-fingerprints summary, .skill-comparison summary { cursor: pointer; padding-block: 12px; }
+.skill-case dl { display: grid; gap: 8px; margin-bottom: 0; }
+.skill-case dl > div { border-top: 1px solid var(--ux-line); padding-top: 8px; }
+.skill-case dd { font-weight: 600; }
+.skill-improvements button {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 12px;
+    color: var(--ux-text);
+    background: var(--ux-surface);
+    border: 1px solid var(--ux-control);
+    border-radius: var(--ux-radius-control);
+    overflow-wrap: anywhere;
+}
+.skill-improvements button:enabled:hover { background: var(--ux-selection); }
+.skill-improvements button:disabled {
+    color: var(--ux-muted);
+    border-color: var(--ux-line);
+    background: var(--ux-raised);
+    opacity: 1;
+}
+.skill-improvement-actions label:has(textarea) { width: 100%; }
+.skill-improvement-actions textarea {
+    display: block;
+    margin-top: 6px;
+    padding: 10px;
+    width: 100%;
+    border: 1px solid var(--ux-control);
+    border-radius: var(--ux-radius-control);
+    background: var(--ux-field);
+    color: var(--ux-text);
+}
