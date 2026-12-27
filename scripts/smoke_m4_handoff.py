@@ -1,5 +1,6 @@
 """Follow a signed browser job through the ordinary production React Run panel."""
 from pathlib import Path
+import hashlib
 import json
 import os
 import pytest
@@ -55,10 +56,20 @@ def test_handoff(tmp_path, monkeypatch, master_key, https_fixture):
                         view = opened.value
                         view.wait_for_load_state('domcontentloaded')
                         assert view.url == origin + url
-                        assert expected['generation'] in view.locator('body').inner_text()
+                        receipt = json.loads(view.locator('body').inner_text())
+                        for field in ('generation', 'invocation_id', 'source_sha256', 'screenshot_sha256',
+                                      'observed_at', 'target', 'redirect_chain'):
+                            assert receipt[field] == expected[field], field
+                        assert receipt['functional_qa'] is False
+                        assert receipt['untrusted_page'] is True
+                        download = context.request.get(origin + url + '&download=true', max_redirects=0)
+                        assert download.status == 200
+                        assert hashlib.sha256(download.body()).hexdigest() == expected['screenshot_sha256']
                         assert not errors
                         journeys.append(dict(width=width, height=height, theme=theme, route=conversation,
-                                             evidence=url, generation=expected['generation'], image=file))
+                                             evidence=url, generation=expected['generation'], image=file,
+                                             screenshot_sha256=expected['screenshot_sha256'],
+                                             ui_capture_sha256=hashlib.sha256((out / file).read_bytes()).hexdigest()))
                         context.close()
                 browser.close()
         return response

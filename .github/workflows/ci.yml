@@ -56,6 +56,9 @@ jobs:
           export M4_BROWSER_TEST_IMAGE="$(docker image inspect --format '{{.Id}}' m4-browser:local)"
           test -n "$M4_BROWSER_TEST_IMAGE"
           echo "Browser image $M4_BROWSER_TEST_IMAGE"
+          export M4_SNAPSHOT_DIR="$RUNNER_TEMP/m4-browser"
+          mkdir -p "$M4_SNAPSHOT_DIR"
+          printf '%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')" "$M4_BROWSER_TEST_IMAGE" > "$M4_SNAPSHOT_DIR/identity.txt"
           # Chromium needs unprivileged user namespaces under this no-new-privileges profile.
           # A denial is an explicit CAP-03 blocker. Never turn off the Chromium sandbox.
           if docker run --rm -i --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges \
@@ -67,13 +70,26 @@ jobs:
               raise SystemExit(77)
           PY
           then
-            M4_SNAPSHOT_DIR="$RUNNER_TEMP/m4-browser" python -m pytest -vv apps/api/tests/test_m4_browser_snapshot.py
+            python -m pytest -vv apps/api/tests/test_m4_browser_snapshot.py
+            cd "$M4_SNAPSHOT_DIR"
+            test -s browser-snapshot.json && test -s browser-snapshot.png || exit 1
+            sha256sum browser-snapshot.json browser-snapshot.png > checksums.txt
+            echo "CAP-03 isolated fixture executed. Human review remains separate." > result.txt
           else
             status=$?
             test "$status" = 77 || exit "$status"
             echo "::warning::CAP-03 BLOCKED - isolated Chromium requires an approved user-namespace host."
             echo "CAP-03 BLOCKED. No Docker browser acceptance on this host." >> "$GITHUB_STEP_SUMMARY"
+            echo "CAP-03 BLOCKED. Required user namespace unavailable. Capture not run." > "$M4_SNAPSHOT_DIR/result.txt"
           fi
+      - name: Retain isolated CAP-03 fixture evidence or explicit blocker
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cap-03-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/m4-browser/
+          if-no-files-found: warn
+          retention-days: 7
   postgres-roles:
     name: Isolated PostgreSQL process roles
     runs-on: ubuntu-24.04
