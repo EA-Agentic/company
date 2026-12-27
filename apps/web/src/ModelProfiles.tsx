@@ -45,8 +45,9 @@ export default function ModelProfiles({workspaceId, connection}: {workspaceId: s
     catch (cause) {setError(cause instanceof Error?cause.message:'Unable to discover models.');}
     finally {setBusy(false);}
   }
+  const invalidRegistration = name.trim().length < 2 || !modelId.trim();
   async function create() {
-    if (busy) return;
+    if (busy || !connection.enabled || invalidRegistration) return;
     setBusy(true); setAttempted(true); setError(null);
     if (requestVersion.current === null) requestVersion.current = connection.version;
     try {
@@ -71,7 +72,7 @@ export default function ModelProfiles({workspaceId, connection}: {workspaceId: s
     finally {setBusy(false);}
   }
   async function saveEdit() {
-    if (!editing || busy) return;
+    if (!editing || busy || !connection.enabled || editing.name.trim().length < 2) return;
     setBusy(true); setError(null);
     try {
       const updated = await api.updateModelProfile(workspaceId, connection.id, editing.id, {expected_version:editing.version,
@@ -119,7 +120,8 @@ export default function ModelProfiles({workspaceId, connection}: {workspaceId: s
         <option value="none">None</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="xhigh">Extra high</option>
       </select></label>
       <label>Timeout in seconds <input type="number" required min={5} max={300} value={timeout} disabled={attempted || !connection.enabled} onChange={event => setTimeoutValue(Number(event.target.value))}/></label>
-      <ActionButton permission="manage" type="submit" disabled={busy || !connection.enabled}>{busy ? 'Saving…' : attempted ? 'Retry same request' : 'Register model'}</ActionButton>
+      {invalidRegistration && <small role="status">Enter a model name of at least two characters and a model ID. Leading and trailing spaces are ignored.</small>}
+      <ActionButton permission="manage" type="submit" disabled={busy || !connection.enabled || invalidRegistration}>{busy ? 'Saving…' : attempted ? 'Retry same request' : 'Register model'}</ActionButton>
     </ActionForm>}
     {attempted && !busy && <p>Refresh the list before retrying. <button type="button" onClick={() => {requestId.current=crypto.randomUUID(); requestVersion.current=null; setAttempted(false);}}>Start a new request</button></p>}
     {error && <p role="alert">{error} <button type="button" onClick={() => void refresh()}>Refresh models</button></p>}
@@ -156,7 +158,8 @@ export default function ModelProfiles({workspaceId, connection}: {workspaceId: s
           </details>}
           <label className="model-compatibility-checkbox"><input type="checkbox" checked={toolCalling} disabled={attempted || !connection.enabled} onChange={event=>setToolCalling(event.target.checked)}/>This profile supports tool calling</label>
        <label className="model-compatibility-checkbox"><input type="checkbox" checked={structuredOutput} disabled={attempted || !connection.enabled} onChange={event=>setStructuredOutput(event.target.checked)}/>This profile supports structured output</label>
-       <ActionButton permission="manage" type="submit" disabled={busy}>Save model</ActionButton><button type="button" disabled={busy} onClick={() => setEditing(null)}>Cancel</button>
+       {editing.name.trim().length < 2 && <small role="status">Enter at least two characters after trimming spaces.</small>}
+       <ActionButton permission="manage" type="submit" disabled={busy || !connection.enabled || editing.name.trim().length < 2}>Save model</ActionButton><button type="button" disabled={busy} onClick={() => setEditing(null)}>Cancel</button>
         </ActionForm>}
       </li>)}</ul>}
     {cursor && <button type="button" onClick={() => void refresh(cursor)}>Load more models</button>}

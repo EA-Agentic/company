@@ -15,7 +15,8 @@ export default function NativeEvaluationPanel({workspaceId,change,archived}:{
 }){
   const access=useAccess();
   if(!access)return null;
-  return <Evaluation key={workspaceId+':'+change.id+':'+access.role+':'+access.mode}
+  return <Evaluation key={JSON.stringify([workspaceId,change.id,change.version,change.preview_sha256,
+    change.candidate_tree_sha256,access.role,access.mode])}
     workspaceId={workspaceId} change={change} archived={archived}/>;
 }
 
@@ -71,7 +72,11 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
     if(!current())return;
     if(detail.evaluation&&(detail.evaluation.change_id!==change.id||
       detail.evaluation.receipt.candidate_tree_sha256!==change.candidate_tree_sha256))
-      throw Error('Evaluation candidate changed.');
+    {
+      setRun(null);setRecheck(null);setLoaded(false);
+      setSuites([]);setSelected('');setSuiteCursor(null);
+      throw Error('Evaluation candidate changed. Refresh evaluation before reviewing.');
+    }
     setSuites(page.items);setSuiteCursor(page.next_cursor);setRun(detail.evaluation);setRecheck(null);
     setSelected(old=>page.items.some(item=>item.id===old)?old:page.items.find(item=>item.available_for_preview)?.id??'');
     setRequired(detail.evaluated_changes_required);setLoaded(true);
@@ -187,6 +192,11 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
         <ul className="resource-history-list">{comparison.impact.edges.map(edge=><li key={edge.source}><strong>{edge.source}</strong>
           <span>Before: {edge.before.join(', ')||'none'} · After: {edge.after.join(', ')||'none'}</span></li>)}</ul></details>
       {run.review&&<p>{run.review.decision} ({run.review.authority}): {run.review.note}</p>}
+      {reviewable&&!run.review&&!change.stale&&change.state!=='merged'&&
+        (!comparison.gate_passed||recheck?.matches_recorded===false)&&
+        <p role="status">{recheck?.matches_recorded===false
+          ? 'The recheck differs from this receipt. You can request changes, but acceptance is blocked.'
+          : 'Required checks block acceptance. You can still request changes.'}</p>}
       {reviewable&&!run.review&&!change.stale&&change.state!=='merged'&&
         <DecisionNote key={`evaluation:${run.id}:${run.receipt_sha256}`} label="Evaluation review note" busy={busy}>
           {(note,blocked)=>(['accepted','changes_required'] as const).map(decision=>

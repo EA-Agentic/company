@@ -128,22 +128,23 @@ export default function PatchProposalPanel({ workspaceId, missionId, onQueued }:
     {loaded && !loadError && !proposal && worktrees.length > 0 && (
       <ActionForm permission="edit" onSubmit={(event) => { void request(event); }} className="patch-form">
         <label>Worktree
-          <select aria-label="Patch worktree" value={selectedTree} onChange={e => { setSelectedTree(e.target.value); setConsent(false); }}>
+          <select disabled={busy} aria-label="Patch worktree" value={selectedTree} onChange={e => { setSelectedTree(e.target.value); setConsent(false); }}>
             {worktrees.map(t => <option key={t.id} value={t.id}>{t.task_label} · {t.branch}</option>)}
           </select>
         </label>
         <label>Relative source files, one path per line
-          <textarea dir="ltr" spellCheck={false} aria-label="Patch file path" value={filePath} maxLength={2407} rows={2}
+          <textarea dir="ltr" spellCheck={false} disabled={busy} aria-label="Patch file path" value={filePath} maxLength={2407} rows={2}
             placeholder="src/example.py" onChange={e => { setFilePath(e.target.value); setConsent(false); }} />
           {invalidFiles && <span role="alert">Use up to eight different paths of 300 characters or fewer.</span>}
         </label>
         <label>Requested change
-          <GuidedTextarea minimum={10} dir="auto" aria-label="Patch instruction" value={instruction} rows={3} minLength={10} maxLength={1200}
+          <GuidedTextarea minimum={10} dir="auto" disabled={busy} aria-label="Patch instruction" value={instruction} rows={3} minLength={10} maxLength={1200}
             placeholder="Describe the exact changes and what to preserve."
-            onChange={e => setInstruction(e.target.value)} />
+            onChange={e => { setInstruction(e.target.value); setConsent(false); }} />
         </label>
+        <small>Changing the worktree, files or instruction clears your consent.</small>
         <label className="patch-check">
-          <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} />
+          <input type="checkbox" disabled={busy} checked={consent} onChange={e => setConsent(e.target.checked)} />
           I agree to send the contents of the selected files to the configured model provider.
         </label>
         <ActionButton permission="edit" disabled={busy || !consent || !selectedTree || !files.length || invalidFiles || instruction.trim().length < 10}>
