@@ -47,6 +47,7 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
     const generation = useRef(0);
     const currentWorkspace = useRef(workspaceId);
     currentWorkspace.current = workspaceId;
+    const [preservedExample, setPreservedExample] = useState('');
     const promptField = useRef<HTMLTextAreaElement>(null);
     const contextDisclosure = useRef<HTMLDetailsElement>(null);
     const architectureDisclosure = useRef<HTMLDetailsElement>(null);
@@ -182,18 +183,28 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
                 event.preventDefault(); addFiles(files);
             }} onSubmit={event => {event.preventDefault(); navigate(workspaceAssistantPath(workspaceId));}}>
               <header><h2>What would you like to get done?</h2>
-                <p id="ux-overview-draft-help">Start a draft here. Review the plan and cost before running it.</p></header>
+                <p id="ux-overview-draft-help" role="status">{preservedExample
+                  ? `Your draft is unchanged. Clear it to use “${preservedExample}”.`
+                  : 'Start a draft here. Review the plan and cost before running it.'}</p></header>
               <RequestComposerLabel className="visually-hidden" htmlFor="ux-overview-draft">Ask the Assistant</RequestComposerLabel>
               <div className="overview-prompt">
                 <RequestComposerInput id="ux-overview-draft" textareaRef={promptField} dir="auto" rows={1} maxLength={5000}
-                  value={assistantDraft} onChange={onAssistantDraftChange}
+                  value={assistantDraft} onChange={value => {
+                    setPreservedExample('');
+                    onAssistantDraftChange(value);
+                  }}
                   placeholder="Prepare a brief, plan a project…" describedBy="ux-overview-draft-help"/>
                 <UiButton variant="primary" type="submit">{assistantDraft.trim() || assistantProject || draftFiles.attachments.length ? 'Continue in Assistant' : 'Open Assistant'}<Icon name="chevronRight" size={16}/></UiButton>
               </div>
               <div className="overview-composer-footer">
               <div className="overview-prompt-examples" aria-label="Example requests" role="group">
                 {examples.map(example => <UiButton key={example.label} onClick={() => {
-                    if (!assistantDraft.trim()) onAssistantDraftChange(example.prompt);
+                    if (assistantDraft.trim()) {
+                        setPreservedExample(example.label);
+                    } else {
+                        setPreservedExample('');
+                        onAssistantDraftChange(example.prompt);
+                    }
                     promptField.current?.focus();
                 }}><Icon name={example.icon} size={14}/>{example.label}</UiButton>)}
               </div>
