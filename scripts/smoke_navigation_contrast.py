@@ -48,6 +48,35 @@ def measure(page, theme, width):
     return rows
 
 
+def check_short_drawer(page):
+    trigger = page.get_by_role('button', name='Open workspace navigation')
+    trigger.press('Enter')
+    nav = page.get_by_role('dialog', name='Workspace sections')
+    expect(nav).to_be_visible()
+    controls = nav.locator('button:visible:enabled, a[href]:visible')
+    count = controls.count()
+    assert count > 1 and nav.evaluate('el => el.scrollHeight > el.clientHeight')
+    for key, order in [('Tab', range(count)), ('Shift+Tab', reversed(range(count)))]:
+        for index in order:
+            target = controls.nth(index)
+            if not target.evaluate('e => e === document.activeElement'):
+                page.keyboard.press(key)
+            expect(target).to_be_focused()
+            page.evaluate('() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
+            clearances = target.evaluate("""el => {
+                const drawer = el.closest('dialog');
+                const top = drawer.getBoundingClientRect().top + drawer.clientTop;
+                const box = el.getBoundingClientRect();
+                const style = getComputedStyle(el);
+                const gap = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth);
+                return [box.top - gap - Math.max(0, top),
+                        Math.min(innerHeight, top + drawer.clientHeight) - box.bottom - gap];
+            }""")
+            assert min(clearances) >= -1, (key, index, clearances)
+    page.keyboard.press('Escape')
+    expect(trigger).to_be_focused()
+
+
 def check_command_input(page):
     # Synthetic IME key events exercise the handlers, not an operating system IME.
     page.keyboard.press('Control+k')
@@ -86,6 +115,10 @@ def audit(args):
                     page.keyboard.press('Escape')
                     expect(page.get_by_role('button', name='Open workspace navigation')).to_be_focused()
                 check_command_input(page)
+                if width == 390:
+                    for w, h in ((390, 440), (320, 225), (683, 384)):
+                        page.set_viewport_size(dict(width=w, height=h))
+                        check_short_drawer(page)
                 assert not unexpected, unexpected
                 page.close()
     Path(args.report).write_text(json.dumps(rows, indent=2) + '\n')
