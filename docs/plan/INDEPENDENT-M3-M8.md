@@ -113,3 +113,12 @@ After integration, fetch develop into a clean, separate worktree. Record the exa
 5. CTX-02 and CTX-04. Run test_conversation_compaction.py and test_skill_improvements.py. Check manual excerpts and native summaries, changed cutoff, mismatched receipt, refresh failure, missing or surplus cases, duplicate turns, legacy results and forbidden promotion. Observe unchanged canonical history and no unintended dispatch.
 6. M8. Run the operational reservation, telemetry, retention, recovery fault, native migration and private server smoke tests. Use the CI restricted PostgreSQL profiles and the disposable capacity rehearsal. Confirm previous event paging, no double dispatch or settlement, stale sessions and credentials denied, missing scope constraints blocked, earlier corrupted archive receipts rejected and no unapproved deletion. Retain host metadata and measured timings.
 7. Follow the project plan validators. Submit one sanitized evidence PR against develop with exact receipts, source tree, scope, commands, pass/fail/blocked/skipped counts and remaining acceptance dependencies. Never move a gate based only on this packet or green CI.
+
+## Follow-up verification
+
+- [M4 A-12: read the actual browser response and use the generation-pinned download URL](https://github.com/EA-Agentic/company/commit/0c61e1504d4c15f514ae03d03a3ff27f73a0f052)
+- [M7: test matched evaluation and compaction evidence using the production predicates](https://github.com/EA-Agentic/company/commit/b31d68e5ea4cfac006306ec07c8bf6c07e593ddd)
+
+The isolated Node 24 run of `node --test tests/reviewEvidence.test.mjs` passed three cases with zero skips on the production predicates from b31d68e5ea4cfac006306ec07c8bf6c07e593ddd. This checks the matched case sets, the manual source cutoff and the native summary producer. It does not cover browser interaction, a live model or human review.
+
+[PR #294 and hosted check results](https://github.com/EA-Agentic/company/pull/294/checks) provide the integrated status. Use the final tested head and its merge tree for follow-up, not earlier superseded attempts.
