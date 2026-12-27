@@ -97,3 +97,34 @@ def test_history_cursor_does_not_lose_equal_timestamp_revisions(bundle):
         items.extend(response.json()["items"])
     assert len(items) == 131
     assert {i["revision"]["revision_number"] for i in items} == set(range(1, 132))
+
+
+def test_private_candidate_pages_are_kind_and_workspace_bound(bundle):
+    from agentic_company.db import ModelProfileRow
+
+    client, wid = bundle["client"], bundle["wid"]
+    path = f"/api/workspaces/{wid}/version-control/contract-candidates"
+    with bundle["factory"].begin() as session:
+        template = session.get(ModelProfileRow, bundle["model_record"])
+        values = {col.name: getattr(template, col.name) for col in ModelProfileRow.__table__.columns}
+        ids = {template.id}
+        for _ in range(65):
+            uid = str(uuid4())
+            ids.add(uid)
+            session.add(ModelProfileRow(**{**values, "id": uid, "request_key": uid,
+                                          "model_id": uid, "name": uid}))
+    params = {"source_kind": "model_contract"}
+    seen = []
+    for _ in range(4):
+        page = client.get(path, params=params).raise_for_status().json()
+        assert 0 < len(page["items"]) <= 32
+        seen.extend(item["source_id"] for item in page["items"])
+        if not page["truncated"]:
+            assert not page["continuations"]
+            break
+        params["after"] = page["continuations"]["model_contract"]
+        assert params["after"] == seen[-1]
+    assert seen == sorted(set(seen)) and ids <= set(seen)
+    assert client.get(path, params={"after": seen[0]}).status_code == 400
+    assert client.get(path, params={"source_kind": "mcp_catalog", "after": seen[0]}).status_code == 409
+    assert client.get(path, params={**params, "after": str(uuid4())}).status_code == 409

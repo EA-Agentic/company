@@ -755,6 +755,7 @@ export type OrgAgent = {
 export type PublishedContract = {
   revision: ResourceRevisionRef; execution_authority: false; definition: Record<string,unknown>;
 };
+export type ContractKind = 'model_contract' | 'mcp_catalog';
 export type ContractCandidate = {source_id:string;name:string;review:PublishedContract};
 export type ResourceRevisionRef = {
   schema_version: 1; workspace_id: string; resource_kind: 'agent' | 'skill' | 'routine' | 'blueprint' | 'evaluation_suite' | 'knowledge_source' | 'memory_note' | 'tool_contract' | 'model_contract' | 'mcp_catalog';
@@ -1553,8 +1554,9 @@ export const api = {
   configHistory: (wid:string,name:string,before?:number) => request<{branch:ConfigBranch;items:ConfigEvent[];next_before:number|null}>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/history${before===undefined?'':'?before='+before}`),
   configCommit: (wid:string,name:string,body:{request_id:string;expected_generation:number;expected_head:string|null;message:string;entries:ResourceRevisionRef[]}) => request<ConfigEvent>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/commits`, {method:'POST',body:JSON.stringify(body)}),
   configCommitDetail: (wid:string,id:string) => request<ConfigCommit>(`/workspaces/${encodeURIComponent(wid)}/version-control/commits/${encodeURIComponent(id)}`),
-  contractCandidates: (wid:string) => request<{items:ContractCandidate[];truncated:boolean}>(
-    `/workspaces/${encodeURIComponent(wid)}/version-control/contract-candidates`),
+  contractCandidates: (wid:string, page?:{source_kind:ContractKind;after:string}) =>
+    request<{items:ContractCandidate[];truncated:boolean;continuations?:Partial<Record<ContractKind,string>>}>(
+      `/workspaces/${encodeURIComponent(wid)}/version-control/contract-candidates${page?'?'+new URLSearchParams(page):''}`),
   olderPublications: (wid:string,before:string) => request<{items:PublishedContract[];more:boolean}>(
     `/workspaces/${encodeURIComponent(wid)}/version-control/contract-publications?before=${encodeURIComponent(before)}`),
   publishContract: (wid:string,item:ContractCandidate) => request<PublishedContract>(

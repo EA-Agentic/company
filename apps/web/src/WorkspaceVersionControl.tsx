@@ -1,6 +1,6 @@
 import { GuidedTextarea } from './ui/GuidedTextarea';
 import { useEffect, useRef, useState } from 'react';
-import { api, ApiError, type ConfigBranch, type PublishedContract, type ContractCandidate, type ConfigChange, type ConfigChangeDetail, type ConfigCommit, type ConfigDelta, type ConfigEvent, type ConfigPreview, type ResourceRevisionRef, type ConfigPortableManifest, type ConfigImportPreview, type ConfigReleaseSummary, type ConfigRelease, type ConfigReleaseArtifactRef, type ConfigChannel, type RuntimeActivationPreview } from './api';
+import { api, ApiError, type ConfigBranch, type PublishedContract, type ContractCandidate, type ContractKind, type ConfigChange, type ConfigChangeDetail, type ConfigCommit, type ConfigDelta, type ConfigEvent, type ConfigPreview, type ResourceRevisionRef, type ConfigPortableManifest, type ConfigImportPreview, type ConfigReleaseSummary, type ConfigRelease, type ConfigReleaseArtifactRef, type ConfigChannel, type RuntimeActivationPreview } from './api';
 import { useAccess } from './Access';
 import { readContextVersion } from './pendingReads';
 import { UiButton, UiPanel } from './ui/Primitives';
@@ -62,6 +62,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
   const [moreHistory,setMoreHistory]=useState(false),[compareId,setCompareId]=useState('');
   const [published,setPublished]=useState<PublishedContract[]>([]);
   const [candidates,setCandidates]=useState<ContractCandidate[]>([]);
+  const [continuations,setContinuations]=useState<Partial<Record<ContractKind,string>>>({});
   const [candidateId,setCandidateId]=useState('');
   const candidate=candidates.find(item=>item.review.revision.revision_id===candidateId);
   const [contracts,setContracts]=useState<NonNullable<Awaited<ReturnType<typeof api.configExtendedResources>>['tool_contract_reviews']>>([]);
@@ -80,7 +81,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
   const validPreview=preview&&branch&&previewMatchesBranch(preview,branch,target);
   const writeDisabled=busy||needsRefresh;
   const alive=(ticket:number,ctx:number)=>ticket===sequence.current&&ctx===readContextVersion();
-  function clear(){sequence.current++;locked.current=false;setBusy(false);setNeedsRefresh(false);setBranches([]);setLoaded(false);setInitialized(false);setBranch(null);setEvents([]);setEventBefore(null);setCommit(null);setDraft([]);setUnavailableHead(false);setReplacementConfirmed(false);setResources([]);setResource('');setVersions([]);setRevision('');setPreview(null);setChanges([]);setChangeBefore(null);setDetail(null);setMessage('');setReason('');setNote('');setNewName('');setNotice('');setError('');setCandidates([]);setCandidateId('');setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');setPortable('');setImportPreview(null);setReleases([]);setReleasesLoaded(false);setRelease(null);setRuntime(null);setSelection(null);setTag('');setReleaseNotes('');setArtifactRefs([]);setArtifactId('');setArtifactDigest('');}
+  function clear(){sequence.current++;locked.current=false;setBusy(false);setNeedsRefresh(false);setBranches([]);setLoaded(false);setInitialized(false);setBranch(null);setEvents([]);setEventBefore(null);setCommit(null);setDraft([]);setUnavailableHead(false);setReplacementConfirmed(false);setResources([]);setResource('');setVersions([]);setRevision('');setPreview(null);setChanges([]);setChangeBefore(null);setDetail(null);setMessage('');setReason('');setNote('');setNewName('');setNotice('');setError('');setCandidates([]);setCandidateId('');setContinuations({});setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');setPortable('');setImportPreview(null);setReleases([]);setReleasesLoaded(false);setRelease(null);setRuntime(null);setSelection(null);setTag('');setReleaseNotes('');setArtifactRefs([]);setArtifactId('');setArtifactDigest('');}
   async function action(fn:(current:()=>boolean)=>Promise<void>, mutation=false) {
     if(locked.current)return;
     if(mutation&&needsRefresh){setError('Refresh and inspect the current recorded state before another change.');return;}
@@ -114,7 +115,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
     }
     if(!current())return;
     if(page.branch.name!==selected||(head&&(head.id!==page.branch.head_commit_id||head.tree.workspace_id!==workspaceId)))throw Error('Branch scope changed');
-    setName(selected);setBranch(page.branch);setEvents(page.items);setEventBefore(page.next_before);setCommit(head);setUnavailableHead(unavailable);setReplacementConfirmed(false);setDraft(head?.tree.entries.map(x=>exactRef(x.revision))??[]);setMessage('');setPreview(null);setVersions([]);setRevision('');setTarget(selected==='main'?'': 'main');setImportPreview(null);setDetail(null);setReason('');setNote('');setCandidates([]);setCandidateId('');setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');
+    setName(selected);setBranch(page.branch);setEvents(page.items);setEventBefore(page.next_before);setCommit(head);setUnavailableHead(unavailable);setReplacementConfirmed(false);setDraft(head?.tree.entries.map(x=>exactRef(x.revision))??[]);setMessage('');setPreview(null);setVersions([]);setRevision('');setTarget(selected==='main'?'': 'main');setImportPreview(null);setDetail(null);setReason('');setNote('');setCandidates([]);setCandidateId('');setContinuations({});setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');
   }
   useEffect(()=>{clear();void action(c=>refresh(c,'main'));const invalidate=()=>clear();window.addEventListener('agentic_company:permissions-refresh',invalidate);window.addEventListener('agentic_company:session-expired',invalidate);return()=>{sequence.current++;window.removeEventListener('agentic_company:permissions-refresh',invalidate);window.removeEventListener('agentic_company:session-expired',invalidate);};},[workspaceId]);
   function mutate(fn:()=>Promise<unknown>,selected=name){void action(async c=>{await fn();if(c()){await refresh(c,selected);if(c())setNotice('Recorded. No live configuration was activated.');}},true);}
@@ -123,6 +124,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
   const selectedExtra=extra.find(x=>x.revision_id===extraId);
   const sharedKind=selectedExtra?.resource_kind==='model_contract'||selectedExtra?.resource_kind==='mcp_catalog';
   const shared=published.find(item=>item.revision.revision_id===extraId&&item.execution_authority===false&&
+    item.revision.resource_kind===selectedExtra?.resource_kind&&item.revision.revision_number===selectedExtra?.revision_number&&
     item.revision.content_sha256===selectedExtra?.content_sha256&&item.revision.resource_id===selectedExtra?.resource_id);
   const earlier=shared?published.filter(p=>p.revision.resource_id===shared.revision.resource_id&&
     p.revision.resource_kind===shared.revision.resource_kind&&p.revision.revision_number<shared.revision.revision_number)
@@ -160,13 +162,34 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
       <summary>Publish a model or MCP contract</summary>
       <p>Share a permanent snapshot with workspace readers. The source name stays private. Publishing grants no execution access and leaves branches unchanged.</p>
       <UiButton disabled={busy} onClick={()=>void action(async current=>{
-        setCandidates([]);setCandidateId('');
+        setCandidates([]);setCandidateId('');setContinuations({});
         const page=await api.contractCandidates(workspaceId);
         if(!current())return;
         setCandidates(page.items.filter(i=>i.review.revision.workspace_id===workspaceId&&i.review.execution_authority===false));
-        if(page.truncated)setNotice('Showing up to 32 sources per kind.');
+        setContinuations(page.continuations??{});
+        if(page.truncated)setNotice('More private sources are available.');
         else if(!page.items.length)setNotice('No model profiles or discovered catalogs available.');
       })}>Load private sources</UiButton>
+      {(['model_contract','mcp_catalog'] as const).map(kind=>{
+        const after=continuations[kind];
+        return after&&<UiButton key={kind} disabled={busy} onClick={()=>void action(async current=>{
+          const page=await api.contractCandidates(workspaceId,{source_kind:kind,after});
+          if(!current())return;
+          const next=page.continuations?.[kind];
+          const seen=new Set(candidates.filter(i=>i.review.revision.resource_kind===kind).map(i=>i.source_id));
+          for(const item of page.items){
+            if(item.review.execution_authority!==false||item.review.revision.workspace_id!==workspaceId||
+               item.review.revision.resource_kind!==kind||seen.has(item.source_id))
+              throw Error('Source scope changed. Reload private sources.');
+            seen.add(item.source_id);
+          }
+          if(page.truncated!==!!next||next&&next!==page.items[page.items.length-1]?.source_id)
+            throw Error('Source continuation changed. Reload private sources.');
+          setCandidates(old=>[...old,...page.items]);
+          setContinuations(old=>({...old,[kind]:next}));
+          setNotice(next?'More sources loaded.':'End of this source list.');
+        })}>{kind==='model_contract'?'Load more model profiles':'Load more MCP catalogs'}</UiButton>;
+      })}
       <label>Source version<select value={candidateId} disabled={busy} onChange={e=>setCandidateId(e.target.value)}>
         <option value="">Select a source</option>
         {candidates.map(i=><option key={i.review.revision.revision_id} value={i.review.revision.revision_id}>
@@ -177,9 +200,14 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
         <UiButton disabled={writeDisabled} onClick={()=>void action(async current=>{
           const result=await api.publishContract(workspaceId,candidate);
           if(!current())return;
-          if(result.revision.workspace_id!==workspaceId||result.revision.content_sha256!==candidate.review.revision.content_sha256)
+          if(result.execution_authority!==false||result.revision.workspace_id!==workspaceId||
+             result.revision.resource_kind!==candidate.review.revision.resource_kind||
+             result.revision.resource_id!==candidate.review.revision.resource_id||
+             result.revision.revision_id!==candidate.review.revision.revision_id||
+             result.revision.revision_number!==candidate.review.revision.revision_number||
+             result.revision.content_sha256!==candidate.review.revision.content_sha256)
             throw Error('Publication receipt differs from the reviewed version.');
-          setCandidates([]);setCandidateId('');
+          setCandidates([]);setCandidateId('');setContinuations({});
           setNotice('Published. Load additional versioned resources on an unprotected branch to stage the snapshot.');
         },true)}>Publish this version to workspace readers</UiButton></>}
     </details>}
@@ -196,7 +224,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
         <div className="resource-history-controls"><label>Resource<select value={resource} disabled={busy} onChange={e=>{setResource(e.target.value);setVersions([]);setRevision('');}}><option value="">Select</option>{resources.map(r=><option key={r.kind+':'+r.id} value={r.kind+':'+r.id}>{r.kind}: {r.label}</option>)}</select></label>
         <UiButton disabled={busy||!chosen} onClick={()=>{if(!chosen)return;void action(async c=>{const p=chosen.kind==='agent'?await api.agentProfileHistory(workspaceId,chosen.id):await api.skillResourceHistory(workspaceId,chosen.id);if(c()){setVersions(p.items.flatMap(r=>'revision_id' in r&&r.workspace_id===workspaceId&&r.resource_id===chosen.id&&r.resource_kind===chosen.kind?[exactRef(r)]:[]));setRevision('');}});}}>Load recent exact revisions</UiButton>
         <label>Revision<select value={revision} disabled={busy} onChange={e=>setRevision(e.target.value)}><option value="">Select</option>{versions.map(r=><option key={r.revision_id} value={r.revision_id}>{label(r)}</option>)}</select></label><UiButton disabled={busy||!ref} onClick={()=>{if(ref)stage(ref);}}>Add / replace reference</UiButton></div>
-        <UiButton disabled={busy} onClick={()=>void action(async c=>{setCandidates([]);setCandidateId('');setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');
+        <UiButton disabled={busy} onClick={()=>void action(async c=>{setCandidates([]);setCandidateId('');setContinuations({});setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');
           const p=await api.configExtendedResources(workspaceId);if(c()){
           setMoreHistory((p.published_contracts?.length??0)===64&&p.truncated);
           setPublished((p.published_contracts??[]).filter(i=>i.revision.workspace_id===workspaceId&&i.execution_authority===false));
@@ -206,6 +234,13 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
           if(!current())return;
           if(page.items.some(item=>item.execution_authority!==false||item.revision.workspace_id!==workspaceId))
             throw Error('Publication scope changed. Reload the history.');
+          const known=new Set(extra.map(item=>item.revision_id));
+          if(page.more&&!page.items.length)throw Error('Missing publication continuation. Reload the history.');
+          for(const {revision} of page.items){
+            if(known.has(revision.revision_id)||!['model_contract','mcp_catalog'].includes(revision.resource_kind))
+              throw Error('Publication history changed. Reload the history.');
+            known.add(revision.revision_id);
+          }
           setPublished([...published,...page.items]);
           setExtra([...extra,...page.items.map(item=>item.revision)]);
           setMoreHistory(page.more);
