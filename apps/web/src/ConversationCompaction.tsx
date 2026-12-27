@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {ActionButton,useAccess} from './Access';
 import {api,type ConversationMessage,type CompactionSource,type CompactionSelection,type CompactionPreview} from './api';
+import {matchesCompaction} from './reviewEvidence';
 import {readContextVersion} from './pendingReads';
 
 // Matches the versioned native producer request. This only fills the draft.
@@ -43,18 +44,7 @@ function Editor({workspaceId,conversationId,targetId,messages,recorded,onRecorde
   const choices=messages.filter(item=>item.sequence>1&&target&&item.sequence<=target.sequence);
   function invalidate(){setReview(null);setConfirmed(false);key.current=crypto.randomUUID();}
   function matchesSource(next:CompactionPreview){
-    const summary=source?.native_summary;
-    const receipt=next.producer?.receipt;
-    return !!source && next.execution_authority===false && next.canonical_history_changed===false &&
-      next.source_sha256===source.source_sha256 && next.first_recent_sequence===source.first_recent_sequence &&
-      next.first_recent_sequence===choices.find(item=>item.id===cutoff)?.sequence &&
-      next.older_item_count===source.items.length && next.selected_excerpt_count===(useSummary?0:selected.length) &&
-      next.model_summary_generated===useSummary &&
-      (!useSummary || (!!summary && !!receipt && receipt.run_id===summary.run_id &&
-        receipt.turn_id===summary.turn_id && receipt.message_id===summary.message_id &&
-        receipt.context_sha256===summary.context_sha256 && receipt.response_sha256===summary.response_sha256 &&
-        receipt.call_manifest_sha256===summary.call_manifest_sha256 &&
-        receipt.input_selection_sha256===summary.input_selection_sha256));
+    return matchesCompaction(next,source,choices.find(item=>item.id===cutoff)?.sequence,useSummary,selected.length);
   }
   function selection():CompactionSelection{
     if(!source)throw Error('Load the exact history prefix first.');
