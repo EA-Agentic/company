@@ -1,0 +1,250 @@
+[
+  {
+    "route": "knowledge",
+    "theme": "light",
+    "width": 390,
+    "selector": ".knowledge-intro",
+    "status": "PASS",
+    "ratio": 5.462,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "light",
+    "width": 390,
+    "selector": "form > label",
+    "status": "PASS",
+    "ratio": 5.462,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "light",
+    "width": 390,
+    "selector": "h1",
+    "status": "PASS",
+    "ratio": 13.927,
+    "minimum": 3
+  },
+  {
+    "route": "missions",
+    "theme": "light",
+    "width": 390,
+    "selector": ".ux-graph-node > strong",
+    "status": "NOT_RUN",
+    "reason": "Target not visible in this fixture profile."
+  },
+  {
+    "route": "missions",
+    "theme": "light",
+    "width": 390,
+    "selector": ".ux-graph-node > span",
+    "status": "NOT_RUN",
+    "reason": "Target not visible in this fixture profile."
+  },
+  {
+    "route": "missions",
+    "theme": "light",
+    "width": 390,
+    "selector": ".task-dependency-note",
+    "status": "PASS",
+    "ratio": 5.704,
+    "minimum": 4.5
+  },
+  {
+    "route": "missions",
+    "theme": "light",
+    "width": 390,
+    "selector": ".task-title-link",
+    "status": "PASS",
+    "ratio": 6.341,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "light",
+    "width": 1440,
+    "selector": ".knowledge-intro",
+    "status": "PASS",
+    "ratio": 5.462,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "light",
+    "width": 1440,
+    "selector": "form > label",
+    "status": "PASS",
+    "ratio": 5.462,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "light",
+    "width": 1440,
+    "selector": "h1",
+    "status": "PASS",
+    "ratio": 13.927,
+    "minimum": 3
+  },
+  {
+    "route": "missions",
+    "theme": "light",
+    "width": 1440,
+    "selector": ".ux-graph-node > strong",
+    "status": "PASS",
+    "ratio": 14.966,
+    "minimum": 4.5
+  },
+  {
+    "route": "missions",
+    "theme": "light",
+    "width": 1440,
+    "selector": ".ux-graph-node > span",
+    "status": "PASS",
+    "ratio": 5.87,
+    "minimum": 4.5
+  },
+  {
+    "route": "missions",
+    "theme": "light",
+    "width": 1440,
+    "selector": ".task-dependency-note",
+    "status": "PASS",
+    "ratio": 5.704,
+    "minimum": 4.5
+  },
+  {
+    "route": "missions",
+    "theme": "light",
+    "width": 1440,
+    "selector": ".task-title-link",
+    "status": "PASS",
+    "ratio": 6.341,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "dark",
+    "width": 390,
+    "selector": ".knowledge-intro",
+    "status": "PASS",
+    "ratio": 8.92,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "dark",
+    "width": 390,
+    "selector": "form > label",
+    "status": "PASS",
+    "ratio": 8.92,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "dark",
+    "width": 390,
+    "selector": "h1",
+    "status": "PASS",
+    "ratio": 15.782,
+    "minimum": 3
+  },
+  {
+    "route": "missions",
+    "theme": "dark",
+    "width": 390,
+    "selector": ".ux-graph-node > strong",
+    "status": "NOT_RUN",
+    "reason": "Target not visible in this fixture profile."
+  },
+  {
+    "route": "missions",
+    "theme": "dark",
+    "width": 390,
+    "selector": ".ux-graph-node > span",
+    "status": "NOT_RUN",
+    "reason": "Target not visible in this fixture profile."
+  },
+  {
+    "route": "missions",
+    "theme": "dark",
+    "width": 390,
+    "selector": ".task-dependency-note",
+    "status": "PASS",
+    "ratio": 8.3,
+    "minimum": 4.5
+  },
+  {
+    "route": "missions",
+    "theme": "dark",
+    "width": 390,
+    "selector": ".task-title-link",
+    "status": "PASS",
+    "ratio": 9.488,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "dark",
+    "width": 1440,
+    "selector": ".knowledge-intro",
+    "status": "PASS",
+    "ratio": 8.92,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "dark",
+    "width": 1440,
+    "selector": "form > label",
+    "status": "PASS",
+    "ratio": 8.92,
+    "minimum": 4.5
+  },
+  {
+    "route": "knowledge",
+    "theme": "dark",
+    "width": 1440,
+    "selector": "h1",
+    "status": "PASS",
+    "ratio": 15.782,
+    "minimum": 3
+  },
+  {
+    "route": "missions",
+    "theme": "dark",
+    "width": 1440,
+    "selector": ".ux-graph-node > strong",
+    "status": "PASS",
+    "ratio": 14.055,
+    "minimum": 4.5
+  },
+  {
+    "route": "missions",
+    "theme": "dark",
+    "width": 1440,
+    "selector": ".ux-graph-node > span",
+    "status": "PASS",
+    "ratio": 7.943,
+    "minimum": 4.5
+  },
+  {
+    "route": "missions",
+    "theme": "dark",
+    "width": 1440,
+    "selector": ".task-dependency-note",
+    "status": "PASS",
+    "ratio": 8.3,
+    "minimum": 4.5
+  },
+  {
+    "route": "missions",
+    "theme": "dark",
+    "width": 1440,
+    "selector": ".task-title-link",
+    "status": "PASS",
+    "ratio": 9.488,
+    "minimum": 4.5
+  }
+]

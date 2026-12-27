@@ -1,0 +1,426 @@
+[
+  {
+    "profile": "review",
+    "viewport": [
+      1366,
+      768
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-review-light-1366x768.png",
+    "sha256": "cf1e3695b7024be12457e323573956e2c15a9c7c0e19bc481089770e77cc20ef",
+    "write_attempts": 0
+  },
+  {
+    "profile": "handoff",
+    "viewport": [
+      1366,
+      768
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "focused_composer": {
+      "height": 115.1875,
+      "width": 726,
+      "y": 167.84375,
+      "outline": "2px",
+      "visibleSamples": 9,
+      "occluders": [],
+      "direction": "ltr"
+    },
+    "along_journey": {
+      "file": "followup-handoff-light-1366x768-draft.png",
+      "sha256": "4991a132fcc44e453a9f22850059c9de2e2a3dc8079a56d7c05ce6e35b5ebee1"
+    },
+    "draft_preserved_after_return": true,
+    "status": "PASS",
+    "artifact": "followup-handoff-light-1366x768.png",
+    "sha256": "477824b513af597455c28ae8a1e1fa301b13d4e219c28fbe65f62ae86ac08664",
+    "write_attempts": 0
+  },
+  {
+    "profile": "review",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-review-light-390x844.png",
+    "sha256": "9462c828a1e917e980a906d55698c55e5ad6c29f971e198fae5baff8c5d80288",
+    "write_attempts": 0
+  },
+  {
+    "profile": "partial",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-partial-light-390x844.png",
+    "sha256": "09c757519b0c405ae23712da285b68807b8293f8c074bd487ffae31c0c7499cf",
+    "write_attempts": 0
+  },
+  {
+    "profile": "failed-review",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-failed-review-light-390x844.png",
+    "sha256": "a268538a3400498e2ca1a22f926a8387107e06871d1f68bc763dad47ba6e01b5",
+    "write_attempts": 0
+  },
+  {
+    "profile": "handoff",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "focused_composer": {
+      "height": 126.59375,
+      "width": 306,
+      "y": 92,
+      "outline": "2px",
+      "visibleSamples": 6,
+      "occluders": [
+        [
+          "A",
+          null
+        ],
+        [
+          "NAV",
+          "app-section-nav"
+        ],
+        [
+          "NAV",
+          "app-section-nav"
+        ]
+      ],
+      "direction": "ltr"
+    },
+    "along_journey": {
+      "file": "followup-handoff-light-390x844-draft.png",
+      "sha256": "4cbb7083e5f3dcf9226fa531e843df8feacfab31c7c541569a7a402629f85535"
+    },
+    "draft_preserved_after_return": true,
+    "status": "PASS",
+    "artifact": "followup-handoff-light-390x844.png",
+    "sha256": "2bffea6223f3f6ffa30ea99ea7a77fd3d112f8ede260c576a4de9626d66212e4",
+    "write_attempts": 0
+  },
+  {
+    "profile": "viewer",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-viewer-light-390x844.png",
+    "sha256": "90d249a20dc9146a3c45a0555e4840d6a239ba109eb1dcc54f2e618136ca2d00",
+    "write_attempts": 0
+  },
+  {
+    "profile": "archived",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-archived-light-390x844.png",
+    "sha256": "9e00086aabe9c4a25c131abe2990e9bc8fc57374617c97389968328714e1b3f1",
+    "write_attempts": 0
+  },
+  {
+    "profile": "review",
+    "viewport": [
+      320,
+      740
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-review-light-320x740.png",
+    "sha256": "89c6de6cee41737f85fd66d0fc681caefccc3ab29b7d6acc734e2c1312d38a0b",
+    "write_attempts": 0
+  },
+  {
+    "profile": "handoff",
+    "viewport": [
+      320,
+      740
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "focused_composer": {
+      "height": 111,
+      "width": 236,
+      "y": 278.234375,
+      "outline": "2px",
+      "visibleSamples": 9,
+      "occluders": [],
+      "direction": "ltr"
+    },
+    "along_journey": {
+      "file": "followup-handoff-light-320x740-draft.png",
+      "sha256": "666a0c59d52df403dfe5e0881e412bf8034515b3c4bfbd491b1a564fb1dc573d"
+    },
+    "draft_preserved_after_return": true,
+    "status": "PASS",
+    "artifact": "followup-handoff-light-320x740.png",
+    "sha256": "efa0e8fd437cbfb3d01322db0c9a42a8ad0467c53580d73bf2f1633aea9529ac",
+    "write_attempts": 0
+  },
+  {
+    "profile": "handoff",
+    "viewport": [
+      390,
+      440
+    ],
+    "theme": "light",
+    "evidence_class": "intercepted_synthetic_reads",
+    "focused_composer": {
+      "height": 88,
+      "width": 306,
+      "y": 152,
+      "outline": "2px",
+      "visibleSamples": 9,
+      "occluders": [],
+      "direction": "ltr"
+    },
+    "along_journey": {
+      "file": "followup-handoff-light-390x440-draft.png",
+      "sha256": "61212b7fb33122108980a3c9b9569cfeaddc42bd3e9fc1d5bce1c2b409a5089c"
+    },
+    "draft_preserved_after_return": true,
+    "status": "PASS",
+    "artifact": "followup-handoff-light-390x440.png",
+    "sha256": "74c3e037fbd502724bf1e43a1757e0b17d8817fb970aaa4282a538cb9ab1653b",
+    "write_attempts": 0
+  },
+  {
+    "profile": "review",
+    "viewport": [
+      1366,
+      768
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-review-dark-1366x768.png",
+    "sha256": "653bfe6657de8b331ba618eb4e0e888003f87717625a926ef05fa8a574867363",
+    "write_attempts": 0
+  },
+  {
+    "profile": "handoff",
+    "viewport": [
+      1366,
+      768
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "focused_composer": {
+      "height": 115.1875,
+      "width": 726,
+      "y": 167.84375,
+      "outline": "2px",
+      "visibleSamples": 9,
+      "occluders": [],
+      "direction": "ltr"
+    },
+    "along_journey": {
+      "file": "followup-handoff-dark-1366x768-draft.png",
+      "sha256": "990f43b77c65ef7387c77d625befa45749d31017c85ff15472618d11ebb95492"
+    },
+    "draft_preserved_after_return": true,
+    "status": "PASS",
+    "artifact": "followup-handoff-dark-1366x768.png",
+    "sha256": "72014077b6de4da16741cefefb0e9af51f60e819d76a74c3edda57258012aff1",
+    "write_attempts": 0
+  },
+  {
+    "profile": "review",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-review-dark-390x844.png",
+    "sha256": "4eaf905c8678750f122c272a5ce4ca9344d2074f87769ad18846321940a5a2b2",
+    "write_attempts": 0
+  },
+  {
+    "profile": "partial",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-partial-dark-390x844.png",
+    "sha256": "41d8b29ab39ddfcbb5f10da8617a062243d01c1906484f2bc2e4e60d4721b2df",
+    "write_attempts": 0
+  },
+  {
+    "profile": "failed-review",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-failed-review-dark-390x844.png",
+    "sha256": "d82acf30d35311e5bbcdf8666e2e50170ef61dbb875fb95f7c6f6b50109842bb",
+    "write_attempts": 0
+  },
+  {
+    "profile": "handoff",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "focused_composer": {
+      "height": 126.59375,
+      "width": 306,
+      "y": 92,
+      "outline": "2px",
+      "visibleSamples": 6,
+      "occluders": [
+        [
+          "A",
+          null
+        ],
+        [
+          "NAV",
+          "app-section-nav"
+        ],
+        [
+          "NAV",
+          "app-section-nav"
+        ]
+      ],
+      "direction": "ltr"
+    },
+    "along_journey": {
+      "file": "followup-handoff-dark-390x844-draft.png",
+      "sha256": "d288ff685b4da73698c8e561c2a7c643f67c48646a7d23fccca510fd9faf0318"
+    },
+    "draft_preserved_after_return": true,
+    "status": "PASS",
+    "artifact": "followup-handoff-dark-390x844.png",
+    "sha256": "4cb379c19baeef029560603e0e2614d6be24a31c4f05d38c327536ec44ba9954",
+    "write_attempts": 0
+  },
+  {
+    "profile": "viewer",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-viewer-dark-390x844.png",
+    "sha256": "c69788cb6c2a84e253af37c4c31126e715c0b81411752993adcbc168e8303169",
+    "write_attempts": 0
+  },
+  {
+    "profile": "archived",
+    "viewport": [
+      390,
+      844
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-archived-dark-390x844.png",
+    "sha256": "0873b22ea109fe91a8d6b1ca8dfb40dd34859d4b1ac61a5456d1e242ae5ac66e",
+    "write_attempts": 0
+  },
+  {
+    "profile": "review",
+    "viewport": [
+      320,
+      740
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "status": "PASS",
+    "artifact": "followup-review-dark-320x740.png",
+    "sha256": "e721eed8860579eec10d581ceb195b2e78905b8fca55d75a84bb7eb1f3887e3b",
+    "write_attempts": 0
+  },
+  {
+    "profile": "handoff",
+    "viewport": [
+      320,
+      740
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "focused_composer": {
+      "height": 111,
+      "width": 236,
+      "y": 278.234375,
+      "outline": "2px",
+      "visibleSamples": 9,
+      "occluders": [],
+      "direction": "ltr"
+    },
+    "along_journey": {
+      "file": "followup-handoff-dark-320x740-draft.png",
+      "sha256": "db4abb564bcd3f78eb1b9dc0ea4b37bfe5ced9da72f972135890a7eef82df94e"
+    },
+    "draft_preserved_after_return": true,
+    "status": "PASS",
+    "artifact": "followup-handoff-dark-320x740.png",
+    "sha256": "4f758c14d250151e9b613d8a20b2238096166886aaf2567fb9df553e407bc48a",
+    "write_attempts": 0
+  },
+  {
+    "profile": "handoff",
+    "viewport": [
+      390,
+      440
+    ],
+    "theme": "dark",
+    "evidence_class": "intercepted_synthetic_reads",
+    "focused_composer": {
+      "height": 88,
+      "width": 306,
+      "y": 152,
+      "outline": "2px",
+      "visibleSamples": 9,
+      "occluders": [],
+      "direction": "ltr"
+    },
+    "along_journey": {
+      "file": "followup-handoff-dark-390x440-draft.png",
+      "sha256": "cc78d59b227045eaf8a1c76cdd8a4afb863fad4510f9dcd71a0091c14a49b2a1"
+    },
+    "draft_preserved_after_return": true,
+    "status": "PASS",
+    "artifact": "followup-handoff-dark-390x440.png",
+    "sha256": "f2862123bfa8964e1e561c46deafeb87759386f15c55697b65dfb68981962a13",
+    "write_attempts": 0
+  }
+]

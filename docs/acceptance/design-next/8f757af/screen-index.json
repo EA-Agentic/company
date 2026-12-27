@@ -1,0 +1,226 @@
+[
+  {
+    "screen": "S01",
+    "title": "Workspace directory and creation",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-01-directory-dark-390.png",
+    "observed_scope": "Workspace directory; real seeded entry across three browser profiles."
+  },
+  {
+    "screen": "S02",
+    "title": "Workspace shell, navigation and global search",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/mobile-command.png",
+    "observed_scope": "Narrow shell command menu; seven destinations checked through the recovery suite."
+  },
+  {
+    "screen": "S03",
+    "title": "Home",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/followup-review-dark-390x844.png",
+    "observed_scope": "The first authorized review title and exact task link; empty and failed review cases captured separately."
+  },
+  {
+    "screen": "S04",
+    "title": "Workspace Assistant",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/followup-handoff-dark-390x844-draft.png",
+    "observed_scope": "Draft, file and Project preserved. Focus clipping is visible on the captured candidate."
+  },
+  {
+    "screen": "S05",
+    "title": "Specialist conversation and Run inspection",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/local-recorded-run.png",
+    "observed_scope": "Recorded deterministic local Run; specialist routing verified in intercepted Assistant smoke separately."
+  },
+  {
+    "screen": "S06",
+    "title": "Work collection, list, board and search",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/work-board.png",
+    "observed_scope": "Populated Work list/board with search/return and visible scope."
+  },
+  {
+    "screen": "S07",
+    "title": "Task creation and detail",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/local-task.png",
+    "observed_scope": "Synthetic manual Task creation and durable detail; Mission Task also shown in fixture-08."
+  },
+  {
+    "screen": "S08",
+    "title": "Mission creation, plan and detail",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-07-missions-dark-390.png",
+    "observed_scope": "Populated Mission plan and results. Full typed DAG behavior remains unverified."
+  },
+  {
+    "screen": "S09",
+    "title": "Deliverable, revision, evidence and review",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-07-missions-dark-390.png",
+    "observed_scope": "Current synthetic Mission result surface and provenance context; independent exact review not run."
+  },
+  {
+    "screen": "S10",
+    "title": "Project",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-10-projects-dark-390.png",
+    "observed_scope": "Project detail and scoped linked work; external execution not used."
+  },
+  {
+    "screen": "S11",
+    "title": "Goals and Routines",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/routine-review.png",
+    "observed_scope": "Current Goal/Routine context with recorded review state; live automatic scheduling not run."
+  },
+  {
+    "screen": "S12",
+    "title": "Inbox and attention",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-16-reviews-dark-390.png",
+    "observed_scope": "Synthetic Inbox, authorized advice targets and their scope."
+  },
+  {
+    "screen": "S13",
+    "title": "Team and organization",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/team-preview.png",
+    "observed_scope": "Roster and role-specific preview under supported fixture authority."
+  },
+  {
+    "screen": "S14",
+    "title": "Agent profile and configuration",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/studio-session.png",
+    "observed_scope": "Agent configuration, readiness and deterministic recorded test session."
+  },
+  {
+    "screen": "S15",
+    "title": "Knowledge sources and content",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/knowledge-revision.png",
+    "observed_scope": "Pinned source and revision read; denied and import-error states verified separately."
+  },
+  {
+    "screen": "S16",
+    "title": "Memory and Memory Studio",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/memory-review.png",
+    "observed_scope": "Current scoped memory only. Native Memory implementation remains paused."
+  },
+  {
+    "screen": "S17",
+    "title": "Skills and improvement",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/skill-conflict.png",
+    "observed_scope": "Skill version comparison and stale activation conflict."
+  },
+  {
+    "screen": "S18",
+    "title": "Settings purpose hub",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-17-settings-dark-390.png",
+    "observed_scope": "Settled Settings categories and current direct groups."
+  },
+  {
+    "screen": "S19",
+    "title": "Models, capability and budgets",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/unknown-cost.png",
+    "observed_scope": "Exact unknown-state Settings fixture; no real cost settlement."
+  },
+  {
+    "screen": "S20",
+    "title": "People, identity and access",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/access-denied.png",
+    "observed_scope": "Current access controls and denied variant; real externally managed membership untested."
+  },
+  {
+    "screen": "S21",
+    "title": "Tools, registry and Protocol Studio",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/protocol-studio.png",
+    "observed_scope": "Tools and Protocol Studio configuration issue; no external protocol traffic."
+  },
+  {
+    "screen": "S22",
+    "title": "Repositories, history and native GitOps",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/advanced-s22-dark.png",
+    "observed_scope": "Current configuration versions and exact comparison context."
+  },
+  {
+    "screen": "S23",
+    "title": "Evaluation, Arena and release comparison",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/protocol-studio.png",
+    "observed_scope": "Protocol interoperability diagnostics. Registry advisory archive also verified through its fixture."
+  },
+  {
+    "screen": "S24",
+    "title": "Operations, diagnostics and recovery",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/ops.png",
+    "observed_scope": "Operations and recovery entry with synthetic telemetry; real deployment operations not initiated."
+  },
+  {
+    "screen": "S25",
+    "title": "Workspace lifecycle",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/advanced-s25-dark.png",
+    "observed_scope": "Workspace lifecycle controls with authorized local role."
+  },
+  {
+    "screen": "S26",
+    "title": "Authentication, session and global recovery",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/synthetic-secured-entry-dark-390.png",
+    "observed_scope": "Settled protected entry with an intercepted signed-out OIDC session, plus separate scoped account replacement and denied private route cases. No external IdP or human AT session."
+  },
+  {
+    "screen": "S27",
+    "title": "Import, export, attachments and format boundaries",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/followup-handoff-light-390x844-draft.png",
+    "observed_scope": "Current image attachments and approved fixture export boundaries."
+  },
+  {
+    "screen": "S28",
+    "title": "Code, Workbench, browser evidence and QA",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/workbench-manifest.png",
+    "observed_scope": "Manifest candidate review and source boundary. Full CAP-03 sandbox and exact independent QA remain unverified."
+  },
+  {
+    "screen": "S29",
+    "title": "Product identity, documentation and adoption surfaces",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/fixture-01-directory-dark-390.png",
+    "observed_scope": "Product mark and version in running UI. Documentation built separately from these captures."
+  },
+  {
+    "screen": "S30",
+    "title": "Future capability presentation",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/candidate-evaluation.png",
+    "observed_scope": "Missing live evaluation remains a visible blocker; planned controls stay unavailable."
+  },
+  {
+    "screen": "S31",
+    "title": "Component inventory and handoff surface",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/component-sheet.png",
+    "observed_scope": "Public synthetic components, text and nominal states; actual journeys measured separately."
+  },
+  {
+    "screen": "S32",
+    "title": "Cross-product edge states and continuity",
+    "status": "SCOPED_CAPTURE",
+    "capture": "screenshots/mission-denied.png",
+    "observed_scope": "Representative denied and cross-product edge state; recovery suite retains focus and scope results."
+  }
+]

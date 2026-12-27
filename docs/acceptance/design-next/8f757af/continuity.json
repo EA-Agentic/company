@@ -1,0 +1,90 @@
+[
+  {
+    "source": "reference",
+    "theme": "light",
+    "width": 390,
+    "surface_cases": {
+      "home_example": {
+        "empty_draft_inserted": true,
+        "previous_draft_unchanged": true,
+        "visible_status_messages": 0
+      },
+      "work_search": {
+        "first_row_top_css_px": 463.8,
+        "matching_rows": 3,
+        "visible_searches": 1,
+        "overflow_css_px": 0
+      }
+    },
+    "artifact": {
+      "name": "work-search-reference-light-390.png",
+      "sha256": "c3d7314f5f4f417ca0a4e8f362d8d25b6aef1ae2877ca57b3ef52cffbd3325cd"
+    }
+  },
+  {
+    "source": "reference",
+    "theme": "dark",
+    "width": 390,
+    "surface_cases": {
+      "home_example": {
+        "empty_draft_inserted": true,
+        "previous_draft_unchanged": true,
+        "visible_status_messages": 0
+      },
+      "work_search": {
+        "first_row_top_css_px": 463.8,
+        "matching_rows": 3,
+        "visible_searches": 1,
+        "overflow_css_px": 0
+      }
+    },
+    "artifact": {
+      "name": "work-search-reference-dark-390.png",
+      "sha256": "5efdbb84ce11503b94d2a5d302d6a57b86672df4c890b7f7399701b246270167"
+    }
+  },
+  {
+    "source": "candidate",
+    "theme": "light",
+    "width": 390,
+    "surface_cases": {
+      "home_example": {
+        "empty_draft_inserted": true,
+        "previous_draft_unchanged": true,
+        "visible_status_messages": 0
+      },
+      "work_search": {
+        "first_row_top_css_px": 463.8,
+        "matching_rows": 3,
+        "visible_searches": 1,
+        "overflow_css_px": 0
+      }
+    },
+    "artifact": {
+      "name": "work-search-candidate-light-390.png",
+      "sha256": "c3d7314f5f4f417ca0a4e8f362d8d25b6aef1ae2877ca57b3ef52cffbd3325cd"
+    }
+  },
+  {
+    "source": "candidate",
+    "theme": "dark",
+    "width": 390,
+    "surface_cases": {
+      "home_example": {
+        "empty_draft_inserted": true,
+        "previous_draft_unchanged": true,
+        "visible_status_messages": 0
+      },
+      "work_search": {
+        "first_row_top_css_px": 463.8,
+        "matching_rows": 3,
+        "visible_searches": 1,
+        "overflow_css_px": 0
+      }
+    },
+    "artifact": {
+      "name": "work-search-candidate-dark-390.png",
+      "sha256": "5efdbb84ce11503b94d2a5d302d6a57b86672df4c890b7f7399701b246270167"
+    }
+  }
+]

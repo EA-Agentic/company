@@ -1,0 +1,844 @@
+{
+  "candidate": {
+    "source_commit": "8f757af27c34a3c0ec078dc682358e84681d0851",
+    "source_tree": "5b20b29aa203652c96c696b1d25fb80073810fc1",
+    "index_sha256": "0cb2d865e6cfc454a21d295ff9f7f6e25fc1b416b016ca5086d39ba561f164b1",
+    "database": "isolated synthetic fixture",
+    "version": "0150_retention_events"
+  },
+  "suites": {
+    "recovery": {
+      "name": "recovery",
+      "command": [
+        "scripts/smoke_workspace_recovery_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--output",
+        "$OUT/recovery"
+      ],
+      "exit_code": 0,
+      "seconds": 158.47
+    },
+    "assistant": {
+      "name": "assistant",
+      "command": [
+        "scripts/smoke_workspace_assistant_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--evidence-dir",
+        "$OUT/assistant"
+      ],
+      "exit_code": 0,
+      "seconds": 24.91
+    },
+    "overview": {
+      "name": "overview",
+      "command": [
+        "scripts/smoke_ux1_overview_states_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--workspace-id",
+        "e0b870d0-a86a-4809-ba26-75fdf640d48e"
+      ],
+      "exit_code": 1,
+      "seconds": 8.19
+    },
+    "scope": {
+      "name": "scope",
+      "command": [
+        "scripts/smoke_ux1_scope_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--report",
+        "$OUT/scope.json"
+      ],
+      "exit_code": 0,
+      "seconds": 7.56
+    },
+    "scoped-lists": {
+      "name": "scoped-lists",
+      "command": [
+        "scripts/smoke_ux1_scoped_lists_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--workspace-id",
+        "e0b870d0-a86a-4809-ba26-75fdf640d48e",
+        "--output",
+        "$OUT/scoped-lists"
+      ],
+      "exit_code": 1,
+      "seconds": 0.31
+    },
+    "integration": {
+      "name": "integration",
+      "command": [
+        "scripts/smoke_workspace_journeys_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--port",
+        "5546",
+        "--output",
+        "$OUT/integration"
+      ],
+      "exit_code": 0,
+      "seconds": 175.54
+    },
+    "performance": {
+      "name": "performance",
+      "command": [
+        "scripts/smoke_ux1_performance_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--workspace-id",
+        "e0b870d0-a86a-4809-ba26-75fdf640d48e",
+        "--server-mode",
+        "preview",
+        "--report",
+        "$OUT/performance.json"
+      ],
+      "exit_code": 0,
+      "seconds": 7.99
+    },
+    "responsive": {
+      "name": "responsive",
+      "command": [
+        "scripts/smoke_ux1_responsive_data_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--workspace-id",
+        "e0b870d0-a86a-4809-ba26-75fdf640d48e",
+        "--skip-zoom"
+      ],
+      "exit_code": 1,
+      "seconds": 10.98
+    },
+    "accessibility-390": {
+      "name": "accessibility-390",
+      "command": [
+        "scripts/smoke_ux1_accessibility_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--workspace-id",
+        "12345678-1234-4123-8123-123456789abc",
+        "--width",
+        "390",
+        "--report",
+        "$OUT/axe-390.json"
+      ],
+      "exit_code": 0,
+      "seconds": 54.78
+    },
+    "accessibility-1440": {
+      "name": "accessibility-1440",
+      "command": [
+        "scripts/smoke_ux1_accessibility_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--workspace-id",
+        "12345678-1234-4123-8123-123456789abc",
+        "--width",
+        "1440",
+        "--report",
+        "$OUT/axe-1440.json"
+      ],
+      "exit_code": 0,
+      "seconds": 45.79
+    },
+    "team": {
+      "name": "team",
+      "command": [
+        "scripts/smoke_m3_team.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--output",
+        "$OUT/team"
+      ],
+      "exit_code": 0,
+      "seconds": 19.49
+    },
+    "studio": {
+      "name": "studio",
+      "command": [
+        "scripts/smoke_m3_studio.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--output",
+        "$OUT/studio"
+      ],
+      "exit_code": 0,
+      "seconds": 45.83
+    },
+    "native-studio": {
+      "name": "native-studio",
+      "command": [
+        "scripts/smoke_m3_native_studio.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--output",
+        "$OUT/native-studio"
+      ],
+      "exit_code": 0,
+      "seconds": 44.04
+    },
+    "memory-skills": {
+      "name": "memory-skills",
+      "command": [
+        "scripts/smoke_m3_memory_skills.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--output",
+        "$OUT/memory-skills"
+      ],
+      "exit_code": 0,
+      "seconds": 53.71
+    },
+    "knowledge": {
+      "name": "knowledge",
+      "command": [
+        "scripts/smoke_m3_knowledge.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--output",
+        "$OUT/knowledge"
+      ],
+      "exit_code": 0,
+      "seconds": 43.84
+    },
+    "memory": {
+      "name": "memory",
+      "command": [
+        "scripts/smoke_m7_memory.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--output",
+        "$OUT/memory"
+      ],
+      "exit_code": 0,
+      "seconds": 28.04
+    },
+    "routines": {
+      "name": "routines",
+      "command": [
+        "scripts/smoke_m4_routines.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--output",
+        "$OUT/routines"
+      ],
+      "exit_code": 0,
+      "seconds": 28.27
+    },
+    "output": {
+      "name": "output",
+      "command": [
+        "scripts/smoke_m4_output.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--output",
+        "$OUT/output"
+      ],
+      "exit_code": 0,
+      "seconds": 56.1
+    },
+    "manifest": {
+      "name": "manifest",
+      "command": [
+        "scripts/smoke_m4_manifest.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--output",
+        "$OUT/manifest"
+      ],
+      "exit_code": 0,
+      "seconds": 94.21
+    },
+    "settings": {
+      "name": "settings",
+      "command": [
+        "scripts/smoke_m3_settings.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--base-url",
+        "http://127.0.0.1:5173",
+        "--output",
+        "$OUT/settings"
+      ],
+      "exit_code": 0,
+      "seconds": 35.78
+    },
+    "registry": {
+      "name": "registry",
+      "command": [
+        "scripts/smoke_m6_registry_browser.py",
+        "--chrome",
+        "/usr/bin/google-chrome"
+      ],
+      "exit_code": 0,
+      "seconds": 19.37
+    },
+    "protocol": {
+      "name": "protocol",
+      "command": [
+        "scripts/smoke_m6_protocol_studio.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--screenshots",
+        "$OUT/protocol"
+      ],
+      "exit_code": 1,
+      "seconds": 29.48
+    },
+    "evaluation": {
+      "name": "evaluation",
+      "command": [
+        "scripts/smoke_m7_evaluation.py",
+        "--chrome",
+        "/usr/bin/google-chrome",
+        "--output",
+        "$OUT/evaluation"
+      ],
+      "exit_code": 0,
+      "seconds": 62.83
+    }
+  },
+  "retries": {
+    "scoped": {
+      "exit_code": 0,
+      "checks": 4,
+      "command": "See commands.txt; the screenshot runner uses its pinned synthetic Workspace ID."
+    },
+    "protocol": {
+      "exit_code": 0,
+      "checks": 3,
+      "command": "See commands.txt; reran after fixture startup timeout."
+    },
+    "responsive": {
+      "exit_code": 143,
+      "command": "Diagnostic fixture completion; unchanged viewport assertions. See fixtures/responsive_current_fixture.py."
+    }
+  },
+  "receipt_counts": {
+    "postgres_bootstrap_and_scoped": {
+      "tests": 66,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 65
+    },
+    "postgres_concurrent_retry": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    "sqlite_focused": {
+      "tests": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 68
+    },
+    "recovery": {
+      "fixture_id": "workspace-recovery-v3",
+      "fixture_sha256": "865521f3c3d872e3fcd8b443008de9597d41060aea17db744d88c001186c23af",
+      "status": "PASS",
+      "executed": 160,
+      "passed": 160,
+      "failed": 0,
+      "skipped": 0,
+      "runtime": {
+        "python": "3.12.14",
+        "os": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+        "node": "v24.21.0",
+        "playwright": "1.62.0",
+        "browser": "158.0.8127.88",
+        "browser_executable": "/usr/bin/google-chrome"
+      },
+      "not_run": [
+        "Persisted manual task creation",
+        "Configured native conversation",
+        "Live API mutations",
+        "Model-provider execution",
+        "Real OIDC",
+        "Docker/restore",
+        "Real browser zoom",
+        "Human visual comparison",
+        "User acceptance"
+      ]
+    },
+    "integration": {
+      "fixture_id": "workspace-local-journeys-v2",
+      "fixture_sha256": "0b6405116b927e8017c76693b59493800846eebb4725bcbdc5fbc6dd710bd41b",
+      "status": "PASS",
+      "executed": 21,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "runtime": {
+        "python": "3.12.14",
+        "playwright": "1.62.0",
+        "node": "v24.21.0",
+        "api_dependencies": {
+          "fastapi": "0.168.3",
+          "uvicorn": "0.58.0",
+          "sqlalchemy": "2.1.10"
+        },
+        "browser": "158.0.8127.88",
+        "browser_executable": "/usr/bin/google-chrome"
+      },
+      "not_run": [
+        "Live model provider",
+        "PostgreSQL",
+        "Real OIDC",
+        "Docker/restore",
+        "Human visual comparison",
+        "Representative-user acceptance"
+      ],
+      "evidence_class": "production-react-real-local-api-sqlite-with-deterministic-provider",
+      "provider_transport": "in-process deterministic response; no provider HTTP request",
+      "worker_mode": "native ChatModelWorker.run_once; not the PostgreSQL worker service loop",
+      "finished_at": "2026-12-26T17:58:36.045458+00:00"
+    },
+    "assistant": {
+      "exit_code": 0,
+      "case_lines": [
+        "1360px: Overview entry, editable draft roundtrip, explicit intake, reviewed actions and receipts PASS",
+        "1360px: unresolved earlier run explains the hold, opens a separate draft and preserves the message PASS",
+        "1360px: scoped evidence, selected mission, same-request retry and reloaded model quote PASS",
+        "390px: Overview entry, editable draft roundtrip, explicit intake, reviewed actions and receipts PASS",
+        "390px: unresolved earlier run explains the hold, opens a separate draft and preserves the message PASS",
+        "390px: scoped evidence, selected mission, same-request retry and reloaded model quote PASS"
+      ]
+    },
+    "browser_matrix": {
+      "PASS": 241
+    },
+    "zoom": {
+      "PASS": 12
+    },
+    "accessibility": {
+      "390": {
+        "axe": [
+          {
+            "width": 390,
+            "section": "overview",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "assistant",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "conversations",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "tasks",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "missions",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "missions/00000000-0000-4000-8000-000000005103",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "missions/00000000-0000-4000-8000-000000005103/tasks/00000000-0000-4000-8000-000000005104",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "projects",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "projects/00000000-0000-4000-8000-000000005105",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "goals",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "goals/00000000-0000-4000-8000-000000005106",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "team",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "team/agents/00000000-0000-4000-8000-000000005101",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "knowledge",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": [
+                  {
+                    "target": [
+                      ".knowledge-intro"
+                    ],
+                    "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                  },
+                  {
+                    "target": [
+                      "form > label"
+                    ],
+                    "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "width": 390,
+            "section": "reviews",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 390,
+            "section": "settings",
+            "violations": [],
+            "incomplete": []
+          }
+        ],
+        "interaction": [
+          {
+            "width": 390,
+            "keyboard_journeys": 5,
+            "drawer_and_modal": "pass",
+            "reduced_motion": "pass",
+            "bidi": "pass",
+            "writes": 0,
+            "pageerrors": 0
+          }
+        ],
+        "contrast_ratios": {
+          "light": {
+            "text/page": 13.93,
+            "text/surface": 14.97,
+            "text/raised": 13.35,
+            "muted/page": 5.46,
+            "muted/surface": 5.87,
+            "muted/raised": 5.24,
+            "primary": 7.11,
+            "primary-hover": 6.0,
+            "input-boundary": 3.77,
+            "focus": 6.34,
+            "map-label": 5.87,
+            "map-boundary": 4.05
+          },
+          "dark": {
+            "text/page": 15.78,
+            "text/surface": 14.05,
+            "text/raised": 11.89,
+            "muted/page": 8.92,
+            "muted/surface": 7.94,
+            "muted/raised": 6.72,
+            "primary": 6.5,
+            "primary-hover": 9.9,
+            "input-boundary": 5.79,
+            "focus": 9.4,
+            "map-label": 7.94,
+            "map-boundary": 5.16
+          }
+        }
+      },
+      "1440": {
+        "axe": [
+          {
+            "width": 1440,
+            "section": "overview",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "assistant",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "conversations",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "tasks",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "missions",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "missions/00000000-0000-4000-8000-000000005103",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": [
+                  {
+                    "target": [
+                      ".ux-graph-node > strong[dir=\"auto\"]"
+                    ],
+                    "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                  },
+                  {
+                    "target": [
+                      ".ux-graph-node > span"
+                    ],
+                    "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                  },
+                  {
+                    "target": [
+                      ".task-dependency-note"
+                    ],
+                    "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                  },
+                  {
+                    "target": [
+                      ".task-title-link"
+                    ],
+                    "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "width": 1440,
+            "section": "missions/00000000-0000-4000-8000-000000005103/tasks/00000000-0000-4000-8000-000000005104",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "projects",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "projects/00000000-0000-4000-8000-000000005105",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "goals",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "goals/00000000-0000-4000-8000-000000005106",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "team",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "team/agents/00000000-0000-4000-8000-000000005101",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "knowledge",
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": [
+                  {
+                    "target": [
+                      ".workspace-page-header > div > h1"
+                    ],
+                    "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "width": 1440,
+            "section": "reviews",
+            "violations": [],
+            "incomplete": []
+          },
+          {
+            "width": 1440,
+            "section": "settings",
+            "violations": [],
+            "incomplete": []
+          }
+        ],
+        "interaction": [
+          {
+            "width": 1440,
+            "keyboard_journeys": 5,
+            "drawer_and_modal": "pass",
+            "reduced_motion": "pass",
+            "bidi": "pass",
+            "writes": 0,
+            "pageerrors": 0
+          }
+        ],
+        "contrast_ratios": {
+          "light": {
+            "text/page": 13.93,
+            "text/surface": 14.97,
+            "text/raised": 13.35,
+            "muted/page": 5.46,
+            "muted/surface": 5.87,
+            "muted/raised": 5.24,
+            "primary": 7.11,
+            "primary-hover": 6.0,
+            "input-boundary": 3.77,
+            "focus": 6.34,
+            "map-label": 5.87,
+            "map-boundary": 4.05
+          },
+          "dark": {
+            "text/page": 15.78,
+            "text/surface": 14.05,
+            "text/raised": 11.89,
+            "muted/page": 8.92,
+            "muted/surface": 7.94,
+            "muted/raised": 6.72,
+            "primary": 6.5,
+            "primary-hover": 9.9,
+            "input-boundary": 5.79,
+            "focus": 9.4,
+            "map-label": 7.94,
+            "map-boundary": 5.16
+          }
+        }
+      }
+    },
+    "foundations": {
+      "PASS": 40,
+      "NOT_RUN": 8
+    },
+    "selected_contrast": {
+      "PASS": 24,
+      "NOT_RUN": 4
+    },
+    "home_assistant": {
+      "PASS": 22
+    },
+    "web": {
+      "passed": 147,
+      "failed": 0,
+      "build": "PASS"
+    }
+  },
+  "earlier_attempts_retained": [
+    {
+      "selection": "Home/Assistant first fixture",
+      "result": "6 PASS, 16 FAIL",
+      "explanation": "The fixture omitted the work summary, selected hidden text on review failure and expected Back to discard the appended example. Corrected fixture checks preserved the real focus overlap in the geometry record."
+    },
+    {
+      "selection": "Overview legacy smoke",
+      "result": "FAIL",
+      "explanation": "Its old Home label Create a task manually is absent. The current Home has a scoped Create a task link; a diagnostic reached the old assertion reading the collapsed architecture panel. Source tests stayed unchanged."
+    },
+    {
+      "selection": "Scoped lists first invocation",
+      "result": "FAIL",
+      "explanation": "Its screenshot runner requires the pinned synthetic ID and rejected the disposable service UUID. Rerun with the synthetic ID passed four checks."
+    },
+    {
+      "selection": "Responsive first invocation",
+      "result": "FAIL",
+      "explanation": "The older Mission fixture had no documents or native-run response. A diagnostic supplied the known synthetic responses and reached a Team List selector timeout. Retained separately from the settled viewport matrix."
+    },
+    {
+      "selection": "Protocol Studio first invocation",
+      "result": "FAIL",
+      "explanation": "Its embedded Local API did not reach started state under the concurrent initial sweep. The rerun passed three cases."
+    },
+    {
+      "selection": "Concurrent restricted PostgreSQL combined invocation",
+      "result": "FAIL",
+      "explanation": "The secured fixture needs bootstrap disabled. The original sixty-five passing cases remain valid. The isolated retry passed with its required mode."
+    }
+  ]
+}

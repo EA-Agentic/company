@@ -1,0 +1,52 @@
+Candidate 8f757af27c34a3c0ec078dc682358e84681d0851
+Tree 5b20b29aa203652c96c696b1d25fb80073810fc1
+Approved reference ab7220da3353e022f21704135a96cd2318265545
+Reference tree aecf17fcedd7e82eb0686366ec881d3b0b50d6c0
+
+Run from the clean candidate with Node 24, Python virtual environment, Playwright
+and Google Chrome. Use a private, absolute OUT directory containing a restricted
+disposable PostgreSQL role configuration. Never use the original Local workspace
+database or its credentials. The protected historical schema copy is definitions
+only. A blank database must be migrated and granted roles before seeding.
+
+export PYTHONPATH=apps/api:apps/api/tests:scripts
+export EVIDENCE=docs/acceptance/design-next/8f757af
+export PRIOR=docs/acceptance/assets/p07-local-ab7220d/fixtures
+mkdir -p "$OUT/screenshots"
+python docs/acceptance/design-next/44d7e22/baseline.py
+(cd apps/web && npm ci --no-audit --no-fund && npm test && VITE_AGENTIC_COMPANY_REVISION=$(git rev-parse HEAD) npm run build)
+python "$PRIOR/preview.py" "$OUT" seed
+python "$PRIOR/preview.py" "$OUT" 5173
+curl --noproxy '*' -fsS http://127.0.0.1:5173/__p07_build
+curl --noproxy '*' -fsS http://127.0.0.1:5173/api/health
+
+python "$EVIDENCE/fixtures/run_suites.py" "$OUT" core
+python "$EVIDENCE/fixtures/run_suites.py" "$OUT" advanced
+python "$EVIDENCE/fixtures/screen_matrix.py" "$OUT"
+python "$EVIDENCE/fixtures/home_assistant.py" "$OUT"
+python "$EVIDENCE/fixtures/visual_foundations.py" "$OUT"
+python "$PRIOR/actual_zoom.py" "$OUT"
+python "$PRIOR/contrast_probe.py" "$OUT"
+python "$PRIOR/advanced_screens.py" "$OUT"
+# Serve the verified reference bundle on port 5188 for the paired comparison.
+python "$EVIDENCE/fixtures/continuity_probe.py" "$OUT"
+
+# Scoped tests require their documented dedicated fixture environment.
+# Set bootstrap defaults for the mixed bootstrap/summary selection, then disable
+# bootstrap explicitly for the restricted-role secured concurrency test.
+python -m pytest -q -ra apps/api/tests/test_local_bootstrap_schema_drift.py apps/api/tests/test_workspace_work_summary_postgres.py apps/api/tests/test_database_process_role.py apps/api/tests/test_workspace_work_summary.py docs/acceptance/assets/local-test-schema/test_migrated_reads.py "$PRIOR/test_p07_recovery.py::test_catalog_copy_rejects_bootstrap_before_serving"
+AGENTIC_COMPANY_DB_BOOTSTRAP=false python -m pytest -q -ra "$PRIOR/test_p07_recovery.py::test_concurrent_home_and_assistant_and_restart"
+python -m pytest -q -ra apps/api/tests/test_workspace_work_summary.py apps/api/tests/test_task_inbox.py apps/api/tests/test_chat_transcript.py apps/api/tests/test_security.py apps/api/tests/test_workbench_jobs.py
+
+python scripts/smoke_ux1_scoped_lists_browser.py --base-url http://127.0.0.1:5173 --workspace-id 12345678-1234-4123-8123-123456789abc --chrome /usr/bin/google-chrome --output "$OUT/scoped-lists"
+python scripts/smoke_m6_protocol_studio.py --chrome /usr/bin/google-chrome --screenshots "$OUT/protocol"
+
+make check
+python scripts/implementation_plan.py validate
+python scripts/program_plan.py validate
+python scripts/program_plan.py status
+python scripts/check_public_language.py
+python -m mkdocs build --strict --site-dir "$OUT/site"
+git diff --check
+
+python "$EVIDENCE/fixtures/secured_entry.py" "$OUT"
