@@ -223,6 +223,7 @@ jobs:
           python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output "$BROWSER_EVIDENCE_DIR"
           python scripts/smoke_m2_forms.py --output "$BROWSER_EVIDENCE_DIR/forms"
           chrome=$(python -c 'from playwright.sync_api import sync_playwright; p = sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          python scripts/smoke_navigation_contrast.py --chrome "$chrome" --report "$BROWSER_EVIDENCE_DIR/navigation-contrast.json"
           python scripts/smoke_mission_delivery_browser.py --dist apps/web/dist --chrome "$chrome" --output "$BROWSER_EVIDENCE_DIR/delivery"
           python scripts/smoke_m2_decisions_browser.py --base-url http://127.0.0.1:5173 --output "$BROWSER_EVIDENCE_DIR/decisions"
           python scripts/smoke_m3_team.py --base-url http://127.0.0.1:5173 --output "$BROWSER_EVIDENCE_DIR/team"
