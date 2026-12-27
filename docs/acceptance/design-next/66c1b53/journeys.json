@@ -98,7 +98,7 @@
       },
       {
         "name": "native-studio",
-        "status": "FAIL"
+        "status": "PASS"
       }
     ],
     "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
@@ -130,6 +130,10 @@
       },
       {
         "name": "memory-skills",
+        "status": "PASS"
+      },
+      {
+        "name": "memory-full",
         "status": "PASS"
       }
     ],

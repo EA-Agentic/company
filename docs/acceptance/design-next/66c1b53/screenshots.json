@@ -232,6 +232,18 @@
     "zoom-tasks-dark-200.png": "37ecfbf6da2fcc466c15bb9b309dfde899cbecb8f6dbad7b2ddfe6751b7f3444",
     "zoom-tasks-dark-400.png": "c376c8c5b2df94a7ae3fdeb2ef2aaf68c4834150dc606fecb1ddc5fc8c40b827",
     "zoom-tasks-light-200.png": "8e48c4a91b53d4194166ad07d46f58055de0c3ae0fd04760edcd7a262e9d25ba",
-    "zoom-tasks-light-400.png": "5f6370a62b077e463524c9300a2900a79bbd304159f5030a3b9890c059a057fb"
+    "zoom-tasks-light-400.png": "5f6370a62b077e463524c9300a2900a79bbd304159f5030a3b9890c059a057fb",
+    "memory-review-320-light.png": "a6c6de94b61e0c10ba511dc9ee19ef5e4482059ef11fd4b319b48f89c1ac1681",
+    "memory-review-320-dark.png": "43d674abf07e48eae5fe9b7d1b6751c7284d91f30b5d4a10f61ec54dcd8d398f",
+    "memory-review-390-light.png": "447e6cfdac66660faeb7d9bbe78fe86a8df5e783c2cc0067922970c801dd1d90",
+    "memory-review-390-dark.png": "1288fc14f1abaa391b1bc6a4445dffca4861a57e79ed50cc118b6ce96215a309",
+    "memory-review-1366-light.png": "8462578f0c68b9f7db017329701f359dd429b4679de88e3029cb6d35be807ca6",
+    "memory-review-1366-dark.png": "8826a4472c4974e206a2f020222eb16fafb25f601894727774fc273d28ffa5e3",
+    "studio-native-320-light.png": "3806972146cd21432f355503a72b71532fb63cbcc14b23f4d2e07062f8abf9c9",
+    "studio-native-320-dark.png": "ae5f5aca213fce4307b272a69cd07df4571ce2c57b6805f5bfba12548f419884",
+    "studio-native-390-light.png": "850fad6cb0501605cf0f4b6c5662b05d077d6528d807a41e77ed19c3f0dcfcdf",
+    "studio-native-390-dark.png": "8ef9d335cb7bf595384fd3bbc3370268e0036d474e4773e2f83612eb7517586b",
+    "studio-native-1366-light.png": "2c155fb7857bcd4b3700f6bcae635337721149b40ee6ad81f297c21595eeef17",
+    "studio-native-1366-dark.png": "dff5b1698d6a6f31c8672fe8a336142d5ee837d4160e99bb0b6352398659ef7b"
   }
 }

@@ -35,6 +35,8 @@ Current Chrome `158.0.8127.88` was driven with keyboard shortcuts on an isolated
 | Recovery browser journeys after the exact fixture correction | 157 passed, one failed and two unrun. Eight directed Mission and Work probes passed separately. |
 | Settled route matrix | 241 passed after correcting the broad failure-text match and recovering the isolated preview binding. |
 | Scoped Home and Assistant coverage | 22 passed. Four separate live-service archived reads passed. |
+| Exact private Memory consolidation | Six passed through the real disposable SQLite service after the readiness repeat. |
+| Native Studio configured and unbound scenarios | Six passed with deterministic transport and explicit readiness waits. Earlier browser timeouts remain recorded. |
 | #293 focused interactions | Nine passed and one failed. |
 | Automated accessibility | 16 views at each of 390 and 1440 px, no axe violations, three incomplete axe evaluations and ten automated keyboard journeys. |
 

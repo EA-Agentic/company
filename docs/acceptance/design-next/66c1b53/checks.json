@@ -181,11 +181,15 @@
         "--output",
         "$OUT/native-studio"
       ],
-      "exit_code": 1,
+      "exit_code": 0,
       "seconds": 163.54,
       "earlier_exits": [
+        1,
+        1,
         1
-      ]
+      ],
+      "receipt": "studio-readiness.json",
+      "passed": 6
     },
     "memory-skills": {
       "name": "memory-skills",
@@ -354,6 +358,12 @@
       "name": "routines",
       "command": "scripts/smoke_m4_routines.py --chrome /usr/bin/google-chrome --base-url http://127.0.0.1:5173 --output $OUT/resumed/routines",
       "exit_code": 0
+    },
+    "memory-full": {
+      "earlier_exit_code": 1,
+      "exit_code": 0,
+      "passed": 6,
+      "receipt": "memory-readiness.json"
     }
   },
   "counts": {

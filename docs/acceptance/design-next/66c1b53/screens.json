@@ -107,8 +107,8 @@
     "screen": "S14",
     "title": "Agent profile and configuration",
     "status": "SCOPED_CAPTURE",
-    "capture": "screenshots/studio-draft.png",
-    "observed_scope": "Scoped Agent Studio configuration, draft and preparation gates. Native test-session acceptance remains open.",
+    "capture": "screenshots/studio-native-390-dark.png",
+    "observed_scope": "Scoped native test with deterministic in-process transport, exact recorded cost and unconfigured blocker. No provider HTTP request.",
     "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
   },
   {
@@ -123,8 +123,8 @@
     "screen": "S16",
     "title": "Memory and Memory Studio",
     "status": "SCOPED_CAPTURE",
-    "capture": "screenshots/advanced-s16-dark.png",
-    "observed_scope": "Scoped Memory interface and stale preview verification. The separate Memory lifecycle suite is tracked in checks.json.",
+    "capture": "screenshots/memory-review-390-dark.png",
+    "observed_scope": "Scoped exact private Memory consolidation and directed stale preview verification.",
     "capture_scope": "Fresh candidate capture where present. The screen contract's human, live or unsupported profiles remain separate."
   },
   {
