@@ -14,6 +14,9 @@ test('legacy comparison requires exactly the same two scored cases and distinct 
         item=>item.expected.extra='yes',
         item=>item.baseline.turn.id='next',
         item=>item.candidate.turn.run_id='base',
+        item=>item.baseline.turn.run_id=null,
+        item=>item.candidate.turn.run_id=null,
+        item=>item.candidate.outcomes.first=' ',
         item=>item.baseline.score=0,
         item=>item.candidate.turn.state='queued',
     ]){
@@ -37,7 +40,7 @@ test('manual excerpt preview preserves cutoff, scope, source and selection size'
 
 test('native summary preview rejects a substituted producer even with the same response', () => {
     const receipt={run_id:'r',turn_id:'t',message_id:'m',context_sha256:'ctx',response_sha256:'result',
-        call_manifest_sha256:'manifest',input_selection_sha256:null};
+        call_manifest_sha256:'manifest',input_tokens:21,output_tokens:8,input_selection_sha256:null};
     const source={execution_authority:false,source_sha256:'s',first_recent_sequence:5,items:[{}],native_summary:receipt};
     const preview={source_sha256:'s',first_recent_sequence:5,older_item_count:1,selected_excerpt_count:0,
         execution_authority:false,canonical_history_changed:false,model_summary_generated:true,

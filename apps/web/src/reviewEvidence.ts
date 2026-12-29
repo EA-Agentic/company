@@ -7,7 +7,7 @@ export function recordedCheck(evaluation: Evaluation, side: 'baseline' | 'candid
     const expected = evaluation.expected?.[id];
     const actual = result.outcomes?.[id];
     const check = result.checks?.[id];
-    if (!expected || !actual || typeof check !== 'boolean' || check !== (expected === actual)) return null;
+    if (typeof expected !== 'string' || !expected.trim() || typeof actual !== 'string' || !actual.trim() || typeof check !== 'boolean' || check !== (expected === actual)) return null;
     return check;
 }
 
@@ -27,7 +27,7 @@ export function hasCaseScores(evaluation: Evaluation, side: 'baseline' | 'candid
 export function matchedScores(evaluation:Evaluation) {
     const {baseline, candidate} = evaluation;
     return !!baseline.turn.id && !!candidate.turn.id && baseline.turn.id !== candidate.turn.id &&
-        (!baseline.turn.run_id || baseline.turn.run_id !== candidate.turn.run_id) &&
+        !!baseline.turn.run_id && !!candidate.turn.run_id && baseline.turn.run_id !== candidate.turn.run_id &&
         hasCaseScores(evaluation, 'baseline') && hasCaseScores(evaluation, 'candidate');
 }
 
@@ -46,5 +46,6 @@ export function matchesCompaction(next:CompactionPreview, source:CompactionSourc
         receipt.turn_id===summary.turn_id && receipt.message_id===summary.message_id &&
         receipt.context_sha256===summary.context_sha256 && receipt.response_sha256===summary.response_sha256 &&
         receipt.call_manifest_sha256===summary.call_manifest_sha256 &&
+        receipt.input_tokens===summary.input_tokens && receipt.output_tokens===summary.output_tokens &&
         receipt.input_selection_sha256===summary.input_selection_sha256));
 }
