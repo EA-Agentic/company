@@ -1,0 +1,427 @@
+{
+  "source_commit": "8244a4bc309079d0211333a942536676613c3185",
+  "profiles": [
+    {
+      "theme": "light",
+      "runtime": {
+        "browser": "158.0.8127.88",
+        "sandbox_requested": true,
+        "width": 390,
+        "height": 740
+      },
+      "orca": "42.0",
+      "native_keyboard": true,
+      "human_participants": 0,
+      "observed_milliseconds": 17530,
+      "checks": [
+        {
+          "case": "keyboard-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "keyboard-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "pointer-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "pointer-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "workspace-switch-no-stale-alert",
+          "status": "PASS"
+        }
+      ],
+      "screenshots": [
+        {
+          "name": "light-keyboard-denial.png",
+          "sha256": "20bd8b23492a572148302f4fe55fc9de3c8743b17ba38b4aecdb95353ff93fd6"
+        },
+        {
+          "name": "light-pointer-denial.png",
+          "sha256": "20bd8b23492a572148302f4fe55fc9de3c8743b17ba38b4aecdb95353ff93fd6"
+        },
+        {
+          "name": "light-second-workspace.png",
+          "sha256": "5eb6978b6fd67b148ad3c01d1c8e973ff27f6f52d6972564298b51b0e66ba428"
+        }
+      ],
+      "speech": [
+        {
+          "activation": "keyboard",
+          "result_count": 1,
+          "denial": 1,
+          "empty_results": 2
+        },
+        {
+          "activation": "pointer",
+          "result_count": 2,
+          "denial": 1,
+          "empty_results": 2
+        }
+      ],
+      "authority_reads": [
+        {
+          "workspace": "primary",
+          "role": "operator"
+        },
+        {
+          "workspace": "primary",
+          "role": "viewer"
+        },
+        {
+          "workspace": "primary",
+          "role": "viewer"
+        },
+        {
+          "workspace": "primary",
+          "role": "operator"
+        },
+        {
+          "workspace": "primary",
+          "role": "viewer"
+        },
+        {
+          "workspace": "primary",
+          "role": "viewer"
+        },
+        {
+          "workspace": "secondary",
+          "role": "viewer"
+        }
+      ],
+      "rejected_requests": [],
+      "unexpected_read_count": 0,
+      "status": "PASS",
+      "failure": null
+    },
+    {
+      "theme": "dark",
+      "runtime": {
+        "browser": "158.0.8127.88",
+        "sandbox_requested": true,
+        "width": 390,
+        "height": 740
+      },
+      "orca": "42.0",
+      "native_keyboard": true,
+      "human_participants": 0,
+      "observed_milliseconds": 17782,
+      "checks": [
+        {
+          "case": "keyboard-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "keyboard-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "pointer-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "pointer-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "workspace-switch-no-stale-alert",
+          "status": "PASS"
+        }
+      ],
+      "screenshots": [
+        {
+          "name": "dark-keyboard-denial.png",
+          "sha256": "f0489f117a11a6f51b4aefa3323e420b09764f6be2a829f6fb1c8bb5cd2aab99"
+        },
+        {
+          "name": "dark-pointer-denial.png",
+          "sha256": "f0489f117a11a6f51b4aefa3323e420b09764f6be2a829f6fb1c8bb5cd2aab99"
+        },
+        {
+          "name": "dark-second-workspace.png",
+          "sha256": "e0aaf95072fa8004b001e45225b96cabcfe426b295549d50cf1f60ae7fe369d2"
+        }
+      ],
+      "speech": [
+        {
+          "activation": "keyboard",
+          "result_count": 1,
+          "denial": 1,
+          "empty_results": 1
+        },
+        {
+          "activation": "pointer",
+          "result_count": 2,
+          "denial": 1,
+          "empty_results": 2
+        }
+      ],
+      "authority_reads": [
+        {
+          "workspace": "primary",
+          "role": "operator"
+        },
+        {
+          "workspace": "primary",
+          "role": "viewer"
+        },
+        {
+          "workspace": "primary",
+          "role": "viewer"
+        },
+        {
+          "workspace": "primary",
+          "role": "operator"
+        },
+        {
+          "workspace": "primary",
+          "role": "viewer"
+        },
+        {
+          "workspace": "primary",
+          "role": "viewer"
+        },
+        {
+          "workspace": "secondary",
+          "role": "viewer"
+        }
+      ],
+      "rejected_requests": [],
+      "unexpected_read_count": 0,
+      "status": "PASS",
+      "failure": null
+    }
+  ],
+  "original_component_fixture": [
+    {
+      "case": "commands",
+      "profile": "intercepted",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "status": "PASS"
+    },
+    {
+      "case": "commands",
+      "profile": "intercepted",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "status": "PASS"
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "theme": "light",
+      "status": "PARTIAL",
+      "checks": [
+        {
+          "case": "keyboard-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "keyboard-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "pointer-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "pointer-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "workspace-switch-no-stale-alert",
+          "status": "PASS"
+        }
+      ],
+      "speech": [
+        {
+          "activation": "keyboard",
+          "denial": 1,
+          "empty_results": 1,
+          "nonempty_count": 1
+        },
+        {
+          "activation": "pointer",
+          "denial": 0,
+          "empty_results": 0
+        }
+      ],
+      "failure": null,
+      "attempt": "orca"
+    },
+    {
+      "theme": "light",
+      "status": "PASS",
+      "checks": [
+        {
+          "case": "keyboard-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "keyboard-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "pointer-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "pointer-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "workspace-switch-no-stale-alert",
+          "status": "PASS"
+        }
+      ],
+      "speech": [
+        {
+          "activation": "keyboard",
+          "result_count": 1,
+          "denial": 1,
+          "empty_results": 0
+        },
+        {
+          "activation": "pointer",
+          "result_count": 1,
+          "denial": 1,
+          "empty_results": 1
+        }
+      ],
+      "failure": null,
+      "attempt": "settled"
+    },
+    {
+      "theme": "dark",
+      "status": "PARTIAL",
+      "checks": [
+        {
+          "case": "keyboard-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "keyboard-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "pointer-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "pointer-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "workspace-switch-no-stale-alert",
+          "status": "PASS"
+        }
+      ],
+      "speech": [
+        {
+          "activation": "keyboard",
+          "denial": 0,
+          "empty_results": 0,
+          "nonempty_count": 1
+        },
+        {
+          "activation": "pointer",
+          "denial": 1,
+          "empty_results": 0
+        }
+      ],
+      "failure": null,
+      "attempt": "orca"
+    },
+    {
+      "theme": "dark",
+      "status": "FAIL",
+      "checks": [
+        {
+          "case": "keyboard-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "keyboard-reset-and-viewer-filter",
+          "status": "PASS"
+        },
+        {
+          "case": "pointer-denial-persists",
+          "status": "PASS",
+          "focused_search": true,
+          "new_route": false,
+          "capability_refresh": true
+        },
+        {
+          "case": "pointer-reset-and-viewer-filter",
+          "status": "PASS"
+        }
+      ],
+      "speech": [
+        {
+          "activation": "keyboard",
+          "result_count": 1,
+          "denial": 1,
+          "empty_results": 0
+        },
+        {
+          "activation": "pointer",
+          "result_count": 0,
+          "denial": 0,
+          "empty_results": 1
+        }
+      ],
+      "failure": {
+        "type": "AssertionError",
+        "detail": "Locator expected to have Value 'Create a task'"
+      },
+      "attempt": "settled"
+    }
+  ],
+  "attempt_notes": "Early Orca samples used live log offsets and sometimes missed asynchronously flushed speech. The final probe classifies timestamp windows after Orca closes. A second-workspace check uses native shortcut to open and the browser fixture to fill the query. The same transition also passed with native input in the initial runs.",
+  "scope": "Actual Chrome and Orca with intercepted synthetic workspace authority. Browser navigation and mutation boundary were observed. Human user acceptance remains separate.",
+  "provider_http_calls": 0
+}

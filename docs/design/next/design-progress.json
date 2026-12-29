@@ -366,13 +366,14 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "FAIL",
+      "acceptance": "PARTIAL",
       "evidence": [
         "ui/CommandMenu.css · selected option and scoped search labels",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/b6f3a62/README.md",
         "../../acceptance/design-next/66c1b53/README.md",
-        "../../acceptance/design-next/66c1b53/followup-20261229/README.md"
+        "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
+        "../../acceptance/design-next/8244a4b/README.md"
       ],
       "blockers": []
     },
@@ -994,13 +995,14 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "PARTIAL",
+      "acceptance": "FAIL",
       "evidence": [
         "ui/Primitives.tsx · keyboard restoration, focus and narrow reflow",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/4b9181e/README.md",
         "../../acceptance/design-next/b6f3a62/README.md",
-        "../../acceptance/design-next/66c1b53/README.md"
+        "../../acceptance/design-next/66c1b53/README.md",
+        "../../acceptance/design-next/8244a4b/assistant-short-viewport.md"
       ],
       "blockers": [
         "P07-F01 scoped reproduction passed. Integrated accessibility and reflow coverage remains open."
@@ -1101,7 +1103,8 @@
         "../../acceptance/design-next/4b9181e/README.md",
         "../../acceptance/design-next/2e0ff01/README.md",
         "../../acceptance/design-next/66c1b53/README.md",
-        "../../acceptance/design-next/66c1b53/followup-20261229/README.md"
+        "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
+        "../../acceptance/design-next/8244a4b/README.md"
       ],
       "blockers": [
         "Q16 broader assistive-technology journeys still required after the scoped Orca checks",
@@ -1140,7 +1143,8 @@
         "../../acceptance/design-next/44d7e22/README.md",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/66c1b53/README.md",
-        "../../acceptance/design-next/66c1b53/followup-20261229/README.md"
+        "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
+        "../../acceptance/design-next/8244a4b/README.md"
       ],
       "blockers": [
         "DSN-G02"
@@ -1158,7 +1162,8 @@
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/66c1b53/README.md"
+        "../../acceptance/design-next/66c1b53/README.md",
+        "../../acceptance/design-next/8244a4b/assistant-short-viewport.md"
       ],
       "blockers": [
         "DSN-G03"
@@ -1288,7 +1293,8 @@
         "../../acceptance/design-next/44d7e22/README.md",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/66c1b53/README.md",
-        "../../acceptance/design-next/66c1b53/followup-20261229/README.md"
+        "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
+        "../../acceptance/design-next/8244a4b/assistant-short-viewport.md"
       ],
       "blockers": [
         "DSN-G00",

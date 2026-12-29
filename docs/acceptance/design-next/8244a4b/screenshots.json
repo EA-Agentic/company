@@ -1,0 +1,15 @@
+{
+  "source_commit": "8244a4bc309079d0211333a942536676613c3185",
+  "prior_capture": "assistant-prior-390x440.png",
+  "prior_capture_source": "1a9bf9f797a9b67be0ff63ca61d6a6fd7051de93",
+  "sha256": {
+    "assistant-current-390x440.png": "71bc6607270058e2641bc7b5b73e9793f6ea8d2b9ddabc059d9cd7b2539f4c95",
+    "assistant-prior-390x440.png": "71bc6607270058e2641bc7b5b73e9793f6ea8d2b9ddabc059d9cd7b2539f4c95",
+    "dark-keyboard-denial.png": "f0489f117a11a6f51b4aefa3323e420b09764f6be2a829f6fb1c8bb5cd2aab99",
+    "dark-pointer-denial.png": "f0489f117a11a6f51b4aefa3323e420b09764f6be2a829f6fb1c8bb5cd2aab99",
+    "dark-second-workspace.png": "e0aaf95072fa8004b001e45225b96cabcfe426b295549d50cf1f60ae7fe369d2",
+    "light-keyboard-denial.png": "20bd8b23492a572148302f4fe55fc9de3c8743b17ba38b4aecdb95353ff93fd6",
+    "light-pointer-denial.png": "20bd8b23492a572148302f4fe55fc9de3c8743b17ba38b4aecdb95353ff93fd6",
+    "light-second-workspace.png": "5eb6978b6fd67b148ad3c01d1c8e973ff27f6f52d6972564298b51b0e66ba428"
+  }
+}
