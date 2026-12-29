@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import {decisionIdentity} from './reviewEvidence';
 import {useAccess} from './Access';
 import {readContextVersion} from './pendingReads';
 import { api, ApiError, type ReviewInbox as Inbox } from './api';
@@ -9,7 +10,7 @@ import {UiSectionState} from './ui/Primitives';
 import './ReviewInbox.css';
 // Keep only the navigation anchor, never review data. A new workspace,
 // identity or capability object must start with a fresh queue.
-type ReturnAnchor = { workspaceId: string; context: number; offset: number; path: string };
+type ReturnAnchor = { workspaceId: string; context: number; offset: number; path: string; identity:string };
 const returnAnchors = new WeakMap<object, ReturnAnchor>();
 const pageSize = 100;
 
@@ -68,7 +69,7 @@ export default function ReviewInbox({workspaceId,navigate}: {workspaceId:string;
     const frame = window.requestAnimationFrame(() => {
       if (anchor && anchor.context !== readContextVersion()) return;
       const row = anchor && Array.from(list.current?.querySelectorAll('a.review-item') ?? [])
-        .find(link => link.getAttribute('href') === anchor.path);
+        .find(link => link.getAttribute('href') === anchor.path && link.getAttribute('data-decision')===anchor.identity);
       setMoved(!!anchor && !row);
       if (anchor) returnAnchors.delete(access);
       returning.current = null;
@@ -79,8 +80,8 @@ export default function ReviewInbox({workspaceId,navigate}: {workspaceId:string;
     });
     return () => window.cancelAnimationFrame(frame);
   }, [access, data, offset, loading, error]);
-  const open=(path:string, remember=false)=>(event:MouseEvent<HTMLAnchorElement>)=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();
-      if (remember && access) returnAnchors.set(access, {workspaceId, context: readContextVersion(), offset, path});
+  const open=(path:string, identity?:string)=>(event:MouseEvent<HTMLAnchorElement>)=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();
+      if (identity && access) returnAnchors.set(access, {workspaceId, context: readContextVersion(), offset, path, identity});
       navigate(path);}};
   if(!access)return <p role="status">Confirm workspace access to load decisions.</p>;
   return <section className="review-inbox" aria-label="Review inbox"><div className="section-heading"><div><h2>Awaiting decision</h2></div><button type="button" disabled={loading} onClick={()=>{setMoved(false);setRevision(v=>v+1);}}>Refresh reviews</button></div>
@@ -95,7 +96,7 @@ export default function ReviewInbox({workspaceId,navigate}: {workspaceId:string;
         return <li key={item.kind + (item.review_id ?? item.task_id ?? item.mission_id + i)}>
           {data.items.some(row=>row.kind!==data.items[0].kind) && data.items[i-1]?.kind!==item.kind &&
             <h3 className="review-group-title">{reviewLabel(item.kind)}</h3>}
-          <a className="review-item" href={path} onClick={open(path,true)}>
+          <a className="review-item" href={path} data-decision={decisionIdentity(item)} onClick={open(path,decisionIdentity(item))}>
             <div className="review-item-meta"><span>{reviewLabel(item.kind)}</span>
               {when && !Number.isNaN(when.getTime()) && <time dateTime={item.recorded_at}>{item.kind === 'functional_qa' || item.kind === 'patch' ? 'Created' : 'Updated'} {when.toLocaleString([], {dateStyle:'medium', timeStyle:'short'})}</time>}
             </div>

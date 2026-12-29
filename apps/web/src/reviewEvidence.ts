@@ -54,3 +54,22 @@ export function matchesCompaction(next:CompactionPreview, source:CompactionSourc
         receipt.input_tokens===summary.input_tokens && receipt.output_tokens===summary.output_tokens &&
         receipt.input_selection_sha256===summary.input_selection_sha256));
 }
+
+type DecisionItem = import('./api').ReviewItem;
+type DocumentReview = import('./api').DocumentReview;
+
+export function decisionIdentity(item:DecisionItem) {
+    return JSON.stringify([item.kind,item.mission_id,item.task_id,item.review_id,item.receipt_id,
+        item.qa_version,item.task_version,item.evidence_sha256,item.state]);
+}
+
+export function matchesReviewHistory(doc:import('./api').MissionDocument, rows:DocumentReview[]) {
+    const latest=rows.at(-1);
+    if(!latest)return doc.review_version===0 && !doc.latest_review;
+    return latest.review_version===doc.review_version &&
+        latest.decision===doc.latest_review?.decision && latest.review_version===doc.latest_review?.review_version &&
+        new Set(rows.map(row=>row.id)).size===rows.length &&
+        rows.every((row,i)=>!!row.id && Number.isSafeInteger(row.review_version) &&
+            row.review_version>(i?rows[i-1].review_version:0) &&
+            row.expected_revision===doc.revision && row.artifact_sha256===doc.content_sha256);
+}

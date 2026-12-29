@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchedScores, matchesCompaction } from '../src/reviewEvidence.ts';
+import { decisionIdentity, matchesReviewHistory, matchedScores, matchesCompaction } from '../src/reviewEvidence.ts';
 
 test('legacy comparison requires exactly the same two scored cases and distinct turns', () => {
     const side = id => ({turn:{id,run_id:id,state:'completed'}, score:2,
@@ -57,4 +57,19 @@ test('native summary preview rejects a substituted producer even with the same r
         changed.producer.receipt[field]='other';
         assert.equal(matchesCompaction(changed,source,5,true,0),false);
     }
+});
+
+test('review return identity changes when evidence is replaced on the same route',()=>{
+    const row={kind:'task',mission_id:'m',task_id:'t',task_version:2,evidence_sha256:'first'};
+    for(const delta of [{evidence_sha256:'second'},{task_version:3},{mission_id:'elsewhere'},{kind:'plan'}])
+        assert.notEqual(decisionIdentity(row),decisionIdentity({...row,...delta}));
+});
+
+test('document review history must match the latest decision, revision and ordered receipts',()=>{
+    const doc={review_version:2,revision:7,content_sha256:'h',latest_review:{decision:'accepted',review_version:2}};
+    const first={id:'a',expected_revision:7,artifact_sha256:'h',review_version:1,decision:'request_changes'};
+    const last={...first,id:'b',review_version:2,decision:'accepted'};
+    assert.ok(matchesReviewHistory(doc,[first,last]));
+    for(const delta of [{id:'a'},{review_version:1},{expected_revision:8},{artifact_sha256:'changed'},{decision:'rejected'}])
+        assert.equal(matchesReviewHistory(doc,[first,{...last,...delta}]),false);
 });
