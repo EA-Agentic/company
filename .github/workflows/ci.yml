@@ -73,7 +73,17 @@ jobs:
             python -m pytest -vv apps/api/tests/test_m4_browser_snapshot.py
             cd "$M4_SNAPSHOT_DIR"
             test -s browser-snapshot.json && test -s browser-snapshot.png || exit 1
-            sha256sum browser-snapshot.json browser-snapshot.png > checksums.txt
+            python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          snapshot = json.loads(Path("browser-snapshot.json").read_text())["snapshot"]
+          actual = hashlib.sha256(Path("browser-snapshot.png").read_bytes()).hexdigest()
+          if (snapshot["screenshot_sha256"] != actual or snapshot["functional_qa"] is not False
+                  or snapshot["untrusted_page"] is not True):
+              raise SystemExit("Snapshot receipt does not match the isolated capture")
+          PY
+            sha256sum identity.txt browser-snapshot.json browser-snapshot.png > checksums.txt
             echo "CAP-03 isolated fixture executed. Human review remains separate." > result.txt
           else
             status=$?
