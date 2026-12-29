@@ -9,6 +9,7 @@ test('legacy comparison requires exactly the same two scored cases and distinct 
         expected:{first:'yes',second:'no'}, baseline:side('base'), candidate:side('next')};
     assert.equal(matchedScores(example),true);
     for(const mutate of [
+        item=>item.scenarios.first=' ',
         item=>delete item.baseline.checks.first,
         item=>item.candidate.outcomes.third='yes',
         item=>item.expected.extra='yes',
@@ -46,6 +47,11 @@ test('native summary preview rejects a substituted producer even with the same r
         execution_authority:false,canonical_history_changed:false,model_summary_generated:true,
         producer:{receipt}};
     assert.equal(matchesCompaction(preview,source,5,true,0),true);
+    for(const count of [-1, null, 2.5, undefined]){
+        const bad={...receipt,input_tokens:count};
+        assert.equal(matchesCompaction({...preview,producer:{receipt:bad}},
+            {...source,native_summary:bad},5,true,0),false);
+    }
     for(const field of Object.keys(receipt)){
         const changed=structuredClone(preview);
         changed.producer.receipt[field]='other';

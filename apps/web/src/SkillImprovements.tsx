@@ -123,7 +123,7 @@ function ComparisonEvidence({evaluation}: {evaluation: Evaluation}) {
                 <dl>{(['baseline', 'candidate'] as const).map(side => {
                     const result = evaluation[side];
                     const outcome = result.outcomes?.[id];
-                    const check = recordedCheck(evaluation, side, id);
+                    const check = hasCaseScores(evaluation, side) ? recordedCheck(evaluation, side, id) : null;
                     return <div key={side}>
                         <dt>{side === 'baseline' ? 'Baseline' : 'Candidate'}</dt>
                         <dd>{outcome ? outcomeNames[outcome] ?? outcome : 'No result'}

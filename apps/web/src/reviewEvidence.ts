@@ -4,6 +4,9 @@ type Evaluation = NonNullable<SkillImprovement['evaluation']>;
 
 export function recordedCheck(evaluation: Evaluation, side: 'baseline' | 'candidate', id: string) {
     const result = evaluation[side];
+    const scenario = evaluation.scenarios[id];
+    if (!id.trim() || typeof scenario !== 'string' || !scenario.trim() ||
+        result.turn.state !== 'completed' || !result.turn.run_id || !result.turn.id) return null;
     const expected = evaluation.expected?.[id];
     const actual = result.outcomes?.[id];
     const check = result.checks?.[id];
@@ -46,6 +49,8 @@ export function matchesCompaction(next:CompactionPreview, source:CompactionSourc
         receipt.turn_id===summary.turn_id && receipt.message_id===summary.message_id &&
         receipt.context_sha256===summary.context_sha256 && receipt.response_sha256===summary.response_sha256 &&
         receipt.call_manifest_sha256===summary.call_manifest_sha256 &&
+        Number.isSafeInteger(summary.input_tokens) && summary.input_tokens>=0 &&
+        Number.isSafeInteger(summary.output_tokens) && summary.output_tokens>=0 &&
         receipt.input_tokens===summary.input_tokens && receipt.output_tokens===summary.output_tokens &&
         receipt.input_selection_sha256===summary.input_selection_sha256));
 }
