@@ -267,12 +267,25 @@ def run(base_url, chrome, evidence_dir=None):
                     "name":"retained.png","mimeType":"image/png","buffer":PNG})
                 remove_retained = page.get_by_role("button", name="Remove retained.png")
                 expect(remove_retained).to_be_visible()
+                composer.focus()
+                composer.evaluate("field => field.setSelectionRange(2, 8, 'backward')")
+                page.set_viewport_size({"width":390,"height":440})
+                expect(send).to_be_in_viewport(ratio=1)
                 original = composer.element_handle()
                 page.evaluate("window.dispatchEvent(new Event('agentic_company:permissions-refresh'))")
                 page.wait_for_function("field => !field.isConnected", arg=original)
                 expect(composer).to_be_editable()
                 expect(composer).to_have_value("Follow up on the work\nORDER-SAMPLE-SKU-1")
                 expect(remove_retained).to_be_visible()
+                expect(composer).to_be_focused()
+                expect(composer).to_be_in_viewport(ratio=1)
+                expect(send).to_be_in_viewport(ratio=1)
+                assert composer.evaluate("el => [el.selectionStart,el.selectionEnd,el.selectionDirection]") == [2,8,"backward"]
+                assert send.evaluate("""async button => {
+                    await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+                    const r = button.getBoundingClientRect();
+                    return button.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
+                }"""), "Save must be hittable immediately after refresh without keyboard intervention"
                 assert len(writes) == 6
                 remove_retained.click()
                 expect(remove_retained).to_have_count(0)
@@ -288,6 +301,11 @@ def run(base_url, chrome, evidence_dir=None):
                     expect(remove).to_be_visible()
                     expect(send).to_be_in_viewport(ratio=1)
                     expect(composer).to_be_focused()
+                    previous = composer.element_handle()
+                    page.evaluate("window.dispatchEvent(new Event('agentic_company:permissions-refresh'))")
+                    page.wait_for_function("field => !field.isConnected", arg=previous)
+                    expect(composer).to_be_focused()
+                    expect(remove).to_be_visible()
                     expect(composer).to_be_in_viewport(ratio=1)
                     assert send.evaluate("""async button => {
                         await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
@@ -391,14 +409,32 @@ def run(base_url, chrome, evidence_dir=None):
                 page.evaluate(refresh)
                 expect(composer).to_be_editable()
                 expect(composer).to_have_value("")
+                transcript = page.locator(".conversation-transcript")
+                expect(transcript).to_contain_text("A saved follow-up")
                 composer.fill("Do not transfer between identities")
                 identity = "different-editor"
                 page.evaluate(refresh)
                 expect(page.get_by_text("Session changed. Reload the workspace to continue.", exact=True)).to_be_visible()
                 expect(composer).to_have_count(0)
+                expect(transcript).to_have_count(0)
+                expect(page.get_by_text("A saved follow-up", exact=True)).to_have_count(0)
                 identity = "assistant-fixture"
                 page.evaluate(refresh)
                 expect(composer).to_be_editable()
+                expect(transcript).to_contain_text("A saved follow-up")
+                expect(composer).to_have_value("")
+                # No unsent draft and the new account only has viewer access.
+                identity = "other-viewer"
+                editor = False
+                page.evaluate(refresh)
+                expect(page.get_by_text("Session changed. Reload the workspace to continue.", exact=True)).to_be_visible()
+                expect(transcript).to_have_count(0)
+                expect(page.get_by_text("A saved follow-up", exact=True)).to_have_count(0)
+                identity = "assistant-fixture"
+                editor = True
+                page.evaluate(refresh)
+                expect(composer).to_be_editable()
+                print(f"{theme}: private transcript withdrawn across editor and viewer identity changes PASS")
                 expect(composer).to_have_value("")
                 assert writes == before and not errors
                 print(f"{theme}: downgrade, changed identity and empty regrant PASS")
