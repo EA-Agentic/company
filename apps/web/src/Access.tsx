@@ -32,11 +32,12 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
     const [managedGuard, setManagedGuard] = useState(false);
     const sequence = useRef(0);
     const leaseDeadline = useRef(0);
-    const verifySession = useRef(false);
-    const readAccess = useCallback(async () => {
+    // A failed refresh must drop the mounted workspace, including read-only
+    // transcripts. Keep it detached through retries until both checks pass.
+    const [withdrawn, setWithdrawn] = useState(false);
+    const readAccess = useCallback(async (initial = false) => {
         const next = await api.capabilities(workspaceId);
-        if (next.edit && (verifySession.current || hasAssistantDrafts())) {
-            verifySession.current = true;
+        if (!initial || hasAssistantDrafts()) {
             const session = await api.authSession();
             if (!session.authenticated || session.mode !== sessionMode || session.identity_id !== identityId ||
                 (!identityId && sessionMode !== 'local')) {
@@ -45,14 +46,14 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
         }
         return next;
     }, [workspaceId, identityId, sessionMode]);
-    const refresh = useCallback(async () => {
+    const refresh = useCallback(async (initial = false) => {
         const ticket = ++sequence.current;
         setAccess(workspaceId, null);
         setData(null);
         setError('');
         try {
             const started = Date.now();
-            const next = await readAccess();
+            const next = await readAccess(initial);
             if (sequence.current === ticket) {
                 setDenied(false);
                 setManagedGuard(next.role_source === "managed");
@@ -65,7 +66,7 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
                     }
                 }
                 if (!next.edit) discardAssistantDrafts();
-                else verifySession.current = false;
+                setWithdrawn(false);
                 setAccess(workspaceId, next);
                 setData(next);
             }
@@ -73,14 +74,15 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
         catch (cause) {
             if (sequence.current === ticket) {
                 discardAssistantDrafts();
+                setWithdrawn(true);
                 if (cause instanceof ApiError && (cause.status === 403 || cause.status === 404)) setDenied(true);
                 setError(cause instanceof Error ? cause.message : 'Access unavailable');
             }
         }
     }, [workspaceId, readAccess]);
     useEffect(() => {
-        void refresh();
-        const expire = () => { ++sequence.current; setAccess(workspaceId, null); setData(null); setError('Session expired. Sign in again to continue.'); };
+        void refresh(true);
+        const expire = () => { ++sequence.current; discardAssistantDrafts(); setWithdrawn(true); setAccess(workspaceId, null); setData(null); setError('Session expired. Sign in again to continue.'); };
         const update = () => { void refresh(); };
         window.addEventListener('agentic_company:session-expired', expire);
         window.addEventListener('agentic_company:permissions-refresh', update);
@@ -127,7 +129,7 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
     {data?.mode !== 'local' && <div className="access-status" role="status">{data ? <><strong>{data.role + ' access'}{data.role_source === 'managed' ? ' · Directory-managed' : ''}</strong>
       <span>{data.manage ? 'Manage setup, draft work and review independently.' : data.review ? 'Review evidence. Editing work requires an editor.' : data.edit ? 'Draft work. Approval requires an independent reviewer.' : data.role_source === 'managed' ? 'Read-only directory lease. Sign in again when it expires.' : 'Read-only. Ask an administrator if you need to contribute.'}</span>
       <button type="button" onClick={() => { void refresh(); }}>Refresh access</button></> : error ? <><span>{error}</span><button type="button" onClick={() => { void refresh(); }}>Retry access</button></> : 'Checking workspace access…'}</div>}
-    {managedGuard && !data ? <p role="status">Workspace content hidden until access is confirmed. <a href="/api/auth/login">Sign in again</a></p> : children}
+    {withdrawn ? null : managedGuard && !data ? <p role="status">Workspace content hidden until access is confirmed. <a href="/api/auth/login">Sign in again</a></p> : children}
     {data?.mode === 'local' && <details className="local-access-details"><summary>Local operator access</summary>
       <div><p>Manage setup, draft work and review independently.</p><button type="button" onClick={() => { void refresh(); }}>Refresh access</button></div>
     </details>}
