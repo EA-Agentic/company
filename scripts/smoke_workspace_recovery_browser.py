@@ -63,6 +63,8 @@ def request_kind(method, url, base_url, records):
             raise ValueError('Unexpected query on a global fixture read.')
         return 'api'
     prefix = f'/api/workspaces/{WORKSPACE}/'
+    if path == f'/api/workspaces/{WORKSPACE}' and not query and records.get('_command_check'):
+        return 'command-workspace'
     if path.startswith('/api'):
         if not path.startswith(prefix) or path[len(prefix):] not in records:
             raise ValueError('API route is outside the configured workspace fixture.')
@@ -148,6 +150,10 @@ def guard_route(route, base_url, records, unexpected):
         kind = request_kind(route.request.method, route.request.url, base_url, records)
     except ValueError as cause:
         reject_route(route, unexpected, str(cause))
+        return
+    if kind == 'command-workspace':
+        route.fulfill(json={'id': WORKSPACE, 'name': 'Sample studio', 'archived_at': None,
+                            'blueprint_id': 'fixture-company', 'created_at': '2026-01-01T00:00:00Z'})
         return
     if kind == 'api' and records.get('_archived') and urlparse(route.request.url).path == '/api/workspaces':
         route.fulfill(json=[{'id': WORKSPACE, 'name': 'Sample studio', 'description': 'Archived fixture',
@@ -600,10 +606,14 @@ def run(args):
                             records['capabilities'] = {'mode': 'local', 'role': 'viewer', 'edit': False,
                                 'review': False, 'manage': False, 'operations': []}
                             # Revoke on the server while the old option is still visible.
+                            records['_command_check'] = True
                             page.keyboard.press('Enter')
-                            expect(command_dialog.get_by_role('status')).to_contain_text('No matching pages or actions.')
-                            expect(command_results).to_have_count(0)
                             denial = command_dialog.get_by_role('alert')
+                            expect(denial).to_be_visible()
+                            records.pop('_command_check')
+                            empty_results = command_dialog.get_by_role('status').filter(has_text='No matching pages or actions.')
+                            expect(empty_results).to_be_visible()
+                            expect(command_results).to_have_count(0)
                             expect(denial).to_have_text('This command is no longer available in this workspace.')
                             expect(denial).to_be_visible()
                             expect(command_search).to_be_focused()
