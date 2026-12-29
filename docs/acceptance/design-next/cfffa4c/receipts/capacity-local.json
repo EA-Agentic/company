@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "same_cluster_distinct_workspaces": true,
+  "loopback_api_restarted_between_samples": true,
+  "api_role": "agentic_company_api",
+  "postgres_version": "17.12",
+  "authorization": "disposable Local operator",
+  "workload": [
+    {
+      "parallel_clients": 16,
+      "durable_tasks": 25,
+      "creation_events": 25,
+      "driver_cpu_count": 12,
+      "workload": "manual-task-http-v1",
+      "same_key_posts": {
+        "count": 24,
+        "p50_ms": 1430.5,
+        "p95_ms": 1485.5,
+        "max_ms": 1493.3,
+        "requests_per_second": 15.9
+      },
+      "distinct_posts": {
+        "count": 24,
+        "p50_ms": 161.3,
+        "p95_ms": 1362.7,
+        "max_ms": 1373.5,
+        "requests_per_second": 17.3
+      },
+      "authenticated_reads": {
+        "count": 96,
+        "p50_ms": 86.6,
+        "p95_ms": 2060.0,
+        "max_ms": 2092.6,
+        "requests_per_second": 45.6
+      }
+    },
+    {
+      "parallel_clients": 16,
+      "durable_tasks": 25,
+      "creation_events": 25,
+      "driver_cpu_count": 12,
+      "workload": "manual-task-http-v1",
+      "same_key_posts": {
+        "count": 24,
+        "p50_ms": 1473.7,
+        "p95_ms": 1562.5,
+        "max_ms": 1562.6,
+        "requests_per_second": 15.2
+      },
+      "distinct_posts": {
+        "count": 24,
+        "p50_ms": 163.3,
+        "p95_ms": 1376.0,
+        "max_ms": 1392.2,
+        "requests_per_second": 17.1
+      },
+      "authenticated_reads": {
+        "count": 96,
+        "p50_ms": 87.1,
+        "p95_ms": 2260.7,
+        "max_ms": 2295.6,
+        "requests_per_second": 41.6
+      }
+    }
+  ]
+}

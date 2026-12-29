@@ -1,0 +1,103 @@
+{
+  "theme": "light",
+  "runtime": {
+    "browser": "158.0.8127.88",
+    "sandbox_requested": true,
+    "width": 390,
+    "height": 740
+  },
+  "orca": "42.0",
+  "native_keyboard": true,
+  "human_participants": 0,
+  "observed_milliseconds": 23448,
+  "checks": [
+    {
+      "case": "keyboard-denial-persists",
+      "status": "PASS",
+      "focused_search": true,
+      "new_route": false,
+      "capability_refresh": true
+    },
+    {
+      "case": "keyboard-reset-and-viewer-filter",
+      "status": "PASS"
+    },
+    {
+      "case": "pointer-denial-persists",
+      "status": "PASS",
+      "focused_search": true,
+      "new_route": false,
+      "capability_refresh": true
+    },
+    {
+      "case": "pointer-reset-and-viewer-filter",
+      "status": "PASS"
+    },
+    {
+      "case": "workspace-switch-no-stale-alert",
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "light-keyboard-denial.png",
+      "sha256": "20bd8b23492a572148302f4fe55fc9de3c8743b17ba38b4aecdb95353ff93fd6"
+    },
+    {
+      "name": "light-pointer-denial.png",
+      "sha256": "20bd8b23492a572148302f4fe55fc9de3c8743b17ba38b4aecdb95353ff93fd6"
+    },
+    {
+      "name": "light-second-workspace.png",
+      "sha256": "5eb6978b6fd67b148ad3c01d1c8e973ff27f6f52d6972564298b51b0e66ba428"
+    }
+  ],
+  "speech": [
+    {
+      "activation": "keyboard",
+      "result_count": 0,
+      "denial": 1,
+      "empty_results": 2
+    },
+    {
+      "activation": "pointer",
+      "result_count": 1,
+      "denial": 1,
+      "empty_results": 2
+    }
+  ],
+  "authority_reads": [
+    {
+      "workspace": "primary",
+      "role": "operator"
+    },
+    {
+      "workspace": "primary",
+      "role": "viewer"
+    },
+    {
+      "workspace": "primary",
+      "role": "viewer"
+    },
+    {
+      "workspace": "primary",
+      "role": "operator"
+    },
+    {
+      "workspace": "primary",
+      "role": "viewer"
+    },
+    {
+      "workspace": "primary",
+      "role": "viewer"
+    },
+    {
+      "workspace": "secondary",
+      "role": "viewer"
+    }
+  ],
+  "rejected_requests": [],
+  "unexpected_read_count": 0,
+  "status": "PARTIAL",
+  "failure": null
+}

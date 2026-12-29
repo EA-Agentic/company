@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "scenario": "320x720",
+      "populated_views": 16,
+      "writes": 0,
+      "pageerrors": 0,
+      "overflow": 0
+    },
+    {
+      "scenario": "390x844",
+      "populated_views": 16,
+      "writes": 0,
+      "pageerrors": 0,
+      "overflow": 0
+    },
+    {
+      "scenario": "768x1024",
+      "populated_views": 16,
+      "writes": 0,
+      "pageerrors": 0,
+      "overflow": 0
+    },
+    {
+      "scenario": "1280x800",
+      "populated_views": 16,
+      "writes": 0,
+      "pageerrors": 0,
+      "overflow": 0
+    },
+    {
+      "scenario": "1440x900",
+      "populated_views": 16,
+      "writes": 0,
+      "pageerrors": 0,
+      "overflow": 0
+    }
+  ],
+  "passes": 80,
+  "failed": 0,
+  "historical_harness_blockers": [
+    "Missing Mission document list",
+    "Missing exact Task native-run read",
+    "Missing routine list",
+    "Team explorer needed its normal disclosure opened",
+    "Missing Settings version-control reads"
+  ],
+  "coverage": "Chrome CSS widths from 320 to 1440, with a synthetic mixed-direction document title. Native browser zoom is recorded separately."
+}

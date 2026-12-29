@@ -150,3 +150,7 @@ Base 8244a4bc309079d0211333a942536676613c3185. The dependency table above still 
 | M8 OPS-04, OPS-09, QA-08 | Recovery checks fingerprint format, known workspace artifact bytes and raw capacity timings. | Rehearse restore with disposable credentials and compare independent capacity runs. |
 
 Codex Local should run the verification assignment above on the exact merged tree and include these cases. Report skipped checks and externally blocked evidence per card. Do not run paid evaluations, promote main or modify the original database, volumes, credentials or USD 0.019815 reservation. Keep GATE-02 and design acceptance separate.
+
+## Integrated Codex verification on cfffa4c
+
+The [independent acceptance packet](../acceptance/design-next/cfffa4c/README.md) records the exact source and tree, 16 dependency-ready cards and 49 dependency-blocked cards. Local namespace denial keeps the signed CAP-03 capture open. Scoped checks on the other 15 cards have observed evidence; the canonical 171-card ledger did not change.

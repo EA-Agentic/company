@@ -1,0 +1,14 @@
+{
+  "source_commit": "cfffa4ce7a0a1e76d666ffaadc4290c829040ace",
+  "evidence_commit": "833a2bca8130628a71248a87c09320bd679083eb",
+  "ci_merge_commit": "b03c443",
+  "run_url": "https://github.com/EA-Agentic/company/actions/runs/52532349242",
+  "job_url": "https://github.com/EA-Agentic/company/actions/runs/52532349242/job/162528776922",
+  "status": "FAIL",
+  "assertion": "scripts/smoke_workspace_assistant_browser.py:231, expect(send).to_be_in_viewport(ratio=1)",
+  "context": "390 by 440, first narrow light run, after adding the PNG",
+  "measured_viewport_ratio": 0,
+  "desktop_groups_passed": 3,
+  "recovery_passed": 160,
+  "remaining_standard_dark": "NOT_RUN after first mandatory assertion failed"
+}

@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "passed": 16
+  },
+  "by_module": {
+    "scripts.tests.test_agentic_acp": {
+      "passed": 11
+    },
+    "scripts.tests.test_smoke_private_server": {
+      "passed": 5
+    }
+  },
+  "exceptions": []
+}

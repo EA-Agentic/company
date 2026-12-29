@@ -1,0 +1,30 @@
+{
+  "failure-triage": {
+    "tests": 63,
+    "failing": [
+      [
+        "tests.test_m4_exports",
+        "test_offline_export[document.pdf]",
+        "ModuleNotFoundError: No module named 'reportlab'"
+      ],
+      [
+        "tests.test_m4_exports",
+        "test_long_export_structure[document.pdf]",
+        "ModuleNotFoundError: No module named 'reportlab'"
+      ],
+      [
+        "tests.test_m4_exports",
+        "test_export_fails_closed_for_unsupported_or_missing_fonts",
+        "ModuleNotFoundError: No module named 'reportlab'"
+      ]
+    ],
+    "passed": 60
+  },
+  "pdf-export-rerun": {
+    "tests": 6,
+    "failing": [],
+    "passed": 6
+  },
+  "reason": "The reused local Python environment lacked pinned development dependency reportlab==4.4.10.",
+  "correction": "Installed the declared dependency into private tmpfs and re-executed all six export selectors, without changing source or assertions."
+}

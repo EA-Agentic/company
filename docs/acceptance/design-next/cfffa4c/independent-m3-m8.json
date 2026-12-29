@@ -1,0 +1,1453 @@
+{
+  "candidate": {
+    "source_commit": "cfffa4ce7a0a1e76d666ffaadc4290c829040ace",
+    "source_tree": "5e34c4f94f0123a948c5bc4372671ed3cba14112",
+    "index_sha256": "f387acf2345acb2f790b065c6d319ee34f74f3962d07029e9b46095482b9be71",
+    "database": "isolated disposable SQLite fixture",
+    "version": "SQLite bootstrap"
+  },
+  "ready": 16,
+  "dependency_blocked": 49,
+  "acceptance_promotions": 0,
+  "cards": [
+    {
+      "id": "GATE-03",
+      "milestone": "M3",
+      "title": "Verify the coherent daily collaborative workspace",
+      "status": "not_started",
+      "wave": 2,
+      "blocked_by": [
+        "GATE-02",
+        "UX-22"
+      ],
+      "gates": [
+        "plan",
+        "api-unit",
+        "api-scope",
+        "postgres",
+        "web",
+        "browser"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": [
+        "All P3 cards and GATE-02 have accepted evidence.",
+        "People, Agent profiles and execution states are distinguishable.",
+        "Shared work does not expose private Assistant content.",
+        "Search/citations/downloads recheck current visibility."
+      ]
+    },
+    {
+      "id": "UX-22",
+      "milestone": "M3",
+      "title": "Verify coherent native journey and visual acceptance",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "web",
+        "browser",
+        "api-unit",
+        "api-scope",
+        "postgres",
+        "docker",
+        "live-model",
+        "docs",
+        "plan"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Six roster browser profiles pass. Desktop retains and later clears selected profile. Compact inspector needs Escape before background controls.",
+      "remaining": "Representative human journeys and authorized model behavior.",
+      "current_evidence": [
+        "receipts/team-refresh.json"
+      ],
+      "required_criteria": [
+        "Users can identify next action, complete the assigned task and explain its actual result.",
+        "All required release cases are executed or explicitly block release; skipped cases are not pass.",
+        "Visual attractiveness and task completion are evaluated separately."
+      ]
+    },
+    {
+      "id": "GATE-04",
+      "milestone": "M4",
+      "title": "Verify bounded repeatability and additional native capabilities",
+      "status": "not_started",
+      "wave": 3,
+      "blocked_by": [
+        "CAP-03",
+        "CTX-02",
+        "CTX-04",
+        "GATE-03"
+      ],
+      "gates": [
+        "plan",
+        "api-unit",
+        "api-scope",
+        "postgres",
+        "docker",
+        "web",
+        "browser",
+        "live-model",
+        "docs"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": [
+        "Every P4 card and GATE-03 has required accepted evidence.",
+        "Duplicate events or restarts do not duplicate intended work/effects.",
+        "New capabilities retain exact scope, output provenance and safe reconciliation.",
+        "No unrestricted plugin/runtime dependency is introduced."
+      ]
+    },
+    {
+      "id": "CAP-03",
+      "milestone": "M4",
+      "title": "Add one native live-browser read capability with explicit isolation",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "docker",
+        "docs"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Namespace preflight blocked with EPERM on the local isolated host. Signed capture, full handoff and bytes were not run locally.",
+      "remaining": "A supported isolated host with the required sandbox and separately observed capture, digest handoff and review.",
+      "current_evidence": [
+        "README.md",
+        "receipts/baseline-hosted-counts.json"
+      ],
+      "required_criteria": [
+        "A live page from an explicitly approved test origin is inspected and produces a receipt with target, redirect chain, image/profile identity and observation timestamp.",
+        "Unapproved network destinations and mutating requests are blocked by enforceable sandbox/egress controls rather than model instructions.",
+        "No cookies, credentials or profile survive into another job.",
+        "Default product journeys remain usable without the optional live-browser runner."
+      ]
+    },
+    {
+      "id": "A-12",
+      "milestone": "M4",
+      "title": "Capture scoped visual verification and browser snapshot identity",
+      "status": "in_progress",
+      "wave": 2,
+      "blocked_by": [
+        "CAP-03"
+      ],
+      "gates": [
+        "api-unit",
+        "browser"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Changing document invalidates stale references; screenshot links exact test and source; no private data/credential export."
+    },
+    {
+      "id": "E-VER-06",
+      "milestone": "M5",
+      "title": "Extend version coverage to prompts, models, tools, MCP catalogs and workflows using their existing owners",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Private version-source API suite and clean Chromium browsing over 67 versions per kind. Both themes reject scope, duplicate, wrong kind and mismatched cursors.",
+      "remaining": "Wider versioned-resource acceptance and explicit independent receipt.",
+      "current_evidence": [
+        "receipts/configuration-source-pages.json",
+        "receipts/m3-m8-api-counts.json"
+      ],
+      "required_criteria": "Typed adapters retain legacy current pointers; pinned schema/effect/definition diffs; credential excluded"
+    },
+    {
+      "id": "E-VER-07",
+      "milestone": "M5",
+      "title": "Extend composition to organization/blueprint, source/memory references, policy and evaluation definitions",
+      "status": "in_progress",
+      "wave": 2,
+      "blocked_by": [
+        "CTX-04"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Shareable refs only, forgotten data inaccessible, no membership or grant reset"
+    },
+    {
+      "id": "E-VER-08",
+      "milestone": "M5",
+      "title": "Typed three-way merge, dependency resolution, protected branches and conflict preview",
+      "status": "in_progress",
+      "wave": 3,
+      "blocked_by": [
+        "E-VER-06",
+        "E-VER-07"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Divergent branches merge safely or show conflict; no force update or policy self-escalation"
+    },
+    {
+      "id": "E-MR-01",
+      "milestone": "M5",
+      "title": "Native change request, linked existing work, comments, typed diff and exact-candidate approval",
+      "status": "in_progress",
+      "wave": 4,
+      "blocked_by": [
+        "E-VER-08"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Stale target or source invalidates approvals; agent advice not human review; scope checks"
+    },
+    {
+      "id": "E-MR-02",
+      "milestone": "M5",
+      "title": "Resource owners, approval rules and protected branch/environment authorization",
+      "status": "in_progress",
+      "wave": 5,
+      "blocked_by": [
+        "E-MR-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Separate author/reviewer/publisher, protected rule not editable by self-authorizing MR"
+    },
+    {
+      "id": "E-REL-01",
+      "milestone": "M5",
+      "title": "Immutable workspace release/tag and resolved dependency manifest, release notes and artifact links",
+      "status": "in_progress",
+      "wave": 5,
+      "blocked_by": [
+        "E-MR-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "No mutable tag; transitive pin verification, compatibility, no credential/private data leakage"
+    },
+    {
+      "id": "E-REL-02",
+      "milestone": "M5",
+      "title": "Atomic protected channel activation and rollback preview on current native authority",
+      "status": "in_progress",
+      "wave": 6,
+      "blocked_by": [
+        "E-MR-02",
+        "E-REL-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Merge alone not active; stale activation conflict; run pins unchanged; rollback cannot restore revoked grant/effect"
+    },
+    {
+      "id": "E-UX-01",
+      "milestone": "M5",
+      "title": "Native Version Control area and contextual History/Diff on Agent Studio, Skill and Workspace",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "web",
+        "browser"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Four history/release browser cases and both private-source paging themes. Includes revoked viewer controls, history diff and exact source continuity.",
+      "remaining": "Full end-to-end project and configuration review for a final acceptance decision.",
+      "current_evidence": [
+        "receipts/configuration-source-pages.json",
+        "README.md"
+      ],
+      "required_criteria": "Accepted design, keyboard/light/dark/narrow states, exact version links and denied data"
+    },
+    {
+      "id": "E-UX-02",
+      "milestone": "M5",
+      "title": "MR/release workbench, conflict resolution, dependency graph and real state",
+      "status": "in_progress",
+      "wave": 7,
+      "blocked_by": [
+        "E-MR-01",
+        "E-REL-02",
+        "E-UX-01"
+      ],
+      "gates": [
+        "web",
+        "browser"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Create, review, resolve, release and rollback through normal UI without fabricated checks"
+    },
+    {
+      "id": "E-GATE-02",
+      "milestone": "M5",
+      "title": "Verify workspace commit -> MR -> release -> activation/rollback",
+      "status": "not_started",
+      "wave": 8,
+      "blocked_by": [
+        "E-REL-02",
+        "E-UX-02",
+        "GATE-02"
+      ],
+      "gates": [
+        "plan",
+        "docs",
+        "api-unit",
+        "api-scope",
+        "browser",
+        "postgres"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Real native journey, transactional concurrency, access and exact-release receipts"
+    },
+    {
+      "id": "E-GIT-01",
+      "milestone": "M5",
+      "title": "Deterministic portable config tree and lock export/import (offline first)",
+      "status": "in_progress",
+      "wave": 8,
+      "blocked_by": [
+        "E-REG-02",
+        "E-REL-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Roundtrip exact canonical digest, no secret/private bytes, malicious archive rejected"
+    },
+    {
+      "id": "E-GIT-02",
+      "milestone": "M5",
+      "title": "Optional actual Git bridge with explicit sync direction, reviewed import, source SHA and conflict handling",
+      "status": "in_progress",
+      "wave": 9,
+      "blocked_by": [
+        "E-GIT-01",
+        "E-MR-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "External push never activates; divergence safe; verified path/commit; no required Git service"
+    },
+    {
+      "id": "E-REG-01",
+      "milestone": "M6",
+      "title": "Shared typed registry metadata/visibility and versioned private Agent/Skill/Blueprint discovery",
+      "status": "in_progress",
+      "wave": 6,
+      "blocked_by": [
+        "E-REL-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Scoped browse and exact versions, stable namespaced IDs; catalog never grants execution"
+    },
+    {
+      "id": "E-REG-02",
+      "milestone": "M6",
+      "title": "Agent Skills portable import/export and package manifest, integrity, license/provenance and quarantine",
+      "status": "in_progress",
+      "wave": 7,
+      "blocked_by": [
+        "E-REG-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Bounded safe archive, no path escape/secret/script auto-run; local grant/activation separate"
+    },
+    {
+      "id": "E-REG-03",
+      "milestone": "M6",
+      "title": "Private registry install/upgrade/dependency impact; reviewed optional upstream MCP metadata import",
+      "status": "in_progress",
+      "wave": 8,
+      "blocked_by": [
+        "E-REG-01",
+        "E-REG-02",
+        "E-VER-06"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Dependency pin conflict, unsupported schema, untrusted metadata and explicit installation"
+    },
+    {
+      "id": "E-MCP-01",
+      "milestone": "M6",
+      "title": "Finish native scoped read client, version/transport matrix and session lifecycle on existing tool receipts",
+      "status": "in_progress",
+      "wave": 2,
+      "blocked_by": [
+        "E-VER-06"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Negotiation, drift, timeout, malformed payload, wrong scope and no blind retry"
+    },
+    {
+      "id": "E-MCP-02",
+      "milestone": "M6",
+      "title": "Native inbound MCP server exposing selected authorized read tools/resources/prompts",
+      "status": "in_progress",
+      "wave": 3,
+      "blocked_by": [
+        "E-MCP-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Real client handshake/list/call, exact audience, tenant filtering, no arbitrary execution"
+    },
+    {
+      "id": "E-MCP-03",
+      "milestone": "M6",
+      "title": "Native private virtual MCP gateway: filtered aggregation, namespacing, rates/limits and downstream credential policy",
+      "status": "in_progress",
+      "wave": 9,
+      "blocked_by": [
+        "E-MCP-02",
+        "E-REG-03"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Same-name conflict, revoked tool, schema drift, session separation, egress/redirect and late result"
+    },
+    {
+      "id": "E-MCP-04",
+      "milestone": "M6",
+      "title": "One scoped staged native action and effect-specific remote write experiment",
+      "status": "in_progress",
+      "wave": 10,
+      "blocked_by": [
+        "E-MCP-03"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Exact approval, duplicate request, unknown effect reconciliation; no implicit approval/activation"
+    },
+    {
+      "id": "E-INT-01",
+      "milestone": "M6",
+      "title": "A2A server Agent Card and task/artifact mapping on native admission",
+      "status": "in_progress",
+      "wave": 7,
+      "blocked_by": [
+        "E-REG-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Authenticated bounded work, artifact permission, cancellation, dedup and honest status"
+    },
+    {
+      "id": "E-INT-02",
+      "milestone": "M6",
+      "title": "Optional A2A client/federation, registered peer and explicit outbound delegation",
+      "status": "in_progress",
+      "wave": 8,
+      "blocked_by": [
+        "E-INT-01",
+        "E-MCP-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Two installations interoperate; wrong peer/audience/revoked release and external artifact quarantine"
+    },
+    {
+      "id": "E-INT-03",
+      "milestone": "M6",
+      "title": "ACP adapter for native coding Agent to one supported IDE/client",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "ACP watch, bounded scope and exact proposal lifecycle fixtures pass with no external IDE.",
+      "remaining": "Independently observed external IDE peer on the supported deployment profile.",
+      "current_evidence": [
+        "receipts/m3-m8-scripts-counts.json",
+        "receipts/m3-m8-api-counts.json"
+      ],
+      "required_criteria": "Scoped session, bounded file/tool permission, actual patch/QA, cancel and cross-project denial"
+    },
+    {
+      "id": "E-INT-04",
+      "milestone": "M6",
+      "title": "AG-UI event adapter with authorized streaming and reconnect",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "AG-UI separate-process exact replay, reconnect, revocation and terminal completion test selection passes.",
+      "remaining": "Packaged multi-host interoperability is tracked by the handoff. The current separate-process receipts establish scoped replay/revocation. Full private-state and hidden-reasoning exclusion need exact release evidence.",
+      "current_evidence": [
+        "receipts/m3-m8-api-counts.json"
+      ],
+      "required_criteria": "Cursor dedup, revoked stream, private state filtered, no hidden reasoning exposure"
+    },
+    {
+      "id": "E-INT-05",
+      "milestone": "M6",
+      "title": "Optional safe A2UI widgets for a reviewed workflow/approval scenario",
+      "status": "in_progress",
+      "wave": 2,
+      "blocked_by": [
+        "E-INT-04"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Allowlisted components, bounded schema, exact action/approval; no generated HTML/JS or authority"
+    },
+    {
+      "id": "E-INT-06",
+      "milestone": "M6",
+      "title": "OpenAPI operation import and CloudEvents authenticated event/outbox mapping",
+      "status": "in_progress",
+      "wave": 9,
+      "blocked_by": [
+        "E-REG-03"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "One reviewed read, duplicate signed event, invalid schema, bounded payload and no unapproved write"
+    },
+    {
+      "id": "E-GATE-03",
+      "milestone": "M6",
+      "title": "Native registry, MCP and A2A interoperability acceptance",
+      "status": "not_started",
+      "wave": 11,
+      "blocked_by": [
+        "E-INT-02",
+        "E-INT-03",
+        "E-INT-04",
+        "E-INT-05",
+        "E-INT-06",
+        "E-MCP-04",
+        "E-REG-03"
+      ],
+      "gates": [
+        "plan",
+        "docs",
+        "api-unit",
+        "api-scope",
+        "browser",
+        "postgres"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Pinned protocol matrix, real peer + IdP, exact scope/receipt evidence; core works without external agent runtime"
+    },
+    {
+      "id": "E-OPT-01",
+      "milestone": "M6",
+      "title": "Evaluate OASF/AGNTCY directory mapping and optional workload identity (SPIFFE/SPIRE)",
+      "status": "in_progress",
+      "wave": 9,
+      "blocked_by": [
+        "E-INT-02"
+      ],
+      "gates": [
+        "plan",
+        "docs"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Written tradeoff, concrete interoperability need and bounded proof before implementation commitment"
+    },
+    {
+      "id": "E-OPT-02",
+      "milestone": "M6",
+      "title": "Evaluate UCP/AP2 only for an explicitly authorized commerce/procurement use case",
+      "status": "in_progress",
+      "wave": 11,
+      "blocked_by": [
+        "E-MCP-04"
+      ],
+      "gates": [
+        "plan",
+        "docs"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Document merchant/payment roles, transaction authority, legal/security scope and sandbox evidence; no live payment by default"
+    },
+    {
+      "id": "A-13",
+      "milestone": "M6",
+      "title": "Add optional MCP Apps with sandboxed UI",
+      "status": "in_progress",
+      "wave": 4,
+      "blocked_by": [
+        "E-INT-05",
+        "E-MCP-02"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "browser"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "One reviewed read-only interactive resource and explicit action proposal work in a supported client; denied action cannot be smuggled through UI messages."
+    },
+    {
+      "id": "A-14",
+      "milestone": "M6",
+      "title": "Build Protocol Studio and conformance playground",
+      "status": "in_progress",
+      "wave": 10,
+      "blocked_by": [
+        "E-INT-02",
+        "E-INT-03",
+        "E-INT-04",
+        "E-MCP-03"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "browser"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Actual interoperability evidence and explicit unsupported states; playground cannot bypass grants or leak tokens."
+    },
+    {
+      "id": "CTX-02",
+      "milestone": "M7",
+      "title": "Add opt-in bounded conversation compaction",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Compaction source receipt, cutoff, provenance and mismatch regression selection passes.",
+      "remaining": "Independent acceptance of the complete compaction workflow and authorized model quality if required by the exact scenario.",
+      "current_evidence": [
+        "receipts/m3-m8-api-counts.json"
+      ],
+      "required_criteria": [
+        "Long fixture can continue with a summary and recent messages while canonical history remains unchanged.",
+        "Summary links to exact input cutoff and producer.",
+        "No provider call occurs if required summary/source scope is stale."
+      ]
+    },
+    {
+      "id": "CTX-04",
+      "milestone": "M7",
+      "title": "Version and generalize native skill evaluation suites",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Matched case-set, distinct recorded runs, review and forbidden promotion regression selection passes.",
+      "remaining": "Real matched model evaluation and separate promotion review.",
+      "current_evidence": [
+        "receipts/m3-m8-api-counts.json"
+      ],
+      "required_criteria": [
+        "Legacy two-scenario results remain interpretable.",
+        "A non-visual candidate is compared against the same baseline conditions.",
+        "Promotion cannot happen merely because a schema parses or one model says it improved."
+      ]
+    },
+    {
+      "id": "E-CI-01",
+      "milestone": "M7",
+      "title": "Versioned evaluation pipeline definitions using native bounded execution; candidate-tree evidence",
+      "status": "in_progress",
+      "wave": 5,
+      "blocked_by": [
+        "CTX-04",
+        "E-MR-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Required skips/failed/incomparable checks block merge/release; exact candidate binding"
+    },
+    {
+      "id": "E-CI-02",
+      "milestone": "M7",
+      "title": "Dependency impact and regression suite selection, security checks always required",
+      "status": "in_progress",
+      "wave": 9,
+      "blocked_by": [
+        "E-CI-01",
+        "E-REG-03"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Modified skill identifies real dependents; missing edges fail; mandatory checks not skipped"
+    },
+    {
+      "id": "E-CI-03",
+      "milestone": "M7",
+      "title": "Isolated preview sandbox/staging channel and controlled test configuration",
+      "status": "in_progress",
+      "wave": 7,
+      "blocked_by": [
+        "E-CI-01",
+        "E-REL-02",
+        "OPS-08"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "No production data/tool/grant leakage; no external effect; bounded cost and cleanup"
+    },
+    {
+      "id": "E-CI-04",
+      "milestone": "M7",
+      "title": "Reviewed shadow/canary policy, bounded evaluation and promotion controls",
+      "status": "in_progress",
+      "wave": 8,
+      "blocked_by": [
+        "E-CI-03",
+        "OPS-01"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "No duplicate external effect; stable cohort, stop, limits, comparison and rollback"
+    },
+    {
+      "id": "E-CI-05",
+      "milestone": "M7",
+      "title": "Agent-authored improvement change requests; evaluation and human approval",
+      "status": "in_progress",
+      "wave": 10,
+      "blocked_by": [
+        "CTX-04",
+        "E-CI-02",
+        "E-MR-02"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Proposal contains diff/evidence; no self-permission or unattended promotion"
+    },
+    {
+      "id": "E-UX-03",
+      "milestone": "M7",
+      "title": "Pipeline detail, release center, impact graph, run/release history and safe replay",
+      "status": "in_progress",
+      "wave": 8,
+      "blocked_by": [
+        "E-CI-01",
+        "E-UX-02"
+      ],
+      "gates": [
+        "web",
+        "browser"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Real results, historical refs, no hidden secrets; replay uses sandbox and refuses revoked inputs"
+    },
+    {
+      "id": "E-GATE-04",
+      "milestone": "M7",
+      "title": "Prove evaluated native workspace releases and optional Git portability",
+      "status": "not_started",
+      "wave": 11,
+      "blocked_by": [
+        "E-CI-04",
+        "E-CI-05",
+        "E-GATE-02",
+        "E-GIT-02",
+        "E-UX-03"
+      ],
+      "gates": [
+        "plan",
+        "docs",
+        "api-unit",
+        "api-scope",
+        "browser",
+        "postgres"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Browser and real backend journey; multi-resource evaluated MR, protected activation, bounded canary and rollback"
+    },
+    {
+      "id": "A-15",
+      "milestone": "M7",
+      "title": "Build scoped Memory Studio and knowledge relationships",
+      "status": "in_progress",
+      "wave": 3,
+      "blocked_by": [
+        "E-VER-07"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "browser"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Revocation/forgetting invalidates retrieval and derived graph; a proposal does not automatically become trusted memory."
+    },
+    {
+      "id": "A-16",
+      "milestone": "M7",
+      "title": "Build Agent Arena and company simulation",
+      "status": "in_progress",
+      "wave": 8,
+      "blocked_by": [
+        "CTX-04",
+        "E-CI-01",
+        "E-CI-03"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "browser",
+        "live-model"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Matched evaluation conditions, independent criteria and required regression gates; simulation cannot call live effectful tools or self-promote."
+    },
+    {
+      "id": "GATE-05",
+      "milestone": "M8",
+      "title": "Verify a dependable supported private installation",
+      "status": "not_started",
+      "wave": 4,
+      "blocked_by": [
+        "GATE-04",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "OPS-05",
+        "OPS-06",
+        "OPS-07",
+        "OPS-08",
+        "OPS-09",
+        "OPS-10",
+        "QA-06",
+        "QA-07",
+        "QA-08",
+        "REL-01",
+        "REL-02"
+      ],
+      "gates": [
+        "plan",
+        "api-scope",
+        "postgres",
+        "docker",
+        "browser",
+        "live-model",
+        "docs"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": [
+        "All P5 cards and GATE-04 have accepted evidence.",
+        "Selected host has tested backup/restore, rotation and bounded operational visibility.",
+        "Declared providers/IdP have their real acceptance records.",
+        "Unsupported environments are explicitly excluded from support claims."
+      ]
+    },
+    {
+      "id": "OPS-01",
+      "milestone": "M8",
+      "title": "Verify all native model calls use the existing reservation ledger",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "postgres",
+        "live-model"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Reservation amount, currency, scope and unknown settlement regressions pass in isolated fixtures.",
+      "remaining": "Provider-backed reconciliation and reviewed operator controls remain open.",
+      "current_evidence": [
+        "receipts/m3-m8-api-counts.json",
+        "receipts/postgres-scope-counts.json"
+      ],
+      "required_criteria": [
+        "Workspace and project limits both apply to every native call.",
+        "Concurrent admission cannot over-reserve.",
+        "Missing usage retains unresolved reservation.",
+        "Repeated settlement preserves one consistent charge."
+      ]
+    },
+    {
+      "id": "OPS-02",
+      "milestone": "M8",
+      "title": "Rehearse provider credential replacement and revocation",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "postgres",
+        "live-model",
+        "docs"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Thirteen focused credential-connection cases pass, including versioned update, revocation, redaction and cross-workspace denial. Closed-path retention tests are supporting evidence only.",
+      "remaining": "The prescribed live-model revocation/unknown-outcome gate has no authorized call in this verification. Reconcile current evidence against every worker dispatch and exported diagnostics boundary.",
+      "current_evidence": [
+        "receipts/credential-regression.json",
+        "receipts/m3-m8-api-counts.json"
+      ],
+      "required_criteria": [
+        "Old credential not used by a new dispatch after revoke.",
+        "In-flight unknown result remains explicit.",
+        "Cross-workspace envelope substitution fails.",
+        "No key appears in API/list/export/error/log response."
+      ]
+    },
+    {
+      "id": "OPS-03",
+      "milestone": "M8",
+      "title": "Add a reviewed master-key rotation and recovery procedure",
+      "status": "in_progress",
+      "wave": 2,
+      "blocked_by": [
+        "OPS-02"
+      ],
+      "gates": [
+        "api-unit",
+        "postgres",
+        "docker",
+        "docs"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": [
+        "Interrupted rotation cannot leave inaccessible credentials without a recorded recovery path.",
+        "Wrong/missing key fails before destructive changes.",
+        "Restored encrypted backup can be opened only with matching recovery key.",
+        "Old key retirement is separate from rotation completion."
+      ]
+    },
+    {
+      "id": "OPS-04",
+      "milestone": "M8",
+      "title": "Document and rehearse scoped DB and OIDC secret rotation",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "postgres",
+        "docker",
+        "docs"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Restricted native PostgreSQL rehearsed replacing and restoring one worker credential without exposing the owner and checked all configured role identities. Hosted restricted backup/restore passed.",
+      "remaining": "Run full packaged database plus OIDC client-secret overlap, interrupted application, rollback and old-secret denial under the documented runbook.",
+      "current_evidence": [
+        "receipts/postgres-roles.json",
+        "receipts/baseline-hosted.json",
+        "receipts/baseline-hosted-counts.json"
+      ],
+      "required_criteria": [
+        "Unrelated services remain correctly scoped.",
+        "New credential works before old recovery material is retired.",
+        "No partial config exposes a shared owner credential to workers.",
+        "Runbook describes service interruption and recovery accurately."
+      ]
+    },
+    {
+      "id": "OPS-08",
+      "milestone": "M8",
+      "title": "Verify native execution sandbox and independent QA boundaries",
+      "status": "in_progress",
+      "wave": 2,
+      "blocked_by": [
+        "QA-07"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "docker"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": [
+        "Host/path escape and forbidden network access fail.",
+        "Timeout/excess output does not hang host or silently succeed.",
+        "Forged/stale/cross-scope QA receipt is rejected.",
+        "Model worker never receives host Docker socket as a shortcut."
+      ]
+    },
+    {
+      "id": "QA-06",
+      "milestone": "M8",
+      "title": "Strengthen migration invariants and supported-version upgrade checks",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "postgres",
+        "docker",
+        "docs"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Isolated migrated roles, strict schema revision and restricted scope selection pass.",
+      "remaining": "Original-install lineage check on an independently approved protected copy remains open.",
+      "current_evidence": [
+        "receipts/postgres-roles.json",
+        "receipts/postgres-scope-counts.json"
+      ],
+      "required_criteria": [
+        "Missing critical scope FK is detected.",
+        "Existing IDs, approvals, provenance, artifacts and budgets preserved.",
+        "Unsafe downgrade with unrepresentable records refuses before data loss.",
+        "Standalone migration refuses running writers."
+      ]
+    },
+    {
+      "id": "QA-07",
+      "milestone": "M8",
+      "title": "Extend native crash and unknown-effect recovery tests",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "postgres",
+        "docker"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Isolated native and offline export process exits plus recovery and restart cases pass.",
+      "remaining": "Complete profile portability and separately reviewed operational scenario evidence.",
+      "current_evidence": [
+        "receipts/postgres-recovery-counts.json",
+        "receipts/postgres-m4-recovery-counts.json"
+      ],
+      "required_criteria": [
+        "Old lease holder cannot commit after reassignment.",
+        "Unknown provider/external effect is not silently retried.",
+        "Repeated event cannot double charge or elevate permission.",
+        "Cancellation defines a no-new-dispatch boundary."
+      ]
+    },
+    {
+      "id": "REL-01",
+      "milestone": "M8",
+      "title": "Execute real native model compatibility and user acceptance",
+      "status": "not_started",
+      "wave": 2,
+      "blocked_by": [
+        "GATE-02",
+        "OPS-01"
+      ],
+      "gates": [
+        "live-model",
+        "browser",
+        "api-scope",
+        "docs"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": [
+        "Each claimed model combination has exact-revision real run/output/review evidence.",
+        "Quoted/reserved/reported/settled costs remain distinguished.",
+        "Keyless/fixture tests are labeled independently.",
+        "Missing provider access leaves that support claim unverified."
+      ]
+    },
+    {
+      "id": "REL-02",
+      "milestone": "M8",
+      "title": "Verify candidate provenance dependency scans and licensing",
+      "status": "not_started",
+      "wave": 2,
+      "blocked_by": [
+        "QA-06"
+      ],
+      "gates": [
+        "api-unit",
+        "docker",
+        "docs"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": [
+        "Candidate image evidence resolves to the intended source and digest.",
+        "Missing/invalid provenance or required scan cannot be called passing.",
+        "License/NOTICE changes cover actual redistributed dependencies/assets.",
+        "Scan success is not described as a comprehensive security audit."
+      ]
+    },
+    {
+      "id": "OPS-05",
+      "milestone": "M8",
+      "title": "Add correlated native execution traces with first-party inspection",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "postgres"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Run history and previous cursor handling exercised in scoped API and frontend tests.",
+      "remaining": "Complete operator-facing telemetry and retention acceptance across required roles.",
+      "current_evidence": [
+        "receipts/m3-m8-api-counts.json"
+      ],
+      "required_criteria": [
+        "One native outcome can be traced across processes.",
+        "Retry attempts link to prior attempt without overwriting evidence.",
+        "Telemetry failure cannot repeat a tool effect.",
+        "Product Run inspection works without external collector."
+      ]
+    },
+    {
+      "id": "OPS-06",
+      "milestone": "M8",
+      "title": "Unify worker inventory and add bounded operational metrics",
+      "status": "in_progress",
+      "wave": 2,
+      "blocked_by": [
+        "OPS-05"
+      ],
+      "gates": [
+        "api-unit",
+        "docker",
+        "api-scope"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": [
+        "New/removed worker reconciles consistently across process registry and reports.",
+        "Stalled lease and queue age cause actionable alert.",
+        "Missing observation cannot clear unresolved reservation warning.",
+        "Metrics cannot disclose tenant content or identifiers."
+      ]
+    },
+    {
+      "id": "OPS-07",
+      "milestone": "M8",
+      "title": "Enforce workload quotas and fair native admission",
+      "status": "in_progress",
+      "wave": 2,
+      "blocked_by": [
+        "OPS-01"
+      ],
+      "gates": [
+        "api-unit",
+        "postgres",
+        "docker"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": [
+        "Concurrent jobs cannot exceed hard scoped limits.",
+        "One workspace does not indefinitely monopolize workers.",
+        "Cancellation releases only reversible resources.",
+        "Unknown effects remain accounted and are not retried to bypass limits."
+      ]
+    },
+    {
+      "id": "OPS-09",
+      "milestone": "M8",
+      "title": "Define bounded retention and scoped archive/export lifecycle",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "postgres",
+        "docs"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Retention archive/restore history, corrupted archive receipt denial and workspace-scope query fixtures pass. Native API restart and Docker recovery preserve existing provenance. No operational purge.",
+      "remaining": "Exact dry-run versus apply, cross-private ownership/export and readable provenance across the required restricted PostgreSQL retention lifecycle still need a consolidated acceptance receipt.",
+      "current_evidence": [
+        "receipts/preview-postgres.json",
+        "receipts/postgres-recovery-counts.json",
+        "receipts/baseline-hosted.json",
+        "receipts/baseline-hosted-counts.json",
+        "receipts/m3-m8-api-counts.json"
+      ],
+      "required_criteria": [
+        "Dry-run changes no stored content.",
+        "Deletion/export cannot cross workspace or private ownership.",
+        "Provenance remains readable according to retention policy.",
+        "Irreversible purge and backup retention limitations are explicit."
+      ]
+    },
+    {
+      "id": "OPS-10",
+      "milestone": "M8",
+      "title": "Add protected audit retention and export durability policy",
+      "status": "in_progress",
+      "wave": 3,
+      "blocked_by": [
+        "OPS-06"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "docs"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": [
+        "Export remains workspace/action scoped and audited.",
+        "Sink outage does not silently erase authoritative audit events.",
+        "No credentials or unnecessary payload body exported.",
+        "Retention never deletes required active incident/review evidence without policy."
+      ]
+    },
+    {
+      "id": "QA-08",
+      "milestone": "M8",
+      "title": "Measure supported-host capacity and recovery performance",
+      "status": "in_progress",
+      "wave": 1,
+      "blocked_by": [],
+      "gates": [
+        "postgres",
+        "docker",
+        "browser"
+      ],
+      "disposition": "PARTIAL",
+      "scope": "Synthetic capacity validator and two 16-client HTTP rehearsals pass against restricted PostgreSQL. Each run produced 25 tasks and exactly 25 create events; the second ran after API restart in a separate workspace. Hosted isolated Docker backup, restore and capacity job also passed.",
+      "remaining": "Independent review against the complete stated deployment capacity and restore criteria remains open.",
+      "current_evidence": [
+        "receipts/m3-m8-scripts-counts.json",
+        "receipts/baseline-hosted.json",
+        "receipts/capacity-local.json",
+        "receipts/baseline-hosted-counts.json"
+      ],
+      "required_criteria": [
+        "Results include raw counts and environment identity.",
+        "No stranded reservations or cross-scope output under concurrent workload.",
+        "Queue wait and recovery times meet the subsequently accepted threshold.",
+        "Idle worker heartbeat alone does not satisfy useful-outcome benchmark."
+      ]
+    },
+    {
+      "id": "E-OPS-01",
+      "milestone": "M8",
+      "title": "Native protocol/registry/release trace and audit correlation, retention and bounded export",
+      "status": "in_progress",
+      "wave": 12,
+      "blocked_by": [
+        "E-GATE-03",
+        "OPS-05",
+        "OPS-10"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "postgres"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Correlate actual receipts without raw token/payload leaks; tenant isolation; bounded cardinality"
+    },
+    {
+      "id": "E-OPS-02",
+      "milestone": "M8",
+      "title": "Restore/migrate typed repository refs and registry artifacts; verify consistency with current secret and identity policy",
+      "status": "in_progress",
+      "wave": 7,
+      "blocked_by": [
+        "E-REL-02",
+        "QA-06"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "postgres"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Restore interrupted activation, old schema, missing artifact and revoked membership; no resurrection"
+    },
+    {
+      "id": "E-OPS-03",
+      "milestone": "M8",
+      "title": "Private signed packages and optional distribution adapter (evaluate OCI format)",
+      "status": "in_progress",
+      "wave": 9,
+      "blocked_by": [
+        "E-GIT-01",
+        "E-REG-03",
+        "REL-02"
+      ],
+      "gates": [
+        "api-unit",
+        "api-scope",
+        "postgres"
+      ],
+      "disposition": "BLOCKED",
+      "scope": "Dependency acceptance remains open. No independent card acceptance run.",
+      "current_evidence": [],
+      "required_criteria": "Verify signature/provenance, trust rotation and quarantine; no mandatory external registry"
+    }
+  ]
+}

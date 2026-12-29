@@ -1,0 +1,36 @@
+{
+  "build": {
+    "source_commit": "cfffa4ce7a0a1e76d666ffaadc4290c829040ace",
+    "source_tree": "5e34c4f94f0123a948c5bc4372671ed3cba14112",
+    "index_sha256": "f387acf2345acb2f790b065c6d319ee34f74f3962d07029e9b46095482b9be71",
+    "database": "isolated synthetic fixture",
+    "version": "0150_retention_events"
+  },
+  "asset_sha256": {
+    "/assets/index-DPjPGyt7.js": "711b9cd825c5b754d7e4913a49370d34800fd5e0de8f5b35ed72ccb262bc0190",
+    "/assets/index-C-8_I_sR.css": "dedc0d5a9c51cc544000b28d469d091dc8af7ca237f5fa338553e4ac06729948"
+  },
+  "reads": {
+    "populated": {
+      "http_status": 200,
+      "scope_match": true,
+      "home_object": true,
+      "task_total": 2
+    },
+    "empty": {
+      "http_status": 200,
+      "scope_match": true,
+      "home_object": true,
+      "task_total": 0
+    }
+  },
+  "port": 5194,
+  "source_clean": true,
+  "lock_sha256": {
+    "web": "e9c476636bdaa6e7facb8ee834675c964b717acc4df4edd2a3ba2fb4ce84914b"
+  },
+  "restart_fixture_same": true,
+  "api_role": "agentic_company_api",
+  "postgres_version": "17.12",
+  "stopped": true
+}

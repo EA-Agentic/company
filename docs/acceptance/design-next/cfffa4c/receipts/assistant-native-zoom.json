@@ -1,0 +1,1070 @@
+[
+  {
+    "case": "browser-zoom-200",
+    "theme": "light",
+    "zoom_requested": 2,
+    "environment": "actual Chrome page zoom",
+    "before_attachment": {
+      "width": 683,
+      "height": 406,
+      "dpr": 2,
+      "visual": {
+        "width": 675.5,
+        "height": 406.5,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "room": "215px",
+      "textarea": {
+        "x": 29,
+        "y": 291.4921875,
+        "width": 610,
+        "height": 52,
+        "bottom": 343.4921875,
+        "right": 639
+      },
+      "save": {
+        "x": 504.6015625,
+        "y": 352.4921875,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 392.4921875,
+        "right": 639
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 643.5,
+        "height": 215,
+        "bottom": 398,
+        "right": 659.5
+      },
+      "transcript": {
+        "x": 17,
+        "y": 169.4921875,
+        "width": 634,
+        "height": 64,
+        "bottom": 233.4921875,
+        "right": 651
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 119,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 749,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "after_attachment": {
+      "width": 683,
+      "height": 406,
+      "dpr": 2,
+      "visual": {
+        "width": 675.5,
+        "height": 406.5,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "room": "215px",
+      "textarea": {
+        "x": 29,
+        "y": 204.4921875,
+        "width": 610,
+        "height": 52,
+        "bottom": 256.4921875,
+        "right": 639
+      },
+      "save": {
+        "x": 504.6015625,
+        "y": 352.0859375,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 392.0859375,
+        "right": 639
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 643.5,
+        "height": 215,
+        "bottom": 398,
+        "right": 659.5
+      },
+      "transcript": {
+        "x": 17,
+        "y": 82.4921875,
+        "width": 634,
+        "height": 64,
+        "bottom": 146.4921875,
+        "right": 651
+      },
+      "attachments": {
+        "x": 29,
+        "y": 261.4921875,
+        "width": 467.6015625,
+        "height": 56,
+        "bottom": 317.4921875,
+        "right": 496.6015625
+      },
+      "attachmentRemove": {
+        "x": 206.2734375,
+        "y": 267.4921875,
+        "width": 36,
+        "height": 44,
+        "bottom": 311.4921875,
+        "right": 242.2734375
+      },
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 206,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 749,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "capture": "browser-zoom-200-light.png",
+    "sha256": "05bb944bb72f8687ba2c3f5b3a4fe77784dc49b633acb64a45f54410947b9ae4",
+    "keyboard_save": {
+      "width": 683,
+      "height": 406,
+      "dpr": 2,
+      "visual": {
+        "width": 675.5,
+        "height": 406.5,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "room": "215px",
+      "textarea": {
+        "x": 29,
+        "y": 204.4921875,
+        "width": 610,
+        "height": 52,
+        "bottom": 256.4921875,
+        "right": 639
+      },
+      "save": {
+        "x": 504.6015625,
+        "y": 352.0859375,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 392.0859375,
+        "right": 639
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 643.5,
+        "height": 215,
+        "bottom": 398,
+        "right": 659.5
+      },
+      "transcript": {
+        "x": 17,
+        "y": 82.4921875,
+        "width": 634,
+        "height": 64,
+        "bottom": 146.4921875,
+        "right": 651
+      },
+      "attachments": {
+        "x": 29,
+        "y": 261.4921875,
+        "width": 467.6015625,
+        "height": 56,
+        "bottom": 317.4921875,
+        "right": 496.6015625
+      },
+      "attachmentRemove": {
+        "x": 206.2734375,
+        "y": 267.4921875,
+        "width": 36,
+        "height": 44,
+        "bottom": 311.4921875,
+        "right": 242.2734375
+      },
+      "textareaFocused": false,
+      "saveFocused": true,
+      "pointerHitsSave": true,
+      "panelScroll": 206,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 749,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "restored": {
+      "width": 1366,
+      "height": 813,
+      "dpr": 1,
+      "visual": {
+        "width": 1351,
+        "height": 813,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "room": "566px",
+      "textarea": {
+        "x": 289,
+        "y": 609.3125,
+        "width": 1013,
+        "height": 84,
+        "bottom": 693.3125,
+        "right": 1302
+      },
+      "save": {
+        "x": 1167.59375,
+        "y": 749.3125,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 789.3125,
+        "right": 1302
+      },
+      "panel": {
+        "x": 272,
+        "y": 238.3125,
+        "width": 1047,
+        "height": 566,
+        "bottom": 804.3125,
+        "right": 1319
+      },
+      "transcript": {
+        "x": 273,
+        "y": 373,
+        "width": 1045,
+        "height": 188.3125,
+        "bottom": 561.3125,
+        "right": 1318
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 0,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 741,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "attachment_and_draft_roundtrip": true,
+    "errors": [],
+    "status": "PASS"
+  },
+  {
+    "case": "browser-zoom-400",
+    "theme": "light",
+    "zoom_requested": 4,
+    "environment": "actual Chrome page zoom",
+    "before_attachment": {
+      "width": 341,
+      "height": 203,
+      "dpr": 4,
+      "visual": {
+        "width": 337.75,
+        "height": 203.25,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 173,
+      "room": "195px",
+      "textarea": {
+        "x": 29,
+        "y": 143.04296875,
+        "width": 276,
+        "height": 52,
+        "bottom": 195.04296875,
+        "right": 305
+      },
+      "save": {
+        "x": 170.6015625,
+        "y": 204.04296875,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 244.04296875,
+        "right": 305
+      },
+      "panel": {
+        "x": 16,
+        "y": 10,
+        "width": 305.75,
+        "height": 195,
+        "bottom": 205,
+        "right": 321.75
+      },
+      "transcript": {
+        "x": 17,
+        "y": 21.04296875,
+        "width": 300,
+        "height": 64,
+        "bottom": 85.04296875,
+        "right": 317
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": false,
+      "panelScroll": 119.25,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": false,
+      "transcriptPresent": true
+    },
+    "after_attachment": {
+      "width": 341,
+      "height": 203,
+      "dpr": 4,
+      "visual": {
+        "width": 337.75,
+        "height": 203.25,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 173,
+      "room": "195px",
+      "textarea": {
+        "x": 29,
+        "y": 143.04296875,
+        "width": 276,
+        "height": 52,
+        "bottom": 195.04296875,
+        "right": 305
+      },
+      "save": {
+        "x": 170.6015625,
+        "y": 327.8359375,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 367.8359375,
+        "right": 305
+      },
+      "panel": {
+        "x": 16,
+        "y": 10,
+        "width": 305.75,
+        "height": 195,
+        "bottom": 205,
+        "right": 321.75
+      },
+      "transcript": {
+        "x": 17,
+        "y": 21.04296875,
+        "width": 300,
+        "height": 64,
+        "bottom": 85.04296875,
+        "right": 317
+      },
+      "attachments": {
+        "x": 29,
+        "y": 200.04296875,
+        "width": 133.6015625,
+        "height": 56,
+        "bottom": 256.04296875,
+        "right": 162.6015625
+      },
+      "attachmentRemove": {
+        "x": 119.6015625,
+        "y": 206.04296875,
+        "width": 36,
+        "height": 44,
+        "bottom": 250.04296875,
+        "right": 155.6015625
+      },
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": false,
+      "panelScroll": 119.25,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": false,
+      "transcriptPresent": true
+    },
+    "capture": "browser-zoom-400-light.png",
+    "sha256": "2f0246fb63de4a610623f7e285174938febce450cb2db8b08e18459fca1e585e",
+    "keyboard_save": {
+      "width": 341,
+      "height": 203,
+      "dpr": 4,
+      "visual": {
+        "width": 337.75,
+        "height": 203.25,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 174,
+      "room": "195px",
+      "textarea": {
+        "x": 29,
+        "y": -29.70703125,
+        "width": 276,
+        "height": 52,
+        "bottom": 22.29296875,
+        "right": 305
+      },
+      "save": {
+        "x": 170.6015625,
+        "y": 155.0859375,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 195.0859375,
+        "right": 305
+      },
+      "panel": {
+        "x": 16,
+        "y": 9,
+        "width": 305.75,
+        "height": 195,
+        "bottom": 204,
+        "right": 321.75
+      },
+      "transcript": {
+        "x": 17,
+        "y": -151.70703125,
+        "width": 300,
+        "height": 64,
+        "bottom": -87.70703125,
+        "right": 317
+      },
+      "attachments": {
+        "x": 29,
+        "y": 27.29296875,
+        "width": 133.6015625,
+        "height": 56,
+        "bottom": 83.29296875,
+        "right": 162.6015625
+      },
+      "attachmentRemove": {
+        "x": 119.6015625,
+        "y": 33.29296875,
+        "width": 36,
+        "height": 44,
+        "bottom": 77.29296875,
+        "right": 155.6015625
+      },
+      "textareaFocused": false,
+      "saveFocused": true,
+      "pointerHitsSave": true,
+      "panelScroll": 291,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": false,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "restored": {
+      "width": 1366,
+      "height": 813,
+      "dpr": 1,
+      "visual": {
+        "width": 1351,
+        "height": 813,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "room": "566px",
+      "textarea": {
+        "x": 289,
+        "y": 609.3125,
+        "width": 1013,
+        "height": 84,
+        "bottom": 693.3125,
+        "right": 1302
+      },
+      "save": {
+        "x": 1167.59375,
+        "y": 749.3125,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 789.3125,
+        "right": 1302
+      },
+      "panel": {
+        "x": 272,
+        "y": 238.3125,
+        "width": 1047,
+        "height": 566,
+        "bottom": 804.3125,
+        "right": 1319
+      },
+      "transcript": {
+        "x": 273,
+        "y": 373,
+        "width": 1045,
+        "height": 188.3125,
+        "bottom": 561.3125,
+        "right": 1318
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 0,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 741,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "attachment_and_draft_roundtrip": true,
+    "errors": [],
+    "status": "PASS"
+  },
+  {
+    "case": "browser-zoom-200",
+    "theme": "dark",
+    "zoom_requested": 2,
+    "environment": "actual Chrome page zoom",
+    "before_attachment": {
+      "width": 683,
+      "height": 406,
+      "dpr": 2,
+      "visual": {
+        "width": 675.5,
+        "height": 406.5,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "room": "215px",
+      "textarea": {
+        "x": 29,
+        "y": 291.4921875,
+        "width": 610,
+        "height": 52,
+        "bottom": 343.4921875,
+        "right": 639
+      },
+      "save": {
+        "x": 504.6015625,
+        "y": 352.4921875,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 392.4921875,
+        "right": 639
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 643.5,
+        "height": 215,
+        "bottom": 398,
+        "right": 659.5
+      },
+      "transcript": {
+        "x": 17,
+        "y": 169.4921875,
+        "width": 634,
+        "height": 64,
+        "bottom": 233.4921875,
+        "right": 651
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 119,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 749,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "after_attachment": {
+      "width": 683,
+      "height": 406,
+      "dpr": 2,
+      "visual": {
+        "width": 675.5,
+        "height": 406.5,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "room": "215px",
+      "textarea": {
+        "x": 29,
+        "y": 204.4921875,
+        "width": 610,
+        "height": 52,
+        "bottom": 256.4921875,
+        "right": 639
+      },
+      "save": {
+        "x": 504.6015625,
+        "y": 352.0859375,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 392.0859375,
+        "right": 639
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 643.5,
+        "height": 215,
+        "bottom": 398,
+        "right": 659.5
+      },
+      "transcript": {
+        "x": 17,
+        "y": 82.4921875,
+        "width": 634,
+        "height": 64,
+        "bottom": 146.4921875,
+        "right": 651
+      },
+      "attachments": {
+        "x": 29,
+        "y": 261.4921875,
+        "width": 467.6015625,
+        "height": 56,
+        "bottom": 317.4921875,
+        "right": 496.6015625
+      },
+      "attachmentRemove": {
+        "x": 206.2734375,
+        "y": 267.4921875,
+        "width": 36,
+        "height": 44,
+        "bottom": 311.4921875,
+        "right": 242.2734375
+      },
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 206,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 749,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "capture": "browser-zoom-200-dark.png",
+    "sha256": "9933fb311716b495f77801017531b364daf8be7d4d5322218eea421ddc34d7b7",
+    "keyboard_save": {
+      "width": 683,
+      "height": 406,
+      "dpr": 2,
+      "visual": {
+        "width": 675.5,
+        "height": 406.5,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "room": "215px",
+      "textarea": {
+        "x": 29,
+        "y": 204.4921875,
+        "width": 610,
+        "height": 52,
+        "bottom": 256.4921875,
+        "right": 639
+      },
+      "save": {
+        "x": 504.6015625,
+        "y": 352.0859375,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 392.0859375,
+        "right": 639
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 643.5,
+        "height": 215,
+        "bottom": 398,
+        "right": 659.5
+      },
+      "transcript": {
+        "x": 17,
+        "y": 82.4921875,
+        "width": 634,
+        "height": 64,
+        "bottom": 146.4921875,
+        "right": 651
+      },
+      "attachments": {
+        "x": 29,
+        "y": 261.4921875,
+        "width": 467.6015625,
+        "height": 56,
+        "bottom": 317.4921875,
+        "right": 496.6015625
+      },
+      "attachmentRemove": {
+        "x": 206.2734375,
+        "y": 267.4921875,
+        "width": 36,
+        "height": 44,
+        "bottom": 311.4921875,
+        "right": 242.2734375
+      },
+      "textareaFocused": false,
+      "saveFocused": true,
+      "pointerHitsSave": true,
+      "panelScroll": 206,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 749,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "restored": {
+      "width": 1366,
+      "height": 813,
+      "dpr": 1,
+      "visual": {
+        "width": 1351,
+        "height": 813,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "room": "566px",
+      "textarea": {
+        "x": 289,
+        "y": 609.3125,
+        "width": 1013,
+        "height": 84,
+        "bottom": 693.3125,
+        "right": 1302
+      },
+      "save": {
+        "x": 1167.59375,
+        "y": 749.3125,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 789.3125,
+        "right": 1302
+      },
+      "panel": {
+        "x": 272,
+        "y": 238.3125,
+        "width": 1047,
+        "height": 566,
+        "bottom": 804.3125,
+        "right": 1319
+      },
+      "transcript": {
+        "x": 273,
+        "y": 373,
+        "width": 1045,
+        "height": 188.3125,
+        "bottom": 561.3125,
+        "right": 1318
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 0,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 741,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "attachment_and_draft_roundtrip": true,
+    "errors": [],
+    "status": "PASS"
+  },
+  {
+    "case": "browser-zoom-400",
+    "theme": "dark",
+    "zoom_requested": 4,
+    "environment": "actual Chrome page zoom",
+    "before_attachment": {
+      "width": 341,
+      "height": 203,
+      "dpr": 4,
+      "visual": {
+        "width": 337.75,
+        "height": 203.25,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 173,
+      "room": "195px",
+      "textarea": {
+        "x": 29,
+        "y": 143.04296875,
+        "width": 276,
+        "height": 52,
+        "bottom": 195.04296875,
+        "right": 305
+      },
+      "save": {
+        "x": 170.6015625,
+        "y": 204.04296875,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 244.04296875,
+        "right": 305
+      },
+      "panel": {
+        "x": 16,
+        "y": 10,
+        "width": 305.75,
+        "height": 195,
+        "bottom": 205,
+        "right": 321.75
+      },
+      "transcript": {
+        "x": 17,
+        "y": 21.04296875,
+        "width": 300,
+        "height": 64,
+        "bottom": 85.04296875,
+        "right": 317
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": false,
+      "panelScroll": 119.25,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": false,
+      "transcriptPresent": true
+    },
+    "after_attachment": {
+      "width": 341,
+      "height": 203,
+      "dpr": 4,
+      "visual": {
+        "width": 337.75,
+        "height": 203.25,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 173,
+      "room": "195px",
+      "textarea": {
+        "x": 29,
+        "y": 143.04296875,
+        "width": 276,
+        "height": 52,
+        "bottom": 195.04296875,
+        "right": 305
+      },
+      "save": {
+        "x": 170.6015625,
+        "y": 327.8359375,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 367.8359375,
+        "right": 305
+      },
+      "panel": {
+        "x": 16,
+        "y": 10,
+        "width": 305.75,
+        "height": 195,
+        "bottom": 205,
+        "right": 321.75
+      },
+      "transcript": {
+        "x": 17,
+        "y": 21.04296875,
+        "width": 300,
+        "height": 64,
+        "bottom": 85.04296875,
+        "right": 317
+      },
+      "attachments": {
+        "x": 29,
+        "y": 200.04296875,
+        "width": 133.6015625,
+        "height": 56,
+        "bottom": 256.04296875,
+        "right": 162.6015625
+      },
+      "attachmentRemove": {
+        "x": 119.6015625,
+        "y": 206.04296875,
+        "width": 36,
+        "height": 44,
+        "bottom": 250.04296875,
+        "right": 155.6015625
+      },
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": false,
+      "panelScroll": 119.25,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": false,
+      "transcriptPresent": true
+    },
+    "capture": "browser-zoom-400-dark.png",
+    "sha256": "ed1e770e932ca489cfed5c5d172a565dd2abc42ba08fc926d3bcc3317299f238",
+    "keyboard_save": {
+      "width": 341,
+      "height": 203,
+      "dpr": 4,
+      "visual": {
+        "width": 337.75,
+        "height": 203.25,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 174,
+      "room": "195px",
+      "textarea": {
+        "x": 29,
+        "y": -29.70703125,
+        "width": 276,
+        "height": 52,
+        "bottom": 22.29296875,
+        "right": 305
+      },
+      "save": {
+        "x": 170.6015625,
+        "y": 155.0859375,
+        "width": 134.3984375,
+        "height": 40,
+        "bottom": 195.0859375,
+        "right": 305
+      },
+      "panel": {
+        "x": 16,
+        "y": 9,
+        "width": 305.75,
+        "height": 195,
+        "bottom": 204,
+        "right": 321.75
+      },
+      "transcript": {
+        "x": 17,
+        "y": -151.70703125,
+        "width": 300,
+        "height": 64,
+        "bottom": -87.70703125,
+        "right": 317
+      },
+      "attachments": {
+        "x": 29,
+        "y": 27.29296875,
+        "width": 133.6015625,
+        "height": 56,
+        "bottom": 83.29296875,
+        "right": 162.6015625
+      },
+      "attachmentRemove": {
+        "x": 119.6015625,
+        "y": 33.29296875,
+        "width": 36,
+        "height": 44,
+        "bottom": 77.29296875,
+        "right": 155.6015625
+      },
+      "textareaFocused": false,
+      "saveFocused": true,
+      "pointerHitsSave": true,
+      "panelScroll": 291,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": false,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "restored": {
+      "width": 1366,
+      "height": 813,
+      "dpr": 1,
+      "visual": {
+        "width": 1351,
+        "height": 813,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "room": "566px",
+      "textarea": {
+        "x": 289,
+        "y": 609.3125,
+        "width": 1013,
+        "height": 84,
+        "bottom": 693.3125,
+        "right": 1302
+      },
+      "save": {
+        "x": 1167.59375,
+        "y": 749.3125,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 789.3125,
+        "right": 1302
+      },
+      "panel": {
+        "x": 272,
+        "y": 238.3125,
+        "width": 1047,
+        "height": 566,
+        "bottom": 804.3125,
+        "right": 1319
+      },
+      "transcript": {
+        "x": 273,
+        "y": 373,
+        "width": 1045,
+        "height": 188.3125,
+        "bottom": 561.3125,
+        "right": 1318
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 0,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 741,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "attachment_and_draft_roundtrip": true,
+    "errors": [],
+    "status": "PASS"
+  }
+]
