@@ -8,3 +8,5 @@
 .task-dependency-stage li:focus-within {box-shadow:inset 3px 0 var(--ux-accent)}
 .task-dependency-controls button[aria-pressed=true] {background:var(--ux-selection);color:var(--ux-accent)}
 .task-dependency-note {max-width:var(--ux-reading)}
+
+.task-dependency-stages:focus-visible {outline:3px solid var(--ux-focus);outline-offset:-3px}

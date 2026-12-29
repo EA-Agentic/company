@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {api,ApiError,type MissionDocument,type DocumentPage,type DocumentSourcePage,type DocumentCreate,type DocumentDecision,type DocumentReview} from './api';
+import {matchesReviewHistory} from './reviewEvidence';
 import {useAccess,ActionButton,ActionForm} from './Access';
 import {readContextVersion} from './pendingReads';
 import {UiButton,UiBadge} from './ui/Primitives';
@@ -187,9 +188,8 @@ function DocumentDetail({document:doc,onRefresh,onRecorded}:{document:MissionDoc
     try{
       const result=await api.missionDocumentReviews(doc.workspace_id,doc.mission_id,doc.id);
       if(!current())return;
-      if(result.items.some(row=>row.expected_revision!==doc.revision||row.artifact_sha256!==doc.content_sha256))
+      if(!matchesReviewHistory(doc,result.items))
         throw new Error('Review history differs from the recorded revision.');
-      if((result.items.at(-1)?.review_version??0)!==doc.review_version)throw new Error('Review version changed.');
       setReviews(result.items);
     }catch(cause){if(current()){setPreview(null);setMustRefresh(true);setError(cause instanceof Error?cause.message:'Review history unavailable.');}}
     finally{if(seq===ticket.current){running.current=false;setBusy(false);}}
@@ -205,7 +205,10 @@ function DocumentDetail({document:doc,onRefresh,onRecorded}:{document:MissionDoc
     const seq=++ticket.current,context=readContextVersion(),current=()=>seq===ticket.current&&context===readContextVersion();
     running.current=true;setBusy(true);setError('');
     try{
-      await api.reviewMissionDocument(doc.workspace_id,doc.mission_id,doc.id,{...payload,request_id:requestId.current.id});
+      const recorded=await api.reviewMissionDocument(doc.workspace_id,doc.mission_id,doc.id,{...payload,request_id:requestId.current.id});
+      if(!current())return;
+      if(!recorded.id||recorded.review_version!==doc.review_version+1||recorded.decision!==payload.decision)
+        throw new ApiError(409,'Decision receipt changed. Refresh the document to check the recorded result.');
       if(current()){setPreview(null);setReviews(null);setChoice('');setFeedback('');setMustRefresh(true);onRecorded();}
     }catch(cause){if(current()){
       setError(cause instanceof Error?cause.message:'Review was not recorded.');

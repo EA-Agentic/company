@@ -45,13 +45,17 @@ uvicorn.run(create_app(sys.argv[1]), fd=int(sys.argv[2]), access_log=False, log_
 
 
 def snapshot(lines, run_id, state):
-    event_id = next(lines).removeprefix("id: ")
+    header = next(lines)
+    assert header.startswith("id: ")
+    event_id = header.removeprefix("id: ")
     raw = next(lines)
     assert raw.startswith("data: ") and "DO_NOT_EXPORT" not in raw
     event = json.loads(raw[6:])
     assert set(event) == {"type", "snapshot"} and event["type"] == "STATE_SNAPSHOT"
     item = event["snapshot"]
     assert set(item) == {"runId", "runVersion", "state", "reason", "occurredAt", "cursor"}
+    assert type(item["cursor"]) is int and item["cursor"] > 0
+    assert type(item["runVersion"]) is int and item["runVersion"] > 0
     assert item["runId"] == run_id and item["state"] == state
     assert event_id == f"{run_id}:{item['cursor']}" and next(lines) == ""
     return event_id

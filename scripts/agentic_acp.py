@@ -272,6 +272,8 @@ class Adapter:
         """Read only the exact admitted proposal. Stopping observation does not cancel native work."""
         previous = None
         observed_digests = {}
+        last_version = 0
+        observed_path = None
         for attempt in range(6):
             if stop.wait(1 if attempt else 0):
                 break
@@ -279,6 +281,11 @@ class Adapter:
             if stop.is_set():
                 break
             self.check_task(value)
+            if value["task_version"] < last_version or (
+                    observed_path is not None and value["file_path"] != observed_path):
+                raise RpcFailure(-32603, "Task version or file changed. Inspect the native status.")
+            last_version = value["task_version"]
+            observed_path = value["file_path"]
             item = value.get("proposal")
             if not item or item["id"] != patch_id:
                 raise RpcFailure(-32603, "Proposal changed. Inspect the exact native status.")

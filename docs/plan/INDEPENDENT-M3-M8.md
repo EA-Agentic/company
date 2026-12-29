@@ -154,3 +154,22 @@ Codex Local should run the verification assignment above on the exact merged tre
 ## Integrated Codex verification on cfffa4c
 
 The [independent acceptance packet](../acceptance/design-next/cfffa4c/README.md) records the exact source and tree, 16 dependency-ready cards and 49 dependency-blocked cards. Local namespace denial keeps the signed CAP-03 capture open. Scoped checks on the other 15 cards have observed evidence; the canonical 171-card ledger did not change.
+
+## Independent follow-up after #303
+
+Base a4ab417242b499eabc389e2257cefcdacad7601e. This pass retains the [65 dispositions](../acceptance/design-next/cfffa4c/independent-m3-m8.json) and the [design evidence](../acceptance/design-next/cca3945/README.md). Historical captures belong to their recorded builds. Source changes do not promote gates.
+
+| Scope | New checks and Local assignment |
+| --- | --- |
+| M3 UX-22 | Inject foreign Team and Agent rows into the roster fixture. Verify search, totals, map and inspector only show the current workspace. |
+| M4 CAP-03 | On an approved isolated host retain downloaded PNGs separately from UI captures. Compare the receipt digest for all six downloads. Leave blocked if the sandbox is unavailable. |
+| M5 E-VER-06 and E-UX-01 | Change current Agent version between pages. Verify withdrawal on mixed pointers, malformed references and duplicate active revisions. |
+| M6 E-INT-03 and E-INT-04 | Exercise stale task versions and changed file paths under ACP watch. Verify AG-UI framing, cursor types and revoked replay across processes. Independent IDE and multi-host evidence remains open. |
+| M7 CTX-02 and CTX-04 | Reject invalid summary token counts and blank scenarios. Confirm incomplete comparisons have no passing badges. Live quality and independent promotion remain open. |
+| M8 OPS-04 and QA-08 | Use disposable backup and capacity fixtures. Match the retained pre-backup sample against the restored report and reject invalid replay timings. OPS-01, OPS-02, OPS-05, OPS-09, QA-06 and QA-07 retain the earlier verification assignments. |
+| P07 DSN-02-08, DSN-05-04 | Check both directions of the prerequisite list with keyboard, zoom, missing references and a foreign owner. No inferred completion. |
+| DSN-05-02 | Jump between board columns in both themes. Verify keyboard focus and the exact filtered task set. Return to List. |
+| DSN-05-05 and DSN-05-06 | Replace review evidence at the same route. Return focus to the queue summary. Check document review order, decision, version and digest mismatches. Do not retry an uncertain decision automatically. |
+| DSN-06-05 and DSN-11-06 | Check incomplete evaluation labels and run python scripts/p07_status.py. Compare pending IDs to the ledger. Record user review separately. |
+
+Codex Local should fetch merged develop in a separate worktree, record commit and tree, run the earlier verification assignment and [draft revalidation](../design/next/P07-DRAFT-REFRESH.md), and cover the table above. Save sanitized results for the tested tree on an evidence PR. Keep original data, credentials, volumes, the USD 0.019815 reservation and historical evidence intact. No paid calls, production deployment, main promotion or sandbox changes. Roll back by reverting the scoped integration commit on a branch off develop and running CI again. No schema or data migration is included.

@@ -121,7 +121,10 @@ def test_capacity_receipt_rejects_partial_batches_and_misordered_percentiles():
     metrics = {"parallel_clients": 16, "durable_tasks": 25, "creation_events": 25,
                "same_key_posts": sample, "distinct_posts": sample,
                "authenticated_reads": {**sample, "count": 96}}
-    report = rehearsal.capacity_receipt(metrics)
+    report = rehearsal.matched_capacity(metrics, {**metrics, "post_restore_replay": {}})
+    changed = {**metrics, "distinct_posts": {**sample, "max_ms": 4}}
+    with pytest.raises(ValueError, match="differs from the original"):
+        rehearsal.matched_capacity(metrics, changed)
     assert "private-fixture" not in json.dumps(report)
     for change in ({"requests_per_second": 0}, {"count": 95}, {"max_ms": 1}, {"p50_ms": True}, {"p95_ms": float("nan")}):
         with pytest.raises(ValueError):

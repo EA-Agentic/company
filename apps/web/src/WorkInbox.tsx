@@ -52,6 +52,7 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
     const savedPosition = position?.current;
     const returnPosition = savedPosition && savedPosition.scope === cacheKey && savedPosition.context === readContextVersion() ? savedPosition : null;
     const viewKey = 'agentic_company:work-view:' + cacheKey;
+    const boardId = useId();
     const tagsListId = useId();
     const filterPanelId = useId();
     const searchId = useId();
@@ -532,13 +533,24 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
         <div className="work-inbox-columns" aria-hidden="true"><span>Task</span><span>Owner</span><span>Status</span></div>
         <ul className="work-inbox-list" aria-busy={loading}>{items.map(workCard)}</ul>
       </div> :
+      <>
+      <label className="work-board-jump">Jump to column
+        <select value="" onChange={event=>{
+            const heading=document.getElementById(boardId+'-'+event.target.value);
+            heading?.focus({preventScroll:true});
+            heading?.scrollIntoView({block:'center',inline:'nearest'});
+        }}>
+          <option value="" disabled>Choose a column</option>
+          {boardColumns.map(([key,label])=><option key={key} value={key}>{label} ({items.filter(item=>workItemStatus(item).column===key).length})</option>)}
+        </select>
+      </label>
       <div className="work-board" tabIndex={0} aria-label="Task board" role="region" aria-busy={loading}>{boardColumns.map(([key, label]) => {
         const cards = items.filter(item => workItemStatus(item).column === key);
         return <section className="work-board-column" data-column={key} key={key} aria-label={label}>
-          <h3>{label} <span>{cards.length}</span></h3>
+          <h3 id={boardId+'-'+key} tabIndex={-1}>{label} <span>{cards.length}</span></h3>
           {cards.length ? <ul className="work-inbox-list">{cards.map(workCard)}</ul> : <p>No loaded tasks</p>}
         </section>;
-      })}</div>)}
+      })}</div></>)}
     {!error && cursor && <div className="work-inbox-pagination"><UiButton disabled={loading} onClick={() => void load(cursor)}>Load more work<Icon name="chevronDown" size={14}/></UiButton></div>}
   </section>;
 }

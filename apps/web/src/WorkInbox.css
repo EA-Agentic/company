@@ -375,3 +375,7 @@
 .work-board:focus-visible {outline-offset:-2px}
 .work-inbox-filter-bar:focus-within {border-color:var(--ux-control)}
 .work-inbox .work-inbox-projects {overflow-wrap:anywhere}
+
+.work-board-jump {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block:8px}
+.work-board-jump select {min-height:44px;max-width:100%}
+.work-board-column h3:focus-visible {outline:3px solid var(--ux-focus);outline-offset:2px}

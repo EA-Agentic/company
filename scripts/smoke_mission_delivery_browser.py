@@ -76,7 +76,7 @@ def run(browser, url, width, height, theme, output):
                                     reviewer="Reviewer", unresolved_criteria=["Check the notes"]))
             item.update(review_version=1, latest_review=dict(decision="request_changes",
                                                            feedback="Check the notes", review_version=1))
-            route.fulfill(json=item["latest_review"])
+            route.fulfill(status=201, json={"id": "493abff6-cd9d-4c28-ad86-18efc6426262", **item["latest_review"]})
         else:
             route.fallback()
 

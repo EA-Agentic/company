@@ -428,6 +428,8 @@ def replay_restored_capacity(target, workspace, request, expected_id, ids):
         return (time.monotonic() - started) * 1000
     with ThreadPoolExecutor(max_workers=16) as pool:
         timings = sorted(pool.map(replay, range(24)))
+    if any(not 0 <= ms < math.inf for ms in timings):
+        raise ValueError("Invalid restored replay timing")
     restored = api(target, "GET", path, 200, identity)
     assert {task["id"] for task in restored["items"]} == ids
     fixture = str(UUID(workspace))
@@ -687,6 +689,15 @@ def capacity_receipt(metrics):
     return result
 
 
+def matched_capacity(source, restored):
+    """Compare the recorded workload without exporting private driver fields."""
+    before = capacity_receipt(source)
+    after = capacity_receipt(restored)
+    if before != after:
+        raise ValueError("Restored workload differs from the original capacity sample")
+    return after
+
+
 def recovery_receipt(directory, revision, *, capacity):
     """Keep generated secrets, session records and backup bytes out of CI artifacts."""
     snapshot = validate_backup(directory / "snapshot")
@@ -731,7 +742,7 @@ def recovery_receipt(directory, revision, *, capacity):
     if capacity:
         report["checks"].extend(("watch_recovery", "expired_planner_claim", "bounded_http_concurrency"))
         metrics = json.loads((directory / "capacity-restored.json").read_text())
-        report["capacity"] = capacity_receipt(metrics)
+        report["capacity"] = matched_capacity(json.loads((directory / "capacity.json").read_text()), metrics)
         replay = metrics["post_restore_replay"]
         if (not isinstance(replay, dict) or type(replay.get("requests")) is not int or replay["requests"] != 24
                 or any(type(replay.get(k)) not in (int, float) for k in ("p95_ms", "max_ms"))
