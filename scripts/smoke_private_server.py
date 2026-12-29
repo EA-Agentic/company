@@ -15,6 +15,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import secrets
 import socket
 import subprocess
@@ -393,6 +394,8 @@ def capacity_check(deployment, workspace, identity):
             completed = list(pool.map(measure, bodies))
         duration = time.monotonic() - started
         latencies = sorted(ms for _, ms in completed)
+        if not 0 < duration < math.inf or any(not 0 <= ms < math.inf for ms in latencies):
+            raise ValueError("Invalid capacity timing before aggregation")
         return [result for result, _ in completed], {
             "count": len(completed), "p50_ms": round(latencies[math.ceil(len(completed) * .5) - 1], 1),
             "p95_ms": round(latencies[math.ceil(len(completed) * .95) - 1], 1),
@@ -717,6 +720,11 @@ def recovery_receipt(directory, revision, *, capacity):
                    "reject_nonempty_database", "restored_sessions_invalid", "restored_invitation_revoked",
                    "restore_review_fence", "disabled_provider_recovery", "archived_upload_recovery", "restored_scope", "restored_http_smoke"],
     }
+    if any(not isinstance(value, str) or not re.fullmatch(r"[a-f0-9]{64}", value)
+           for value in report["restored_fingerprints"].values()):
+        raise ValueError("Invalid restored fingerprint")
+    if report["restored_fingerprints"]["workspace_artifact_sha256"] != hashlib.sha256(bytes(range(256)) * 4096).hexdigest():
+        raise ValueError("Recovered workspace artifact differs from the fixture")
     if any(type(value) not in (float, int) or not 0 <= value < math.inf
            for value in report["timings_seconds"].values()):
         raise ValueError("Invalid recovery timing")

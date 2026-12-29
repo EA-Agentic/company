@@ -83,6 +83,7 @@ def test_recovery_receipt_keeps_only_the_synthetic_result_and_checks_source(monk
         ("workspace_rows_sha256", "workspace_artifact_sha256", "recovered_edit_sha256", "applied_edit_sha256"),
         "d" * 64,
     )
+    fingerprints["workspace_artifact_sha256"] = rehearsal.hashlib.sha256(bytes(range(256)) * 4096).hexdigest()
     fingerprints["private_upload_sha256"] = rehearsal.hashlib.sha256(rehearsal.ARCHIVE_SAMPLE).hexdigest()
     (tmp_path / "restored-fingerprints.json").write_text(json.dumps(fingerprints))
     monkeypatch.setattr(rehearsal, "validate_backup", lambda _: {
@@ -90,6 +91,12 @@ def test_recovery_receipt_keeps_only_the_synthetic_result_and_checks_source(monk
         "database_revision": "fixture-schema", "api_image_id": image["image_id"],
         "files": {"database.dump": "c" * 64},
     })
+    path = tmp_path / "restored-fingerprints.json"
+    for field, value in (("workspace_rows_sha256", "private-fixture"), ("workspace_artifact_sha256", "0" * 64)):
+        path.write_text(json.dumps({**fingerprints, field: value}))
+        with pytest.raises(ValueError, match="fingerprint|workspace artifact"):
+            rehearsal.recovery_receipt(tmp_path, revision, capacity=False)
+    path.write_text(json.dumps(fingerprints))
     timing_path = tmp_path / "recovery-timings.json"
     original = timing_path.read_text()
     for bad in (-1, True, float("inf"), "2"):
