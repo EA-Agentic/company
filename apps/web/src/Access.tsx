@@ -1,4 +1,4 @@
-import { createContext, useMemo, useCallback, useContext, useEffect, useRef, useState, type ButtonHTMLAttributes, type FormHTMLAttributes, type ReactNode } from 'react';
+import { createContext, useMemo, useCallback, useContext, useEffect, useRef, useState, type ButtonHTMLAttributes, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { api, ApiError } from './api';
 import { managedLeaseDeadline, setAccess, type Capabilities } from './accessState';
 const Context = createContext<Capabilities | null>(null);
@@ -112,7 +112,7 @@ export function AccessProvider({ workspaceId, children }: {
     </details>}
   </Context.Provider></DeniedContext.Provider>;
 }
-export function ActionForm({ permission = 'edit', children, onSubmit, ...props }: FormHTMLAttributes<HTMLFormElement> & {
+export function ActionForm({ permission = 'edit', children, onSubmit, ...props }: ComponentPropsWithRef<'form'> & {
     permission?: 'edit' | 'review' | 'manage';
 }) {
     const access = useAccess();

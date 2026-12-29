@@ -419,6 +419,8 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
         }
     }
     const threadPanel = useRef<HTMLDivElement>(null);
+    // Access checks can replace the form without changing the selected thread.
+    const [threadForm, setThreadForm] = useState<HTMLFormElement | null>(null);
     useLayoutEffect(() => {
         const panel = threadPanel.current;
         if (!assistantDesk || !selected || startNew || !panel) return;
@@ -470,8 +472,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
         fit();
         const observer = new ResizeObserver(fit);
         observer.observe(panel);
-        const form = panel.querySelector('.assistant-composer');
-        if (form) observer.observe(form);
+        if (threadForm && panel.contains(threadForm)) observer.observe(threadForm);
         panel.addEventListener('focusin', fit);
         for (const child of shell?.children ?? []) {
             if (!child.contains(panel)) observer.observe(child);
@@ -487,7 +488,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
             window.removeEventListener('resize', fit);
             viewport?.removeEventListener('resize', fit);
         };
-    }, [!!assistantDesk, selected?.id, startNew, mobileListOpen, mobileContextOpen, contextCollapsed]);
+    }, [!!assistantDesk, selected?.id, startNew, mobileListOpen, mobileContextOpen, contextCollapsed, threadForm]);
     function showContext(section:AssistantSection) {
         setContextSection(section);
         setContextCollapsed(false);
@@ -810,7 +811,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
             ? 'Review the model quote or setup for this request.' : responseRequestStatus(latestTurn)}</p>
           <button type="button" onClick={() => jumpToTurn(latestTurn.id)}>Open latest request ↑</button>
         </div>}
-      <ActionForm permission="edit" className="conversation-form assistant-composer" onPaste={pasteAttachments}
+      <ActionForm ref={startNew ? undefined : setThreadForm} permission="edit" className="conversation-form assistant-composer" onPaste={pasteAttachments}
         onSubmit={event=>{event.preventDefault();void sendToAssistant();}}>
         {selectedRepair && <div className="assistant-repair-target">
           <span>Following up on <bdi>{selectedRepair.title}</bdi></span>
