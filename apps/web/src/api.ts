@@ -1,5 +1,5 @@
 import type { AttachmentMedia } from './managedArtifactMedia';
-import {coalesceRead,forgetPendingReads,invalidateReadContext,readContextVersion} from './pendingReads';
+import {coalesceRead,forgetPendingReads,invalidatePermissionReads,invalidateReadContext,readContextVersion} from './pendingReads';
 import { clearAccess, permitsRequest, type Capabilities } from './accessState';
 export type OperatingModel = 'company' | 'team' | 'project' | 'mission' | 'custom';
 
@@ -894,7 +894,7 @@ let csrfToken: string | null = null;
 let sessionPaused = false;
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   window.addEventListener('agentic_company:session-expired', invalidateReadContext);
-  window.addEventListener('agentic_company:permissions-refresh', invalidateReadContext);
+  window.addEventListener('agentic_company:permissions-refresh', invalidatePermissionReads);
 }
 export function setCSRFToken(value: string | null) { csrfToken = value; sessionPaused = false; }
 

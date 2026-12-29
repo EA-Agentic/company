@@ -331,7 +331,7 @@ export default function App() {
             <ChunkBoundary key={selected.id} message="The workspace interface could not load. Reload to try again."
               actionLabel="Reload workspace" onFallback={() => window.location.reload()}>
               <Suspense fallback={<p className="quiet" role="status">Opening workspace…</p>}>
-                <AccessProvider key={`${auth.identity_id ?? 'local'}:${selected.id}`} workspaceId={selected.id}>
+                <AccessProvider identityId={auth.identity_id} sessionMode={auth.mode} key={`${auth.identity_id ?? 'local'}:${selected.id}`} workspaceId={selected.id}>
                   <WorkspaceCommandMenu workspaceId={selected.id} archived={!!selected.archived_at}
                     projects={selected.id === projectLinks?.workspaceId ? projectLinks.items : []}
                     open={commandOpen} onOpenChange={setCommandOpen} triggerRef={commandTrigger} navigate={navigate}/>
