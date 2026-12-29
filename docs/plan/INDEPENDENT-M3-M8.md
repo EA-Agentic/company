@@ -173,3 +173,7 @@ Base a4ab417242b499eabc389e2257cefcdacad7601e. This pass retains the [65 disposi
 | DSN-06-05 and DSN-11-06 | Check incomplete evaluation labels and run python scripts/p07_status.py. Compare pending IDs to the ledger. Record user review separately. |
 
 Codex Local should fetch merged develop in a separate worktree, record commit and tree, run the earlier verification assignment and [draft revalidation](../design/next/P07-DRAFT-REFRESH.md), and cover the table above. Save sanitized results for the tested tree on an evidence PR. Keep original data, credentials, volumes, the USD 0.019815 reservation and historical evidence intact. No paid calls, production deployment, main promotion or sandbox changes. Roll back by reverting the scoped integration commit on a branch off develop and running CI again. No schema or data migration is included.
+
+## Integrated Codex verification on a4ab417
+
+The [current verification packet](../acceptance/design-next/a4ab417/README.md) records 16 dependency-ready and 49 dependency-blocked cards. Restricted PostgreSQL roles and the two isolated capacity runs passed locally. The [frozen candidate's hosted checks](../acceptance/design-next/a4ab417/receipts/baseline-hosted.json) separately retain the registry failure before PostgreSQL testing and the sandbox blocker for CAP-03. Canonical card acceptance is unchanged.

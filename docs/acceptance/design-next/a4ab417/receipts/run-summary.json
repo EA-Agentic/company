@@ -1,0 +1,60 @@
+{
+  "draft_refresh": {
+    "first_run": {
+      "PASS": 25,
+      "FAIL": 3
+    },
+    "isolated_reruns": {
+      "PASS": 3
+    },
+    "exact_retention_after_reruns": 28,
+    "immediate_pointer_hit": 4,
+    "pointer_hit_missing_until_keyboard_path": 24,
+    "mutation_requests": 0
+  },
+  "authority": {
+    "PASS": 20,
+    "FAIL": 2
+  },
+  "retained_matrix": {
+    "focused": 2,
+    "css": 12,
+    "native_zoom": 4
+  },
+  "rendered_web_tests": 153,
+  "first_service_attempt": {
+    "exit_code": 1,
+    "error": "httpx.ReadError: [Errno 104] Connection reset by peer",
+    "frame": "scripts/smoke_workspace_journeys_browser.py:843",
+    "repeat": "receipts/service-journeys.json"
+  },
+  "scoped_test_suites": {
+    "independent-api": {
+      "counts": {
+        "tests": 92,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "files": {
+        "tests": 92
+      }
+    },
+    "independent-scripts": {
+      "counts": {
+        "tests": 16,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "files": {
+        "scripts.tests": 16
+      }
+    }
+  },
+  "browser": "Google Chrome 158.0.8127.88",
+  "orca": "42.0",
+  "synthetic_only": true,
+  "paid_model_calls": 0,
+  "canonical_promotions": 0
+}

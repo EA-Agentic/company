@@ -1,0 +1,57 @@
+{
+  "theme": "light",
+  "runtime": {
+    "browser": "158.0.8127.88",
+    "sandbox_requested": true,
+    "width": 390,
+    "height": 740
+  },
+  "orca": "42.0",
+  "native_keyboard": true,
+  "human_participants": 0,
+  "observed_milliseconds": 30739,
+  "checks": [
+    {
+      "case": "keyboard-denial-persists",
+      "status": "PASS",
+      "focused_search": true,
+      "new_route": false,
+      "capability_refresh": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "light-keyboard-denial.png",
+      "sha256": "886e07ffce971d1fb62aab29d00318e486709b155686c5826ef00081f2bf0c2e"
+    }
+  ],
+  "speech": [
+    {
+      "activation": "keyboard",
+      "result_count": 0,
+      "denial": 1,
+      "empty_results": 1
+    }
+  ],
+  "authority_reads": [
+    {
+      "workspace": "primary",
+      "role": "operator"
+    },
+    {
+      "workspace": "primary",
+      "role": "viewer"
+    },
+    {
+      "workspace": "primary",
+      "role": "viewer"
+    }
+  ],
+  "rejected_requests": [],
+  "unexpected_read_count": 0,
+  "status": "FAIL",
+  "failure": {
+    "type": "AssertionError",
+    "detail": "Locator expected to have Value 'Projects'"
+  }
+}

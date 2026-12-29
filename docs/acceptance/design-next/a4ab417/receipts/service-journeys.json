@@ -1,0 +1,701 @@
+{
+  "schema": "agentic-company-local-journeys-v1",
+  "status": "PASS",
+  "started_at": "2026-12-29T20:21:47.969452+00:00",
+  "fixture_id": "workspace-local-journeys-v2",
+  "evidence_class": "production-react-real-local-api-sqlite-with-deterministic-provider",
+  "mode": "seeded",
+  "roles": [
+    "local-operator"
+  ],
+  "entry_route": "/",
+  "persistence": "real disposable SQLite; reload and API restart",
+  "provider_transport": "in-process deterministic response; no provider HTTP request",
+  "worker_mode": "native ChatModelWorker.run_once; not the PostgreSQL worker service loop",
+  "not_run": [
+    "Live model provider",
+    "PostgreSQL",
+    "Real OIDC",
+    "Docker/restore",
+    "Human visual comparison",
+    "Representative-user acceptance"
+  ],
+  "checks": [
+    {"id":"1366x768-dark-directory","name":"directory","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":1366,"height":768,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"1366x768-dark-workspace-home","name":"workspace-home","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":1366,"height":768,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"1366x768-dark-keyless-task","name":"keyless-task","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":1366,"height":768,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"1366x768-dark-task-restart","name":"task-restart","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":1366,"height":768,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"1366x768-dark-assistant-saved","name":"assistant-saved","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":1366,"height":768,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"1366x768-dark-native-reply","name":"native-reply","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":1366,"height":768,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"1366x768-dark-conversation-restart","name":"conversation-restart","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":1366,"height":768,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"390x844-light-directory","name":"directory","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":390,"height":844,"device_scale_factor":1},"theme":"light","mode":"seeded"}},
+    {"id":"390x844-light-workspace-home","name":"workspace-home","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":390,"height":844,"device_scale_factor":1},"theme":"light","mode":"seeded"}},
+    {"id":"390x844-light-keyless-task","name":"keyless-task","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":390,"height":844,"device_scale_factor":1},"theme":"light","mode":"seeded"}},
+    {"id":"390x844-light-task-restart","name":"task-restart","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":390,"height":844,"device_scale_factor":1},"theme":"light","mode":"seeded"}},
+    {"id":"390x844-light-assistant-saved","name":"assistant-saved","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":390,"height":844,"device_scale_factor":1},"theme":"light","mode":"seeded"}},
+    {"id":"390x844-light-native-reply","name":"native-reply","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":390,"height":844,"device_scale_factor":1},"theme":"light","mode":"seeded"}},
+    {"id":"390x844-light-conversation-restart","name":"conversation-restart","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":390,"height":844,"device_scale_factor":1},"theme":"light","mode":"seeded"}},
+    {"id":"320x740-dark-directory","name":"directory","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":320,"height":740,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"320x740-dark-workspace-home","name":"workspace-home","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":320,"height":740,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"320x740-dark-keyless-task","name":"keyless-task","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":320,"height":740,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"320x740-dark-task-restart","name":"task-restart","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":320,"height":740,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"320x740-dark-assistant-saved","name":"assistant-saved","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":320,"height":740,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"320x740-dark-native-reply","name":"native-reply","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":320,"height":740,"device_scale_factor":1},"theme":"dark","mode":"seeded"}},
+    {"id":"320x740-dark-conversation-restart","name":"conversation-restart","status":"PASS","browser":{"entry_route":"/","fixture_id":"workspace-local-journeys-v2","role":"local-operator","viewport":{"width":320,"height":740,"device_scale_factor":1},"theme":"dark","mode":"seeded"}}
+  ],
+  "screenshots": [
+    {
+      "file": "1366x768-dark-directory-entry.png",
+      "sha256": "b1838a7e69614b51aa1cb9215247a8056916909f7741ddb7b25316991c74e949",
+      "check_ids": [
+        "1366x768-dark-directory"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/"
+      }
+    },
+    {
+      "file": "1366x768-dark-workspace-home-home.png",
+      "sha256": "3fb511ed0311e35c543c89ef2139c4c498f5c3f30acb6cca33e7d5c6d26c3271",
+      "check_ids": [
+        "1366x768-dark-workspace-home"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/55b6e171-1226-4e8f-bfb0-ec4fc37f1f84/overview"
+      }
+    },
+    {
+      "file": "1366x768-dark-keyless-task-created-task.png",
+      "sha256": "224248194254c17bbf06e76de9beb971eeeb67749dc1667e465480e25e3fb1ba",
+      "check_ids": [
+        "1366x768-dark-keyless-task"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/55b6e171-1226-4e8f-bfb0-ec4fc37f1f84/tasks/6adb0647-c84a-4c5e-9cde-5ca8f69eec8e"
+      }
+    },
+    {
+      "file": "1366x768-dark-task-restart-task-after-api-restart.png",
+      "sha256": "73eee9c7635fa7b50084d1b0c592500af9934df58e184ac55cb97e899c33c551",
+      "check_ids": [
+        "1366x768-dark-task-restart"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/55b6e171-1226-4e8f-bfb0-ec4fc37f1f84/tasks/6adb0647-c84a-4c5e-9cde-5ca8f69eec8e"
+      }
+    },
+    {
+      "file": "1366x768-dark-assistant-saved-saved-request-with-quote.png",
+      "sha256": "423cf53750721a243dcbf13f42f90595c0c58de09b0c18438668f0fa673bc104",
+      "check_ids": [
+        "1366x768-dark-assistant-saved"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/55b6e171-1226-4e8f-bfb0-ec4fc37f1f84/assistant/bfc00d91-7704-51be-97a1-009502a263a6"
+      }
+    },
+    {
+      "file": "1366x768-dark-native-reply-native-worker-reply.png",
+      "sha256": "0984006dadeeadb49f587b036e15e79cf54532ab730428efa21abfbb110835c3",
+      "check_ids": [
+        "1366x768-dark-native-reply"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/55b6e171-1226-4e8f-bfb0-ec4fc37f1f84/assistant/bfc00d91-7704-51be-97a1-009502a263a6"
+      }
+    },
+    {
+      "file": "1366x768-dark-native-reply-end-of-reply.png",
+      "sha256": "30726b0b212d74f22a809acc8d8bd2044761f9bc4e42980f6d0060470d58eb5c",
+      "check_ids": [
+        "1366x768-dark-native-reply"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/55b6e171-1226-4e8f-bfb0-ec4fc37f1f84/assistant/bfc00d91-7704-51be-97a1-009502a263a6"
+      }
+    },
+    {
+      "file": "1366x768-dark-conversation-restart-conversation-after-api-restart.png",
+      "sha256": "986b9df2625f1f0c9f828fe408b38e2c403ca14280551b503802f72afa8602e6",
+      "check_ids": [
+        "1366x768-dark-conversation-restart"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/55b6e171-1226-4e8f-bfb0-ec4fc37f1f84/assistant/bfc00d91-7704-51be-97a1-009502a263a6"
+      }
+    },
+    {
+      "file": "390x844-light-directory-entry.png",
+      "sha256": "ee051339b1dc6165b05f5e2e34f3c63b7cd50ec2a228feadbe92a632e9fa5526",
+      "check_ids": [
+        "390x844-light-directory"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded",
+        "route": "/"
+      }
+    },
+    {
+      "file": "390x844-light-workspace-home-home.png",
+      "sha256": "aba06602ab08bb2f115f4ae26b6ce485ac15ac1d849f2540476bf363e63e49a6",
+      "check_ids": [
+        "390x844-light-workspace-home"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded",
+        "route": "/workspaces/00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d/overview"
+      }
+    },
+    {
+      "file": "390x844-light-keyless-task-created-task.png",
+      "sha256": "31aaf2d96d40ab28aac1c5eb7d863f98cf09227e022294b0de03958d07279857",
+      "check_ids": [
+        "390x844-light-keyless-task"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded",
+        "route": "/workspaces/00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d/tasks/c65a0d73-f442-4987-bec3-3e165b217645"
+      }
+    },
+    {
+      "file": "390x844-light-task-restart-task-after-api-restart.png",
+      "sha256": "2a5ec82c87b55ac254e3f9ab10ba4807a275643d99796edf4ece6f6527c1491a",
+      "check_ids": [
+        "390x844-light-task-restart"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded",
+        "route": "/workspaces/00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d/tasks/c65a0d73-f442-4987-bec3-3e165b217645"
+      }
+    },
+    {
+      "file": "390x844-light-assistant-saved-saved-request-with-quote.png",
+      "sha256": "c801cd8882c432b2a93b2f698b85e3f5cf2d3c21fd24271b1ce6ba730538464d",
+      "check_ids": [
+        "390x844-light-assistant-saved"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded",
+        "route": "/workspaces/00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d/assistant/e8c9de7d-1580-59a3-8f6f-3484f4f8a0f6"
+      }
+    },
+    {
+      "file": "390x844-light-native-reply-native-worker-reply.png",
+      "sha256": "aafa976ac395f9e51be16a965da27af63456147bc2f137a9a08d1a52e488cb3a",
+      "check_ids": [
+        "390x844-light-native-reply"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded",
+        "route": "/workspaces/00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d/assistant/e8c9de7d-1580-59a3-8f6f-3484f4f8a0f6"
+      }
+    },
+    {
+      "file": "390x844-light-native-reply-end-of-reply.png",
+      "sha256": "738dfaa8b14599f348eec23e2329edeef20f150ff90130c30531436613a60fd8",
+      "check_ids": [
+        "390x844-light-native-reply"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded",
+        "route": "/workspaces/00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d/assistant/e8c9de7d-1580-59a3-8f6f-3484f4f8a0f6"
+      }
+    },
+    {
+      "file": "390x844-light-conversation-restart-conversation-after-api-restart.png",
+      "sha256": "e646b9de7a8e43582dca104bae4b2c1b705fa99f41e0ee6449a06c562ac7dfd4",
+      "check_ids": [
+        "390x844-light-conversation-restart"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded",
+        "route": "/workspaces/00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d/assistant/e8c9de7d-1580-59a3-8f6f-3484f4f8a0f6"
+      }
+    },
+    {
+      "file": "320x740-dark-directory-entry.png",
+      "sha256": "4b6d353b34a6ad6ee729637fe44353c82ef832395557c00f7e6b7803ff62634a",
+      "check_ids": [
+        "320x740-dark-directory"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/"
+      }
+    },
+    {
+      "file": "320x740-dark-workspace-home-home.png",
+      "sha256": "d3ab3005462f81f8c42a19cf8c908e969b736d169a685bc317ef1957dd49a330",
+      "check_ids": [
+        "320x740-dark-workspace-home"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/d010a0f5-afe0-4a27-a5bc-755c68a761f4/overview"
+      }
+    },
+    {
+      "file": "320x740-dark-keyless-task-created-task.png",
+      "sha256": "5a74032bb2c9b32cc572068f68cded56036f458327ae0651f62bc316f16ba47a",
+      "check_ids": [
+        "320x740-dark-keyless-task"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/d010a0f5-afe0-4a27-a5bc-755c68a761f4/tasks/b1a3fdc3-8969-418f-8163-b858f7787ff6"
+      }
+    },
+    {
+      "file": "320x740-dark-task-restart-task-after-api-restart.png",
+      "sha256": "8c5f79be1ff490802cf0bd0154bbbeb443ad2fdbfea060ece699952812a59c89",
+      "check_ids": [
+        "320x740-dark-task-restart"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/d010a0f5-afe0-4a27-a5bc-755c68a761f4/tasks/b1a3fdc3-8969-418f-8163-b858f7787ff6"
+      }
+    },
+    {
+      "file": "320x740-dark-assistant-saved-saved-request-with-quote.png",
+      "sha256": "2269bdf693ee5d106513c069c4b43501287bbf1536b17d46c661df7a267776ac",
+      "check_ids": [
+        "320x740-dark-assistant-saved"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/d010a0f5-afe0-4a27-a5bc-755c68a761f4/assistant/76167df9-f7e7-5af0-a14d-efffbd88e930"
+      }
+    },
+    {
+      "file": "320x740-dark-native-reply-native-worker-reply.png",
+      "sha256": "1e74b97cb555c5659637667f3ab43bea06c71bb1bacd1816f80864bc862d6f87",
+      "check_ids": [
+        "320x740-dark-native-reply"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/d010a0f5-afe0-4a27-a5bc-755c68a761f4/assistant/76167df9-f7e7-5af0-a14d-efffbd88e930"
+      }
+    },
+    {
+      "file": "320x740-dark-native-reply-end-of-reply.png",
+      "sha256": "964e132cec9fef36fb4570ce433ccc1b2a7cdacfc65a612232aab22ff0462973",
+      "check_ids": [
+        "320x740-dark-native-reply"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/d010a0f5-afe0-4a27-a5bc-755c68a761f4/assistant/76167df9-f7e7-5af0-a14d-efffbd88e930"
+      }
+    },
+    {
+      "file": "320x740-dark-conversation-restart-conversation-after-api-restart.png",
+      "sha256": "7cd0a88c079ead51ca0691071c49aaa1ef67370888769aa983025b0efe5165e2",
+      "check_ids": [
+        "320x740-dark-conversation-restart"
+      ],
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded",
+        "route": "/workspaces/d010a0f5-afe0-4a27-a5bc-755c68a761f4/assistant/76167df9-f7e7-5af0-a14d-efffbd88e930"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "theme": "dark",
+      "entry_route": "/",
+      "role": "local-operator",
+      "submit_contrast": {
+        "default": 9.84,
+        "hover": 11.23
+      },
+      "workspace_id": "55b6e171-1226-4e8f-bfb0-ec4fc37f1f84",
+      "task_id": "6adb0647-c84a-4c5e-9cde-5ca8f69eec8e",
+      "conversation_id": "bfc00d91-7704-51be-97a1-009502a263a6",
+      "turn_id": "2a3c6b5f-234f-4472-b8b5-b3527f79b356",
+      "api_starts": 3,
+      "deterministic_provider_calls": 1,
+      "live_provider_calls": 0,
+      "browser_writes": [
+        {
+          "method": "POST",
+          "path": "/api/workspaces",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "path": "/api/workspaces/55b6e171-1226-4e8f-bfb0-ec4fc37f1f84/manual-tasks",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "path": "/api/workspaces/55b6e171-1226-4e8f-bfb0-ec4fc37f1f84/assistant/requests",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "path": "/api/workspaces/55b6e171-1226-4e8f-bfb0-ec4fc37f1f84/conversations/bfc00d91-7704-51be-97a1-009502a263a6/turns/2a3c6b5f-234f-4472-b8b5-b3527f79b356/start",
+          "status": 202
+        }
+      ],
+      "api_reads": 119,
+      "unexpected_requests": [],
+      "page_errors": [],
+      "api_errors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "entry_route": "/",
+      "role": "local-operator",
+      "submit_contrast": {
+        "default": 7.11,
+        "hover": 9.15
+      },
+      "workspace_id": "00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d",
+      "task_id": "c65a0d73-f442-4987-bec3-3e165b217645",
+      "conversation_id": "e8c9de7d-1580-59a3-8f6f-3484f4f8a0f6",
+      "turn_id": "bc84d1e6-3bb6-4718-aaa0-ddf1c1de23c4",
+      "api_starts": 3,
+      "deterministic_provider_calls": 1,
+      "live_provider_calls": 0,
+      "browser_writes": [
+        {
+          "method": "POST",
+          "path": "/api/workspaces",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "path": "/api/workspaces/00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d/manual-tasks",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "path": "/api/workspaces/00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d/assistant/requests",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "path": "/api/workspaces/00c97ada-786f-4fbd-b2fe-3d1ea74d5d0d/conversations/e8c9de7d-1580-59a3-8f6f-3484f4f8a0f6/turns/bc84d1e6-3bb6-4718-aaa0-ddf1c1de23c4/start",
+          "status": 202
+        }
+      ],
+      "api_reads": 120,
+      "unexpected_requests": [],
+      "page_errors": [],
+      "api_errors": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "theme": "dark",
+      "entry_route": "/",
+      "role": "local-operator",
+      "submit_contrast": {
+        "default": 9.84,
+        "hover": 11.23
+      },
+      "workspace_id": "d010a0f5-afe0-4a27-a5bc-755c68a761f4",
+      "task_id": "b1a3fdc3-8969-418f-8163-b858f7787ff6",
+      "conversation_id": "76167df9-f7e7-5af0-a14d-efffbd88e930",
+      "turn_id": "79c856ec-af85-42eb-ba4d-60c4497e2282",
+      "api_starts": 3,
+      "deterministic_provider_calls": 1,
+      "live_provider_calls": 0,
+      "browser_writes": [
+        {
+          "method": "POST",
+          "path": "/api/workspaces",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "path": "/api/workspaces/d010a0f5-afe0-4a27-a5bc-755c68a761f4/manual-tasks",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "path": "/api/workspaces/d010a0f5-afe0-4a27-a5bc-755c68a761f4/assistant/requests",
+          "status": 201
+        },
+        {
+          "method": "POST",
+          "path": "/api/workspaces/d010a0f5-afe0-4a27-a5bc-755c68a761f4/conversations/76167df9-f7e7-5af0-a14d-efffbd88e930/turns/79c856ec-af85-42eb-ba4d-60c4497e2282/start",
+          "status": 202
+        }
+      ],
+      "api_reads": 120,
+      "unexpected_requests": [],
+      "page_errors": [],
+      "api_errors": []
+    }
+  ],
+  "runtime": {
+    "python": "3.12.14",
+    "playwright": "1.62.0",
+    "node": "v24.21.0",
+    "api_dependencies": {
+      "fastapi": "0.168.3",
+      "uvicorn": "0.58.0",
+      "sqlalchemy": "2.1.10"
+    },
+    "browser": "158.0.8127.88",
+    "browser_executable": "/usr/bin/google-chrome"
+  },
+  "passed": 21,
+  "failed": 0,
+  "executed": 21,
+  "skipped": 0,
+  "source": {
+    "submitted_sha": "a4ab417242b499eabc389e2257cefcdacad7601e",
+    "tested_sha": "a4ab417242b499eabc389e2257cefcdacad7601e",
+    "tested_tree_sha": "95186c5430ecf1b57b7bafeb0fa2b29af4a413de",
+    "event_sha": "a4ab417242b499eabc389e2257cefcdacad7601e",
+    "parents": [
+      "8e223ab2d2ee5103176c108af0a1413a5becea58",
+      "4d17fa056d53b66c14e3d66b5603e9722f273048"
+    ],
+    "tracked_source_clean": true,
+    "repository": null,
+    "event": null,
+    "run_id": null,
+    "run_attempt": null
+  },
+  "fixture_sha256": "0b6405116b927e8017c76693b59493800846eebb4725bcbdc5fbc6dd710bd41b",
+  "finished_at": "2026-12-29T20:24:23.300540+00:00"
+}

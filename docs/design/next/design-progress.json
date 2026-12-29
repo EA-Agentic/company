@@ -375,7 +375,8 @@
         "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
         "../../acceptance/design-next/8244a4b/README.md",
         "../../acceptance/design-next/cfffa4c/README.md",
-        "../../acceptance/design-next/cca3945/README.md"
+        "../../acceptance/design-next/cca3945/README.md",
+        "../../acceptance/design-next/a4ab417/README.md"
       ],
       "blockers": []
     },
@@ -1006,11 +1007,13 @@
         "../../acceptance/design-next/66c1b53/README.md",
         "../../acceptance/design-next/8244a4b/assistant-short-viewport.md",
         "../../acceptance/design-next/cfffa4c/assistant-findings.md",
-        "../../acceptance/design-next/cca3945/assistant-findings.md"
+        "../../acceptance/design-next/cca3945/assistant-findings.md",
+        "../../acceptance/design-next/a4ab417/README.md"
       ],
       "blockers": [
         "P07-F01 scoped reproduction passed. Integrated accessibility and reflow coverage remains open.",
-        "The original attachment clipping passed the cca3945 retest. Both this and the previous build still clear the unsent draft when the same identity and editing authority are restored after permission refresh."
+        "The original same-editor draft loss passed all 28 profiles after three isolated initial-load reruns. Save initially lacked a pointer hit in 24 profiles after remount.",
+        "A secured same-tab identity replacement leaves the previous private transcript visible in both themes after the editor clears. The new identity receives HTTP 404 on the old thread."
       ]
     },
     {
@@ -1112,7 +1115,8 @@
         "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
         "../../acceptance/design-next/8244a4b/README.md",
         "../../acceptance/design-next/cfffa4c/README.md",
-        "../../acceptance/design-next/cca3945/README.md"
+        "../../acceptance/design-next/cca3945/README.md",
+        "../../acceptance/design-next/a4ab417/README.md"
       ],
       "blockers": [
         "Q16 broader assistive-technology journeys still required after the scoped Orca checks",
@@ -1174,7 +1178,8 @@
         "../../acceptance/design-next/66c1b53/README.md",
         "../../acceptance/design-next/8244a4b/assistant-short-viewport.md",
         "../../acceptance/design-next/cfffa4c/README.md",
-        "../../acceptance/design-next/cca3945/README.md"
+        "../../acceptance/design-next/cca3945/README.md",
+        "../../acceptance/design-next/a4ab417/README.md"
       ],
       "blockers": [
         "DSN-G03"
@@ -1307,7 +1312,8 @@
         "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
         "../../acceptance/design-next/8244a4b/assistant-short-viewport.md",
         "../../acceptance/design-next/cfffa4c/README.md",
-        "../../acceptance/design-next/cca3945/README.md"
+        "../../acceptance/design-next/cca3945/README.md",
+        "../../acceptance/design-next/a4ab417/README.md"
       ],
       "blockers": [
         "DSN-G00",

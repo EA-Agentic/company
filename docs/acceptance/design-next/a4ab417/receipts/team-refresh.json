@@ -1,0 +1,56 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "compact_inspector_dismissed_by_escape": true,
+    "map_fallback_page_two": true,
+    "capture": "team-320-light-fallback.png",
+    "removed_selection_cleared": false,
+    "status": "PASS"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "compact_inspector_dismissed_by_escape": true,
+    "map_fallback_page_two": true,
+    "capture": "team-320-dark-fallback.png",
+    "removed_selection_cleared": false,
+    "status": "PASS"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "compact_inspector_dismissed_by_escape": true,
+    "map_fallback_page_two": true,
+    "capture": "team-390-light-fallback.png",
+    "removed_selection_cleared": false,
+    "status": "PASS"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "compact_inspector_dismissed_by_escape": true,
+    "map_fallback_page_two": true,
+    "capture": "team-390-dark-fallback.png",
+    "removed_selection_cleared": false,
+    "status": "PASS"
+  },
+  {
+    "width": 1366,
+    "theme": "light",
+    "map_fallback_retained_selected_page": true,
+    "map_fallback_page_two": true,
+    "capture": "team-1366-light-fallback.png",
+    "removed_selection_cleared": true,
+    "status": "PASS"
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "map_fallback_retained_selected_page": true,
+    "map_fallback_page_two": true,
+    "capture": "team-1366-dark-fallback.png",
+    "removed_selection_cleared": true,
+    "status": "PASS"
+  }
+]

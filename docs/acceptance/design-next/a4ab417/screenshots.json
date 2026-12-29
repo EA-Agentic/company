@@ -1,0 +1,46 @@
+[
+  {
+    "path": "screenshots/390x440-light.png",
+    "sha256": "8e769d88a4f39efb172838682c05c00bc23d0d1845896b7f8bc984630c6819bd"
+  },
+  {
+    "path": "screenshots/390x440-dark.png",
+    "sha256": "eecd975e00263108eff93406e7c0d6f17fbfced056f779555a2c0d44dcdf99e3"
+  },
+  {
+    "path": "screenshots/390x440-light-restored.png",
+    "sha256": "dc7bca5132dee7ffc684f190000833f091845dabd72e15f018ce26080b831386"
+  },
+  {
+    "path": "screenshots/390x440-dark-restored.png",
+    "sha256": "b8ab42c1b6b98e4d5af2275d111b64eec06fe5cd06e1d6de75e2515145283c04"
+  },
+  {
+    "path": "screenshots/identity-stale-transcript-light.png",
+    "sha256": "3d53c75532eca28127f6d827ef22e617d8f46d2c6930b0aa801e7f2806248901"
+  },
+  {
+    "path": "screenshots/identity-stale-transcript-dark.png",
+    "sha256": "9d5653b7f359e1acc1985c21886923cbce1fa771e5a30852274d922cf0e043e3"
+  },
+  {
+    "path": "screenshots/browser-zoom-200-dark.png",
+    "sha256": "9933fb311716b495f77801017531b364daf8be7d4d5322218eea421ddc34d7b7"
+  },
+  {
+    "path": "screenshots/light-keyboard-denial.png",
+    "sha256": "20bd8b23492a572148302f4fe55fc9de3c8743b17ba38b4aecdb95353ff93fd6"
+  },
+  {
+    "path": "screenshots/dark-pointer-denial.png",
+    "sha256": "f0489f117a11a6f51b4aefa3323e420b09764f6be2a829f6fb1c8bb5cd2aab99"
+  },
+  {
+    "path": "screenshots/team-390-dark-fallback.png",
+    "sha256": "0f08f2a6045a762eb9a7baa76fbf007029bcd56447e13b956dafe68911dabbd0"
+  },
+  {
+    "path": "screenshots/configuration-sources-dark.png",
+    "sha256": "375d624e077864b44cadfb3e9a3d4fb530e8517e7f930d342187f836e35fae54"
+  }
+]
