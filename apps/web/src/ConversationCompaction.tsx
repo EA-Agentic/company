@@ -44,7 +44,8 @@ function Editor({workspaceId,conversationId,targetId,messages,recorded,onRecorde
   const choices=messages.filter(item=>item.sequence>1&&target&&item.sequence<=target.sequence);
   function invalidate(){setReview(null);setConfirmed(false);key.current=crypto.randomUUID();}
   function matchesSource(next:CompactionPreview){
-    return matchesCompaction(next,source,choices.find(item=>item.id===cutoff)?.sequence,useSummary,selected.length);
+    return !!next.selection_sha256 && !!next.context_sha256 && !!next.derived_context?.trim() &&
+      matchesCompaction(next,source,choices.find(item=>item.id===cutoff)?.sequence,useSummary,selected.length);
   }
   function selection():CompactionSelection{
     if(!source)throw Error('Load the exact history prefix first.');

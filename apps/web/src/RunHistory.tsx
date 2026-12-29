@@ -27,9 +27,11 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
     try {
       const next=await api.conversationRunHistory(workspaceId,conversationId,turnId);
       if(ticket!==generation.current||context!==readContextVersion())return;
-      if(!next.historical_only||next.current_run_id!==currentRunId||
+      if(next.schema_version!==1||next.historical_only!==true||next.current_run_id!==currentRunId||
          next.replay_available!==false||next.reproduction_available!==false||
          !next.attempts.some(item=>item.id===currentRunId)||
+         next.attempts.some(item=>!item.id||item.historical_only!==true||
+           item.replay_available!==false||item.reproduction_available!==false)||
          new Set(next.attempts.map(item=>item.id)).size!==next.attempts.length){setError('Current Run changed. Refresh Run details first.');return;}
       setHistory(next);
     } catch {if(ticket===generation.current&&context===readContextVersion())setError('Run history is unavailable with current access.');}
@@ -42,7 +44,8 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
     try {
       const next=await api.conversationRunHistoryEvents(workspaceId,conversationId,turnId,id,after);
       if(ticket===generation.current&&context===readContextVersion()){
-        if(!next.historical_only||next.run_id!==id||
+        if(next.historical_only!==true||next.run_id!==id||typeof next.history_complete!=='boolean'||
+          (next.next_cursor!==null&&!Number.isSafeInteger(next.next_cursor))||
           (next.next_cursor!==null&&next.next_cursor!==next.items[next.items.length-1]?.cursor)||
           next.items.some((event,i)=>!Number.isSafeInteger(event.cursor)||
           event.run_id!==id||event.cursor<=(i?next.items[i-1].cursor:(after??0))))throw new Error('Run changed');

@@ -21,6 +21,28 @@ function label(r:ResourceRevisionRef|null) { return r ? resourceName(r.resource_
 function RevisionIdentity({refValue}:{refValue:ResourceRevisionRef|null}) {
   return refValue ? <><span>{resourceName(refValue.resource_kind)} v{refValue.revision_number}</span><code>{refValue.content_sha256}</code></> : <span>Absent</span>;
 }
+function validateSources(page:Awaited<ReturnType<typeof api.contractCandidates>>, workspaceId:string,
+                         previous:ContractCandidate[], requested?:ContractKind){
+  const kinds:ContractKind[]=requested?[requested]:['model_contract','mcp_catalog'];
+  const cursors=Object.keys(page.continuations??{});
+  if(page.truncated!==(cursors.length>0)||cursors.some(key=>!kinds.includes(key as ContractKind))||
+     page.items.some(item=>!kinds.includes(item.review.revision.resource_kind as ContractKind)))
+    throw Error('Source scope changed. Reload private sources.');
+  for(const kind of kinds){
+    const rows=page.items.filter(item=>item.review.revision.resource_kind===kind);
+    const seen=new Set(previous.filter(item=>item.review.revision.resource_kind===kind).map(item=>item.source_id));
+    for(const item of rows){
+      if(!item.source_id||seen.has(item.source_id)||item.review.execution_authority!==false||
+         item.review.revision.workspace_id!==workspaceId)
+        throw Error('Source scope changed. Reload private sources.');
+      seen.add(item.source_id);
+    }
+    const next=page.continuations?.[kind];
+    if(rows.length>32||(cursors.includes(kind)&&(!next||next!==rows[rows.length-1]?.source_id)))
+      throw Error('Source continuation changed. Reload private sources.');
+  }
+}
+
 function Delta({items}:{items:ConfigDelta[]}) { if (!items.length) return <p>No changes in this candidate.</p>; return <ul className="resource-history-list">{items.map(x=><li key={x.path}><strong>{x.path}</strong><span>{x.unavailable?'Previously referenced content is unavailable; metadata withheld.':<>{label(x.before)} → {label(x.after)}</>}</span></li>)}</ul>; }
 function ReleaseContents({release}: {release: ConfigRelease}) {
   const tree = release.manifest.tree;
@@ -165,7 +187,8 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
         setCandidates([]);setCandidateId('');setContinuations({});
         const page=await api.contractCandidates(workspaceId);
         if(!current())return;
-        setCandidates(page.items.filter(i=>i.review.revision.workspace_id===workspaceId&&i.review.execution_authority===false));
+        validateSources(page,workspaceId,[]);
+        setCandidates(page.items);
         setContinuations(page.continuations??{});
         if(page.truncated)setNotice('More private sources are available.');
         else if(!page.items.length)setNotice('No model profiles or discovered catalogs available.');
@@ -176,15 +199,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
           const page=await api.contractCandidates(workspaceId,{source_kind:kind,after});
           if(!current())return;
           const next=page.continuations?.[kind];
-          const seen=new Set(candidates.filter(i=>i.review.revision.resource_kind===kind).map(i=>i.source_id));
-          for(const item of page.items){
-            if(item.review.execution_authority!==false||item.review.revision.workspace_id!==workspaceId||
-               item.review.revision.resource_kind!==kind||seen.has(item.source_id))
-              throw Error('Source scope changed. Reload private sources.');
-            seen.add(item.source_id);
-          }
-          if(page.truncated!==!!next||next&&next!==page.items[page.items.length-1]?.source_id)
-            throw Error('Source continuation changed. Reload private sources.');
+          validateSources(page,workspaceId,candidates,kind);
           setCandidates(old=>[...old,...page.items]);
           setContinuations(old=>({...old,[kind]:next}));
           setNotice(next?'More sources loaded.':'End of this source list.');

@@ -271,6 +271,7 @@ class Adapter:
     def watch(self, ident, session, patch_id, stop):
         """Read only the exact admitted proposal. Stopping observation does not cancel native work."""
         previous = None
+        observed_digests = {}
         for attempt in range(6):
             if stop.wait(1 if attempt else 0):
                 break
@@ -281,6 +282,13 @@ class Adapter:
             item = value.get("proposal")
             if not item or item["id"] != patch_id:
                 raise RpcFailure(-32603, "Proposal changed. Inspect the exact native status.")
+            # Queued proposals may acquire digests later. Never switch known content.
+            for field in ("preimage_sha256", "replacement_sha256"):
+                current = item.get(field)
+                if field in observed_digests and current != observed_digests[field]:
+                    raise RpcFailure(-32603, "Proposal content changed. Inspect the native status.")
+                if current is not None:
+                    observed_digests[field] = current
             update = {key: item[key] for key in ("id", "state", "delivery_state",
                                                  "functional_tests", "reviewed_functional_evidence")}
             update["evidence"] = item.get("evidence")

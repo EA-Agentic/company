@@ -183,9 +183,12 @@ def attempt_events(session, run, scope, after, limit):
         events.workspace_id == run.workspace_id, events.run_id == run.id)).one()
     first = session.scalar(select(events).where(events.workspace_id == run.workspace_id,
         events.run_id == run.id).order_by(events.id).limit(1))
+    last = session.scalar(select(events).where(events.workspace_id == run.workspace_id,
+        events.run_id == run.id).order_by(events.id.desc()).limit(1))
     # Versions are positive and unique within a Run. A gap must never be
     # presented as a complete replay, even when the first event survived.
     complete = bool(first and first.run_version == 1 and first.state == "queued"
+                    and last and last.state == run.state and last.run_version == run.version
                     and count == highest == run.version)
     return {"run_id": run.id, "items": model_state_events(run.workspace_id, run.id, scope, rows[:limit]),
             "next_cursor": rows[limit - 1].id if len(rows) > limit else None,

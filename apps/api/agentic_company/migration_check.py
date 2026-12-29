@@ -146,7 +146,9 @@ def verify_critical_scope_constraints(connection) -> int:
     checked = 0
     for table, columns, target, target_columns in SCOPE_FOREIGN_KEYS:
         actual = {(tuple(fk["constrained_columns"]), fk["referred_table"],
-                   tuple(fk["referred_columns"])) for fk in inspector.get_foreign_keys(table)}
+                   tuple(fk["referred_columns"])) for fk in inspector.get_foreign_keys(table)
+                  if fk.get("referred_schema") in (None, inspector.default_schema_name)
+                  and not (fk.get("options") or {}).get("postgresql_not_valid")}
         if (columns, target, target_columns) not in actual:
             raise RuntimeError(f"Missing critical scoped foreign key: {table}")
         checked += 1

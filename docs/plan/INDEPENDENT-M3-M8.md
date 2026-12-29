@@ -132,3 +132,21 @@ The [initial build](https://github.com/EA-Agentic/company/actions/runs/520727422
 - [E-UX-01 and OPS-05: withdraw inconsistent history and isolate recording controls](https://github.com/EA-Agentic/company/commit/0458b31e0e82a6f7a47116b0fba4d3efbaaa50a6)
 
 A separate offline ACP check observed a queued proposal become ready after two synthetic status reads. The projected messages excluded the private diff. External IDE verification remains pending.
+
+## Second source review after #296
+
+Base 8244a4bc309079d0211333a942536676613c3185. The dependency table above still applies. Scope is limited to the following independent paths. There is no acceptance change.
+
+| Phase and card | Source change or existing coverage | Independent verification still needed |
+| --- | --- | --- |
+| M3 UX-22 | TeamStructureExplorer commits list fallback when refreshed data exceeds 80 nodes and clears departed selections. | Grow and shrink a filtered roster while inspecting page two. Verify Back and keyboard behavior. Human and live evidence remains open. |
+| M4 CAP-03 | CI checks PNG bytes against the signed job view, untrusted status and QA boundary before writing checksums including identity. | Run on an approved host, verify a modified image fails. A blocked namespace is still a blocker. |
+| M5 E-VER-06, E-UX-01 | WorkspaceVersionControl shares source validation across initial and continued reads. | Exercise mixed kinds, duplicate IDs, wrong workspace, bad cursor and changed permissions. |
+| M6 E-INT-03 | ACP watch pins preimage and replacement once available. | Recheck cancellation and changed content on a disposable peer. |
+| M6 E-INT-04 | Existing separate-process AG-UI replay covers revocation, terminal EOF and cursor scope. No protocol change here. | Real multi-host peer evidence remains pending. |
+| M7 CTX-02, CTX-04 | Compaction checks nonempty review identity and producer token totals. Scoring requires two distinct recorded runs and nonblank outcomes. | Test mismatched usage, absent run IDs, stale preview and real matched evaluations when authorized. |
+| M8 OPS-01, OPS-05, QA-07 | Existing reservation drift and process-exit coverage retained. Run history checks terminal recorded state and read-only flags. | Replay interrupted attempts and incomplete history. Keep pending funds untouched. |
+| M8 OPS-02, QA-06 | Retention history rejects invalid integer types. Migration inspection filters foreign schema references and reflected unvalidated constraints. | Verify corrupted history and legacy schema on disposable copies only. |
+| M8 OPS-04, OPS-09, QA-08 | Recovery checks fingerprint format, known workspace artifact bytes and raw capacity timings. | Rehearse restore with disposable credentials and compare independent capacity runs. |
+
+Codex Local should run the verification assignment above on the exact merged tree and include these cases. Report skipped checks and externally blocked evidence per card. Do not run paid evaluations, promote main or modify the original database, volumes, credentials or USD 0.019815 reservation. Keep GATE-02 and design acceptance separate.

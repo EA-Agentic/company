@@ -1,4 +1,4 @@
-import {lazy,Suspense,useMemo,useState,type MouseEvent} from 'react';
+import {lazy,Suspense,useEffect,useMemo,useState,type MouseEvent} from 'react';
 import type {OrgAgent,OrgRelation,OrgTeam} from './api';
 import {projectOrganization} from './features/maps/organization';
 import {agentPath} from './routes';
@@ -27,6 +27,12 @@ export default function TeamStructureExplorer({workspaceId,agents,teams,relation
   const mapAvailable=visible.nodes.length<=80;
   const showingMap=view==='map'&&mapAvailable;
   const selected=(showingMap?agents:listed).find(agent=>agent.id===selectedId);
+  useEffect(()=>{
+    // A roster refresh can cross the map limit without a view button click.
+    if(view==='map'&&!mapAvailable)showList();
+    else if(selectedId&&!agents.some(agent=>agent.id===selectedId))setSelectedId(null);
+    if(page!==pageIndex&&view==='list')setPage(pageIndex);
+  },[agents,view,mapAvailable,selectedId,page,pageIndex,filtered]);
   function showList(){
     if(selectedId){
       const index=filtered.findIndex(agent=>agent.id===selectedId);
