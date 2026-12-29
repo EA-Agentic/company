@@ -419,11 +419,35 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
         }
     }
     const threadPanel = useRef<HTMLDivElement>(null);
+    // Record focus before React detaches the editor. The draft store is
+    // scoped to this identity and workspace and is discarded on denial.
+    useLayoutEffect(() => {
+        if (!privateDrafts || !selected || startNew) return;
+        const id = selected.id;
+        const remember = () => {
+            const field = composer.current;
+            const draft = privateDrafts.get(id);
+            if (!field || !draft || field !== document.activeElement) return;
+            draft.selection = [field.selectionStart, field.selectionEnd, field.selectionDirection];
+        };
+        window.addEventListener('agentic_company:permissions-refresh', remember, true);
+        return () => window.removeEventListener('agentic_company:permissions-refresh', remember, true);
+    }, [privateDrafts, selected?.id, startNew]);
     // Access checks can replace the form without changing the selected thread.
     const [threadForm, setThreadForm] = useState<HTMLFormElement | null>(null);
     useLayoutEffect(() => {
         const panel = threadPanel.current;
         if (!assistantDesk || !selected || startNew || !panel) return;
+        const field = composer.current;
+        const draft = privateDrafts?.get(selected.id);
+        if (threadForm && field && threadForm.contains(field) && draft?.selection && canEdit) {
+            const selection = draft.selection;
+            delete draft.selection;
+            if (document.activeElement === document.body && field.value === (draft.text ?? '') && !field.disabled) {
+                field.focus({preventScroll:true});
+                field.setSelectionRange(...selection);
+            }
+        }
         const viewport = window.visualViewport;
         const shell = panel.closest('.content');
         const appShell = panel.closest('.app-shell');
@@ -454,7 +478,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
             const bottom = submit?.getBoundingClientRect().bottom ?? focusBox.bottom;
             // Keep both controls visible when they fit. In tighter spaces,
             // preserve keyboard focus instead of scrolling past the active field.
-            const target = !shortThread && active instanceof HTMLTextAreaElement && submit && bottom - focusBox.top <= panel.clientHeight - 10
+            const target = active instanceof HTMLTextAreaElement && submit && bottom - focusBox.top <= panel.clientHeight - 10
                 ? submit : active;
             const bounds = panel.getBoundingClientRect();
             const targetBox = target.getBoundingClientRect();
@@ -488,7 +512,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
             window.removeEventListener('resize', fit);
             viewport?.removeEventListener('resize', fit);
         };
-    }, [!!assistantDesk, selected?.id, startNew, mobileListOpen, mobileContextOpen, contextCollapsed, threadForm]);
+    }, [!!assistantDesk, selected?.id, startNew, mobileListOpen, mobileContextOpen, contextCollapsed, threadForm, privateDrafts, canEdit]);
     function showContext(section:AssistantSection) {
         setContextSection(section);
         setContextCollapsed(false);
