@@ -230,7 +230,7 @@ def run(base_url, chrome, evidence_dir=None):
                 expect(page.get_by_role("button",name="Remove order.png")).to_be_visible()
                 expect(send).to_be_in_viewport(ratio=1)
                 expect(composer).to_be_in_viewport(ratio=1)
-                expect(composer).to_have_value("Follow up on the work\\nORDER-SAMPLE-SKU-1")
+                expect(composer).to_have_value("Follow up on the work\nORDER-SAMPLE-SKU-1")
                 geometry = page.evaluate("""async () => {
                     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                     const send = document.querySelector(".assistant-send");
@@ -250,8 +250,9 @@ def run(base_url, chrome, evidence_dir=None):
                 assert geometry["transcriptHeight"] > 0, ("Transcript has collapsed", geometry)
                 if evidence_dir:
                     evidence_dir.mkdir(parents=True, exist_ok=True)
-                    (evidence_dir / f"assistant-390x440-{theme}.json").write_text(json.dumps(geometry, indent=2) + "\n")
-                    page.screenshot(path=evidence_dir / f"assistant-390x440-{theme}.png")
+                    stem = "assistant-390x440" if theme == "light" else "assistant-390x440-dark"
+                    (evidence_dir / f"{stem}.json").write_text(json.dumps(geometry, indent=2) + "\n")
+                    page.screenshot(path=evidence_dir / f"{stem}.png")
                 page.get_by_role("button",name="Remove order.png").click()
                 expect(page.get_by_role("button", name="Remove order.png")).to_have_count(0)
                 page.set_viewport_size({"width":390,"height":900})
