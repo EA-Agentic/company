@@ -1,4 +1,5 @@
 import { createContext, useMemo, useCallback, useContext, useEffect, useRef, useState, type ButtonHTMLAttributes, type ComponentPropsWithRef, type ReactNode } from 'react';
+import { discardAssistantDrafts, hasAssistantDrafts } from './assistantThreadDrafts';
 import { api, ApiError } from './api';
 import { managedLeaseDeadline, setAccess, type Capabilities } from './accessState';
 const Context = createContext<Capabilities | null>(null);
@@ -19,7 +20,9 @@ export function ActionButton({ permission = 'edit', ...props }: ButtonHTMLAttrib
     const access = useAccess();
     return access?.[permission] ? <button {...props}/> : null;
 }
-export function AccessProvider({ workspaceId, children }: {
+export function AccessProvider({ workspaceId, identityId, sessionMode, children }: {
+    identityId?: string;
+    sessionMode: string;
     workspaceId: string;
     children: ReactNode;
 }) {
@@ -29,6 +32,19 @@ export function AccessProvider({ workspaceId, children }: {
     const [managedGuard, setManagedGuard] = useState(false);
     const sequence = useRef(0);
     const leaseDeadline = useRef(0);
+    const verifySession = useRef(false);
+    const readAccess = useCallback(async () => {
+        const next = await api.capabilities(workspaceId);
+        if (next.edit && (verifySession.current || hasAssistantDrafts())) {
+            verifySession.current = true;
+            const session = await api.authSession();
+            if (!session.authenticated || session.mode !== sessionMode || session.identity_id !== identityId ||
+                (!identityId && sessionMode !== 'local')) {
+                throw new Error('Session changed. Reload the workspace to continue.');
+            }
+        }
+        return next;
+    }, [workspaceId, identityId, sessionMode]);
     const refresh = useCallback(async () => {
         const ticket = ++sequence.current;
         setAccess(workspaceId, null);
@@ -36,35 +52,39 @@ export function AccessProvider({ workspaceId, children }: {
         setError('');
         try {
             const started = Date.now();
-            const next = await api.capabilities(workspaceId);
+            const next = await readAccess();
             if (sequence.current === ticket) {
                 setDenied(false);
                 setManagedGuard(next.role_source === "managed");
                 if (next.role_source === "managed") {
                     leaseDeadline.current = managedLeaseDeadline(started, next.managed_fresh_for);
                     if (Date.now() >= leaseDeadline.current) {
+                        discardAssistantDrafts();
                         setError("Directory access expired. Sign in again to continue.");
                         return;
                     }
                 }
+                if (!next.edit) discardAssistantDrafts();
+                else verifySession.current = false;
                 setAccess(workspaceId, next);
                 setData(next);
             }
         }
         catch (cause) {
             if (sequence.current === ticket) {
+                discardAssistantDrafts();
                 if (cause instanceof ApiError && (cause.status === 403 || cause.status === 404)) setDenied(true);
                 setError(cause instanceof Error ? cause.message : 'Access unavailable');
             }
         }
-    }, [workspaceId]);
+    }, [workspaceId, readAccess]);
     useEffect(() => {
         void refresh();
         const expire = () => { ++sequence.current; setAccess(workspaceId, null); setData(null); setError('Session expired. Sign in again to continue.'); };
         const update = () => { void refresh(); };
         window.addEventListener('agentic_company:session-expired', expire);
         window.addEventListener('agentic_company:permissions-refresh', update);
-        return () => { ++sequence.current; setAccess(workspaceId, null); window.removeEventListener('agentic_company:session-expired', expire); window.removeEventListener('agentic_company:permissions-refresh', update); };
+        return () => { ++sequence.current; discardAssistantDrafts(); setAccess(workspaceId, null); window.removeEventListener('agentic_company:session-expired', expire); window.removeEventListener('agentic_company:permissions-refresh', update); };
     }, [refresh, workspaceId]);
     useEffect(() => {
         if (data?.role_source !== "managed") return;
@@ -84,13 +104,14 @@ export function AccessProvider({ workspaceId, children }: {
             const started = Date.now();
             checking = true;
             try {
-                const next = await api.capabilities(workspaceId);
+                const next = await readAccess();
                 if (cancelled || sequence.current !== ticket) return;
                 const deadline = Math.min(leaseDeadline.current, managedLeaseDeadline(started, next.managed_fresh_for));
                 if (next.role_source !== "managed" || Date.now() >= deadline) {
                     invalidate(); return;
                 }
                 leaseDeadline.current = deadline;
+                if (!next.edit) discardAssistantDrafts();
                 setAccess(workspaceId, next); setData(next);
             } catch { invalidate(); }
             finally { checking = false; }
@@ -101,7 +122,7 @@ export function AccessProvider({ workspaceId, children }: {
         document.addEventListener("visibilitychange", focus);
         window.addEventListener("focus", focus);
         return () => { cancelled = true; window.clearInterval(interval); window.clearTimeout(expiry); window.removeEventListener("focus", focus); document.removeEventListener("visibilitychange", focus); };
-    }, [data, workspaceId]);
+    }, [data, workspaceId, readAccess]);
     return <DeniedContext.Provider value={denied}><Context.Provider value={data}>
     {data?.mode !== 'local' && <div className="access-status" role="status">{data ? <><strong>{data.role + ' access'}{data.role_source === 'managed' ? ' · Directory-managed' : ''}</strong>
       <span>{data.manage ? 'Manage setup, draft work and review independently.' : data.review ? 'Review evidence. Editing work requires an editor.' : data.edit ? 'Draft work. Approval requires an independent reviewer.' : data.role_source === 'managed' ? 'Read-only directory lease. Sign in again when it expires.' : 'Read-only. Ask an administrator if you need to contribute.'}</span>

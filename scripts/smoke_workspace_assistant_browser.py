@@ -48,6 +48,8 @@ def run(base_url, chrome, evidence_dir=None):
             for index, item in enumerate(actions):
                 item.update(proposal_hash=("%x" % (index+1))*64, target_id=None, consultation=None,
                             agent=specialist if index==2 else None)
+            identity = "assistant-fixture"
+            editor = True
             writes, rows, errors, repairs = [], [], [], []
             attempts = []
             page.on("pageerror", lambda error: errors.append(str(error)))
@@ -62,13 +64,16 @@ def run(base_url, chrome, evidence_dir=None):
                 if request.method == "GET":
                     if path == "/api/auth/session":
                         return route.fulfill(json={"mode":"local","authenticated":True,"platform_admin":True,
-                                                   "identity_id":"assistant-fixture"})
+                                                   "identity_id":identity})
                     if path == "/api/workspaces":
                         return route.fulfill(json=[{"id":WORKSPACE,"name":"Fixture workspace","blueprint_id":"company",
                                                     "description":"","created_at":STAMP}])
                     if path in ("/api/blueprints", "/missions", "/organization/teams", "/organization/relations"):
                         return route.fulfill(json=[])
                     if path == "/capabilities":
+                        if not editor:
+                            return route.fulfill(json={"mode":"local","role":"viewer","edit":False,
+                                                       "review":False,"manage":False,"operations":[]})
                         return route.fulfill(json={"mode":"local","role":"operator","edit":True,"review":True,"manage":True,
                             "operations":[{"method":"POST","route":root+key} for key in
                                 ("/assistant/requests","/artifacts",action_path+"/{index}","/conversations/{cid}/turns/{tid}/start")]})
@@ -258,10 +263,20 @@ def run(base_url, chrome, evidence_dir=None):
                 page.set_viewport_size({"width":390,"height":900})
                 expect(send).to_be_in_viewport(ratio=1)
                 # Revalidate the same identity and require a new form on the same thread.
+                page.locator('.assistant-composer input[type=file]').set_input_files({
+                    "name":"retained.png","mimeType":"image/png","buffer":PNG})
+                remove_retained = page.get_by_role("button", name="Remove retained.png")
+                expect(remove_retained).to_be_visible()
                 original = composer.element_handle()
                 page.evaluate("window.dispatchEvent(new Event('agentic_company:permissions-refresh'))")
                 page.wait_for_function("field => !field.isConnected", arg=original)
                 expect(composer).to_be_editable()
+                expect(composer).to_have_value("Follow up on the work\nORDER-SAMPLE-SKU-1")
+                expect(remove_retained).to_be_visible()
+                assert len(writes) == 6
+                remove_retained.click()
+                expect(remove_retained).to_have_count(0)
+                print(f"{theme}: same-editor refresh retained multiline draft and PNG without a write PASS")
                 for w, h in ((390, 440), (320, 440), (844, 390)):
                     page.set_viewport_size({"width": 390, "height": 900})
                     composer.fill("Retain this draft\nwhile attaching")
@@ -364,6 +379,29 @@ def run(base_url, chrome, evidence_dir=None):
                 expect(followup.get_by_role("button",name="Analyze and prepare repair")).to_have_count(0)
             assert not errors, errors
             print(f"{width}px {theme}: scoped evidence, selected mission, same-request retry and reloaded model quote PASS")
+            if width == 390:
+                before = list(writes)
+                refresh = "window.dispatchEvent(new Event('agentic_company:permissions-refresh'))"
+                composer.fill("Discard when editing is revoked")
+                editor = False
+                page.evaluate(refresh)
+                expect(page.get_by_text("Editor access is required to send a request.", exact=True)).to_be_visible()
+                expect(composer).to_have_count(0)
+                editor = True
+                page.evaluate(refresh)
+                expect(composer).to_be_editable()
+                expect(composer).to_have_value("")
+                composer.fill("Do not transfer between identities")
+                identity = "different-editor"
+                page.evaluate(refresh)
+                expect(page.get_by_text("Session changed. Reload the workspace to continue.", exact=True)).to_be_visible()
+                expect(composer).to_have_count(0)
+                identity = "assistant-fixture"
+                page.evaluate(refresh)
+                expect(composer).to_be_editable()
+                expect(composer).to_have_value("")
+                assert writes == before and not errors
+                print(f"{theme}: downgrade, changed identity and empty regrant PASS")
             page.close()
         browser.close()
 
