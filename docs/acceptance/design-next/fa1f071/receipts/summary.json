@@ -1,0 +1,47 @@
+{
+  "draft_refresh": {
+    "first_run": {
+      "PASS": 21,
+      "FAIL": 7
+    },
+    "isolated_reruns": {
+      "PASS": 7
+    },
+    "exact_retention_after_reruns": 28,
+    "pointer_hit_missing_until_keyboard_path": 24,
+    "mutation_attempts": 0
+  },
+  "authority": {
+    "PASS": 20,
+    "FAIL": 2
+  },
+  "tests": {
+    "scoped": {
+      "tests": 20,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "postgres-recovery": {
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "web": 155,
+  "recovery": 160,
+  "decisions": 6,
+  "task_graph": {
+    "first": "Stage headings were asserted while the desktop route was in Map view.",
+    "second": "The Task graph did not mount within the original timeout during the fixture loading state.",
+    "final": "Desktop and mobile valid DAG and Task links passed. Keyboard List focus and reciprocal dependencies passed. Foreign Agent owner excluded. Missing edge and cycle rejected. No mutation."
+  },
+  "skill_comparison": {
+    "first": "The nominal valid fixture lacked native Run IDs. It did not receive a passing score.",
+    "final": "4 theme/width profiles passed with two distinct native Run IDs on valid comparisons. Rejected incomplete comparisons and withdrew activation."
+  },
+  "hosted_source_ci": "https://github.com/EA-Agentic/company/actions/runs/52608556869",
+  "source_commit": "fa1f07143f95fcb66aef2a728dd5d759b8066926",
+  "source_tree": "bceda494ef9bf535a86dff862e25a35225f9d6dd"
+}

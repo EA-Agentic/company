@@ -1,0 +1,65 @@
+{
+  "browser": "158.0.8127.88",
+  "cases": [
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "writes": [
+        "approve",
+        "review"
+      ],
+      "status": "PASS"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "writes": [
+        "approve",
+        "review"
+      ],
+      "status": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "writes": [
+        "approve",
+        "review"
+      ],
+      "status": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "writes": [
+        "approve",
+        "review"
+      ],
+      "status": "PASS"
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "writes": [
+        "approve",
+        "review"
+      ],
+      "status": "PASS"
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "writes": [
+        "approve",
+        "review"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

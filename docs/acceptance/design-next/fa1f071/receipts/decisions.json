@@ -1,0 +1,8 @@
+[
+  {"width":1366,"height":768,"theme":"light","offsets":[0,100,100,100,100,100,0,0,0,0,0,0],"forwarded_writes":0,"intercepted_count":6},
+  {"width":1366,"height":768,"theme":"dark","offsets":[0,100,100,100,100,100,0,0,0,0,0,0],"forwarded_writes":0,"intercepted_count":6},
+  {"width":390,"height":844,"theme":"light","offsets":[0,100,100,100,100,100,0,0,0,0,0,0],"forwarded_writes":0,"intercepted_count":6},
+  {"width":390,"height":844,"theme":"dark","offsets":[0,100,100,100,100,100,0,0,0,0,0,0],"forwarded_writes":0,"intercepted_count":6},
+  {"width":320,"height":740,"theme":"light","offsets":[0,100,100,100,100,100,0,0,0,0,0,0],"forwarded_writes":0,"intercepted_count":6},
+  {"width":320,"height":740,"theme":"dark","offsets":[0,100,100,100,100,100,0,0,0,0,0,0],"forwarded_writes":0,"intercepted_count":6}
+]

@@ -1,0 +1,434 @@
+{
+  "scope": "Historical ledger only. No current build verification or release decision.",
+  "owner_visual_acceptance": "NOT_RUN",
+  "cards": {
+    "source_state": {
+      "accepted": 4,
+      "source_integrated": 60
+    },
+    "acceptance": {
+      "PASS": 4,
+      "PARTIAL": 52,
+      "NOT_RUN": 7,
+      "FAIL": 1
+    },
+    "pending": [
+      {
+        "id": "DSN-01-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-01-02",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-01-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-01-04",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-01-05",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-02-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-02-02",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-02-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-02-04",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-02-05",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-02-06",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-02-07",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-02-08",
+        "acceptance": "NOT_RUN",
+        "blockers": []
+      },
+      {
+        "id": "DSN-03-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-03-02",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-03-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-03-04",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-03-05",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-04-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-04-02",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-04-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-04-04",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-04-05",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-05-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-05-02",
+        "acceptance": "NOT_RUN",
+        "blockers": []
+      },
+      {
+        "id": "DSN-05-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-05-04",
+        "acceptance": "NOT_RUN",
+        "blockers": []
+      },
+      {
+        "id": "DSN-05-05",
+        "acceptance": "NOT_RUN",
+        "blockers": []
+      },
+      {
+        "id": "DSN-05-06",
+        "acceptance": "NOT_RUN",
+        "blockers": []
+      },
+      {
+        "id": "DSN-05-07",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-06-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-06-02",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-06-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-06-04",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-06-05",
+        "acceptance": "NOT_RUN",
+        "blockers": [
+          "Integrated service review and independent evaluation evidence pending. G06 requires G03."
+        ]
+      },
+      {
+        "id": "DSN-07-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-07-02",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-07-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-07-04",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-08-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-08-02",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-08-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-08-04",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-09-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-09-02",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-09-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-09-04",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-09-05",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-10-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-10-02",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-10-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-10-04",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-10-05",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-10-06",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-11-01",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-11-02",
+        "acceptance": "FAIL",
+        "blockers": [
+          "P07-F01 scoped reproduction passed. Integrated accessibility and reflow coverage remains open.",
+          "The original attachment clipping passed the cca3945 retest. Both this and the previous build still clear the unsent draft when the same identity and editing authority are restored after permission refresh."
+        ]
+      },
+      {
+        "id": "DSN-11-03",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-11-04",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-11-05",
+        "acceptance": "PARTIAL",
+        "blockers": []
+      },
+      {
+        "id": "DSN-11-06",
+        "acceptance": "NOT_RUN",
+        "blockers": []
+      }
+    ]
+  },
+  "gates": {
+    "source_state": {
+      "accepted": 1,
+      "in_progress": 1,
+      "blocked": 10
+    },
+    "acceptance": {
+      "PASS": 1,
+      "PARTIAL": 1,
+      "BLOCKED": 10
+    },
+    "pending": [
+      {
+        "id": "DSN-G01",
+        "acceptance": "PARTIAL",
+        "blockers": [
+          "Q16 broader assistive-technology journeys still required after the scoped Orca checks",
+          "Q17 integrated accessibility checks still open",
+          "Q18 representative participant evidence required"
+        ]
+      },
+      {
+        "id": "DSN-G02",
+        "acceptance": "BLOCKED",
+        "blockers": [
+          "DSN-G01"
+        ]
+      },
+      {
+        "id": "DSN-G03",
+        "acceptance": "BLOCKED",
+        "blockers": [
+          "DSN-G02"
+        ]
+      },
+      {
+        "id": "DSN-G04",
+        "acceptance": "BLOCKED",
+        "blockers": [
+          "DSN-G03"
+        ]
+      },
+      {
+        "id": "DSN-G05",
+        "acceptance": "BLOCKED",
+        "blockers": [
+          "DSN-G04"
+        ]
+      },
+      {
+        "id": "DSN-G06",
+        "acceptance": "BLOCKED",
+        "blockers": [
+          "DSN-G03"
+        ]
+      },
+      {
+        "id": "DSN-G07",
+        "acceptance": "BLOCKED",
+        "blockers": [
+          "DSN-G04"
+        ]
+      },
+      {
+        "id": "DSN-G08",
+        "acceptance": "BLOCKED",
+        "blockers": [
+          "DSN-G05"
+        ]
+      },
+      {
+        "id": "DSN-G09",
+        "acceptance": "BLOCKED",
+        "blockers": [
+          "DSN-G03",
+          "DSN-G06"
+        ]
+      },
+      {
+        "id": "DSN-G10",
+        "acceptance": "BLOCKED",
+        "blockers": [
+          "DSN-G05",
+          "DSN-G06",
+          "DSN-G09"
+        ]
+      },
+      {
+        "id": "DSN-G11",
+        "acceptance": "BLOCKED",
+        "blockers": [
+          "DSN-G00",
+          "DSN-G01",
+          "DSN-G02",
+          "DSN-G03",
+          "DSN-G04",
+          "DSN-G05",
+          "DSN-G06",
+          "DSN-G07",
+          "DSN-G08",
+          "DSN-G09",
+          "DSN-G10"
+        ]
+      }
+    ]
+  },
+  "recorded_source_commits": [
+    "44d7e2250eea7bec78ad32c9f21f93dc38bbfdb1",
+    "a69072027759a2873f8beea9c901958f6c94743a",
+    "aa4a6fe0c6ddd58d79d0905cdcef0d88a4701f85"
+  ]
+}
