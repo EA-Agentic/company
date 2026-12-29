@@ -32,7 +32,7 @@ for label,wid in json.loads(fixtures.read_text()).items():
     assert get(path)==index
     caps=json.loads(get(f"/api/workspaces/{wid}/capabilities"))
     home=json.loads(get(f"/api/workspaces/{wid}/overview/resources"))
-    scopes[label]={"http_status":200,"scope_match":wid in workspace_ids, "can_read_capabilities":bool(caps["role"]),
+    scopes[label]={"http_status":200,"scope_match":wid in workspace_ids,
                    "home_object":isinstance(home,dict), "task_total":home["standalone_tasks"]}
     assert scopes[label]["scope_match"] and scopes[label]["home_object"]
 assert len(scopes)==2

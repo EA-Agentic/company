@@ -1,0 +1,1839 @@
+{
+  "runtime_source_commit": "cfffa4ce7a0a1e76d666ffaadc4290c829040ace",
+  "runtime_paths_unchanged_during_execution": true,
+  "command": "python -m pytest -n 2 -q -p no:cacheprovider --basetemp=$OUT/full-api-temp --junitxml=$OUT/api.xml apps/api/tests",
+  "runtime": "Python 3.12.14, disposable temporary test databases, standard environment skips",
+  "note": "The continuation used only the unchanged candidate API and Web sources. Evidence documentation was committed after the run started.",
+  "first_attempt": "Interrupted at 20 percent because root volume free space fell below 350 MB. The restart placed fixture files on tmpfs.",
+  "counts": {
+    "passed": 1575,
+    "skipped": 188,
+    "failure": 3
+  },
+  "by_module": {
+    "tests.test_contract_source_acceptance": {
+      "passed": 34,
+      "skipped": 1
+    },
+    "tests.test_acp_delivery": {
+      "passed": 2
+    },
+    "tests.test_action_readiness": {
+      "passed": 38
+    },
+    "tests.test_conversation_compaction": {
+      "passed": 9
+    },
+    "tests.test_advisory_model_bridge": {
+      "passed": 5,
+      "skipped": 4
+    },
+    "tests.test_conversation_context": {
+      "passed": 4
+    },
+    "tests.test_conversation_runs": {
+      "passed": 3
+    },
+    "tests.test_conversation_scope_fk": {
+      "passed": 1
+    },
+    "tests.test_ag_ui_network": {
+      "passed": 1
+    },
+    "tests.test_conversation_task_origin": {
+      "passed": 3
+    },
+    "tests.test_conversation_turns": {
+      "passed": 4
+    },
+    "tests.test_agent_knowledge_policy": {
+      "passed": 5
+    },
+    "tests.test_conversations": {
+      "passed": 2
+    },
+    "tests.test_agent_model_bindings": {
+      "passed": 3
+    },
+    "tests.test_criterion_evidence_boundary": {
+      "passed": 6
+    },
+    "tests.test_agent_test_sessions": {
+      "passed": 8
+    },
+    "tests.test_database_process_role": {
+      "passed": 53
+    },
+    "tests.test_db_role_provision": {
+      "passed": 1,
+      "skipped": 1
+    },
+    "tests.test_db_roles_postgres": {
+      "skipped": 26,
+      "passed": 1
+    },
+    "tests.test_delivery": {
+      "passed": 8
+    },
+    "tests.test_api": {
+      "passed": 11
+    },
+    "tests.test_deploy_runtime": {
+      "passed": 25
+    },
+    "tests.test_artifact_file_parsers": {
+      "passed": 3
+    },
+    "tests.test_dispatch_delivery_scope_fk": {
+      "passed": 12,
+      "skipped": 12
+    },
+    "tests.test_assistant_intake": {
+      "passed": 13
+    },
+    "tests.test_catalog_agent_context": {
+      "passed": 1
+    },
+    "tests.test_chat_dispatch": {
+      "passed": 15
+    },
+    "tests.test_document_reference_resolution": {
+      "passed": 1
+    },
+    "tests.test_document_review_races": {
+      "passed": 1
+    },
+    "tests.test_external_operations": {
+      "passed": 14
+    },
+    "tests.test_chat_execution_path": {
+      "passed": 10
+    },
+    "tests.test_functional_dependency_acceptance": {
+      "passed": 1
+    },
+    "tests.test_git_workspace": {
+      "passed": 13
+    },
+    "tests.test_chat_run_preparation": {
+      "passed": 6
+    },
+    "tests.test_goal_missions": {
+      "passed": 3,
+      "skipped": 1
+    },
+    "tests.test_goal_review": {
+      "passed": 1
+    },
+    "tests.test_goal_schedules": {
+      "passed": 3
+    },
+    "tests.test_goals": {
+      "passed": 4
+    },
+    "tests.test_chat_tool_dispatch": {
+      "passed": 14,
+      "skipped": 1
+    },
+    "tests.test_grounded_response": {
+      "passed": 8
+    },
+    "tests.test_chat_transcript": {
+      "passed": 1
+    },
+    "tests.test_collaboration_scope_fk": {
+      "passed": 13,
+      "skipped": 13
+    },
+    "tests.test_identity_preflight": {
+      "passed": 15
+    },
+    "tests.test_identity_revision_acceptance": {
+      "passed": 5
+    },
+    "tests.test_knowledge_chunks": {
+      "passed": 5
+    },
+    "tests.test_knowledge_citations": {
+      "passed": 2
+    },
+    "tests.test_knowledge_document_origins": {
+      "passed": 1
+    },
+    "tests.test_knowledge_import_jobs": {
+      "passed": 12
+    },
+    "tests.test_collaboration_worker": {
+      "passed": 10
+    },
+    "tests.test_company_constitution": {
+      "passed": 12
+    },
+    "tests.test_knowledge_improvements": {
+      "passed": 3
+    },
+    "tests.test_config_publications": {
+      "passed": 4
+    },
+    "tests.test_knowledge_lifecycle": {
+      "passed": 11
+    },
+    "tests.test_config_repository_replay": {
+      "passed": 1
+    },
+    "tests.test_config_runtime_activation": {
+      "passed": 3
+    },
+    "tests.test_context_manifest": {
+      "passed": 1
+    },
+    "tests.test_knowledge_origin_migration": {
+      "passed": 1
+    },
+    "tests.test_context_preview": {
+      "passed": 4
+    },
+    "tests.test_knowledge_scope_fk": {
+      "passed": 1
+    },
+    "tests.test_contract_clarification_migration": {
+      "passed": 1
+    },
+    "tests.test_knowledge_search": {
+      "passed": 18
+    },
+    "tests.test_contract_drift": {
+      "passed": 9,
+      "skipped": 1
+    },
+    "tests.test_knowledge_sources": {
+      "passed": 4
+    },
+    "tests.test_contract_execution_cap": {
+      "passed": 4
+    },
+    "tests.test_m6_registry_api": {
+      "passed": 5
+    },
+    "tests.test_local_bootstrap_schema_drift": {
+      "skipped": 2
+    },
+    "tests.test_m4_browser_snapshot": {
+      "passed": 3
+    },
+    "tests.test_m6_registry_mcp_transport": {
+      "passed": 21
+    },
+    "tests.test_m7_native_evaluation": {
+      "passed": 7
+    },
+    "tests.test_m4_exports": {
+      "failure": 3,
+      "passed": 3
+    },
+    "tests.test_m4_manifest": {
+      "passed": 19
+    },
+    "tests.test_managed_artifacts": {
+      "passed": 7
+    },
+    "tests.test_managed_read_delivery": {
+      "passed": 3
+    },
+    "tests.test_manual_task_progress": {
+      "passed": 5
+    },
+    "tests.test_m4_recovery": {
+      "passed": 13
+    },
+    "tests.test_manual_tasks": {
+      "passed": 9
+    },
+    "tests.test_mcp_read_invocation": {
+      "passed": 9
+    },
+    "tests.test_m4_routine_boundaries": {
+      "passed": 4
+    },
+    "tests.test_m5_config_completion": {
+      "passed": 3
+    },
+    "tests.test_m6_inbound_mcp": {
+      "passed": 3
+    },
+    "tests.test_mcp_registry": {
+      "passed": 4
+    },
+    "tests.test_memory_proposal_review": {
+      "passed": 5
+    },
+    "tests.test_m6_interoperability": {
+      "passed": 12
+    },
+    "tests.test_memory_records": {
+      "passed": 4
+    },
+    "tests.test_model_endpoint": {
+      "passed": 15
+    },
+    "tests.test_model_knowledge_acceptance": {
+      "passed": 24
+    },
+    "tests.test_memory_search": {
+      "passed": 4
+    },
+    "tests.test_model_plan_scope_fk": {
+      "passed": 5,
+      "skipped": 5
+    },
+    "tests.test_memory_studio": {
+      "passed": 4
+    },
+    "tests.test_migrations": {
+      "passed": 13
+    },
+    "tests.test_model_preflight": {
+      "passed": 6
+    },
+    "tests.test_model_preset_admission": {
+      "passed": 3
+    },
+    "tests.test_model_prices": {
+      "passed": 4
+    },
+    "tests.test_model_profiles": {
+      "passed": 5
+    },
+    "tests.test_model_reservation_scope_fk": {
+      "passed": 1
+    },
+    "tests.test_model_run_results": {
+      "passed": 5
+    },
+    "tests.test_mission_contract_approval": {
+      "passed": 1
+    },
+    "tests.test_mission_contract_clarification": {
+      "passed": 1
+    },
+    "tests.test_mission_lifecycle_scope_fk": {
+      "passed": 16,
+      "skipped": 16
+    },
+    "tests.test_model_runs": {
+      "passed": 8
+    },
+    "tests.test_model_runtime_config": {
+      "passed": 1
+    },
+    "tests.test_model_scope_fk": {
+      "passed": 1
+    },
+    "tests.test_model_tool_step": {
+      "passed": 1
+    },
+    "tests.test_model_unknown_close": {
+      "passed": 3
+    },
+    "tests.test_native_continuation_migration": {
+      "passed": 1,
+      "skipped": 1
+    },
+    "tests.test_native_continuations": {
+      "passed": 7
+    },
+    "tests.test_mission_plan_model": {
+      "passed": 11,
+      "skipped": 1
+    },
+    "tests.test_native_decisions": {
+      "passed": 6
+    },
+    "tests.test_mission_tasks": {
+      "passed": 16
+    },
+    "tests.test_native_dependent_wave": {
+      "passed": 3
+    },
+    "tests.test_native_document_input": {
+      "passed": 10
+    },
+    "tests.test_missions": {
+      "passed": 8
+    },
+    "tests.test_model_budget_policy": {
+      "passed": 2
+    },
+    "tests.test_model_budgets": {
+      "passed": 3
+    },
+    "tests.test_native_document_proof_migration": {
+      "passed": 1
+    },
+    "tests.test_model_connections": {
+      "passed": 13
+    },
+    "tests.test_native_gate_migrations": {
+      "passed": 5
+    },
+    "tests.test_model_discovery": {
+      "passed": 5
+    },
+    "tests.test_native_recovery_faults": {
+      "passed": 3
+    },
+    "tests.test_parent_document_consultations": {
+      "passed": 10
+    },
+    "tests.test_parent_document_migration": {
+      "passed": 2
+    },
+    "tests.test_native_role_presets": {
+      "passed": 4
+    },
+    "tests.test_native_run_projection": {
+      "passed": 14
+    },
+    "tests.test_patch_proposals": {
+      "passed": 8
+    },
+    "tests.test_patch_qa_scope_fk": {
+      "passed": 10,
+      "skipped": 10
+    },
+    "tests.test_native_scope_matrix": {
+      "passed": 3
+    },
+    "tests.test_phase3_multi_workloads": {
+      "passed": 1
+    },
+    "tests.test_plan_revisions": {
+      "passed": 6,
+      "skipped": 1
+    },
+    "tests.test_native_stop_boundaries": {
+      "passed": 8
+    },
+    "tests.test_native_synthesis_migration": {
+      "passed": 1,
+      "skipped": 4
+    },
+    "tests.test_native_task_text_delivery": {
+      "passed": 12
+    },
+    "tests.test_plan_task_dag": {
+      "passed": 5
+    },
+    "tests.test_native_work_policy": {
+      "passed": 6
+    },
+    "tests.test_oidc_rotation": {
+      "passed": 1
+    },
+    "tests.test_operational_reservations": {
+      "passed": 2
+    },
+    "tests.test_operations_api": {
+      "passed": 1
+    },
+    "tests.test_organization": {
+      "passed": 26,
+      "skipped": 3
+    },
+    "tests.test_private_record_workspace_scope_fk": {
+      "passed": 3,
+      "skipped": 3
+    },
+    "tests.test_process_improvements": {
+      "passed": 1,
+      "skipped": 1
+    },
+    "tests.test_project_advisory_budgets": {
+      "passed": 14,
+      "skipped": 1
+    },
+    "tests.test_project_compaction": {
+      "passed": 1
+    },
+    "tests.test_organization_scope_fk": {
+      "passed": 16,
+      "skipped": 16
+    },
+    "tests.test_project_execution": {
+      "passed": 12
+    },
+    "tests.test_projects": {
+      "passed": 6
+    },
+    "tests.test_provider_egress": {
+      "passed": 43
+    },
+    "tests.test_provider_results": {
+      "passed": 25
+    },
+    "tests.test_qa_evidence": {
+      "passed": 20
+    },
+    "tests.test_research_briefs": {
+      "passed": 1
+    },
+    "tests.test_resource_revision_acceptance": {
+      "passed": 3
+    },
+    "tests.test_restore_repository_history": {
+      "passed": 7
+    },
+    "tests.test_retention_policy": {
+      "passed": 3
+    },
+    "tests.test_reviewed_dispatch_wave": {
+      "passed": 2
+    },
+    "tests.test_reviewed_document_revisions": {
+      "passed": 1
+    },
+    "tests.test_qa_receipt_scope_fk": {
+      "passed": 9,
+      "skipped": 9
+    },
+    "tests.test_reviewed_document_source_lifecycle": {
+      "passed": 1
+    },
+    "tests.test_routine_attention": {
+      "passed": 2
+    },
+    "tests.test_routine_occurrence_history": {
+      "passed": 1
+    },
+    "tests.test_routine_version_contract": {
+      "passed": 1
+    },
+    "tests.test_run_admission_fences": {
+      "passed": 4
+    },
+    "tests.test_run_capabilities": {
+      "passed": 14
+    },
+    "tests.test_qa_worker": {
+      "passed": 8
+    },
+    "tests.test_read_harness_acceptance": {
+      "passed": 3
+    },
+    "tests.test_run_events": {
+      "passed": 2
+    },
+    "tests.test_registry_workspace_scope_fk": {
+      "passed": 6,
+      "skipped": 6
+    },
+    "tests.test_run_history": {
+      "passed": 1
+    },
+    "tests.test_run_inspection": {
+      "passed": 1
+    },
+    "tests.test_run_references": {
+      "passed": 11,
+      "skipped": 1
+    },
+    "tests.test_repair_progress": {
+      "passed": 4
+    },
+    "tests.test_repository_scope_fk": {
+      "passed": 12,
+      "skipped": 12
+    },
+    "tests.test_runtime_activation_migration": {
+      "passed": 1
+    },
+    "tests.test_security": {
+      "passed": 56
+    },
+    "tests.test_runtime_prompt_skills": {
+      "passed": 3
+    },
+    "tests.test_runtime_work_status": {
+      "passed": 1
+    },
+    "tests.test_schema_bootstrap": {
+      "passed": 1
+    },
+    "tests.test_service_identity": {
+      "passed": 7
+    },
+    "tests.test_scoped_reservation_limits": {
+      "passed": 6
+    },
+    "tests.test_signed_skill_trust": {
+      "passed": 3
+    },
+    "tests.test_skill_improvements": {
+      "passed": 14
+    },
+    "tests.test_skills": {
+      "passed": 17
+    },
+    "tests.test_task_history_scope_fk": {
+      "passed": 16,
+      "skipped": 16
+    },
+    "tests.test_store_sites": {
+      "passed": 23
+    },
+    "tests.test_task_continuation_source_authority": {
+      "passed": 2
+    },
+    "tests.test_task_inbox": {
+      "passed": 4
+    },
+    "tests.test_task_delivery": {
+      "passed": 3
+    },
+    "tests.test_task_input_resolution_acceptance": {
+      "passed": 13
+    },
+    "tests.test_task_dispatcher": {
+      "passed": 5
+    },
+    "tests.test_task_document_returns": {
+      "passed": 6
+    },
+    "tests.test_task_interactions": {
+      "passed": 11,
+      "skipped": 3
+    },
+    "tests.test_task_native_execution": {
+      "passed": 9
+    },
+    "tests.test_task_native_wave": {
+      "passed": 4
+    },
+    "tests.test_task_packet_handoff": {
+      "passed": 6
+    },
+    "tests.test_task_qa_flow": {
+      "passed": 40
+    },
+    "tests.test_task_qa_gate": {
+      "passed": 28
+    },
+    "tests.test_task_qa_registry": {
+      "passed": 10
+    },
+    "tests.test_task_work_reports": {
+      "passed": 2
+    },
+    "tests.test_team_template_origin": {
+      "passed": 1,
+      "skipped": 1
+    },
+    "tests.test_telemetry": {
+      "passed": 1
+    },
+    "tests.test_tool_grants": {
+      "passed": 5
+    },
+    "tests.test_task_parent_scope_fk": {
+      "passed": 11,
+      "skipped": 11
+    },
+    "tests.test_task_qa_acceptance": {
+      "skipped": 2
+    },
+    "tests.test_task_qa_bridge": {
+      "passed": 3
+    },
+    "tests.test_ux_contracts": {
+      "passed": 14
+    },
+    "tests.test_woocommerce_agent_tool": {
+      "passed": 8
+    },
+    "tests.test_work_discussions": {
+      "passed": 4,
+      "skipped": 1
+    },
+    "tests.test_work_outputs": {
+      "passed": 6
+    },
+    "tests.test_worker_role_wiring": {
+      "passed": 11
+    },
+    "tests.test_workspace_assistant": {
+      "passed": 1
+    },
+    "tests.test_workspace_invitations": {
+      "passed": 4
+    },
+    "tests.test_workspace_overview": {
+      "passed": 3
+    },
+    "tests.test_workbench_jobs": {
+      "passed": 2
+    },
+    "tests.test_workspace_work_summary": {
+      "passed": 5
+    },
+    "tests.test_workspace_search": {
+      "passed": 2
+    },
+    "tests.test_workspace_work_summary_postgres": {
+      "skipped": 2
+    }
+  },
+  "exceptions": [
+    {
+      "module": "tests.test_contract_source_acceptance",
+      "case": "test_other_workspace_progresses_while_source_workspace_is_locked",
+      "status": "skipped",
+      "reason": "This lock-isolation check requires PostgreSQL row locks"
+    },
+    {
+      "module": "tests.test_advisory_model_bridge",
+      "case": "test_priced_advisory_has_one_scoped_dispatch_and_receipt[postgres-complete]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_advisory_model_bridge",
+      "case": "test_priced_advisory_has_one_scoped_dispatch_and_receipt[postgres-unknown]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_advisory_model_bridge",
+      "case": "test_priced_advisory_has_one_scoped_dispatch_and_receipt[postgres-stopped]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_advisory_model_bridge",
+      "case": "test_priced_advisory_has_one_scoped_dispatch_and_receipt[postgres-restart]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_db_role_provision",
+      "case": "test_role_creation_idempotence_authentication_and_revoke",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL owner URL is required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_model_role_reads_only_admitted_assistant_images[False]",
+      "status": "skipped",
+      "reason": "Disposable API and model PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_model_role_reads_only_admitted_assistant_images[True]",
+      "status": "skipped",
+      "reason": "Disposable API and model PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_api_role_closes_unknown_reservation_without_model_role_access",
+      "status": "skipped",
+      "reason": "Disposable API and model PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_role_separated_worker_completes_one_consent_granted_read",
+      "status": "skipped",
+      "reason": "Disposable API and model PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_model_role_executes_one_granted_read_without_protected_write",
+      "status": "skipped",
+      "reason": "Disposable API and model PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_model_workflow_role_persists_private_checkpoint_without_ddl[agentic_company_planner_worker-PLANNER]",
+      "status": "skipped",
+      "reason": "Disposable model workflow PostgreSQL role URL is required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_model_workflow_role_persists_private_checkpoint_without_ddl[agentic_company_advisory_worker-ADVISORY]",
+      "status": "skipped",
+      "reason": "Disposable model workflow PostgreSQL role URL is required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_model_workflow_role_persists_private_checkpoint_without_ddl[agentic_company_patch_model_worker-PATCH_MODEL]",
+      "status": "skipped",
+      "reason": "Disposable model workflow PostgreSQL role URL is required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_planner_role_records_one_scoped_plan_without_owner_credential",
+      "status": "skipped",
+      "reason": "Disposable API and planner PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_advisory_role_answers_one_scoped_consultation_without_owner_credential",
+      "status": "skipped",
+      "reason": "Disposable API and advisory PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_patch_model_role_records_proposal_without_editing_disposable_file",
+      "status": "skipped",
+      "reason": "Disposable API, snapshot and patch PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_api_and_model_roles_complete_two_private_turns_without_provider",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL role URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_executor_role_applies_one_approved_file_edit_without_owner_credential",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL role URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_executor_recovery_skips_file_effect_while_claim_fence_is_held",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL role URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_executor_role_reconciles_interrupted_postimage_without_rewrite",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL role URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_git_worker_role_runs_empty_queue_and_cannot_read_model_credentials",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL Git role URL is required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_qa_role_reviews_exact_disposable_edit_without_mission_write",
+      "status": "skipped",
+      "reason": "Disposable API, executor and QA PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_snapshot_role_reads_only_approved_disposable_file",
+      "status": "skipped",
+      "reason": "Disposable API and snapshot PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_dispatcher-DISPATCHER-dispatcher-process_one]",
+      "status": "skipped",
+      "reason": "Disposable task-worker PostgreSQL role URL is required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_task_coordinator-TASK_COORDINATOR-task_coordinator-process_one]",
+      "status": "skipped",
+      "reason": "Disposable task-worker PostgreSQL role URL is required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_task_delivery-TASK_DELIVERY-task_delivery-process_one]",
+      "status": "skipped",
+      "reason": "Disposable task-worker PostgreSQL role URL is required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_task_worker_role_empty_queue_and_model_read_denied[agentic_company_interactions-INTERACTIONS-interactions-process_one]",
+      "status": "skipped",
+      "reason": "Disposable task-worker PostgreSQL role URL is required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_dispatcher_and_coordinator_roles_preserve_owner_and_review_boundary",
+      "status": "skipped",
+      "reason": "Disposable API and Task coordinator PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_interaction_role_creates_child_without_completing_parent",
+      "status": "skipped",
+      "reason": "Disposable API and interaction PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_role_separated_model_runs_delegate_review_and_continue",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URLs for the full advisory workflow are required"
+    },
+    {
+      "module": "tests.test_db_roles_postgres",
+      "case": "test_delivery_role_tracks_proposed_patch_without_approving_it",
+      "status": "skipped",
+      "reason": "Disposable API and Task delivery PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_preflight_refuses_invalid_rows_before_any_ddl[postgres-dispatch_task]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_preflight_refuses_invalid_rows_before_any_ddl[postgres-dispatch_consultation]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_preflight_refuses_invalid_rows_before_any_ddl[postgres-delivery_task]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_preflight_refuses_invalid_rows_before_any_ddl[postgres-delivery_worktree]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_preflight_refuses_invalid_rows_before_any_ddl[postgres-delivery_patch]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_preflight_refuses_invalid_rows_before_any_ddl[postgres-delivery_execution]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_preflight_refuses_invalid_rows_before_any_ddl[postgres-skill_slug]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_preflight_refuses_invalid_rows_before_any_ddl[postgres-skill_workspace]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_preflight_refuses_invalid_rows_before_any_ddl[postgres-skill_revision_workspace]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_preflight_refuses_invalid_rows_before_any_ddl[postgres-inactive_workspace]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_constraints_preserve_evidence_and_refuse_mismatched_targets[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_dispatch_delivery_scope_fk",
+      "case": "test_dispatch_delivery_empty_roundtrip_and_populated_downgrade_guard[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_goal_missions",
+      "case": "test_goal_missions_are_api_managed_under_postgres_roles",
+      "status": "skipped",
+      "reason": "Disposable API and Planner PostgreSQL roles are required"
+    },
+    {
+      "module": "tests.test_chat_tool_dispatch",
+      "case": "test_stale_tool_output_is_not_resent_via_later_chat_history[revoked_source-True]",
+      "status": "skipped",
+      "reason": "Disposable API and model PostgreSQL role URLs are required"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-request_mission]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-sender]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-recipient]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-parent]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-run]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-consult_request]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-consult_task]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-interaction_request]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-return_parent]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-return_child]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-missing_child]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_constraints_preserve_evidence_and_refuse_mismatched_targets[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_collaboration_scope_fk",
+      "case": "test_collaboration_scope_empty_roundtrip_and_populated_downgrade_guard[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_contract_drift",
+      "case": "test_restricted_source_predicate_only_reveals_exact_run_eligibility",
+      "status": "skipped",
+      "reason": "Restricted PostgreSQL login required"
+    },
+    {
+      "module": "tests.test_local_bootstrap_schema_drift",
+      "case": "test_local_bootstrap_rejects_existing_column_drift",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL migration fixture required"
+    },
+    {
+      "module": "tests.test_local_bootstrap_schema_drift",
+      "case": "test_local_bootstrap_accepts_fresh_and_compatible_unversioned_data",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL migration fixture required"
+    },
+    {
+      "module": "tests.test_m4_exports",
+      "case": "test_offline_export[document.pdf]",
+      "status": "failure",
+      "reason": "ModuleNotFoundError: No module named 'reportlab'"
+    },
+    {
+      "module": "tests.test_m4_exports",
+      "case": "test_long_export_structure[document.pdf]",
+      "status": "failure",
+      "reason": "ModuleNotFoundError: No module named 'reportlab'"
+    },
+    {
+      "module": "tests.test_m4_exports",
+      "case": "test_export_fails_closed_for_unsupported_or_missing_fonts",
+      "status": "failure",
+      "reason": "ModuleNotFoundError: No module named 'reportlab'"
+    },
+    {
+      "module": "tests.test_model_plan_scope_fk",
+      "case": "test_preflight_rejects_model_and_plan_scope_drift_before_ddl[postgres-budget_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_model_plan_scope_fk",
+      "case": "test_preflight_rejects_model_and_plan_scope_drift_before_ddl[postgres-connection_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_model_plan_scope_fk",
+      "case": "test_preflight_rejects_model_and_plan_scope_drift_before_ddl[postgres-answer_wrong_workspace]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_model_plan_scope_fk",
+      "case": "test_preflight_rejects_model_and_plan_scope_drift_before_ddl[postgres-answer_missing_mission]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_model_plan_scope_fk",
+      "case": "test_valid_registry_and_plan_rows_are_preserved_and_confined[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-job_workspace_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-job_workspace_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-job_mission_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-job_mission_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-approval_workspace_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-approval_workspace_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-approval_mission_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-approval_mission_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-execution_workspace_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-execution_workspace_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-execution_mission_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-execution_mission_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-execution_worktree_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_preflight_refuses_invalid_rows_before_any_ddl[postgres-execution_worktree_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_native_continuation_migration",
+      "case": "test_0141_restricted_role_access",
+      "status": "skipped",
+      "reason": "Restricted PostgreSQL login required"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_constraints_preserve_snapshots_and_do_not_redefine_approval_authority[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_lifecycle_scope_fk",
+      "case": "test_lifecycle_empty_roundtrip_and_populated_downgrade_guard[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_mission_plan_model",
+      "case": "test_budgeted_mission_under_separate_postgres_roles",
+      "status": "skipped",
+      "reason": "Disposable API, Model and Planner PostgreSQL roles are required"
+    },
+    {
+      "module": "tests.test_patch_qa_scope_fk",
+      "case": "test_patch_qa_preflight_refuses_invalid_rows_before_any_ddl[postgres-patch_mission_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_patch_qa_scope_fk",
+      "case": "test_patch_qa_preflight_refuses_invalid_rows_before_any_ddl[postgres-patch_mission_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_patch_qa_scope_fk",
+      "case": "test_patch_qa_preflight_refuses_invalid_rows_before_any_ddl[postgres-patch_worktree_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_patch_qa_scope_fk",
+      "case": "test_patch_qa_preflight_refuses_invalid_rows_before_any_ddl[postgres-patch_worktree_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_patch_qa_scope_fk",
+      "case": "test_patch_qa_preflight_refuses_invalid_rows_before_any_ddl[postgres-qa_execution_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_patch_qa_scope_fk",
+      "case": "test_patch_qa_preflight_refuses_invalid_rows_before_any_ddl[postgres-qa_workspace_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_patch_qa_scope_fk",
+      "case": "test_patch_qa_preflight_refuses_invalid_rows_before_any_ddl[postgres-qa_other_mission]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_patch_qa_scope_fk",
+      "case": "test_patch_qa_preflight_refuses_invalid_rows_before_any_ddl[postgres-qa_other_worktree]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_patch_qa_scope_fk",
+      "case": "test_patch_qa_constraints_preserve_evidence_and_refuse_mismatched_targets[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_patch_qa_scope_fk",
+      "case": "test_patch_qa_empty_roundtrip_and_populated_downgrade_guard[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_plan_revisions",
+      "case": "test_approval_and_revision_cannot_both_commit[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_native_synthesis_migration",
+      "case": "test_current_synthesis_functions_expose_only_the_bounded_material_reader[API-True]",
+      "status": "skipped",
+      "reason": "Disposable restricted PostgreSQL logins are required"
+    },
+    {
+      "module": "tests.test_native_synthesis_migration",
+      "case": "test_current_synthesis_functions_expose_only_the_bounded_material_reader[MODEL-True]",
+      "status": "skipped",
+      "reason": "Disposable restricted PostgreSQL logins are required"
+    },
+    {
+      "module": "tests.test_native_synthesis_migration",
+      "case": "test_current_synthesis_functions_expose_only_the_bounded_material_reader[ADVISORY-False]",
+      "status": "skipped",
+      "reason": "Disposable restricted PostgreSQL logins are required"
+    },
+    {
+      "module": "tests.test_native_synthesis_migration",
+      "case": "test_current_synthesis_functions_expose_only_the_bounded_material_reader[INTERACTIONS-False]",
+      "status": "skipped",
+      "reason": "Disposable restricted PostgreSQL logins are required"
+    },
+    {
+      "module": "tests.test_organization",
+      "case": "test_concurrent_template_confirmation_creates_one_team",
+      "status": "skipped",
+      "reason": "Disposable API role URL is required"
+    },
+    {
+      "module": "tests.test_private_record_workspace_scope_fk",
+      "case": "test_private_record_preflight_stops_before_ddl[postgres-orphan-content]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_private_record_workspace_scope_fk",
+      "case": "test_private_record_preflight_stops_before_ddl[postgres-cross-workspace-agent]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_private_record_workspace_scope_fk",
+      "case": "test_private_record_scope_enforced_with_legacy_rows_intact[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_process_improvements",
+      "case": "test_project_review_reuses_agent_reports_and_trusted_qa_without_editing_work[postgresql]",
+      "status": "skipped",
+      "reason": "Provide a disposable PostgreSQL database for process evaluation concurrency"
+    },
+    {
+      "module": "tests.test_organization",
+      "case": "test_concurrent_team_upgrade_reuses_the_same_role_profiles",
+      "status": "skipped",
+      "reason": "Disposable API role URL is required"
+    },
+    {
+      "module": "tests.test_organization",
+      "case": "test_concurrent_portable_import_saves_one_template_revision",
+      "status": "skipped",
+      "reason": "Disposable API role URL is required"
+    },
+    {
+      "module": "tests.test_project_advisory_budgets",
+      "case": "test_model_worker_cannot_read_project_consultation_authorizations",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL Model Worker role required"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-team_workspace_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-team_workspace_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-member_team_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-member_team_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-member_agent_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-member_agent_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-relation_source_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-relation_source_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-relation_target_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-relation_target_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-owner_mission_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-owner_mission_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-owner_agent_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_preflight_rejects_invalid_data_before_unique_or_fk_ddl[postgres-owner_agent_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_scope_constraints_preserve_disabled_membership_and_reject_invalid_writes[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_organization_scope_fk",
+      "case": "test_organization_empty_round_trip_and_populated_downgrade_preserve_all_protections[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_qa_receipt_scope_fk",
+      "case": "test_qa_receipt_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-workspace_id]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_qa_receipt_scope_fk",
+      "case": "test_qa_receipt_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-mission_id]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_qa_receipt_scope_fk",
+      "case": "test_qa_receipt_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-task_id]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_qa_receipt_scope_fk",
+      "case": "test_qa_receipt_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-execution_id]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_qa_receipt_scope_fk",
+      "case": "test_qa_receipt_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-review_receipt]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_qa_receipt_scope_fk",
+      "case": "test_qa_receipt_scope_preflight_refuses_invalid_rows_before_any_ddl[postgres-review_pending_job]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_qa_receipt_scope_fk",
+      "case": "test_qa_receipt_scope_constraints_preserve_evidence_and_refuse_mismatched_targets[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_qa_receipt_scope_fk",
+      "case": "test_qa_receipt_scope_empty_roundtrip_and_populated_downgrade_guard[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_qa_receipt_scope_fk",
+      "case": "test_verified_qa_lifecycle_works_with_receipt_scope_constraints[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_registry_workspace_scope_fk",
+      "case": "test_registry_workspace_scope_preflight_refuses_drift_before_ddl[postgres-template_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_registry_workspace_scope_fk",
+      "case": "test_registry_workspace_scope_preflight_refuses_drift_before_ddl[postgres-event_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_registry_workspace_scope_fk",
+      "case": "test_registry_workspace_scope_preflight_refuses_drift_before_ddl[postgres-foreign_workspace]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_registry_workspace_scope_fk",
+      "case": "test_registry_workspace_scope_preflight_refuses_drift_before_ddl[postgres-other_skill]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_registry_workspace_scope_fk",
+      "case": "test_registry_workspace_scope_preflight_refuses_drift_before_ddl[postgres-unknown_revision]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_registry_workspace_scope_fk",
+      "case": "test_registry_workspace_scope_enforced_and_existing_history_preserved[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_run_references",
+      "case": "test_stale_memory_replies_and_their_descendants_are_not_resent[after_claim-True]",
+      "status": "skipped",
+      "reason": "Disposable API and model PostgreSQL role URLs are required"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_preflight_refuses_invalid_rows_before_unique_or_fk_ddl[postgres-source_workspace_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_preflight_refuses_invalid_rows_before_unique_or_fk_ddl[postgres-source_workspace_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_preflight_refuses_invalid_rows_before_unique_or_fk_ddl[postgres-checkout_workspace_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_preflight_refuses_invalid_rows_before_unique_or_fk_ddl[postgres-checkout_workspace_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_preflight_refuses_invalid_rows_before_unique_or_fk_ddl[postgres-checkout_source_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_preflight_refuses_invalid_rows_before_unique_or_fk_ddl[postgres-checkout_source_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_preflight_refuses_invalid_rows_before_unique_or_fk_ddl[postgres-worktree_workspace_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_preflight_refuses_invalid_rows_before_unique_or_fk_ddl[postgres-worktree_workspace_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_preflight_refuses_invalid_rows_before_unique_or_fk_ddl[postgres-worktree_checkout_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_preflight_refuses_invalid_rows_before_unique_or_fk_ddl[postgres-worktree_checkout_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_scope_constraints_preserve_metadata_and_refuse_orphan_cross_workspace_and_parent_delete[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_repository_scope_fk",
+      "case": "test_repository_empty_roundtrip_and_data_bearing_downgrade_guard[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-event_workspace_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-event_workspace_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-event_task_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-event_task_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-event_task_other_mission]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-event_task_no_mission]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-event_mission_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-event_mission_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-event_mission_same_workspace]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-event_human_claim]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-progress_workspace_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-progress_workspace_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-progress_task_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_preflight_preserves_invalid_rows_and_schema_without_partial_ddl[postgres-progress_task_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_constraints_reject_scope_mismatch_and_keep_standalone_progress[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_history_scope_fk",
+      "case": "test_history_empty_round_trip_and_populated_guard_before_constraint_removal[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_interactions",
+      "case": "test_parent_consultation_uses_only_a_verified_child_return[none-postgres]",
+      "status": "skipped",
+      "reason": "Disposable API and advisory PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_task_interactions",
+      "case": "test_parent_consultation_uses_only_a_verified_child_return[claim-postgres]",
+      "status": "skipped",
+      "reason": "Disposable API and advisory PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_task_interactions",
+      "case": "test_parent_consultation_uses_only_a_verified_child_return[finish-postgres]",
+      "status": "skipped",
+      "reason": "Disposable API and advisory PostgreSQL URLs are required"
+    },
+    {
+      "module": "tests.test_team_template_origin",
+      "case": "test_team_origin_preserves_legacy_team_and_memberships[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_legacy_invalid_rows_stop_before_any_new_ddl[postgres-mission_workspace]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_legacy_invalid_rows_stop_before_any_new_ddl[postgres-agent_workspace]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_legacy_invalid_rows_stop_before_any_new_ddl[postgres-task_workspace]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_legacy_invalid_rows_stop_before_any_new_ddl[postgres-task_mission_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_legacy_invalid_rows_stop_before_any_new_ddl[postgres-task_mission_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_legacy_invalid_rows_stop_before_any_new_ddl[postgres-task_owner_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_legacy_invalid_rows_stop_before_any_new_ddl[postgres-task_owner_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_legacy_invalid_rows_stop_before_any_new_ddl[postgres-plan_cross]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_legacy_invalid_rows_stop_before_any_new_ddl[postgres-plan_workspace_orphan]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_upgrade_preserves_records_and_rejects_orphan_cross_scope_and_parent_delete[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_parent_scope_fk",
+      "case": "test_empty_database_round_trip_and_populated_downgrade_refusal[postgres]",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "module": "tests.test_task_qa_acceptance",
+      "case": "test_shared_runner_qa_in_two_domains[marketplace-subtotal + units * 125-2250-True]",
+      "status": "skipped",
+      "reason": "Requires disposable migrated PostgreSQL and the local QA Docker image"
+    },
+    {
+      "module": "tests.test_task_qa_acceptance",
+      "case": "test_shared_runner_qa_in_two_domains[arcade-subtotal + units * 75-2200-False]",
+      "status": "skipped",
+      "reason": "Requires disposable migrated PostgreSQL and the local QA Docker image"
+    },
+    {
+      "module": "tests.test_work_discussions",
+      "case": "test_discussion_history_append_only_and_identity_tables_denied_to_worker",
+      "status": "skipped",
+      "reason": "Restricted PostgreSQL roles required"
+    },
+    {
+      "module": "tests.test_workspace_work_summary_postgres",
+      "case": "test_summary_can_start_on_a_fresh_restricted_connection",
+      "status": "skipped",
+      "reason": "Disposable restricted PostgreSQL API role is required"
+    },
+    {
+      "module": "tests.test_workspace_work_summary_postgres",
+      "case": "test_work_summary_uses_one_repeatable_read_snapshot",
+      "status": "skipped",
+      "reason": "Disposable PostgreSQL URL is required"
+    }
+  ],
+  "recovery": {
+    "status": "PASS",
+    "asset": "pdf-export-rerun.json",
+    "isolated_repeat_passed": 6,
+    "recovered_failure_count": 3
+  }
+}

@@ -1,0 +1,638 @@
+[
+  {
+    "case": "390x440",
+    "theme": "light",
+    "zoom_requested": 1,
+    "environment": "CSS viewport resize",
+    "before_attachment": {
+      "width": 390,
+      "height": 440,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 440,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "observedComposer": {
+        "observed": true,
+        "callbackCount": 2
+      },
+      "observedPanel": {
+        "observed": true,
+        "callbackCount": 2
+      },
+      "attachmentFitsPanel": true,
+      "scrollClientHeight": 247,
+      "scrollCapacity": 113,
+      "room": "249px",
+      "textarea": {
+        "x": 29,
+        "y": 325.28125,
+        "width": 332,
+        "height": 52,
+        "bottom": 377.28125,
+        "right": 361
+      },
+      "save": {
+        "x": 226.59375,
+        "y": 386.28125,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 426.28125,
+        "right": 361
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 358,
+        "height": 249,
+        "bottom": 432,
+        "right": 374
+      },
+      "transcript": {
+        "x": 17,
+        "y": 203.28125,
+        "width": 356,
+        "height": 64,
+        "bottom": 267.28125,
+        "right": 373
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 110,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "after_attachment": {
+      "width": 390,
+      "height": 440,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 440,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "observedComposer": {
+        "observed": true,
+        "callbackCount": 3
+      },
+      "observedPanel": {
+        "observed": true,
+        "callbackCount": 2
+      },
+      "attachmentFitsPanel": true,
+      "scrollClientHeight": 247,
+      "scrollCapacity": 218,
+      "room": "249px",
+      "textarea": {
+        "x": 29,
+        "y": 220.28125,
+        "width": 332,
+        "height": 52,
+        "bottom": 272.28125,
+        "right": 361
+      },
+      "save": {
+        "x": 226.59375,
+        "y": 386.46875,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 426.46875,
+        "right": 361
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 358,
+        "height": 249,
+        "bottom": 432,
+        "right": 374
+      },
+      "transcript": {
+        "x": 17,
+        "y": 98.28125,
+        "width": 356,
+        "height": 64,
+        "bottom": 162.28125,
+        "right": 373
+      },
+      "attachments": {
+        "x": 29,
+        "y": 277.28125,
+        "width": 189.59375,
+        "height": 56,
+        "bottom": 333.28125,
+        "right": 218.59375
+      },
+      "attachmentRemove": {
+        "x": 175.59375,
+        "y": 283.28125,
+        "width": 36,
+        "height": 44,
+        "bottom": 327.28125,
+        "right": 211.59375
+      },
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 215,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "transcript_scroll": {
+      "before": 0,
+      "after": 673,
+      "clientHeight": 64,
+      "height": 737
+    },
+    "capture": "390x440-light.png",
+    "sha256": "8e769d88a4f39efb172838682c05c00bc23d0d1845896b7f8bc984630c6819bd",
+    "keyboard_save": {
+      "width": 390,
+      "height": 440,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 440,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "observedComposer": {
+        "observed": true,
+        "callbackCount": 3
+      },
+      "observedPanel": {
+        "observed": true,
+        "callbackCount": 2
+      },
+      "attachmentFitsPanel": true,
+      "scrollClientHeight": 247,
+      "scrollCapacity": 218,
+      "room": "249px",
+      "textarea": {
+        "x": 29,
+        "y": 220.28125,
+        "width": 332,
+        "height": 52,
+        "bottom": 272.28125,
+        "right": 361
+      },
+      "save": {
+        "x": 226.59375,
+        "y": 386.46875,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 426.46875,
+        "right": 361
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 358,
+        "height": 249,
+        "bottom": 432,
+        "right": 374
+      },
+      "transcript": {
+        "x": 17,
+        "y": 98.28125,
+        "width": 356,
+        "height": 64,
+        "bottom": 162.28125,
+        "right": 373
+      },
+      "attachments": {
+        "x": 29,
+        "y": 277.28125,
+        "width": 189.59375,
+        "height": 56,
+        "bottom": 333.28125,
+        "right": 218.59375
+      },
+      "attachmentRemove": {
+        "x": 175.59375,
+        "y": 283.28125,
+        "width": 36,
+        "height": 44,
+        "bottom": 327.28125,
+        "right": 211.59375
+      },
+      "textareaFocused": false,
+      "saveFocused": true,
+      "pointerHitsSave": true,
+      "panelScroll": 215,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "restored": {
+      "width": 390,
+      "height": 900,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 900,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "observedComposer": {
+        "observed": true,
+        "callbackCount": 4
+      },
+      "observedPanel": {
+        "observed": true,
+        "callbackCount": 3
+      },
+      "attachmentFitsPanel": true,
+      "scrollClientHeight": 707,
+      "scrollCapacity": 0,
+      "room": "709px",
+      "textarea": {
+        "x": 29,
+        "y": 782,
+        "width": 332,
+        "height": 52,
+        "bottom": 834,
+        "right": 361
+      },
+      "save": {
+        "x": 226.59375,
+        "y": 843,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 883,
+        "right": 361
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 358,
+        "height": 709,
+        "bottom": 892,
+        "right": 374
+      },
+      "transcript": {
+        "x": 17,
+        "y": 313.28125,
+        "width": 356,
+        "height": 410.71875,
+        "bottom": 724,
+        "right": 373
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 0,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "attachment_and_draft_roundtrip": true,
+    "errors": [],
+    "status": "PASS"
+  },
+  {
+    "case": "390x440",
+    "theme": "dark",
+    "zoom_requested": 1,
+    "environment": "CSS viewport resize",
+    "before_attachment": {
+      "width": 390,
+      "height": 440,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 440,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "observedComposer": {
+        "observed": false,
+        "callbackCount": 0
+      },
+      "observedPanel": {
+        "observed": true,
+        "callbackCount": 3
+      },
+      "attachmentFitsPanel": true,
+      "scrollClientHeight": 247,
+      "scrollCapacity": 113,
+      "room": "249px",
+      "textarea": {
+        "x": 29,
+        "y": 325.28125,
+        "width": 332,
+        "height": 52,
+        "bottom": 377.28125,
+        "right": 361
+      },
+      "save": {
+        "x": 226.59375,
+        "y": 386.28125,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 426.28125,
+        "right": 361
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 358,
+        "height": 249,
+        "bottom": 432,
+        "right": 374
+      },
+      "transcript": {
+        "x": 17,
+        "y": 203.28125,
+        "width": 356,
+        "height": 64,
+        "bottom": 267.28125,
+        "right": 373
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 110,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "after_attachment": {
+      "width": 390,
+      "height": 440,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 440,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "observedComposer": {
+        "observed": false,
+        "callbackCount": 0
+      },
+      "observedPanel": {
+        "observed": true,
+        "callbackCount": 3
+      },
+      "attachmentFitsPanel": true,
+      "scrollClientHeight": 247,
+      "scrollCapacity": 218,
+      "room": "249px",
+      "textarea": {
+        "x": 29,
+        "y": 325.28125,
+        "width": 332,
+        "height": 52,
+        "bottom": 377.28125,
+        "right": 361
+      },
+      "save": {
+        "x": 226.59375,
+        "y": 491.46875,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 531.46875,
+        "right": 361
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 358,
+        "height": 249,
+        "bottom": 432,
+        "right": 374
+      },
+      "transcript": {
+        "x": 17,
+        "y": 203.28125,
+        "width": 356,
+        "height": 64,
+        "bottom": 267.28125,
+        "right": 373
+      },
+      "attachments": {
+        "x": 29,
+        "y": 382.28125,
+        "width": 189.59375,
+        "height": 56,
+        "bottom": 438.28125,
+        "right": 218.59375
+      },
+      "attachmentRemove": {
+        "x": 175.59375,
+        "y": 388.28125,
+        "width": 36,
+        "height": 44,
+        "bottom": 432.28125,
+        "right": 211.59375
+      },
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": false,
+      "panelScroll": 110,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": false,
+      "transcriptPresent": true
+    },
+    "transcript_scroll": {
+      "before": 0,
+      "after": 673,
+      "clientHeight": 64,
+      "height": 737
+    },
+    "capture": "390x440-dark.png",
+    "sha256": "2625ec65c0ca718b3a913d6483bd4cea6f4b15fb2a40e4aa072c5db101a232d5",
+    "keyboard_save": {
+      "width": 390,
+      "height": 440,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 440,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "observedComposer": {
+        "observed": false,
+        "callbackCount": 0
+      },
+      "observedPanel": {
+        "observed": true,
+        "callbackCount": 3
+      },
+      "attachmentFitsPanel": true,
+      "scrollClientHeight": 247,
+      "scrollCapacity": 218,
+      "room": "249px",
+      "textarea": {
+        "x": 29,
+        "y": 217.28125,
+        "width": 332,
+        "height": 52,
+        "bottom": 269.28125,
+        "right": 361
+      },
+      "save": {
+        "x": 226.59375,
+        "y": 383.46875,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 423.46875,
+        "right": 361
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 358,
+        "height": 249,
+        "bottom": 432,
+        "right": 374
+      },
+      "transcript": {
+        "x": 17,
+        "y": 95.28125,
+        "width": 356,
+        "height": 64,
+        "bottom": 159.28125,
+        "right": 373
+      },
+      "attachments": {
+        "x": 29,
+        "y": 274.28125,
+        "width": 189.59375,
+        "height": 56,
+        "bottom": 330.28125,
+        "right": 218.59375
+      },
+      "attachmentRemove": {
+        "x": 175.59375,
+        "y": 280.28125,
+        "width": 36,
+        "height": 44,
+        "bottom": 324.28125,
+        "right": 211.59375
+      },
+      "textareaFocused": false,
+      "saveFocused": true,
+      "pointerHitsSave": true,
+      "panelScroll": 218,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "restored": {
+      "width": 390,
+      "height": 900,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 900,
+        "left": 0,
+        "top": 0,
+        "scale": 1
+      },
+      "documentScrollY": 0,
+      "observedComposer": {
+        "observed": false,
+        "callbackCount": 0
+      },
+      "observedPanel": {
+        "observed": true,
+        "callbackCount": 4
+      },
+      "attachmentFitsPanel": true,
+      "scrollClientHeight": 707,
+      "scrollCapacity": 0,
+      "room": "709px",
+      "textarea": {
+        "x": 29,
+        "y": 782,
+        "width": 332,
+        "height": 52,
+        "bottom": 834,
+        "right": 361
+      },
+      "save": {
+        "x": 226.59375,
+        "y": 843,
+        "width": 134.40625,
+        "height": 40,
+        "bottom": 883,
+        "right": 361
+      },
+      "panel": {
+        "x": 16,
+        "y": 183,
+        "width": 358,
+        "height": 709,
+        "bottom": 892,
+        "right": 374
+      },
+      "transcript": {
+        "x": 17,
+        "y": 313.28125,
+        "width": 356,
+        "height": 410.71875,
+        "bottom": 724,
+        "right": 373
+      },
+      "attachments": null,
+      "attachmentRemove": null,
+      "textareaFocused": true,
+      "saveFocused": false,
+      "pointerHitsSave": true,
+      "panelScroll": 0,
+      "transcriptScroll": 0,
+      "transcriptScrollHeight": 737,
+      "textareaVisible": true,
+      "saveVisible": true,
+      "transcriptPresent": true
+    },
+    "attachment_and_draft_roundtrip": true,
+    "errors": [
+      "after_attachment: save control is clipped or its center is obscured"
+    ],
+    "status": "FAIL"
+  }
+]

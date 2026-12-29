@@ -12,11 +12,17 @@
   "configuration-sources-light.png": "5a94a230bfae3f2ba04cfc000d47c38311df12f9d55fdf5006735cf8899e398e",
   "dark-pointer-denial.png": "f0489f117a11a6f51b4aefa3323e420b09764f6be2a829f6fb1c8bb5cd2aab99",
   "desktop-1366x768-dark.png": "bc7f4600b151be53a084ce0bc094ace43198e520469fd41592a2890a377161f8",
+  "drawer-zoom-200-dark-683.png": "eb0914425049a6e177551882d90ab58ca4c1a10819d68a1cfd9fd62dd57f411b",
+  "drawer-zoom-200-light-683.png": "0f47f37d28733fe5c5e67835726b4f4dd65d21aff0bd2af0d1d0f8c8983afd63",
+  "drawer-zoom-400-dark-320.png": "b88a4757af31be7b1cf4f2faf53822ffb3cd133f6c81df347c166cdefece04b5",
+  "drawer-zoom-400-light-320.png": "28c827ce771c5bfb49e92a2ca318ad16c04b556681ce0f80c60b09da7836cc0b",
   "injected-home-read-error.png": "a7c63a1f5e5f56e960545c295af90e38e2312ff7f4042f4cc58a4139c2849fc4",
   "landscape-844x390-light.png": "c6d3e4dc93ea910a02998dbbd460d8f7bb9f752049489f46d98e1ded7b6cf0c4",
   "light-keyboard-denial.png": "20bd8b23492a572148302f4fe55fc9de3c8743b17ba38b4aecdb95353ff93fd6",
   "service-empty-overview-dark-320.png": "b0fe893cd346623459b47be587d0ac96b2590ff3cc30d4ee6561a5019540fb3c",
   "service-populated-assistant-light-390.png": "3c64999202ac89bca7d806b8563b09552cce2ebfaaeb88dc8cc13151a8aa5b38",
   "team-1366-dark-fallback.png": "0269386cac3aa9311bd1ed0bed78a9b2962e75a3b3df1a54070bc85d7bf30489",
-  "team-320-light-fallback.png": "c190f1a4512cf7b8a3e7e796c58704691491d8d228cae00585f33aea7f91dcf3"
+  "team-320-light-fallback.png": "c190f1a4512cf7b8a3e7e796c58704691491d8d228cae00585f33aea7f91dcf3",
+  "zoom-assistant-dark-400.png": "236cfbf7b61a9c45e423c1a66bc80ec62373eae9252f13988fcc1a84a5f6267e",
+  "zoom-overview-light-200.png": "85fcc160a959ff79b36af673b1127a11cb39dec31f15379422d22441c4115fa4"
 }

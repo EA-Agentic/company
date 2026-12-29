@@ -1,0 +1,60 @@
+{
+  "source_commit": "cfffa4ce7a0a1e76d666ffaadc4290c829040ace",
+  "run_url": "https://github.com/EA-Agentic/company/actions/runs/52524425397",
+  "job_url": "https://github.com/EA-Agentic/company/actions/runs/52524425397/job/162501761772",
+  "reported": [
+    {
+      "name": "API",
+      "passed": 1578,
+      "failed": 0,
+      "skipped": 188,
+      "command": "python -m pytest -q -n 4 apps/api/tests"
+    },
+    {
+      "name": "Script tests",
+      "passed": 358,
+      "failed": 0,
+      "skipped": 2,
+      "subtests_passed": 101,
+      "command": "python -m pytest -q scripts/tests"
+    },
+    {
+      "name": "Git history gate",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "command": "python -m pytest -q docs/acceptance/assets/config-history-gate/test_gate.py"
+    },
+    {
+      "name": "Offline Workbench",
+      "passed": 2,
+      "failed": 0,
+      "command": "python -m pytest -q -vv apps/api/tests/test_workbench_jobs.py -k offline_transfer"
+    },
+    {
+      "name": "Offline export",
+      "passed": 2,
+      "failed": 0,
+      "deselected": 4,
+      "command": "python -m pytest -q -vv apps/api/tests/test_m4_exports.py -k offline_export"
+    },
+    {
+      "name": "CAP-03",
+      "status": "BLOCKED",
+      "reason": "Hosted runner also denied the required user namespace. No snapshot was generated.",
+      "artifact_id": 18146582590
+    }
+  ],
+  "restore_job": {
+    "url": "https://github.com/EA-Agentic/company/actions/runs/52524425397/job/162501762123",
+    "status": "PASS",
+    "artifact_id": 18145502822,
+    "observed": [
+      "Quiesced backup and disaster recovery",
+      "Restored workspace files and exact private archived upload bytes",
+      "Restored transient authority revoked",
+      "Credential replacement, disable and restored envelope",
+      "Disposable capacity rehearsal"
+    ]
+  }
+}

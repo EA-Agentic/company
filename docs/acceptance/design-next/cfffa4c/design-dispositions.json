@@ -2166,11 +2166,12 @@
         "Fresh source corrections retested on exact integrated candidate",
         "Backend-blocked future capability and representative-user/owner evidence recorded separately"
       ],
-      "candidate_scope": "Keyboard contrast measured 78 outlines; sampled axe and native zoom. Full token, graph and participant checks remain open.",
+      "candidate_scope": "Keyboard contrast measured 78 outlines; sampled axe and native zoom. Full token, graph and participant checks remain open. Original drawer clipping, scrolling, forced colors, text spacing and native zoom repeated: 16 profiles, zero of 224 clipped outlines and all focus-return checks passed.",
       "phase_evidence": [
         "receipts/navigation-contrast.json",
         "receipts/assistant-native-zoom.json",
-        "receipts/axe-390.json"
+        "receipts/axe-390.json",
+        "receipts/drawer-geometry.json"
       ]
     },
     {
@@ -2210,7 +2211,8 @@
       "candidate_scope": "Shipped component sheet, keyboard and error states in the recovery selection. Coverage is scoped to the listed selectors.",
       "phase_evidence": [
         "receipts/recovery.json",
-        "receipts/axe-1440.json"
+        "receipts/axe-1440.json",
+        "receipts/interaction-checks.json"
       ]
     },
     {
@@ -2287,7 +2289,8 @@
       "candidate_scope": "Home and Assistant exercised with two disposable API fixtures and observation of an attachment-triggered clipping failure.",
       "phase_evidence": [
         "receipts/service-journeys.json",
-        "assistant-findings.md"
+        "assistant-findings.md",
+        "receipts/service-screen-matrix.json"
       ]
     },
     {
