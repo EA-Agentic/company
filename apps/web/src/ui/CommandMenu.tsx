@@ -81,8 +81,11 @@ export default function WorkspaceCommandMenu({workspaceId, projects, archived, o
         navigate(command.path);
     };
     useEffect(() => {
-        setChecking(false);
         setSelectionError('');
+    }, [workspaceId, open]);
+    useEffect(() => {
+        // Refresh invalidates pending checks but must preserve a completed denial.
+        setChecking(false);
         return () => { ++requestVersion.current; };
     }, [workspaceId, open, access, archived]);
     useEffect(() => {

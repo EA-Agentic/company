@@ -594,8 +594,23 @@ def run(args):
                             expect(command_trigger).to_be_focused()
                             page.keyboard.press('Control+k')
                             expect(command_dialog).to_be_visible()
+                            command_search.fill('Create a task')
+                            expect(command_results).to_contain_text('Create a task')
+                            previous_url = page.url
                             records['capabilities'] = {'mode': 'local', 'role': 'viewer', 'edit': False,
                                 'review': False, 'manage': False, 'operations': []}
+                            # Revoke on the server while the old option is still visible.
+                            page.keyboard.press('Enter')
+                            expect(command_dialog.get_by_role('status')).to_contain_text('No matching pages or actions.')
+                            expect(command_results).to_have_count(0)
+                            denial = command_dialog.get_by_role('alert')
+                            expect(denial).to_have_text('This command is no longer available in this workspace.')
+                            expect(denial).to_be_visible()
+                            expect(command_search).to_be_focused()
+                            expect(page).to_have_url(previous_url)
+                            command_search.fill('Projects')
+                            expect(denial).to_have_count(0)
+                            expect(command_results).to_contain_text('Projects')
                             page.evaluate("window.dispatchEvent(new Event('agentic_company:permissions-refresh'))")
                             command_search.fill('Create a task')
                             expect(command_dialog.get_by_role('status')).to_contain_text('No matching pages or actions.')
