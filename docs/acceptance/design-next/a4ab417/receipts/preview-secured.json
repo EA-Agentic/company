@@ -1,0 +1,7 @@
+{
+  "source_commit": "a4ab417242b499eabc389e2257cefcdacad7601e",
+  "source_tree": "95186c5430ecf1b57b7bafeb0fa2b29af4a413de",
+  "index_sha256": "5db2c0d8d70b7b496dc523ec75103db61e9898d67a34fa7652e91f8f320e500a",
+  "database": "isolated disposable SQLite fixture (oidc)",
+  "version": "SQLite bootstrap"
+}

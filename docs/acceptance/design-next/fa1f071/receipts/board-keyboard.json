@@ -1,0 +1,42 @@
+[
+  {
+    "theme": "light",
+    "width": 390,
+    "headings": [
+      "To do\n1",
+      "Recorded outcomes\n0"
+    ],
+    "task_count": 3,
+    "status": "PASS"
+  },
+  {
+    "theme": "light",
+    "width": 1366,
+    "headings": [
+      "To do\n1",
+      "Recorded outcomes\n0"
+    ],
+    "task_count": 3,
+    "status": "PASS"
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "headings": [
+      "To do\n1",
+      "Recorded outcomes\n0"
+    ],
+    "task_count": 3,
+    "status": "PASS"
+  },
+  {
+    "theme": "dark",
+    "width": 1366,
+    "headings": [
+      "To do\n1",
+      "Recorded outcomes\n0"
+    ],
+    "task_count": 3,
+    "status": "PASS"
+  }
+]

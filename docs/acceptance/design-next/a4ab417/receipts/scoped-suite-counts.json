@@ -1,0 +1,24 @@
+{
+  "independent-api": {
+    "counts": {
+      "tests": 92,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "files": {
+      "tests": 92
+    }
+  },
+  "independent-scripts": {
+    "counts": {
+      "tests": 16,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "files": {
+      "scripts.tests": 16
+    }
+  }
+}

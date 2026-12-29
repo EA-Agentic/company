@@ -1,0 +1,49 @@
+{
+  "browser": "158.0.8127.88",
+  "cases": [
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "attach_post": 1,
+      "return_post": 1,
+      "parent_consultation_post": 1,
+      "invalid_preview_rejected": true,
+      "exact_deep_link": true,
+      "markup_is_literal_in_both_previews": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "attach_post": 1,
+      "return_post": 1,
+      "parent_consultation_post": 1,
+      "invalid_preview_rejected": true,
+      "exact_deep_link": true,
+      "markup_is_literal_in_both_previews": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "attach_post": 1,
+      "return_post": 1,
+      "parent_consultation_post": 1,
+      "invalid_preview_rejected": true,
+      "exact_deep_link": true,
+      "markup_is_literal_in_both_previews": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "attach_post": 1,
+      "return_post": 1,
+      "parent_consultation_post": 1,
+      "invalid_preview_rejected": true,
+      "exact_deep_link": true,
+      "markup_is_literal_in_both_previews": true
+    }
+  ]
+}

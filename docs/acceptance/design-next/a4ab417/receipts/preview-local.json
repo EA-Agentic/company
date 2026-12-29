@@ -1,0 +1,32 @@
+{
+  "build": {
+    "source_commit": "a4ab417242b499eabc389e2257cefcdacad7601e",
+    "source_tree": "95186c5430ecf1b57b7bafeb0fa2b29af4a413de",
+    "index_sha256": "5db2c0d8d70b7b496dc523ec75103db61e9898d67a34fa7652e91f8f320e500a",
+    "database": "isolated disposable SQLite fixture (local)",
+    "version": "SQLite bootstrap"
+  },
+  "asset_sha256": {
+    "/assets/index-Dc5U9-0j.js": "e2b9bab472fb757bfc93e7420f10c191e347a3f11712d8bf6afc9e7256d84ee6",
+    "/assets/index-C-8_I_sR.css": "dedc0d5a9c51cc544000b28d469d091dc8af7ca237f5fa338553e4ac06729948"
+  },
+  "reads": {
+    "populated": {
+      "http_status": 200,
+      "scope_match": true,
+      "home_object": true,
+      "task_total": 2
+    },
+    "empty": {
+      "http_status": 200,
+      "scope_match": true,
+      "home_object": true,
+      "task_total": 0
+    }
+  },
+  "port": 5200,
+  "source_clean": true,
+  "lock_sha256": {
+    "web": "e9c476636bdaa6e7facb8ee834675c964b717acc4df4edd2a3ba2fb4ce84914b"
+  }
+}

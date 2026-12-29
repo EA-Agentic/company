@@ -1,0 +1,2441 @@
+{
+  "status": "PASS",
+  "evidence_kind": "synthetic browser fixture",
+  "fixture_id": "workspace-recovery-v3",
+  "workspace_id": "12345678-1234-4123-8123-123456789abc",
+  "role": "synthetic local operator; edit/review enabled; manage disabled; no mutation operations",
+  "interception": "Exact loopback origin; configured GET API fixtures; external requests and writes rejected",
+  "base_url": "http://127.0.0.1:5200",
+  "source": {
+    "submitted_sha": "a4ab417242b499eabc389e2257cefcdacad7601e",
+    "tested_sha": "a4ab417242b499eabc389e2257cefcdacad7601e",
+    "tested_tree_sha": "95186c5430ecf1b57b7bafeb0fa2b29af4a413de",
+    "event_sha": "a4ab417242b499eabc389e2257cefcdacad7601e",
+    "parents": [
+      "8e223ab2d2ee5103176c108af0a1413a5becea58",
+      "4d17fa056d53b66c14e3d66b5603e9722f273048"
+    ],
+    "tracked_source_clean": true,
+    "repository": null,
+    "event": null,
+    "run_id": null,
+    "run_attempt": null
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "os": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+    "node": "v24.21.0",
+    "playwright": "1.62.0",
+    "browser": "158.0.8127.88",
+    "browser_executable": "/usr/bin/google-chrome"
+  },
+  "checks": [
+    {"id":"1366x768/dark/component-sheet","status":"PASS"},
+    {"id":"1366x768/dark/navigation","status":"PASS"},
+    {"id":"1366x768/dark/home","status":"PASS"},
+    {"id":"1366x768/dark/home-partial-failure","status":"PASS"},
+    {"id":"1366x768/dark/home-empty","status":"PASS"},
+    {"id":"1366x768/dark/command-menu","status":"PASS"},
+    {"id":"1366x768/dark/handoff","status":"PASS"},
+    {"id":"1366x768/dark/work-filter","status":"PASS"},
+    {"id":"1366x768/dark/work-empty-search","status":"PASS"},
+    {"id":"1366x768/dark/work-pagination","status":"PASS"},
+    {"id":"1366x768/dark/work","status":"PASS"},
+    {"id":"1366x768/dark/work-board","status":"PASS"},
+    {"id":"1366x768/dark/work-recovery","status":"PASS"},
+    {"id":"1366x768/dark/mission-results","status":"PASS"},
+    {"id":"1366x768/dark/mission","status":"PASS"},
+    {"id":"1366x768/dark/access-failure","status":"PASS"},
+    {"id":"1366x768/light/component-sheet","status":"PASS"},
+    {"id":"1366x768/light/navigation","status":"PASS"},
+    {"id":"1366x768/light/home","status":"PASS"},
+    {"id":"1366x768/light/home-partial-failure","status":"PASS"},
+    {"id":"1366x768/light/home-empty","status":"PASS"},
+    {"id":"1366x768/light/command-menu","status":"PASS"},
+    {"id":"1366x768/light/handoff","status":"PASS"},
+    {"id":"1366x768/light/work-filter","status":"PASS"},
+    {"id":"1366x768/light/work-empty-search","status":"PASS"},
+    {"id":"1366x768/light/work-pagination","status":"PASS"},
+    {"id":"1366x768/light/work","status":"PASS"},
+    {"id":"1366x768/light/work-board","status":"PASS"},
+    {"id":"1366x768/light/work-recovery","status":"PASS"},
+    {"id":"1366x768/light/mission-results","status":"PASS"},
+    {"id":"1366x768/light/mission","status":"PASS"},
+    {"id":"1366x768/light/access-failure","status":"PASS"},
+    {"id":"1440x900/dark/component-sheet","status":"PASS"},
+    {"id":"1440x900/dark/navigation","status":"PASS"},
+    {"id":"1440x900/dark/home","status":"PASS"},
+    {"id":"1440x900/dark/home-partial-failure","status":"PASS"},
+    {"id":"1440x900/dark/home-empty","status":"PASS"},
+    {"id":"1440x900/dark/command-menu","status":"PASS"},
+    {"id":"1440x900/dark/handoff","status":"PASS"},
+    {"id":"1440x900/dark/work-filter","status":"PASS"},
+    {"id":"1440x900/dark/work-empty-search","status":"PASS"},
+    {"id":"1440x900/dark/work-pagination","status":"PASS"},
+    {"id":"1440x900/dark/work","status":"PASS"},
+    {"id":"1440x900/dark/work-board","status":"PASS"},
+    {"id":"1440x900/dark/work-recovery","status":"PASS"},
+    {"id":"1440x900/dark/mission-results","status":"PASS"},
+    {"id":"1440x900/dark/mission","status":"PASS"},
+    {"id":"1440x900/dark/access-failure","status":"PASS"},
+    {"id":"1440x900/light/component-sheet","status":"PASS"},
+    {"id":"1440x900/light/navigation","status":"PASS"},
+    {"id":"1440x900/light/home","status":"PASS"},
+    {"id":"1440x900/light/home-partial-failure","status":"PASS"},
+    {"id":"1440x900/light/home-empty","status":"PASS"},
+    {"id":"1440x900/light/command-menu","status":"PASS"},
+    {"id":"1440x900/light/handoff","status":"PASS"},
+    {"id":"1440x900/light/work-filter","status":"PASS"},
+    {"id":"1440x900/light/work-empty-search","status":"PASS"},
+    {"id":"1440x900/light/work-pagination","status":"PASS"},
+    {"id":"1440x900/light/work","status":"PASS"},
+    {"id":"1440x900/light/work-board","status":"PASS"},
+    {"id":"1440x900/light/work-recovery","status":"PASS"},
+    {"id":"1440x900/light/mission-results","status":"PASS"},
+    {"id":"1440x900/light/mission","status":"PASS"},
+    {"id":"1440x900/light/access-failure","status":"PASS"},
+    {"id":"1024x768/dark/component-sheet","status":"PASS"},
+    {"id":"1024x768/dark/navigation","status":"PASS"},
+    {"id":"1024x768/dark/home","status":"PASS"},
+    {"id":"1024x768/dark/home-partial-failure","status":"PASS"},
+    {"id":"1024x768/dark/home-empty","status":"PASS"},
+    {"id":"1024x768/dark/command-menu","status":"PASS"},
+    {"id":"1024x768/dark/handoff","status":"PASS"},
+    {"id":"1024x768/dark/work-filter","status":"PASS"},
+    {"id":"1024x768/dark/work-empty-search","status":"PASS"},
+    {"id":"1024x768/dark/work-pagination","status":"PASS"},
+    {"id":"1024x768/dark/work","status":"PASS"},
+    {"id":"1024x768/dark/work-board","status":"PASS"},
+    {"id":"1024x768/dark/work-recovery","status":"PASS"},
+    {"id":"1024x768/dark/mission-results","status":"PASS"},
+    {"id":"1024x768/dark/mission","status":"PASS"},
+    {"id":"1024x768/dark/access-failure","status":"PASS"},
+    {"id":"1024x768/light/component-sheet","status":"PASS"},
+    {"id":"1024x768/light/navigation","status":"PASS"},
+    {"id":"1024x768/light/home","status":"PASS"},
+    {"id":"1024x768/light/home-partial-failure","status":"PASS"},
+    {"id":"1024x768/light/home-empty","status":"PASS"},
+    {"id":"1024x768/light/command-menu","status":"PASS"},
+    {"id":"1024x768/light/handoff","status":"PASS"},
+    {"id":"1024x768/light/work-filter","status":"PASS"},
+    {"id":"1024x768/light/work-empty-search","status":"PASS"},
+    {"id":"1024x768/light/work-pagination","status":"PASS"},
+    {"id":"1024x768/light/work","status":"PASS"},
+    {"id":"1024x768/light/work-board","status":"PASS"},
+    {"id":"1024x768/light/work-recovery","status":"PASS"},
+    {"id":"1024x768/light/mission-results","status":"PASS"},
+    {"id":"1024x768/light/mission","status":"PASS"},
+    {"id":"1024x768/light/access-failure","status":"PASS"},
+    {"id":"390x900/dark/component-sheet","status":"PASS"},
+    {"id":"390x900/dark/navigation","status":"PASS"},
+    {"id":"390x900/dark/home","status":"PASS"},
+    {"id":"390x900/dark/home-partial-failure","status":"PASS"},
+    {"id":"390x900/dark/home-empty","status":"PASS"},
+    {"id":"390x900/dark/command-menu","status":"PASS"},
+    {"id":"390x900/dark/handoff","status":"PASS"},
+    {"id":"390x900/dark/work-filter","status":"PASS"},
+    {"id":"390x900/dark/work-empty-search","status":"PASS"},
+    {"id":"390x900/dark/work-pagination","status":"PASS"},
+    {"id":"390x900/dark/work","status":"PASS"},
+    {"id":"390x900/dark/work-board","status":"PASS"},
+    {"id":"390x900/dark/work-recovery","status":"PASS"},
+    {"id":"390x900/dark/mission-results","status":"PASS"},
+    {"id":"390x900/dark/mission","status":"PASS"},
+    {"id":"390x900/dark/access-failure","status":"PASS"},
+    {"id":"390x900/light/component-sheet","status":"PASS"},
+    {"id":"390x900/light/navigation","status":"PASS"},
+    {"id":"390x900/light/home","status":"PASS"},
+    {"id":"390x900/light/home-partial-failure","status":"PASS"},
+    {"id":"390x900/light/home-empty","status":"PASS"},
+    {"id":"390x900/light/command-menu","status":"PASS"},
+    {"id":"390x900/light/handoff","status":"PASS"},
+    {"id":"390x900/light/work-filter","status":"PASS"},
+    {"id":"390x900/light/work-empty-search","status":"PASS"},
+    {"id":"390x900/light/work-pagination","status":"PASS"},
+    {"id":"390x900/light/work","status":"PASS"},
+    {"id":"390x900/light/work-board","status":"PASS"},
+    {"id":"390x900/light/work-recovery","status":"PASS"},
+    {"id":"390x900/light/mission-results","status":"PASS"},
+    {"id":"390x900/light/mission","status":"PASS"},
+    {"id":"390x900/light/access-failure","status":"PASS"},
+    {"id":"320x900/dark/component-sheet","status":"PASS"},
+    {"id":"320x900/dark/navigation","status":"PASS"},
+    {"id":"320x900/dark/home","status":"PASS"},
+    {"id":"320x900/dark/home-partial-failure","status":"PASS"},
+    {"id":"320x900/dark/home-empty","status":"PASS"},
+    {"id":"320x900/dark/command-menu","status":"PASS"},
+    {"id":"320x900/dark/handoff","status":"PASS"},
+    {"id":"320x900/dark/work-filter","status":"PASS"},
+    {"id":"320x900/dark/work-empty-search","status":"PASS"},
+    {"id":"320x900/dark/work-pagination","status":"PASS"},
+    {"id":"320x900/dark/work","status":"PASS"},
+    {"id":"320x900/dark/work-board","status":"PASS"},
+    {"id":"320x900/dark/work-recovery","status":"PASS"},
+    {"id":"320x900/dark/mission-results","status":"PASS"},
+    {"id":"320x900/dark/mission","status":"PASS"},
+    {"id":"320x900/dark/access-failure","status":"PASS"},
+    {"id":"320x900/light/component-sheet","status":"PASS"},
+    {"id":"320x900/light/navigation","status":"PASS"},
+    {"id":"320x900/light/home","status":"PASS"},
+    {"id":"320x900/light/home-partial-failure","status":"PASS"},
+    {"id":"320x900/light/home-empty","status":"PASS"},
+    {"id":"320x900/light/command-menu","status":"PASS"},
+    {"id":"320x900/light/handoff","status":"PASS"},
+    {"id":"320x900/light/work-filter","status":"PASS"},
+    {"id":"320x900/light/work-empty-search","status":"PASS"},
+    {"id":"320x900/light/work-pagination","status":"PASS"},
+    {"id":"320x900/light/work","status":"PASS"},
+    {"id":"320x900/light/work-board","status":"PASS"},
+    {"id":"320x900/light/work-recovery","status":"PASS"},
+    {"id":"320x900/light/mission-results","status":"PASS"},
+    {"id":"320x900/light/mission","status":"PASS"},
+    {"id":"320x900/light/access-failure","status":"PASS"}
+  ],
+  "screenshots": [
+    {
+      "file": "component-sheet-dark-1366x768.png",
+      "route": "/__design/components",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "component-sheet",
+      "sha256": "cbaae405f3b09ae97be7a8c9a3b97efc5e7ac5746e5ca051b8844998753c3e81"
+    },
+    {
+      "file": "navigation-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "navigation",
+      "sha256": "d5c3d891adb88067fd77347a4bf9b54dcc95adafd1ef1be66f8719c15a31e8b8"
+    },
+    {
+      "file": "home-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "home",
+      "sha256": "d5c3d891adb88067fd77347a4bf9b54dcc95adafd1ef1be66f8719c15a31e8b8"
+    },
+    {
+      "file": "home-partial-failure-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "home-partial-failure",
+      "sha256": "7aa99cbd92693435aee7476daca09e662f5395cbfd3765af3f8950d7830f95ea"
+    },
+    {
+      "file": "home-empty-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "home-empty",
+      "sha256": "4ba4cbb74a201ac953079042fb5e5fd120ec72edabc6554f1b5a98f3e38dca11"
+    },
+    {
+      "file": "command-menu-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "command-menu",
+      "sha256": "be119308fead9543485354b71a39612d79dd91c7a788e1067397f75c9caae519"
+    },
+    {
+      "file": "home-return-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "home-return",
+      "sha256": "65fe82826d7d9027e23166c1512325c1cd49ba7ed16cf66cb48f378d0b61b914"
+    },
+    {
+      "file": "work-empty-search-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-empty-search",
+      "sha256": "e585cab4f4851658a53da4a07351176f855a8adee8713362d6eeb76ef02b9326"
+    },
+    {
+      "file": "work-page-error-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-page-error",
+      "sha256": "3023fd63b2540a770698298a3191abde80a907eb31c5c1c3ce674336e12f7d1c"
+    },
+    {
+      "file": "work-pagination-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-pagination",
+      "sha256": "dc9190c23364528647066b44e234b6dbfac21f39a3bb28cd947b8d679e1d5a86"
+    },
+    {
+      "file": "work-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work",
+      "sha256": "8423e77948df1cf9862cac5c2805cb6f93885240877d7041869dda71718208a7"
+    },
+    {
+      "file": "work-board-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-board",
+      "sha256": "0965496c62b54b1461e1be82b2ced46cb2e29e3f9cbe89ebf1d6b621036b469c"
+    },
+    {
+      "file": "work-project-failure-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-project-failure",
+      "sha256": "c413a7d280c5234574e57cfb4ed7a3f7e2bae5d2d728410a80bd0bc7976baeaf"
+    },
+    {
+      "file": "work-viewer-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-viewer",
+      "sha256": "3829ed9551b392398162244d506dca33bc5e572781c90e00e693b9967a9a9768"
+    },
+    {
+      "file": "work-archived-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-archived",
+      "sha256": "091174ef357684179341a4f66d69e6ba575cf1e65ab81d2012d6e8838106977f"
+    },
+    {
+      "file": "mission-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "mission",
+      "sha256": "88dbb55dc29317831912024d4b83f83b976ccb672911998a29a0cf1579886678"
+    },
+    {
+      "file": "mission-access-unavailable-dark-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "mission-access-unavailable",
+      "sha256": "912b626c27430f16fe119806c751e5c4b6db6ef5184884b6575194dfd65e13c9"
+    },
+    {
+      "file": "component-sheet-light-1366x768.png",
+      "route": "/__design/components",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "component-sheet",
+      "sha256": "6bfbd42a904bda5309748e5d0440beefce70d2ecf96816ebae7f7fe26f35da60"
+    },
+    {
+      "file": "navigation-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "navigation",
+      "sha256": "4f23a28e31ae36e862ce8f6e5a229089c28100d903591eda2dc06c39ba3c73b9"
+    },
+    {
+      "file": "home-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "home",
+      "sha256": "4f23a28e31ae36e862ce8f6e5a229089c28100d903591eda2dc06c39ba3c73b9"
+    },
+    {
+      "file": "home-partial-failure-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "home-partial-failure",
+      "sha256": "059dab82d2ee6544964204f12be6f5caa858494e51d5d6b08d81f2401a98b740"
+    },
+    {
+      "file": "home-empty-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "home-empty",
+      "sha256": "a8fb40247a26cfd66b1c10ea566ebc667ac05353f9b7f38cfa95d7cde5cd5b5e"
+    },
+    {
+      "file": "command-menu-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "command-menu",
+      "sha256": "0dae7fe718b906f024478a875da829445ff112caac99b556c3f868d252231417"
+    },
+    {
+      "file": "home-return-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "home-return",
+      "sha256": "47a197eeb702ca4e18ab543ca61b57544d6a692d3da85e1497264961beadac15"
+    },
+    {
+      "file": "work-empty-search-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-empty-search",
+      "sha256": "4c02cd041ccde94fa760168a665313ae3a09123efb28f2caa680c86e9d688815"
+    },
+    {
+      "file": "work-page-error-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-page-error",
+      "sha256": "a04ab8e516f50128376ac4849fc97c750f12bcb76291b512632326a2ae874178"
+    },
+    {
+      "file": "work-pagination-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-pagination",
+      "sha256": "859809e138cd59a5d883e146172e744b845df9dc4b12fefc8c69c709a4d59bfb"
+    },
+    {
+      "file": "work-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work",
+      "sha256": "4101640a90331fec7bb17a7e7fa48f85e5b5bd4f1616d5af7547a7400feec77a"
+    },
+    {
+      "file": "work-board-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-board",
+      "sha256": "9db231fc328ff42bd484bdf4b6461b69113dbbd23b3082f27cf5573e361a3e9c"
+    },
+    {
+      "file": "work-project-failure-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-project-failure",
+      "sha256": "fd4f4b24424cef8920ed209b01b356679ea0d24f350660b7e6617e418022ac52"
+    },
+    {
+      "file": "work-viewer-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-viewer",
+      "sha256": "f00be816ff97240e88988608707c6c568918c672f7ed8f94388818bef7e41b37"
+    },
+    {
+      "file": "work-archived-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-archived",
+      "sha256": "51817e48b076ce867a527e84df5e131352826e3e18fb03b06836afdb95423021"
+    },
+    {
+      "file": "mission-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "mission",
+      "sha256": "c9d6ec51bc48be4d291e385700dacb27ba7c855020390db707109296fe9c8db7"
+    },
+    {
+      "file": "mission-access-unavailable-light-1366x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "mission-access-unavailable",
+      "sha256": "2679ed0d6bdbca37ae64d1b9d8beccdd3aa6c3a59f9c37c8d85dc5bde1c699ac"
+    },
+    {
+      "file": "component-sheet-dark-1440x900.png",
+      "route": "/__design/components",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "component-sheet",
+      "sha256": "1ae5782efb4faa1e088907b4bfac30a1df14ea2376a19543cd68c954d67a9427"
+    },
+    {
+      "file": "navigation-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "navigation",
+      "sha256": "f62b4257a0ca75b7a27b7fab821139e4346365deae96f1303959d6a0a13483ae"
+    },
+    {
+      "file": "home-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home",
+      "sha256": "f62b4257a0ca75b7a27b7fab821139e4346365deae96f1303959d6a0a13483ae"
+    },
+    {
+      "file": "home-partial-failure-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home-partial-failure",
+      "sha256": "a390cc1d2aa035291865098a3d1809447adba22ccef4074364072eeeb5529d90"
+    },
+    {
+      "file": "home-empty-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home-empty",
+      "sha256": "8c450a6e5b28e84ca0e1501fbd6d63c8cbb0c8ee5b9f56969f0e6c80d34e2ffc"
+    },
+    {
+      "file": "command-menu-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "command-menu",
+      "sha256": "d5eb50f89f0e09315d86e900366130d0796582894401c5b224bce1983959fe76"
+    },
+    {
+      "file": "home-return-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home-return",
+      "sha256": "145b84d23d084ebe353de7d997c155d37275587c677cb1dc55b7cba41adb8a8d"
+    },
+    {
+      "file": "work-empty-search-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-empty-search",
+      "sha256": "b72015077a89e9164e89bb26661e570c0fe247c44d3c77ac992acd8c3ef1360a"
+    },
+    {
+      "file": "work-page-error-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-page-error",
+      "sha256": "ce2e2d4c9c5dbf94f2330dac311a44e4cb94a0085ee19a758ebb0046be302f90"
+    },
+    {
+      "file": "work-pagination-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-pagination",
+      "sha256": "53ee353df03810976374cff00cccce781865b8b09d649de5aa75799ba810b594"
+    },
+    {
+      "file": "work-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work",
+      "sha256": "11afae579e1077a11a04c992cd37a74ae812c9e2a45d1a60262145fc4964b695"
+    },
+    {
+      "file": "work-board-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-board",
+      "sha256": "3f3d7fe6d7d0fcc9445e821302d00e9f04515297cd3650e604cca1503c2815b3"
+    },
+    {
+      "file": "work-project-failure-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-project-failure",
+      "sha256": "29167784c17ee571fb8fb41fba27e49ad6d46f9cf9a9bc011dfe6fc062dfc81e"
+    },
+    {
+      "file": "work-viewer-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-viewer",
+      "sha256": "c779b60180dd9832673943b79226e7e0c16b98b89253c84351608357b197afbd"
+    },
+    {
+      "file": "work-archived-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-archived",
+      "sha256": "24490a15da72a921252ccc83752e883e3b7ecff8ea12c0c218bfd4e7ea528d74"
+    },
+    {
+      "file": "mission-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "mission",
+      "sha256": "c99afd141b99185ae0f1a4483739a350ab4a2cbf408b268b43a0cb5c3e52e07b"
+    },
+    {
+      "file": "mission-access-unavailable-dark-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "mission-access-unavailable",
+      "sha256": "c8697a23c36e4898cc73b325d23a83d5aeec820c89fd70c49b066a542335f9bf"
+    },
+    {
+      "file": "component-sheet-light-1440x900.png",
+      "route": "/__design/components",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "component-sheet",
+      "sha256": "bb270f44220d11f1fb5c2ae542612d7cbadfa191b1776a07690365f576ea06b0"
+    },
+    {
+      "file": "navigation-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "navigation",
+      "sha256": "4db66261cbec6b1c05f641689e01e4e405208acf3eb8f78735e41c4f334974b9"
+    },
+    {
+      "file": "home-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home",
+      "sha256": "4db66261cbec6b1c05f641689e01e4e405208acf3eb8f78735e41c4f334974b9"
+    },
+    {
+      "file": "home-partial-failure-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home-partial-failure",
+      "sha256": "65375e9dbd2b7282d21fd72985d3382ac537aed621b4033eb7cc43ca5c41c4c0"
+    },
+    {
+      "file": "home-empty-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home-empty",
+      "sha256": "5659b7fc67d5ae8f2fb0bdc40785dd22350c80951e8e8909ffe2adf557c725c9"
+    },
+    {
+      "file": "command-menu-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "command-menu",
+      "sha256": "796856f0314dc5e8b6ddbb1fd87f535247cf1080ce59f3033cdd972bf2118b83"
+    },
+    {
+      "file": "home-return-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home-return",
+      "sha256": "ec00680648e878bca256afd45ec28eb1827b75b1dcbf1ef7e1fb0a89b713ba76"
+    },
+    {
+      "file": "work-empty-search-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-empty-search",
+      "sha256": "279e974661712b05406add402976f46aec30f010dd638f324ca5de8eff28a206"
+    },
+    {
+      "file": "work-page-error-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-page-error",
+      "sha256": "b04eb205f46495ccc6725bb793470ca047a3138d473daa848ee22b86b2fe0c43"
+    },
+    {
+      "file": "work-pagination-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-pagination",
+      "sha256": "5a95bdbf122f6d4295a2344fbec8dda3d922c8b36528dd0a82b14de45fc1a168"
+    },
+    {
+      "file": "work-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work",
+      "sha256": "404646f1d2f0009897b541c4f08e42407bcc1724239fa5cf2371bdb6b87d2a3b"
+    },
+    {
+      "file": "work-board-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-board",
+      "sha256": "3d6f453fce1f0a17bf2dbe54b3c3e4bed31923084e75b15c8719675c99efa600"
+    },
+    {
+      "file": "work-project-failure-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-project-failure",
+      "sha256": "0fac135154706af426cb6367ee8cebdecde659121acc3683008468d15ee54f7f"
+    },
+    {
+      "file": "work-viewer-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-viewer",
+      "sha256": "616997753f083ee562e4406e814d3d723952495500eb0e3cda34e2002851dc80"
+    },
+    {
+      "file": "work-archived-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-archived",
+      "sha256": "d1438afa54a0b11fd5f7f666a7ce152d3686ed3cbff2987fb2a3400496e7bd63"
+    },
+    {
+      "file": "mission-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "mission",
+      "sha256": "fc9f7ecd66fabc440623f0c5dff3476941686e56e1fb3db25f0df9aee75b5bf1"
+    },
+    {
+      "file": "mission-access-unavailable-light-1440x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "mission-access-unavailable",
+      "sha256": "d91db33f126e38239067a9165baae82fef601a417789a1f811dddf08a14add62"
+    },
+    {
+      "file": "component-sheet-dark-1024x768.png",
+      "route": "/__design/components",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "component-sheet",
+      "sha256": "451221b19adb665e1538048051e47ac8fdb792d6a3e1f7aca0762fa0bbaad4ae"
+    },
+    {
+      "file": "navigation-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "navigation",
+      "sha256": "a6e3ec901c17a32f115aad418028ad1264cd5ff2f9be462425a1e6639ab56863"
+    },
+    {
+      "file": "home-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "home",
+      "sha256": "a6e3ec901c17a32f115aad418028ad1264cd5ff2f9be462425a1e6639ab56863"
+    },
+    {
+      "file": "home-partial-failure-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "home-partial-failure",
+      "sha256": "fdaa0b19c42c83bd9af6202f77255ccbf314c6efc561e7d56c517b6383a91ff7"
+    },
+    {
+      "file": "home-empty-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "home-empty",
+      "sha256": "f8082fb15487db6e65cf7bc7756b6a439479a2dec273212695b4d8994e142ef4"
+    },
+    {
+      "file": "command-menu-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "command-menu",
+      "sha256": "8f3099606bff675d27de7b6e96e8bc731761e6971cb8d6af721fdd2f5b6870ad"
+    },
+    {
+      "file": "home-return-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "home-return",
+      "sha256": "2cd3adf8d8e43259fd2352c2a4ed87f4db6f4aefb84f0970f0b70a881c52db00"
+    },
+    {
+      "file": "work-empty-search-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-empty-search",
+      "sha256": "6eb0940991d822f6d7add08350152843475deda558726befe7a854d5e9f2f289"
+    },
+    {
+      "file": "work-page-error-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-page-error",
+      "sha256": "b1eebfbbf082a7676846e68bfc2516c2340cadd9ce764d8e0156e56047f33ee7"
+    },
+    {
+      "file": "work-pagination-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-pagination",
+      "sha256": "53135b5068c072da3ceb82c74caba1170ed529ae254c21839d90380723aac8d3"
+    },
+    {
+      "file": "work-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work",
+      "sha256": "da2403fce3ffc00bde84d3c99f847b4550b3aa14877c575abf1ab2b03ccb839b"
+    },
+    {
+      "file": "work-board-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-board",
+      "sha256": "15afdbdb125c967757bc5a283d1eadb4e3bd714226926463ca420ef1bdefd5a9"
+    },
+    {
+      "file": "work-project-failure-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-project-failure",
+      "sha256": "9e773cb4ff484d3057e1399186ed3b50cd90b0afd6f6849addad31dfef8668d1"
+    },
+    {
+      "file": "work-viewer-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-viewer",
+      "sha256": "eeca89d2c30c24ce7d1ca046db828bc14bc8979d904223ac4a9060f5afb6bebc"
+    },
+    {
+      "file": "work-archived-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "work-archived",
+      "sha256": "cfb985f45e762ecb2f2d0f3384c7d9a31c539ba5cc052951af73eefd32cafd00"
+    },
+    {
+      "file": "mission-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "mission",
+      "sha256": "a7cb11415bd122b519b28c23d01608e9e975b1f64e22455718fddbbb463f7161"
+    },
+    {
+      "file": "mission-access-unavailable-dark-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "dark",
+      "state": "mission-access-unavailable",
+      "sha256": "fddf78d1094c92394b9364d0d19d59e5e227469a8641358666631b1fbf67cc28"
+    },
+    {
+      "file": "component-sheet-light-1024x768.png",
+      "route": "/__design/components",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "component-sheet",
+      "sha256": "917bebe07d9ee4f7fd6abf3af70de99ce42eb99dccc6ab9f4710d68b43321a8b"
+    },
+    {
+      "file": "navigation-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "navigation",
+      "sha256": "aeae813109a6648f55417ff6caf2e0f1e8d52e7d7df2ea8af62dde0eff86991a"
+    },
+    {
+      "file": "home-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "home",
+      "sha256": "aeae813109a6648f55417ff6caf2e0f1e8d52e7d7df2ea8af62dde0eff86991a"
+    },
+    {
+      "file": "home-partial-failure-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "home-partial-failure",
+      "sha256": "ae9da56a65bb5a0f9d4121adb64950170f472b89e41470dfdfc24f06b7c32e4d"
+    },
+    {
+      "file": "home-empty-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "home-empty",
+      "sha256": "fd5f0ae134b050d4ee31072b8c6f171cb8a1798cf16e1b8892c647c4b9968a55"
+    },
+    {
+      "file": "command-menu-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "command-menu",
+      "sha256": "f45085101500cf5f78f23599a8741e8c7f4025f0cd2d0ac763359c4c08f67254"
+    },
+    {
+      "file": "home-return-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "home-return",
+      "sha256": "6aaa0dc0daa5d101e6f35f772aa4bdd672aa7ec70543d467e29a1d44e93500f5"
+    },
+    {
+      "file": "work-empty-search-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-empty-search",
+      "sha256": "93f86ae695d0be6ee1c6653ea89438346ab678ead309f5f84bbb49addbda0663"
+    },
+    {
+      "file": "work-page-error-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-page-error",
+      "sha256": "96974b5401bfc7a7fb6bd5de62a25a545c6322aa8418b9c4330b068c7ba7b7a7"
+    },
+    {
+      "file": "work-pagination-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-pagination",
+      "sha256": "3fe41b4beadb030b62288447b276303fb281604114fa951d633c0433688641a5"
+    },
+    {
+      "file": "work-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work",
+      "sha256": "60584449e725107b55e167db940be088b11299594a2d4aa9bdbcdd3d439453b9"
+    },
+    {
+      "file": "work-board-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-board",
+      "sha256": "2e255524a5d4ad0970ac2e43212cce5a27f01af5d247ebe0891c04547613a064"
+    },
+    {
+      "file": "work-project-failure-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-project-failure",
+      "sha256": "390d06f7791e5fbc2bc31f036fb6355fe35995a88c77b92e405e04a38ccf0854"
+    },
+    {
+      "file": "work-viewer-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-viewer",
+      "sha256": "b026f659a2c8b21efd39a3ddfd3eee8541a6bda635b64ff28b27321793168302"
+    },
+    {
+      "file": "work-archived-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "work-archived",
+      "sha256": "9bd06d2c163203e4dd8a425b534d904315a900e0104bf139529f7305b6544b4f"
+    },
+    {
+      "file": "mission-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "mission",
+      "sha256": "8710ccce242cab256224fe23cd9ade13199acf5887d047afe6a73582109f4cce"
+    },
+    {
+      "file": "mission-access-unavailable-light-1024x768.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "appearance": "light",
+      "state": "mission-access-unavailable",
+      "sha256": "cfb38c0c43db07757dbce21cdd9e2c07a71bfaf0e4cdc9d97e188b25b9c8b320"
+    },
+    {
+      "file": "component-sheet-dark-390x900.png",
+      "route": "/__design/components",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "component-sheet",
+      "sha256": "616dccad44236788526371565ac8afc641de001cf139c0f4e5aed6b801990581"
+    },
+    {
+      "file": "navigation-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "navigation",
+      "sha256": "146576854b12ecd6028f80a73057286b3594aa9fc517949e484fb955afea8d05"
+    },
+    {
+      "file": "home-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home",
+      "sha256": "2d898bc19d7745e11944456b9df3319c4cd09ac649295700873cd97efcb0e31e"
+    },
+    {
+      "file": "home-partial-failure-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home-partial-failure",
+      "sha256": "d6e450981f1a23b63174115a5ed42904f9c564fc8947eb32bac3d06210f3fee2"
+    },
+    {
+      "file": "home-empty-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home-empty",
+      "sha256": "64ab41c0b3c756f57a9cff568be9e21f6e39c15dbcd103683fe1de017230706f"
+    },
+    {
+      "file": "command-menu-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "command-menu",
+      "sha256": "236a6f98960346fa573b7db5dfb188451c82409c22d9e78c8d51e1bdcc44cd8c"
+    },
+    {
+      "file": "home-return-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home-return",
+      "sha256": "e4a1111cdf55300ad879a12be3ce1749851b6de24ece609653958f822f6d1aea"
+    },
+    {
+      "file": "work-empty-search-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-empty-search",
+      "sha256": "dba5d1143edc670de4e2fa33189317d45a2e3108c4d4d0b1b341e1f6a4ab55e4"
+    },
+    {
+      "file": "work-page-error-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-page-error",
+      "sha256": "0e40a2faf174d8ffe5f9ec0a4717b91b189fe51f1b7f537877133338a08b97ad"
+    },
+    {
+      "file": "work-pagination-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-pagination",
+      "sha256": "511cf83cd515a9567bec0ba9152415b89502faf723cb38e8a60e48bd7b0eb9a2"
+    },
+    {
+      "file": "work-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work",
+      "sha256": "682756ba5d2a5dc238c698a7f8298601840c92ff3de20f3f07181ffc1ed0b3a2"
+    },
+    {
+      "file": "work-board-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-board",
+      "sha256": "ba0b8d7cf8aa6c8405e5e66b962300d8b8475064c426426da241009bc8c35713"
+    },
+    {
+      "file": "work-project-failure-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-project-failure",
+      "sha256": "bb4951abc042bc5377ed88b5d735b3cebe76beb3dddedf777fd74cbfdede7ae0"
+    },
+    {
+      "file": "work-viewer-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-viewer",
+      "sha256": "c6ca44f4e6e86d3f5fd658cd8a0ec2470f8b0b0ab8228756ed63e8db844f5486"
+    },
+    {
+      "file": "work-archived-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-archived",
+      "sha256": "c9ab47ef8040e4ca1c6fd9dadff49c15a0677ae915648cff005a5277a2b713a8"
+    },
+    {
+      "file": "mission-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "mission",
+      "sha256": "eb01c711443ad3bd623d52fea347335ae06c1111b339e4fe07d65c9e4b814693"
+    },
+    {
+      "file": "mission-access-unavailable-dark-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "mission-access-unavailable",
+      "sha256": "5e4e6441fbe56f4c7a1e79c8f51f995ef9582f282cd566b9954651278a47b73c"
+    },
+    {
+      "file": "component-sheet-light-390x900.png",
+      "route": "/__design/components",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "component-sheet",
+      "sha256": "6a85594f00d81ea848eff31837047390bc8b79dbb8af9f56f47948648e9baac0"
+    },
+    {
+      "file": "navigation-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "navigation",
+      "sha256": "0894f94105938ea6d883247703d6a157e2384322abd40a126df6ad161541a4f2"
+    },
+    {
+      "file": "home-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home",
+      "sha256": "eb111950492253ec00cbfe74edd73482e3c3e70cf2ccfd501f25316f7f2b20f7"
+    },
+    {
+      "file": "home-partial-failure-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home-partial-failure",
+      "sha256": "ee459845078c9d1ea50604e22b9df87a443daa5f8542079913253d8e478652b2"
+    },
+    {
+      "file": "home-empty-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home-empty",
+      "sha256": "f9be2aec7b18fcf5653d2d06eaf0f56e138d09c9178708c4ff19d391c874e59c"
+    },
+    {
+      "file": "command-menu-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "command-menu",
+      "sha256": "d0b2a1228b1ab899e4a3063a3eaf08920244e1c5fbb4783b36de338cf5f2d0e8"
+    },
+    {
+      "file": "home-return-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home-return",
+      "sha256": "0990ddcde03dd98e218d7aa65327fef2c82cc94e26d9b3bb331399217a7b0f74"
+    },
+    {
+      "file": "work-empty-search-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-empty-search",
+      "sha256": "12b885190c6e5cac0c35f4f61d66a1b2337a6772529d3b2d9bd315630439c756"
+    },
+    {
+      "file": "work-page-error-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-page-error",
+      "sha256": "04472c5aaaafcd36c54174191fbd9f61883b87a798531101aeb25e9f3138c763"
+    },
+    {
+      "file": "work-pagination-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-pagination",
+      "sha256": "287d6c303fe2d89221004d98747364d6dd96ed9cf74ab569cfcbf9fd80705c61"
+    },
+    {
+      "file": "work-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work",
+      "sha256": "a2c5c531a001c873a662bc5572fd438f3c2e5bf9e3a255691d7f9561f03fa74a"
+    },
+    {
+      "file": "work-board-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-board",
+      "sha256": "1b00e668807191c08c1fe8389b2c2e64863da7c58c1c8f2094c46fea293fed3c"
+    },
+    {
+      "file": "work-project-failure-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-project-failure",
+      "sha256": "c828b6b7e55630d223d92cb4371ec9e4b2265b7bdc7721128637558425464334"
+    },
+    {
+      "file": "work-viewer-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-viewer",
+      "sha256": "fd733c6adacfe2bcbbbaa6235c7094837a6fb8dc4cfdf8d61e62f3d5bd0c3402"
+    },
+    {
+      "file": "work-archived-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-archived",
+      "sha256": "3a75477bb8b045e8c1e53ca6393f050a6c4a087ac507880b6a7d868b11e2f615"
+    },
+    {
+      "file": "mission-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "mission",
+      "sha256": "a12fffbf6279d8d0f7e34045fcdb91cd11d25565e5981e913f73f8634d6c2d22"
+    },
+    {
+      "file": "mission-access-unavailable-light-390x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "mission-access-unavailable",
+      "sha256": "12cbb936ddbae2d26390f6d23c36d5cc954848d1e2ccb0f71dad5d469cf6d11b"
+    },
+    {
+      "file": "component-sheet-dark-320x900.png",
+      "route": "/__design/components",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "component-sheet",
+      "sha256": "a0e6ccd5ed94e960c0fc95ae7ce4eb8be1f25fc9d64b345108b8f160493fc6f3"
+    },
+    {
+      "file": "navigation-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "navigation",
+      "sha256": "8e045c07147d7a88281ed575a07a41195682744961058fcffa2eceb938a362f5"
+    },
+    {
+      "file": "home-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home",
+      "sha256": "f46e23527f25b412d50cacae48bab6963ef3baaef1a11cfcdeffe93e97bfedfc"
+    },
+    {
+      "file": "home-partial-failure-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home-partial-failure",
+      "sha256": "90c3650c175e980d86945bf91bcf418ea09c71fdbc484f880ad9c0a4441518df"
+    },
+    {
+      "file": "home-empty-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home-empty",
+      "sha256": "2162a14fa634ccd500866375de6f65de9d6fec572d8670c61e1b25c4cad2452a"
+    },
+    {
+      "file": "command-menu-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "command-menu",
+      "sha256": "ce48b3487bda2f9aa13343f035fb35e90f6accd041bdc2275b06404cd7b1adfb"
+    },
+    {
+      "file": "home-return-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "home-return",
+      "sha256": "17eb29df87215b43d2cad0a41db882bd985fa0a9514aa5a45733fb20b98c673e"
+    },
+    {
+      "file": "work-empty-search-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-empty-search",
+      "sha256": "abd3572517b04100fb7ad9bceb33de7340faf42638dc76b9313397d004496886"
+    },
+    {
+      "file": "work-page-error-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-page-error",
+      "sha256": "99dc06971ac4e96b3e2644c93b1352337f22fec02f39f0a071120fe314459d22"
+    },
+    {
+      "file": "work-pagination-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-pagination",
+      "sha256": "290f20b5df378b3ddec73390c07d94c774b26390df838a8badd6dd55019a1a86"
+    },
+    {
+      "file": "work-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work",
+      "sha256": "b333c30563057deed17f5cb6fab7979a23902b0fe13045088d4a732eb2c2afa2"
+    },
+    {
+      "file": "work-board-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-board",
+      "sha256": "57d12b8fd2ade653232be78d7010cec1360b3d911c2bfbd0622d9b70e149e31d"
+    },
+    {
+      "file": "work-project-failure-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-project-failure",
+      "sha256": "6d829f73c91d256f28fd32c0eee112c0f692ec18e3bfd0a9edfc2f1d6a59c119"
+    },
+    {
+      "file": "work-viewer-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-viewer",
+      "sha256": "aa2382ee8f3aab62b346f8f860e60b8b5d6c2eb2c103d58c6a9ae77153745e17"
+    },
+    {
+      "file": "work-archived-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "work-archived",
+      "sha256": "def1e5a0d03500cb7b57b6363f1dd58278c969925287cb77b626077926084dcf"
+    },
+    {
+      "file": "mission-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "mission",
+      "sha256": "fd6727c9ac7121faaf91f5fd80e31bd4c975ad9ad0ab741d470afb2b1203ac52"
+    },
+    {
+      "file": "mission-access-unavailable-dark-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "dark",
+      "state": "mission-access-unavailable",
+      "sha256": "8a9ca437d1a3115fbd935fba907d8eba6133b70ac9f3275e390131f7038ec416"
+    },
+    {
+      "file": "component-sheet-light-320x900.png",
+      "route": "/__design/components",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "component-sheet",
+      "sha256": "2494fb1a9de9337e21496dd0dbf3b0c1f9964f9e4f8b719cbcb347d1baab842d"
+    },
+    {
+      "file": "navigation-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "navigation",
+      "sha256": "d0536a34a10806dc57018a6d043400f80981dc725230b13df8a8bddab1068b46"
+    },
+    {
+      "file": "home-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home",
+      "sha256": "14d094ea59de20437341b00ac134e0b759d70a7f1476bae6e2473b6ec69122bc"
+    },
+    {
+      "file": "home-partial-failure-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home-partial-failure",
+      "sha256": "bceb543cab7aa5da610eef72518395f8d59640633a0de0bb5a111a9c584cdc8b"
+    },
+    {
+      "file": "home-empty-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home-empty",
+      "sha256": "3ed38ff5cbf53e22cf6e231fff0d73a94980d75b5ad208e45a6ed5659dfd7759"
+    },
+    {
+      "file": "command-menu-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "command-menu",
+      "sha256": "878ca586db34a26cc664172059968004cd465e7f783dd09c019382dbc77f49a2"
+    },
+    {
+      "file": "home-return-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/overview",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "home-return",
+      "sha256": "9ee8206945985e0df0bd122927fe60c1c14c30149a074f0929f215786ceacd0b"
+    },
+    {
+      "file": "work-empty-search-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-empty-search",
+      "sha256": "b28dc5bb114d74f680bc4f0884c71aad7f97007cf896f32d8ff6b9de070292ef"
+    },
+    {
+      "file": "work-page-error-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-page-error",
+      "sha256": "688abba8dd045f54e1ca8427535e8118540529b74ea6a023cc32430e6a6dbf83"
+    },
+    {
+      "file": "work-pagination-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-pagination",
+      "sha256": "ffde751cedaf40bd98a149ab8f6938a3ba4981d5eee1ccceeb551e5c50c4bc40"
+    },
+    {
+      "file": "work-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work",
+      "sha256": "b4d8379c557b595aabb2b4cf620e0091407a477808d65ae66fb08a0cf48b8f16"
+    },
+    {
+      "file": "work-board-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-board",
+      "sha256": "55da081adcff4baee5ac7c1c4fa470b1ae661165b3db85ed57928afb070bfd6e"
+    },
+    {
+      "file": "work-project-failure-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-project-failure",
+      "sha256": "ade293895c688faa8c5bd00f301f353901e0ae90b56f4c1ab26e2940bb1e21dd"
+    },
+    {
+      "file": "work-viewer-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-viewer",
+      "sha256": "8a6f7d91e5fbaede632bde99103421a08bb2fefe4f716edca5483a88e3418d9d"
+    },
+    {
+      "file": "work-archived-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "work-archived",
+      "sha256": "f04e716933b20658dae5cf3cb9bb34fe67288f6ba3f57e4ba5d10fba4d56432d"
+    },
+    {
+      "file": "mission-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "mission",
+      "sha256": "a0801eba5f969d4a4168d23dfaaa649d8d2f529a99ad16d4e424550f99837246"
+    },
+    {
+      "file": "mission-access-unavailable-light-320x900.png",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "appearance": "light",
+      "state": "mission-access-unavailable",
+      "sha256": "fab3c063b4b47a360a456b30e1eafd686dffabeb2a88cfe4e0b8366f28f5f4f8"
+    }
+  ],
+  "not_run": [
+    "Persisted manual task creation",
+    "Configured native conversation",
+    "Live API mutations",
+    "Model-provider execution",
+    "Real OIDC",
+    "Docker/restore",
+    "Real browser zoom",
+    "Human visual comparison",
+    "User acceptance"
+  ],
+  "passed": 160,
+  "failed": 0,
+  "executed": 160,
+  "skipped": 0,
+  "running": 0,
+  "fixture_sha256": "865521f3c3d872e3fcd8b443008de9597d41060aea17db744d88c001186c23af",
+  "observed_api_reads": [
+    {
+      "viewport": "1366x768",
+      "appearance": "dark",
+      "urls": [
+        "http://127.0.0.1:5200/api/auth/session",
+        "http://127.0.0.1:5200/api/blueprints",
+        "http://127.0.0.1:5200/api/workspaces",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/assistant/settings",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/capabilities",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/checkouts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/conversations?assistant=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/contracts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/documents?",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/execution",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/patch-draft",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/plan/revisions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/tasks",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/agents",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/collaborations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/relations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/teams",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/overview/resources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/projects?include_archived=false",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/reviews?offset=0",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?after=notes-page-two&q=notes",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?owner=mine&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=no-such-task&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=notes&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-tags"
+      ]
+    },
+    {
+      "viewport": "1366x768",
+      "appearance": "light",
+      "urls": [
+        "http://127.0.0.1:5200/api/auth/session",
+        "http://127.0.0.1:5200/api/blueprints",
+        "http://127.0.0.1:5200/api/workspaces",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/assistant/settings",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/capabilities",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/checkouts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/conversations?assistant=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/contracts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/documents?",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/execution",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/patch-draft",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/plan/revisions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/tasks",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/agents",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/collaborations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/relations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/teams",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/overview/resources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/projects?include_archived=false",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/reviews?offset=0",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?after=notes-page-two&q=notes",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?owner=mine&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=no-such-task&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=notes&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-tags"
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "appearance": "dark",
+      "urls": [
+        "http://127.0.0.1:5200/api/auth/session",
+        "http://127.0.0.1:5200/api/blueprints",
+        "http://127.0.0.1:5200/api/workspaces",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/assistant/settings",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/capabilities",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/checkouts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/conversations?assistant=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/contracts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/documents?",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/execution",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/patch-draft",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/plan/revisions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/tasks",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/agents",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/collaborations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/relations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/teams",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/overview/resources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/projects?include_archived=false",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/reviews?offset=0",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?after=notes-page-two&q=notes",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?owner=mine&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=no-such-task&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=notes&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-tags"
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "appearance": "light",
+      "urls": [
+        "http://127.0.0.1:5200/api/auth/session",
+        "http://127.0.0.1:5200/api/blueprints",
+        "http://127.0.0.1:5200/api/workspaces",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/assistant/settings",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/capabilities",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/checkouts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/conversations?assistant=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/contracts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/documents?",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/execution",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/patch-draft",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/plan/revisions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/tasks",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/agents",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/collaborations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/relations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/teams",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/overview/resources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/projects?include_archived=false",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/reviews?offset=0",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?after=notes-page-two&q=notes",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?owner=mine&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=no-such-task&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=notes&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-tags"
+      ]
+    },
+    {
+      "viewport": "1024x768",
+      "appearance": "dark",
+      "urls": [
+        "http://127.0.0.1:5200/api/auth/session",
+        "http://127.0.0.1:5200/api/blueprints",
+        "http://127.0.0.1:5200/api/workspaces",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/assistant/settings",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/capabilities",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/checkouts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/conversations?assistant=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/contracts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/documents?",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/execution",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/patch-draft",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/plan/revisions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/tasks",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/agents",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/collaborations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/relations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/teams",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/overview/resources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/projects?include_archived=false",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/reviews?offset=0",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?after=notes-page-two&q=notes",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?owner=mine&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=no-such-task&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=notes&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-tags"
+      ]
+    },
+    {
+      "viewport": "1024x768",
+      "appearance": "light",
+      "urls": [
+        "http://127.0.0.1:5200/api/auth/session",
+        "http://127.0.0.1:5200/api/blueprints",
+        "http://127.0.0.1:5200/api/workspaces",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/assistant/settings",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/capabilities",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/checkouts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/conversations?assistant=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/contracts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/documents?",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/execution",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/patch-draft",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/plan/revisions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/tasks",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/agents",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/collaborations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/relations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/teams",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/overview/resources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/projects?include_archived=false",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/reviews?offset=0",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?after=notes-page-two&q=notes",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?owner=mine&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=no-such-task&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=notes&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-tags"
+      ]
+    },
+    {
+      "viewport": "390x900",
+      "appearance": "dark",
+      "urls": [
+        "http://127.0.0.1:5200/api/auth/session",
+        "http://127.0.0.1:5200/api/blueprints",
+        "http://127.0.0.1:5200/api/workspaces",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/assistant/settings",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/capabilities",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/checkouts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/conversations?assistant=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/contracts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/documents?",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/execution",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/patch-draft",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/plan/revisions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/tasks",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/agents",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/collaborations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/relations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/teams",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/overview/resources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/projects?include_archived=false",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/reviews?offset=0",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?after=notes-page-two&q=notes",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?owner=mine&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=no-such-task&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=notes&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-tags"
+      ]
+    },
+    {
+      "viewport": "390x900",
+      "appearance": "light",
+      "urls": [
+        "http://127.0.0.1:5200/api/auth/session",
+        "http://127.0.0.1:5200/api/blueprints",
+        "http://127.0.0.1:5200/api/workspaces",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/assistant/settings",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/capabilities",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/checkouts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/conversations?assistant=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/contracts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/documents?",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/execution",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/patch-draft",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/plan/revisions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/tasks",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/agents",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/collaborations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/relations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/teams",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/overview/resources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/projects?include_archived=false",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/reviews?offset=0",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?after=notes-page-two&q=notes",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?owner=mine&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=no-such-task&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=notes&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-tags"
+      ]
+    },
+    {
+      "viewport": "320x900",
+      "appearance": "dark",
+      "urls": [
+        "http://127.0.0.1:5200/api/auth/session",
+        "http://127.0.0.1:5200/api/blueprints",
+        "http://127.0.0.1:5200/api/workspaces",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/assistant/settings",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/capabilities",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/checkouts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/conversations?assistant=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/contracts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/documents?",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/execution",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/patch-draft",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/plan/revisions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/tasks",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/agents",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/collaborations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/relations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/teams",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/overview/resources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/projects?include_archived=false",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/reviews?offset=0",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?after=notes-page-two&q=notes",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?owner=mine&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=no-such-task&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=notes&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-tags"
+      ]
+    },
+    {
+      "viewport": "320x900",
+      "appearance": "light",
+      "urls": [
+        "http://127.0.0.1:5200/api/auth/session",
+        "http://127.0.0.1:5200/api/blueprints",
+        "http://127.0.0.1:5200/api/workspaces",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/assistant/settings",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/capabilities",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/checkouts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/conversations?assistant=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/contracts",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/documents?",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/execution",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/patch-draft",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/plan/revisions",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103/tasks",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/agents",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/collaborations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/relations",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/organization/teams",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/overview/resources",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/projects?include_archived=false",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/reviews?offset=0",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?after=notes-page-two&q=notes",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?owner=mine&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=no-such-task&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-inbox?q=notes&include_summary=true",
+        "http://127.0.0.1:5200/api/workspaces/12345678-1234-4123-8123-123456789abc/work-tags"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "path": "screenshots/identity-stale-transcript-light.png",
+    "sha256": "3d53c75532eca28127f6d827ef22e617d8f46d2c6930b0aa801e7f2806248901"
+  },
+  {
+    "path": "screenshots/identity-stale-transcript-dark.png",
+    "sha256": "9d5653b7f359e1acc1985c21886923cbce1fa771e5a30852274d922cf0e043e3"
+  },
+  {
+    "path": "screenshots/390x440-light-restored.png",
+    "sha256": "dc7bca5132dee7ffc684f190000833f091845dabd72e15f018ce26080b831386"
+  },
+  {
+    "path": "screenshots/390x440-dark-restored.png",
+    "sha256": "b8ab42c1b6b98e4d5af2275d111b64eec06fe5cd06e1d6de75e2515145283c04"
+  },
+  {
+    "path": "screenshots/same-route-digest-replaced.png",
+    "sha256": "e3a5be9b29b0c699b9583c307a70def57f00a4f9ada8140c42f5cea748c186f1"
+  },
+  {
+    "path": "screenshots/mobile.png",
+    "sha256": "e604ef72fa2b8acbb43b3a717aa0afcabed8c12f6dd218d23167451e72874c4d"
+  }
+]
