@@ -411,6 +411,12 @@
   }
 }
 
+@media (max-width: 850px) and (max-height: 500px) {
+  .assistant-desk .conversation-content:has(.conversation-transcript) .conversation-attachments ul {
+    max-block-size: 64px;
+  }
+}
+
 /* At extreme visual-viewport heights, keep all navigation reachable but out
    of the overlay stack. The measured thread retains its own scroll fallback. */
 .app-shell[data-compact-assistant-short] :is(.app-header, .app-section-nav) {

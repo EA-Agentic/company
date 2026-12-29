@@ -26,8 +26,8 @@ PNG = b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8
 def run(base_url, chrome, evidence_dir=None):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, executable_path=chrome)
-        for width in (1360, 390):
-            page = browser.new_page(viewport={"width": width, "height": 900})
+        for width, theme in ((1360, "light"), (390, "light"), (390, "dark")):
+            page = browser.new_page(viewport={"width": width, "height": 900}, color_scheme=theme)
             page.set_default_timeout(10000)
             root = f"/api/workspaces/{WORKSPACE}"
             conversation = dict(id=CHAT, workspace_id=WORKSPACE, title=PROMPT,
@@ -217,6 +217,8 @@ def run(base_url, chrome, evidence_dir=None):
             if width == 390:
                 page.set_viewport_size({"width":390,"height":440})
                 send = page.get_by_role("button",name="Save request",exact=True)
+                expect(composer).to_be_focused()
+                expect(composer).to_be_in_viewport(ratio=1)
                 expect(send).to_be_in_viewport(ratio=1)
                 assert send.evaluate("""e => {
                     const r = e.getBoundingClientRect();
@@ -226,27 +228,35 @@ def run(base_url, chrome, evidence_dir=None):
                 page.locator('.assistant-composer input[type=file]').set_input_files({
                     "name":"order.png","mimeType":"image/png","buffer":PNG})
                 expect(page.get_by_role("button",name="Remove order.png")).to_be_visible()
+                expect(send).to_be_in_viewport(ratio=1)
+                expect(composer).to_be_in_viewport(ratio=1)
+                expect(composer).to_have_value("Follow up on the work\nORDER-SAMPLE-SKU-1")
                 geometry = page.evaluate("""async () => {
                     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                     const send = document.querySelector(".assistant-send");
                     const bounds = send.getBoundingClientRect();
                     const target = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
                     return {
+                        panelBottom: document.querySelector(".conversation-content").getBoundingClientRect().bottom,
                         sendReceivesPointer: send.contains(target), sendBounds: bounds.toJSON(),
                         elementAtCenter: target?.tagName ?? null, viewportHeight: innerHeight,
                         contentHeight: document.querySelector(".conversation-content").clientHeight,
                         transcriptHeight: document.querySelector(".conversation-transcript").clientHeight,
                     };
                 }""")
+                assert geometry["panelBottom"] <= geometry["viewportHeight"], geometry
                 assert geometry["sendReceivesPointer"], ("Send button is obscured or offscreen", geometry)
                 assert geometry["contentHeight"] <= geometry["viewportHeight"], ("Conversation exceeds viewport", geometry)
                 assert geometry["transcriptHeight"] > 0, ("Transcript has collapsed", geometry)
                 if evidence_dir:
                     evidence_dir.mkdir(parents=True, exist_ok=True)
-                    (evidence_dir / "assistant-390x440.json").write_text(json.dumps(geometry, indent=2) + "\n")
-                    page.screenshot(path=evidence_dir / "assistant-390x440.png")
+                    stem = "assistant-390x440" if theme == "light" else "assistant-390x440-dark"
+                    (evidence_dir / f"{stem}.json").write_text(json.dumps(geometry, indent=2) + "\n")
+                    page.screenshot(path=evidence_dir / f"{stem}.png")
                 page.get_by_role("button",name="Remove order.png").click()
+                expect(page.get_by_role("button", name="Remove order.png")).to_have_count(0)
                 page.set_viewport_size({"width":390,"height":900})
+                expect(send).to_be_in_viewport(ratio=1)
                 composer.fill("Follow up on the work")
             page.locator('.assistant-composer input[type=file]').set_input_files({
                 "name":"evidence.txt","mimeType":"text/plain","buffer":b"fixture evidence"})
@@ -257,7 +267,7 @@ def run(base_url, chrome, evidence_dir=None):
             expect(composer).to_have_value("Follow up on the work")
             expect(page.locator(".assistant-composer")).to_contain_text("evidence.txt")
             assert len(writes) == 6 and not errors and page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            print(f"{width}px: Overview entry, editable draft roundtrip, explicit intake, reviewed actions and receipts PASS")
+            print(f"{width}px {theme}: Overview entry, editable draft roundtrip, explicit intake, reviewed actions and receipts PASS")
 
             messages.append({**message, "id": FOLLOWUP, "sequence": 2, "content": "A saved follow-up"})
             turns.append({**turn, "id": FOLLOWUP_TURN, "message_id": FOLLOWUP, "state": "blocked",
@@ -277,7 +287,7 @@ def run(base_url, chrome, evidence_dir=None):
             page.go_back(wait_until="domcontentloaded")
             expect(page.get_by_text("A saved follow-up", exact=True)).to_be_visible()
             assert len(writes) == 6 and not errors
-            print(f"{width}px: unresolved earlier run explains the hold, opens a separate draft and preserves the message PASS")
+            print(f"{width}px {theme}: unresolved earlier run explains the hold, opens a separate draft and preserves the message PASS")
             project = {"id":TASK,"name":"Scoped project"}
             progress = {"project":project,"plan_sha256":"b"*64,"checked_at":STAMP,"next_step":None,
                         "tasks":[],"issues":[],"execution_state":None,"work_reported":False,"qa":None,"can_prepare":False}
@@ -324,7 +334,7 @@ def run(base_url, chrome, evidence_dir=None):
                 expect(followup.get_by_role("checkbox")).to_have_count(0)
                 expect(followup.get_by_role("button",name="Analyze and prepare repair")).to_have_count(0)
             assert not errors, errors
-            print(f"{width}px: scoped evidence, selected mission, same-request retry and reloaded model quote PASS")
+            print(f"{width}px {theme}: scoped evidence, selected mission, same-request retry and reloaded model quote PASS")
             page.close()
         browser.close()
 
