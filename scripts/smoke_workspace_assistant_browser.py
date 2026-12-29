@@ -257,6 +257,35 @@ def run(base_url, chrome, evidence_dir=None):
                 expect(page.get_by_role("button", name="Remove order.png")).to_have_count(0)
                 page.set_viewport_size({"width":390,"height":900})
                 expect(send).to_be_in_viewport(ratio=1)
+                # Revalidate the same identity and require a new form on the same thread.
+                original = composer.element_handle()
+                page.evaluate("window.dispatchEvent(new Event('agentic_company:permissions-refresh'))")
+                page.wait_for_function("field => !field.isConnected", arg=original)
+                expect(composer).to_be_editable()
+                for w, h in ((390, 440), (320, 440), (844, 390)):
+                    page.set_viewport_size({"width": 390, "height": 900})
+                    composer.fill("Retain this draft\nwhile attaching")
+                    page.set_viewport_size({"width": w, "height": h})
+                    expect(send).to_be_in_viewport(ratio=1)
+                    page.locator('.assistant-composer input[type=file]').set_input_files({
+                        "name": "repeat.png", "mimeType": "image/png", "buffer": PNG})
+                    remove = page.get_by_role("button", name="Remove repeat.png")
+                    expect(remove).to_be_visible()
+                    expect(send).to_be_in_viewport(ratio=1)
+                    expect(composer).to_be_focused()
+                    expect(composer).to_be_in_viewport(ratio=1)
+                    assert send.evaluate("""async button => {
+                        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+                        const r = button.getBoundingClientRect();
+                        return button.contains(document.elementFromPoint(r.x + r.width/2, r.y + r.height/2));
+                    }"""), (theme, w, h)
+                    expect(send).to_be_in_viewport(ratio=1)
+                    expect(composer).to_be_in_viewport(ratio=1)
+                    remove.click()
+                    expect(remove).to_have_count(0)
+                    expect(composer).to_have_value("Retain this draft\nwhile attaching")
+                    print(f"Remounted Assistant {w}x{h} {theme}: attachment and draft PASS")
+                page.set_viewport_size({"width":390,"height":900})
                 composer.fill("Follow up on the work")
             page.locator('.assistant-composer input[type=file]').set_input_files({
                 "name":"evidence.txt","mimeType":"text/plain","buffer":b"fixture evidence"})
