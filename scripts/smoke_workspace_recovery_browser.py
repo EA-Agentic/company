@@ -752,6 +752,12 @@ def run(args):
                             expect(page.locator('.work-board-column')).to_have_count(5)
                             expect(page.locator('.work-board')).to_contain_text('Recorded outcomes')
                             capture('work-board')
+                            visible_tasks = page.locator('.work-board .work-inbox-row')
+                            before_jump = visible_tasks.evaluate_all("rows => rows.map(row => row.dataset.taskId)")
+                            jump = page.get_by_role('combobox', name='Jump to column')
+                            jump.select_option('outcomes')
+                            expect(page.locator('.work-board-column[data-column=outcomes] h3')).to_be_focused()
+                            assert before_jump == visible_tasks.evaluate_all("rows => rows.map(row => row.dataset.taskId)")
                             report.passed()
 
                             report.begin(width, height, appearance, 'work-recovery')
