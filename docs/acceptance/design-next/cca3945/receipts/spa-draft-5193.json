@@ -1,0 +1,27 @@
+{
+  "build": {
+    "source_commit": "cfffa4ce7a0a1e76d666ffaadc4290c829040ace",
+    "source_tree": "5e34c4f94f0123a948c5bc4372671ed3cba14112",
+    "index_sha256": "f387acf2345acb2f790b065c6d319ee34f74f3962d07029e9b46095482b9be71",
+    "database": "isolated disposable SQLite fixture",
+    "version": "SQLite bootstrap"
+  },
+  "results": [
+    {
+      "theme": "light",
+      "back_forward_preserved": true,
+      "refresh_preserved": false,
+      "restored_role": "admin",
+      "editor_remounted": true,
+      "mutating_requests": 0
+    },
+    {
+      "theme": "dark",
+      "back_forward_preserved": true,
+      "refresh_preserved": false,
+      "restored_role": "admin",
+      "editor_remounted": true,
+      "mutating_requests": 0
+    }
+  ]
+}

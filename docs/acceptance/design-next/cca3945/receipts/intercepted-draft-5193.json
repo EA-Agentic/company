@@ -1,0 +1,22 @@
+[
+  {
+    "theme": "light",
+    "same_url": true,
+    "editor_restored": true,
+    "remounted": true,
+    "granted_role": "operator",
+    "writes": 0,
+    "preserved": false,
+    "draft_after_refresh": "empty"
+  },
+  {
+    "theme": "dark",
+    "same_url": true,
+    "editor_restored": true,
+    "remounted": true,
+    "granted_role": "operator",
+    "writes": 0,
+    "preserved": false,
+    "draft_after_refresh": "empty"
+  }
+]
