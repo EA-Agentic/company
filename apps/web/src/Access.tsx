@@ -32,9 +32,11 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
     const [managedGuard, setManagedGuard] = useState(false);
     const sequence = useRef(0);
     const leaseDeadline = useRef(0);
+    const verifySession = useRef(false);
     const readAccess = useCallback(async () => {
         const next = await api.capabilities(workspaceId);
-        if (next.edit && hasAssistantDrafts()) {
+        if (next.edit && (verifySession.current || hasAssistantDrafts())) {
+            verifySession.current = true;
             const session = await api.authSession();
             if (!session.authenticated || session.mode !== sessionMode || session.identity_id !== identityId ||
                 (!identityId && sessionMode !== 'local')) {
@@ -63,6 +65,7 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
                     }
                 }
                 if (!next.edit) discardAssistantDrafts();
+                else verifySession.current = false;
                 setAccess(workspaceId, next);
                 setData(next);
             }
