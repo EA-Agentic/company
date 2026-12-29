@@ -1,0 +1,70 @@
+[
+  {
+    "name": "team",
+    "command": [
+      "scripts/smoke_m3_team.py",
+      "--chrome",
+      "/usr/bin/google-chrome",
+      "--base-url",
+      "http://127.0.0.1:5193",
+      "--output",
+      "$OUT/advanced/team"
+    ],
+    "exit_code": 0,
+    "seconds": 27.43
+  },
+  {
+    "name": "studio",
+    "command": [
+      "scripts/smoke_m3_studio.py",
+      "--chrome",
+      "/usr/bin/google-chrome",
+      "--base-url",
+      "http://127.0.0.1:5193",
+      "--output",
+      "$OUT/advanced/studio"
+    ],
+    "exit_code": 0,
+    "seconds": 50.45
+  },
+  {
+    "name": "native-studio",
+    "command": [
+      "scripts/smoke_m3_native_studio.py",
+      "--chrome",
+      "/usr/bin/google-chrome",
+      "--output",
+      "$OUT/advanced/native-studio"
+    ],
+    "exit_code": 0,
+    "seconds": 34.42
+  },
+  {
+    "name": "memory-skills",
+    "command": [
+      "scripts/smoke_m3_memory_skills.py",
+      "--chrome",
+      "/usr/bin/google-chrome",
+      "--base-url",
+      "http://127.0.0.1:5193",
+      "--output",
+      "$OUT/advanced/memory-skills"
+    ],
+    "exit_code": 0,
+    "seconds": 53.93
+  },
+  {
+    "name": "knowledge",
+    "command": [
+      "scripts/smoke_m3_knowledge.py",
+      "--chrome",
+      "/usr/bin/google-chrome",
+      "--base-url",
+      "http://127.0.0.1:5193",
+      "--output",
+      "$OUT/advanced/knowledge"
+    ],
+    "exit_code": 0,
+    "seconds": 41.89
+  }
+]

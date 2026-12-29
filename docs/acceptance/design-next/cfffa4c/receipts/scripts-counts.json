@@ -1,0 +1,147 @@
+{
+  "counts": {
+    "passed": 358,
+    "skipped": 2
+  },
+  "by_module": {
+    "scripts.tests.test_accept_woo_catalog": {
+      "passed": 2
+    },
+    "scripts.tests.test_agentic_acp": {
+      "passed": 11
+    },
+    "scripts.tests.test_deployment": {
+      "passed": 68
+    },
+    "scripts.tests.test_ci_postgres_roles": {
+      "passed": 8
+    },
+    "scripts.tests.test_data_integrity_audit": {
+      "passed": 17
+    },
+    "scripts.tests.test_functional_qa_sandbox": {
+      "passed": 28
+    },
+    "scripts.tests.test_implementation_plan.ImplementationPlanTests": {
+      "passed": 17
+    },
+    "scripts.tests.test_implementation_plan.EvidenceContractTests": {
+      "passed": 18
+    },
+    "scripts.tests.test_keycloak_fixture": {
+      "passed": 2
+    },
+    "scripts.tests.test_knowledge_benchmark": {
+      "passed": 9
+    },
+    "scripts.tests.test_local_db_role_secrets": {
+      "skipped": 1,
+      "passed": 5
+    },
+    "scripts.tests.test_local_runtime_report": {
+      "passed": 4
+    },
+    "scripts.tests.test_mcp_deployment_profile": {
+      "passed": 2
+    },
+    "scripts.tests.test_program_plan.ProgramPlanTests": {
+      "passed": 11
+    },
+    "scripts.tests.test_provider_master_key_check": {
+      "passed": 2
+    },
+    "scripts.tests.test_provider_master_key_rotation": {
+      "passed": 2,
+      "skipped": 1
+    },
+    "scripts.tests.test_public_language": {
+      "passed": 1
+    },
+    "scripts.tests.test_pytest_evidence": {
+      "passed": 27
+    },
+    "scripts.tests.test_release_candidate": {
+      "passed": 18
+    },
+    "scripts.tests.test_review_bundle": {
+      "passed": 2
+    },
+    "scripts.tests.test_runner_preflight": {
+      "passed": 6
+    },
+    "scripts.tests.test_smoke_private_server": {
+      "passed": 5
+    },
+    "scripts.tests.test_store_audit_export": {
+      "passed": 9
+    },
+    "scripts.tests.test_task_qa_operator": {
+      "passed": 4
+    },
+    "scripts.tests.test_ux1_fixture_catalog": {
+      "passed": 5
+    },
+    "scripts.tests.test_ux1_regression_report.ReportTests": {
+      "passed": 6
+    },
+    "scripts.tests.test_verify_candidate": {
+      "passed": 6
+    },
+    "scripts.tests.test_verify_retention_archive.RetentionArchive": {
+      "passed": 2
+    },
+    "scripts.tests.test_workbench_status": {
+      "passed": 5
+    },
+    "scripts.tests.test_workspace_journeys_browser.JourneyGuardTests": {
+      "passed": 5
+    },
+    "scripts.tests.test_workspace_journeys_browser.IsolationAndReceiptTests": {
+      "passed": 7
+    },
+    "scripts.tests.test_workspace_journeys_browser.LocalAPIIntegrationTests": {
+      "passed": 1
+    },
+    "scripts.tests.test_demo_workspace": {
+      "passed": 3
+    },
+    "scripts.tests.test_workspace_recovery_browser.FixtureRequestTests": {
+      "passed": 11
+    },
+    "scripts.tests.test_workspace_recovery_browser.ProvenanceTests": {
+      "passed": 6
+    },
+    "scripts.tests.test_workspace_recovery_browser.PromptLayoutTests": {
+      "passed": 2
+    },
+    "scripts.tests.test_workspace_recovery_browser.CaptureReportTests": {
+      "passed": 6
+    },
+    "scripts.tests.test_workspace_recovery_browser.WorkflowAvailabilityTests": {
+      "passed": 1
+    },
+    "scripts.tests.test_eval_harness": {
+      "passed": 6
+    },
+    "scripts.tests.test_evaluate_platform": {
+      "passed": 5
+    },
+    "scripts.tests.test_functional_qa_receipts": {
+      "passed": 3
+    }
+  },
+  "exceptions": [
+    {
+      "module": "scripts.tests.test_local_db_role_secrets",
+      "case": "test_runtime_copy_is_private_idempotent_and_detects_drift",
+      "status": "skipped",
+      "reason": "Run the Docker integration with AGENTIC_COMPANY_TEST_DOCKER=1 after Local install"
+    },
+    {
+      "module": "scripts.tests.test_provider_master_key_rotation",
+      "case": "test_postgres_rotation_bound_atomic_and_replay",
+      "status": "skipped",
+      "reason": "Explicit migrated isolated empty rotation PostgreSQL fixture required"
+    }
+  ]
+}

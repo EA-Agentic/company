@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "passed": 3
+  },
+  "by_module": {
+    "tests.test_native_recovery_faults": {
+      "passed": 3
+    }
+  },
+  "exceptions": []
+}

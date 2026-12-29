@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "passed": 13
+  },
+  "by_module": {
+    "tests.test_m4_recovery": {
+      "passed": 13
+    }
+  },
+  "exceptions": []
+}

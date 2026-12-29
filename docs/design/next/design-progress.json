@@ -373,7 +373,8 @@
         "../../acceptance/design-next/b6f3a62/README.md",
         "../../acceptance/design-next/66c1b53/README.md",
         "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
-        "../../acceptance/design-next/8244a4b/README.md"
+        "../../acceptance/design-next/8244a4b/README.md",
+        "../../acceptance/design-next/cfffa4c/README.md"
       ],
       "blockers": []
     },
@@ -1002,10 +1003,12 @@
         "../../acceptance/design-next/4b9181e/README.md",
         "../../acceptance/design-next/b6f3a62/README.md",
         "../../acceptance/design-next/66c1b53/README.md",
-        "../../acceptance/design-next/8244a4b/assistant-short-viewport.md"
+        "../../acceptance/design-next/8244a4b/assistant-short-viewport.md",
+        "../../acceptance/design-next/cfffa4c/assistant-findings.md"
       ],
       "blockers": [
-        "P07-F01 scoped reproduction passed. Integrated accessibility and reflow coverage remains open."
+        "P07-F01 scoped reproduction passed. Integrated accessibility and reflow coverage remains open.",
+        "At 390 by 440 CSS pixels in both themes, adding a PNG pushes Save request completely below the viewport. The focused textarea and keyboard route remain usable."
       ]
     },
     {
@@ -1084,7 +1087,8 @@
       "evidence": [
         "../../acceptance/design-next/44d7e22/README.md",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/66c1b53/README.md"
+        "../../acceptance/design-next/66c1b53/README.md",
+        "../../acceptance/design-next/cfffa4c/README.md"
       ],
       "blockers": []
     },
@@ -1104,7 +1108,8 @@
         "../../acceptance/design-next/2e0ff01/README.md",
         "../../acceptance/design-next/66c1b53/README.md",
         "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
-        "../../acceptance/design-next/8244a4b/README.md"
+        "../../acceptance/design-next/8244a4b/README.md",
+        "../../acceptance/design-next/cfffa4c/README.md"
       ],
       "blockers": [
         "Q16 broader assistive-technology journeys still required after the scoped Orca checks",
@@ -1144,7 +1149,8 @@
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/66c1b53/README.md",
         "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
-        "../../acceptance/design-next/8244a4b/README.md"
+        "../../acceptance/design-next/8244a4b/README.md",
+        "../../acceptance/design-next/cfffa4c/README.md"
       ],
       "blockers": [
         "DSN-G02"
@@ -1163,7 +1169,8 @@
         "../../acceptance/design-next/44d7e22/README.md",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/66c1b53/README.md",
-        "../../acceptance/design-next/8244a4b/assistant-short-viewport.md"
+        "../../acceptance/design-next/8244a4b/assistant-short-viewport.md",
+        "../../acceptance/design-next/cfffa4c/README.md"
       ],
       "blockers": [
         "DSN-G03"
@@ -1294,7 +1301,8 @@
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/66c1b53/README.md",
         "../../acceptance/design-next/66c1b53/followup-20261229/README.md",
-        "../../acceptance/design-next/8244a4b/assistant-short-viewport.md"
+        "../../acceptance/design-next/8244a4b/assistant-short-viewport.md",
+        "../../acceptance/design-next/cfffa4c/README.md"
       ],
       "blockers": [
         "DSN-G00",

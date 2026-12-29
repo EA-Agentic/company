@@ -1,0 +1,35 @@
+{
+  "counts": {
+    "passed": 89
+  },
+  "by_module": {
+    "tests.test_conversation_compaction": {
+      "passed": 9
+    },
+    "tests.test_config_publications": {
+      "passed": 4
+    },
+    "tests.test_acp_delivery": {
+      "passed": 2
+    },
+    "tests.test_skill_improvements": {
+      "passed": 14
+    },
+    "tests.test_ag_ui_network": {
+      "passed": 1
+    },
+    "tests.test_database_process_role": {
+      "passed": 53
+    },
+    "tests.test_operational_reservations": {
+      "passed": 2
+    },
+    "tests.test_run_history": {
+      "passed": 1
+    },
+    "tests.test_retention_policy": {
+      "passed": 3
+    }
+  },
+  "exceptions": []
+}

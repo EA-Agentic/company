@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "passed": 55
+  },
+  "by_module": {
+    "tests.test_workspace_work_summary_postgres": {
+      "passed": 2
+    },
+    "tests.test_database_process_role": {
+      "passed": 53
+    }
+  },
+  "exceptions": []
+}

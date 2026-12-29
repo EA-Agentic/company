@@ -1,0 +1,22 @@
+{
+  "1366x768-dark-workspace-home-home.png": "4eb163bab7498e341ed27018723ef285ee4366631a8b73957070e3a0881d46ae",
+  "320x440-light.png": "ed39c220ee7f834562beedbca48a11ecc0157e2678f4d87719b08575187785e5",
+  "390x440-dark-before-attachment.png": "1acb682139f9f1d674a5c7c1ba0e3bb4f27af2811e7e87609b6f8dd68e732012",
+  "390x440-dark.png": "2625ec65c0ca718b3a913d6483bd4cea6f4b15fb2a40e4aa072c5db101a232d5",
+  "390x440-light-before-attachment.png": "38f5ace3326a158e9607a5ff5b3b11853ef85fe01993c616a52ab6dc99e221e0",
+  "390x440-light.png": "f08fb0de4ae4fa01447d7b28fea76b396f0ecefa2dc7dd9ad82cc70b4ffc0a7d",
+  "390x844-light-assistant-saved-saved-request-with-quote.png": "c801cd8882c432b2a93b2f698b85e3f5cf2d3c21fd24271b1ce6ba730538464d",
+  "390x844-light-workspace-home-home.png": "aba06602ab08bb2f115f4ae26b6ce485ac15ac1d849f2540476bf363e63e49a6",
+  "browser-zoom-200-light.png": "05bb944bb72f8687ba2c3f5b3a4fe77784dc49b633acb64a45f54410947b9ae4",
+  "browser-zoom-400-dark.png": "ed1e770e932ca489cfed5c5d172a565dd2abc42ba08fc926d3bcc3317299f238",
+  "configuration-sources-light.png": "5a94a230bfae3f2ba04cfc000d47c38311df12f9d55fdf5006735cf8899e398e",
+  "dark-pointer-denial.png": "f0489f117a11a6f51b4aefa3323e420b09764f6be2a829f6fb1c8bb5cd2aab99",
+  "desktop-1366x768-dark.png": "bc7f4600b151be53a084ce0bc094ace43198e520469fd41592a2890a377161f8",
+  "injected-home-read-error.png": "a7c63a1f5e5f56e960545c295af90e38e2312ff7f4042f4cc58a4139c2849fc4",
+  "landscape-844x390-light.png": "c6d3e4dc93ea910a02998dbbd460d8f7bb9f752049489f46d98e1ded7b6cf0c4",
+  "light-keyboard-denial.png": "20bd8b23492a572148302f4fe55fc9de3c8743b17ba38b4aecdb95353ff93fd6",
+  "service-empty-overview-dark-320.png": "b0fe893cd346623459b47be587d0ac96b2590ff3cc30d4ee6561a5019540fb3c",
+  "service-populated-assistant-light-390.png": "3c64999202ac89bca7d806b8563b09552cce2ebfaaeb88dc8cc13151a8aa5b38",
+  "team-1366-dark-fallback.png": "0269386cac3aa9311bd1ed0bed78a9b2962e75a3b3df1a54070bc85d7bf30489",
+  "team-320-light-fallback.png": "c190f1a4512cf7b8a3e7e796c58704691491d8d228cae00585f33aea7f91dcf3"
+}

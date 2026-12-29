@@ -1,0 +1,634 @@
+{
+  "cases": [
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-overview-light-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "tasks",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-tasks-light-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-assistant-light-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-overview-light-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "tasks",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-tasks-light-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-assistant-light-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-overview-dark-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "tasks",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-tasks-dark-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-assistant-dark-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-overview-dark-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "tasks",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-tasks-dark-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-assistant-dark-1366.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-overview-light-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "tasks",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-tasks-light-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-assistant-light-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-overview-light-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "tasks",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-tasks-light-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-assistant-light-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-overview-dark-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "tasks",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-tasks-dark-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-assistant-dark-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-overview-dark-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "tasks",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-tasks-dark-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-assistant-dark-390.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-overview-light-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "tasks",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-tasks-light-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-assistant-light-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-overview-light-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "tasks",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-tasks-light-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-assistant-light-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-overview-dark-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "tasks",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-tasks-dark-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-populated-assistant-dark-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-overview-dark-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "tasks",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-tasks-dark-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "real_disposable_sqlite_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 0,
+      "http_5xx": 0,
+      "artifact": "service-empty-assistant-dark-320.png",
+      "status": "PASS"
+    },
+    {
+      "evidence_class": "injected_read_failure",
+      "route": "overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "status": "PASS",
+      "artifact": "injected-home-read-error.png"
+    }
+  ],
+  "artifacts": {
+    "service-populated-overview-light-1366.png": "45e3c5cfe848fc48f22a81c5ff7d7b9643a2fc59cb439a3685f7ace57d03fda4",
+    "service-populated-tasks-light-1366.png": "8636f8acb48baaefb7853128655699c6c0bc5013f1863bcfa716d7adcdf04f29",
+    "service-populated-assistant-light-1366.png": "b557508e3e8337a753890bc73b8766d5de32310c0e7072b0eaa3a49635e30742",
+    "service-empty-overview-light-1366.png": "d23642bcd799bed522ba330236fb8fbcb38bd84b914e227e3a2dab44874fc99d",
+    "service-empty-tasks-light-1366.png": "bee40abd118c632418e256b1c6086c3f312c0d703e5757c8d859b4bae44a67f3",
+    "service-empty-assistant-light-1366.png": "06fa1f684cf27766662c7c653a281d91df470b5c24de57d64f0249f4d59772dd",
+    "service-populated-overview-dark-1366.png": "812916a2d0cf28a241b411eede217f52d58dfc08d29efdc4dbf3f7028564df2b",
+    "service-populated-tasks-dark-1366.png": "cc9604389f9ec5458cf8060b8ad9b754111c5e7c825075936a60710458ded406",
+    "service-populated-assistant-dark-1366.png": "eb06d45c25f34919484bf4fc58dd1047ad5dd2cdb8f9d6827b4edfa6256b8198",
+    "service-empty-overview-dark-1366.png": "a77d1bac71f038dfca63e0c9a8370d74b64e6d2ba88616a03a089dd0cc537ba1",
+    "service-empty-tasks-dark-1366.png": "d9817b920b479ea888ba24d7f4eb724ff23ee5d47b721b0d6b20e38db71f1262",
+    "service-empty-assistant-dark-1366.png": "840cf92c665f3d4717086c444ff0ae9e894fd898701e456dcd3a5607749f3b0c",
+    "service-populated-overview-light-390.png": "cf41c4d4ca208aff0cb9726d66201b56ea1101daad6e43c220c93328b801d59a",
+    "service-populated-tasks-light-390.png": "dab7be2dbbe1564ab3f254d82c53b36d868cdc58c53de8eacce94218b399feea",
+    "service-populated-assistant-light-390.png": "3c64999202ac89bca7d806b8563b09552cce2ebfaaeb88dc8cc13151a8aa5b38",
+    "service-empty-overview-light-390.png": "ea0e48dcc72c22831205fc56a95fa2c83170cf773b8baeae7590a6e3d757bead",
+    "service-empty-tasks-light-390.png": "be598251d22fdf47c9d91ddd4ee871b15e78c6640ffc298f993f5946205452eb",
+    "service-empty-assistant-light-390.png": "4aa75ac95a83ca9dcffc6ec899d20a4305b3ab865c729d91926ecdefb19b3398",
+    "service-populated-overview-dark-390.png": "739ed1b6ff5328ff6dc78af918f7bb1dfa53ed1b45da1da63873770acae6cf10",
+    "service-populated-tasks-dark-390.png": "7c383a0eb6e81381e63b0cfeb764b9c95a762c2b89937cb3b4438d9269e73917",
+    "service-populated-assistant-dark-390.png": "4815dc70b82879e2d554fd204efd5febd0f35334326763690b7939418c02185f",
+    "service-empty-overview-dark-390.png": "7d60d524ff8149c20441394896e3f1bdbff86a1dabf23dd5420e00aed85a29f5",
+    "service-empty-tasks-dark-390.png": "719be6f27d4d4f30bd4896686fda27c80a5d1a9498fa24cf1d0cfc583c994636",
+    "service-empty-assistant-dark-390.png": "f2c9c578e66ccce20abad031d758a60b7cb68acc148307a1e01428e2946c1349",
+    "service-populated-overview-light-320.png": "7b9ec12857e2b68154f6ad1f563dbf858200c186ef0e8cc8e5e76c86d1a8c009",
+    "service-populated-tasks-light-320.png": "cce1662f47cf25c72661bc7fcb771a10d925bd4553530d5d35e015f529d85ee8",
+    "service-populated-assistant-light-320.png": "133042e5401b199d0640b7c675499237fe89c08a4240e8fbf1a6eca870dccbdc",
+    "service-empty-overview-light-320.png": "15ca8b66bf3f5e09f4a0a0c6718cd5835696670ef92e86a907b53c6f9dc93858",
+    "service-empty-tasks-light-320.png": "8397798c69af2681f5a48b7e544706ae444681279ccb7a2175f2fa24302dc996",
+    "service-empty-assistant-light-320.png": "133042e5401b199d0640b7c675499237fe89c08a4240e8fbf1a6eca870dccbdc",
+    "service-populated-overview-dark-320.png": "82728aa7ad1c60f83fb6c39e24473970c2bd46c73fa32325c13ddb125fe6257a",
+    "service-populated-tasks-dark-320.png": "06a527a2a1cb973bd773bc079890768cf0c4d15b9720e4933564c10e442b33e1",
+    "service-populated-assistant-dark-320.png": "6da39817d93adbce98021a70a933987e3465b3d0a25ec557f8f6ee99d8233268",
+    "service-empty-overview-dark-320.png": "b0fe893cd346623459b47be587d0ac96b2590ff3cc30d4ee6561a5019540fb3c",
+    "service-empty-tasks-dark-320.png": "8d0bd82a693b2b7dba7ae39aef91f5665988ffb442b5cd8a3278b348ae009182",
+    "service-empty-assistant-dark-320.png": "6da39817d93adbce98021a70a933987e3465b3d0a25ec557f8f6ee99d8233268",
+    "injected-home-read-error.png": "a7c63a1f5e5f56e960545c295af90e38e2312ff7f4042f4cc58a4139c2849fc4"
+  },
+  "counts": {
+    "PASS": 37
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "evidence_class": "production-react-real-local-api-sqlite-with-deterministic-provider",
+  "status": "PASS",
+  "source": {
+    "submitted_sha": "cfffa4ce7a0a1e76d666ffaadc4290c829040ace",
+    "tested_sha": "cfffa4ce7a0a1e76d666ffaadc4290c829040ace",
+    "tested_tree_sha": "5e34c4f94f0123a948c5bc4372671ed3cba14112",
+    "event_sha": "cfffa4ce7a0a1e76d666ffaadc4290c829040ace",
+    "parents": [
+      "228f1405ce7b8bb349bdfa2a025c971df1a11290",
+      "9a5f96bfa2715b82232bf6b97ab9b1b50384a6ea"
+    ],
+    "tracked_source_clean": true,
+    "repository": null,
+    "event": null,
+    "run_id": null,
+    "run_attempt": null
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "playwright": "1.62.0",
+    "node": "v24.21.0",
+    "api_dependencies": {
+      "fastapi": "0.168.3",
+      "uvicorn": "0.58.0",
+      "sqlalchemy": "2.1.10"
+    },
+    "browser": "158.0.8127.88",
+    "browser_executable": "/usr/bin/google-chrome"
+  },
+  "persistence": "real disposable SQLite; reload and API restart",
+  "provider_transport": "in-process deterministic response; no provider HTTP request",
+  "worker_mode": "native ChatModelWorker.run_once; not the PostgreSQL worker service loop",
+  "executed": 21,
+  "passed": 21,
+  "failed": 0,
+  "skipped": 0,
+  "not_run": [
+    "Live model provider",
+    "PostgreSQL",
+    "Real OIDC",
+    "Docker/restore",
+    "Human visual comparison",
+    "Representative-user acceptance"
+  ],
+  "checks": [
+    {
+      "id": "1366x768-dark-directory",
+      "name": "directory",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-workspace-home",
+      "name": "workspace-home",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-keyless-task",
+      "name": "keyless-task",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-task-restart",
+      "name": "task-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-assistant-saved",
+      "name": "assistant-saved",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-native-reply",
+      "name": "native-reply",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-conversation-restart",
+      "name": "conversation-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-directory",
+      "name": "directory",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-workspace-home",
+      "name": "workspace-home",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-keyless-task",
+      "name": "keyless-task",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-task-restart",
+      "name": "task-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-assistant-saved",
+      "name": "assistant-saved",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-native-reply",
+      "name": "native-reply",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-conversation-restart",
+      "name": "conversation-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-directory",
+      "name": "directory",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-workspace-home",
+      "name": "workspace-home",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-keyless-task",
+      "name": "keyless-task",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-task-restart",
+      "name": "task-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-assistant-saved",
+      "name": "assistant-saved",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-native-reply",
+      "name": "native-reply",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-conversation-restart",
+      "name": "conversation-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    }
+  ]
+}
