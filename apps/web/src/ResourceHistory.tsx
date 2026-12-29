@@ -49,7 +49,9 @@ export default function ResourceHistory({workspaceId, resourceId, kind, refreshV
       if (ticket!==sequence.current || context!==readContextVersion()) return;
       const incoming=page.items.filter(row=>{
         const ref=reference(row);
-        return ref===null || belongs(ref,scope);
+        if(!ref)return kind==='skill' && 'available' in row && row.available===false && row.active===false;
+        return belongs(ref,scope) && ref.schema_version===1 && !!ref.revision_id && !!ref.content_sha256 &&
+          (kind==='agent' ? 'current' in row : 'available' in row && row.available===true);
       });
       const existing=before===undefined?[]:rows;
       const seen=new Set(existing.map(reference).map(ref=>ref?.revision_id));
@@ -64,7 +66,13 @@ export default function ResourceHistory({workspaceId, resourceId, kind, refreshV
       }
       if(page.next_before_version!==null&&(!incoming.length||page.next_before_version!==upper))
         throw Error('Invalid history cursor');
-      setRows([...existing,...incoming]);
+      if('current_profile_version' in page && before!==undefined &&
+         (!current || page.current_profile_version!==current.version || page.current_recorded!==current.recorded))
+        throw Error('Profile changed between pages');
+      const combined=[...existing,...incoming];
+      if(combined.filter(row=>'current' in row ? row.current : row.active).length>1)
+        throw Error('Multiple current revisions');
+      setRows(combined);
       setNext(page.next_before_version);
       if ('current_profile_version' in page) setCurrent({version:page.current_profile_version,recorded:page.current_recorded});
       setLoaded(true);
