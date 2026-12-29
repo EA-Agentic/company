@@ -69,10 +69,15 @@ def test_handoff(tmp_path, monkeypatch, master_key, https_fixture):
                         assert pinned == expected['handoff'] and pinned.startswith(url + '?')
                         download = context.request.get(origin + pinned + '&download=true', max_redirects=0)
                         assert download.status == 200
-                        assert hashlib.sha256(download.body()).hexdigest() == expected['screenshot_sha256']
+                        artifact = download.body()
+                        assert artifact.startswith(b'\x89PNG\r\n\x1a\n')
+                        assert hashlib.sha256(artifact).hexdigest() == expected['screenshot_sha256']
+                        # Keep the reviewed bytes distinct from the user-interface capture.
+                        (out / ('download-' + file)).write_bytes(artifact)
                         assert not errors
                         journeys.append(dict(width=width, height=height, theme=theme, route=conversation,
                                              evidence=url, generation=expected['generation'], image=file,
+                                             download='download-' + file, download_bytes=len(artifact),
                                              screenshot_sha256=expected['screenshot_sha256'],
                                              ui_capture_sha256=hashlib.sha256((out / file).read_bytes()).hexdigest()))
                         context.close()
