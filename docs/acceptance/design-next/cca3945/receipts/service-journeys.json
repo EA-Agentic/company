@@ -1,0 +1,405 @@
+{
+  "source": {
+    "submitted_sha": "cca3945a33118b62e3af71c7802b64f2497463b0",
+    "tested_sha": "cca3945a33118b62e3af71c7802b64f2497463b0",
+    "tested_tree_sha": "1b1415dff21045ca4483c588c865dbbf07224d89",
+    "event_sha": "cca3945a33118b62e3af71c7802b64f2497463b0",
+    "parents": [
+      "e5cd9f9d5837099abcc913dcc0197fb9abaa28fd",
+      "53197355072236296e825697025049225dbfedd1"
+    ],
+    "tracked_source_clean": true,
+    "repository": null,
+    "event": null,
+    "run_id": null,
+    "run_attempt": null
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "playwright": "1.62.0",
+    "node": "v24.21.0",
+    "api_dependencies": {
+      "fastapi": "0.168.3",
+      "uvicorn": "0.58.0",
+      "sqlalchemy": "2.1.10"
+    },
+    "browser": "158.0.8127.88",
+    "browser_executable": "/usr/bin/google-chrome"
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "1366x768-dark-directory",
+      "name": "directory",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-workspace-home",
+      "name": "workspace-home",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-keyless-task",
+      "name": "keyless-task",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-task-restart",
+      "name": "task-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-assistant-saved",
+      "name": "assistant-saved",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-native-reply",
+      "name": "native-reply",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "1366x768-dark-conversation-restart",
+      "name": "conversation-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-directory",
+      "name": "directory",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-workspace-home",
+      "name": "workspace-home",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-keyless-task",
+      "name": "keyless-task",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-task-restart",
+      "name": "task-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-assistant-saved",
+      "name": "assistant-saved",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-native-reply",
+      "name": "native-reply",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "390x844-light-conversation-restart",
+      "name": "conversation-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-directory",
+      "name": "directory",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-workspace-home",
+      "name": "workspace-home",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-keyless-task",
+      "name": "keyless-task",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-task-restart",
+      "name": "task-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-assistant-saved",
+      "name": "assistant-saved",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-native-reply",
+      "name": "native-reply",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    },
+    {
+      "id": "320x740-dark-conversation-restart",
+      "name": "conversation-restart",
+      "status": "PASS",
+      "browser": {
+        "entry_route": "/",
+        "fixture_id": "workspace-local-journeys-v2",
+        "role": "local-operator",
+        "viewport": {
+          "width": 320,
+          "height": 740,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "mode": "seeded"
+      }
+    }
+  ],
+  "executed": 21,
+  "passed": 21,
+  "failed": 0,
+  "skipped": 0,
+  "not_run": [
+    "Live model provider",
+    "PostgreSQL",
+    "Real OIDC",
+    "Docker/restore",
+    "Human visual comparison",
+    "Representative-user acceptance"
+  ],
+  "evidence_class": "production-react-real-local-api-sqlite-with-deterministic-provider",
+  "mode": "seeded",
+  "provider_transport": "in-process deterministic response; no provider HTTP request",
+  "persistence": "real disposable SQLite; reload and API restart"
+}

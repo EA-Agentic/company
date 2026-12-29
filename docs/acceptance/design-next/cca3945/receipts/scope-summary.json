@@ -1,0 +1,95 @@
+{
+  "retained_diagnostics": {
+    "PASS": 26
+  },
+  "retained_diagnostics_by_run": {
+    "assistant_matrix-1": {
+      "PASS": 2
+    },
+    "assistant_matrix-2": {
+      "PASS": 2
+    },
+    "assistant_matrix-3": {
+      "PASS": 2
+    },
+    "assistant_observer-1": {
+      "PASS": 2
+    },
+    "assistant_observer-2": {
+      "PASS": 2
+    },
+    "prior-full": {
+      "PASS": 12
+    },
+    "prior-zoom": {
+      "PASS": 4
+    }
+  },
+  "mounted_all_assertions": {
+    "FAIL": 28
+  },
+  "mounted_attachment_and_keyboard": {
+    "PASS": 28
+  },
+  "cold_browser_profiles": 28,
+  "same_editor_draft_losses": 28,
+  "explicit_denial_cleared_draft": 28,
+  "zero_writes": 28,
+  "source": {
+    "source_commit": "cca3945a33118b62e3af71c7802b64f2497463b0",
+    "source_tree": "1b1415dff21045ca4483c588c865dbbf07224d89",
+    "index_sha256": "fb7a2d42b943dd4a4cf530ae0b5031373366fbf38e212f3505184cc9227f8372",
+    "database": "isolated disposable SQLite fixture",
+    "version": "SQLite bootstrap"
+  },
+  "chrome": "Google Chrome 158.0.8127.88",
+  "python": "3.10.12",
+  "web_tests": {
+    "passed": 152,
+    "failed": 0,
+    "skipped": 0
+  },
+  "unchanged_smoke": {
+    "exit_code": 0,
+    "journey_groups": 9,
+    "remounted_attachment_cases": 6,
+    "narrow_geometry": {
+      "light": {
+        "panelBottom": 432,
+        "sendReceivesPointer": true,
+        "sendBounds": {
+          "x": 226.59375,
+          "y": 386.46875,
+          "width": 134.40625,
+          "height": 40,
+          "top": 386.46875,
+          "right": 361,
+          "bottom": 426.46875,
+          "left": 226.59375
+        },
+        "elementAtCenter": "BUTTON",
+        "viewportHeight": 440,
+        "contentHeight": 247,
+        "transcriptHeight": 64
+      },
+      "dark": {
+        "panelBottom": 432,
+        "sendReceivesPointer": true,
+        "sendBounds": {
+          "x": 226.59375,
+          "y": 386.46875,
+          "width": 134.40625,
+          "height": 40,
+          "top": 386.46875,
+          "right": 361,
+          "bottom": 426.46875,
+          "left": 226.59375
+        },
+        "elementAtCenter": "BUTTON",
+        "viewportHeight": 440,
+        "contentHeight": 247,
+        "transcriptHeight": 64
+      }
+    }
+  }
+}
