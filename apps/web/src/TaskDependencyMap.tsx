@@ -9,19 +9,28 @@ import EntityInspector from './ui/EntityInspector';
 import { UiSectionState } from './ui/Primitives';
 import './TaskDependencyMap.css';
 const GraphViewer = lazy(() => import('./features/maps/GraphViewer'));
-export default function TaskDependencyMap({ workspaceId, missionId, tasks, agents, navigate }: {
+export default function TaskDependencyMap({ workspaceId, missionId, tasks, agents:allAgents, navigate }: {
     workspaceId: string;
     missionId: string;
     tasks: MissionTask[];
     agents: OrgAgent[];
     navigate: (path: string) => void;
 }) {
+    const agents = allAgents.filter(agent=>agent.workspace_id===workspaceId);
     const [view, setView] = useState<'map' | 'list'>(() => window.matchMedia('(max-width: 700px)').matches || tasks.length > 12 ? 'list' : 'map');
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const scoped = tasks.filter(task => task.workspace_id === workspaceId && task.mission_id === missionId);
     const layers = taskGraphLayers(scoped);
     const projection = useMemo(() => projectTaskDependencies(workspaceId, missionId, tasks), [workspaceId, missionId, tasks]);
     const byId = new Map(scoped.map(task => [task.id, task]));
+    const dependents = new Map<string,string[]>();
+    for(const task of scoped){
+        for(const prerequisite of task.prerequisite_ids){
+            const keys=dependents.get(prerequisite) ?? [];
+            keys.push(task.task_key);
+            dependents.set(prerequisite,keys);
+        }
+    }
     const selected = selectedId ? byId.get(selectedId) : null;
     return <section className="task-dependency-map" aria-label="Task dependency map">
     <div className="task-dependency-heading"><div><p>WORK GRAPH</p><h4>Task dependencies</h4></div>
@@ -36,7 +45,7 @@ export default function TaskDependencyMap({ workspaceId, missionId, tasks, agent
                     event.preventDefault();
                     navigate(taskPath(workspaceId, missionId, selected.id));
                 } }}>Open Task details</a></> : <><strong>Select a Task</strong><span>Inspect recorded prerequisites and ownership. This map does not start work.</span></>}</EntityInspector></div> :
-                <div className="task-dependency-stages">{layers.map((layer, index) => <div className="task-dependency-stage" key={index}>
+                <div className="task-dependency-stages" tabIndex={0} role="region" aria-label="Task stages and recorded dependencies">{layers.map((layer, index) => <div className="task-dependency-stage" key={index}>
         <h5>Stage {index + 1}</h5>
         <ul>{layer.map(task => {
                             const path = taskPath(workspaceId, missionId, task.id);
@@ -48,7 +57,8 @@ export default function TaskDependencyMap({ workspaceId, missionId, tasks, agent
                             } }}>
               <small dir="auto">{task.task_key}</small><strong dir="auto">{task.title}</strong><span className={'mission-state ' + status.tone}>{status.label}</span>
             </a>
-            {!!task.prerequisite_ids.length && <p>After: {task.prerequisite_ids.map(id => byId.get(id)!.task_key).join(', ')}</p>}
+            {!!task.prerequisite_ids.length && <p>After: {task.prerequisite_ids.map(id => byId.get(id)?.task_key ?? 'Unavailable prerequisite').join(', ')}</p>}
+            {dependents.has(task.id) && <p>Required by: <bdi>{dependents.get(task.id)?.join(', ')}</bdi></p>}
           </li>;
                         })}</ul>
       </div>)}</div>}
