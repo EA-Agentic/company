@@ -130,6 +130,7 @@ def verify_retention_history(row, events):
         if (event.workspace_id != row.workspace_id or event.artifact_id != row.id
                 or event.actor != row.owner_principal_id or event.content_sha256 != row.sha256
                 or row.visibility != "private" or row.media_type != "text/plain"
+                or type(event.generation) is not int or type(event.older_than_days) is not int
                 or event.generation != generation + 1 or event.action != action
                 or not 1 <= event.older_than_days <= 3650
                 or event.review_sha256 != digest(_decision(row, generation, action, event.older_than_days))):
