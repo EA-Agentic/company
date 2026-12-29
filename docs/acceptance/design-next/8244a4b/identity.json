@@ -1,0 +1,18 @@
+{
+  "build": {
+    "source_commit": "8244a4bc309079d0211333a942536676613c3185",
+    "source_tree": "6e0836d90d6fc69d878a253fa7c505b2bb8df89f",
+    "index_sha256": "21afc5a9b52a0ba304f9390d09af4cfff7ccfc287826d25763c7387a9bb9dfb9",
+    "database": "isolated disposable SQLite fixture",
+    "version": "SQLite bootstrap"
+  },
+  "asset_sha256": {
+    "/assets/index-CSDNBGuK.js": "28617c958755b636c91700c2fbac67b50194cc3271536b8ee89ae306de897b1f",
+    "/assets/index-C-8_I_sR.css": "dedc0d5a9c51cc544000b28d469d091dc8af7ca237f5fa338553e4ac06729948"
+  },
+  "readable_fixture_scopes": [
+    "empty",
+    "populated"
+  ],
+  "source_clean": true
+}

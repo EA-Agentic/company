@@ -1,0 +1,102 @@
+{
+  "source_commit": "8244a4bc309079d0211333a942536676613c3185",
+  "commands": [
+    {
+      "name": "component-light",
+      "command": "Retained interaction fixture with a single command profile and the selected theme.",
+      "exit_code": 0
+    },
+    {
+      "name": "component-dark",
+      "command": "Retained interaction fixture with a single command profile and the selected theme.",
+      "exit_code": 0
+    },
+    {
+      "name": "axe-390",
+      "command": "python scripts/smoke_ux1_accessibility_browser.py --base-url http://127.0.0.1:5191 --workspace-id 12345678-1234-4123-8123-123456789abc --width 390 --report $OUT/axe-390.json",
+      "exit_code": 0
+    },
+    {
+      "name": "recovery",
+      "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5191 --chrome /usr/bin/google-chrome --output $OUT/recovery",
+      "exit_code": 0
+    },
+    {
+      "name": "contrast",
+      "command": "python scripts/smoke_navigation_contrast.py --base-url http://127.0.0.1:5191 --chrome /usr/bin/google-chrome --report $OUT/contrast.json",
+      "exit_code": 0
+    },
+    {
+      "name": "assistant",
+      "command": "python scripts/smoke_workspace_assistant_browser.py --base-url http://127.0.0.1:5191 --chrome /usr/bin/google-chrome --evidence-dir $OUT/assistant",
+      "exit_code": 1
+    },
+    {
+      "name": "baseline",
+      "command": "python docs/acceptance/design-next/44d7e22/baseline.py",
+      "exit_code": 0
+    },
+    {
+      "name": "recovery-script",
+      "command": "python -m pytest -q -p no:cacheprovider --junitxml=$OUT/recovery-script.xml scripts/tests/test_workspace_recovery_browser.py",
+      "exit_code": 0
+    },
+    {
+      "name": "scoped-search",
+      "command": "python -m pytest -q -p no:cacheprovider --junitxml=$OUT/scoped-search.xml apps/api/tests/test_workspace_search.py apps/api/tests/test_knowledge_search.py",
+      "exit_code": 0
+    },
+    {
+      "name": "assistant-latest",
+      "command": "python fixtures/assistant_fixture.py --base-url http://127.0.0.1:5191 --chrome /usr/bin/google-chrome --evidence-dir $OUT/assistant-latest",
+      "exit_code": 1
+    },
+    {
+      "name": "assistant-prior",
+      "command": "python fixtures/assistant_fixture.py --base-url http://127.0.0.1:5173 --chrome /usr/bin/google-chrome --evidence-dir $OUT/assistant-prior",
+      "exit_code": 1
+    },
+    {
+      "name": "assistant-diagnostic",
+      "command": "python fixtures/assistant_diagnostic.py --base-url http://127.0.0.1:5191 --chrome /usr/bin/google-chrome --evidence-dir $OUT/assistant-diagnostic",
+      "exit_code": 1
+    }
+  ],
+  "web": {
+    "command": "npm --prefix apps/web test",
+    "tests": 152,
+    "pass": 152,
+    "fail": 0,
+    "skipped": 0
+  },
+  "build": {
+    "install": "npm --prefix apps/web ci --prefer-offline --no-audit --no-fund",
+    "command": "VITE_AGENTIC_COMPANY_REVISION=<candidate> npm --prefix apps/web run build",
+    "status": "PASS"
+  },
+  "scoped_search": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 20
+  },
+  "recovery_script": {
+    "tests": 85,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 85
+  },
+  "layout": {
+    "recovery_passed": 160,
+    "navigation_outlines_passed": 78,
+    "axe_views": 16,
+    "axe_violations": 0,
+    "axe_incomplete_rules": [
+      "color-contrast"
+    ],
+    "orca_passed": 10
+  },
+  "baseline": "11 tabs, 106 source basenames, 48 contracts, 76 work items"
+}
