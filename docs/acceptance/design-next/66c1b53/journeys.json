@@ -1,0 +1,294 @@
+[
+  {
+    "id": "J01",
+    "title": "Enter and record useful manual work",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "recovery",
+        "status": "FAIL"
+      },
+      {
+        "name": "integration",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J02",
+    "title": "Resolve setup without losing the request",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "home-assistant",
+        "status": "PASS"
+      },
+      {
+        "name": "assistant",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J03",
+    "title": "Request to reviewed deliverable",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "integration",
+        "status": "PASS"
+      },
+      {
+        "name": "assistant",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J04",
+    "title": "Recover blocked or interrupted work",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "recovery",
+        "status": "FAIL"
+      },
+      {
+        "name": "scope",
+        "status": "PASS"
+      },
+      {
+        "name": "archived",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J05",
+    "title": "Review the exact result",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "recovery",
+        "status": "FAIL"
+      },
+      {
+        "name": "evaluation-drafts",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J06",
+    "title": "Prepare a specialist",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "team",
+        "status": "PASS"
+      },
+      {
+        "name": "studio",
+        "status": "PASS"
+      },
+      {
+        "name": "native-studio",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J07",
+    "title": "Source import, discovery and citation",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "knowledge",
+        "status": "PASS"
+      },
+      {
+        "name": "scoped-lists",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J08",
+    "title": "Inspect and control memory",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "memory",
+        "status": "PASS"
+      },
+      {
+        "name": "memory-skills",
+        "status": "PASS"
+      },
+      {
+        "name": "memory-full",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J09",
+    "title": "Create and follow a routine",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "routines",
+        "status": "PASS"
+      },
+      {
+        "name": "output",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J10",
+    "title": "Coding, Workbench and independent QA",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "patch",
+        "status": "PASS"
+      },
+      {
+        "name": "manifest",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J11",
+    "title": "Model spending and uncertainty",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "model",
+        "status": "PASS"
+      },
+      {
+        "name": "settings",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J12",
+    "title": "Access, invitations and revocation",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "scope",
+        "status": "PASS"
+      },
+      {
+        "name": "secured-entry",
+        "status": "PASS"
+      },
+      {
+        "name": "settings",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J13",
+    "title": "Tools and supported protocols",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "protocol",
+        "status": "PASS"
+      },
+      {
+        "name": "registry",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J14",
+    "title": "Configuration change, evaluation and release",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "evaluation",
+        "status": "PASS"
+      },
+      {
+        "name": "evaluation-drafts",
+        "status": "PASS"
+      },
+      {
+        "name": "manifest",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J15",
+    "title": "Diagnose and recover",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "matrix",
+        "status": "PASS"
+      },
+      {
+        "name": "scope",
+        "status": "PASS"
+      },
+      {
+        "name": "topline",
+        "status": "PASS"
+      },
+      {
+        "name": "recovery",
+        "status": "FAIL"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  },
+  {
+    "id": "J16",
+    "title": "Find, switch and return safely",
+    "status": "PARTIAL",
+    "checks": [
+      {
+        "name": "navigation",
+        "status": "PASS"
+      },
+      {
+        "name": "recovery",
+        "status": "FAIL"
+      },
+      {
+        "name": "commands",
+        "status": "FAIL"
+      },
+      {
+        "name": "scope",
+        "status": "PASS"
+      }
+    ],
+    "limit": "Only executed candidate fixture or disposable service steps are documented. External authority, live providers and human acceptance are separate."
+  }
+]

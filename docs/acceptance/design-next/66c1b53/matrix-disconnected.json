@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "evidence_class": "injected_read_failure",
+      "route": "overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "status": "FAIL",
+      "error_class": "AssertionError",
+      "assertion": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 5000ms\n  - waiting for get_by_role(\"region\", name=\"Your open tasks\").get_by_text(\"Could not load this section.\", exact=True)\n\nAria snapshot:\n- link \"Skip to content\":\n  - /url: \"#main-content\"\n- banner:\n  - link \"Agentic Company, all workspaces\":\n    - /url: /\n    - strong: Agentic Company\n  - group: v0.3.0-alpha.1\n  - 'button \"Switch workspace, current: All workspaces\"'\n  - group\n- main:\n  - alert:\n    - text: Request failed (500). No automatic retry was made.\n    - button \"Retry loading\"\n  - heading \"Workspace unavailable\" [level=1]\n  - paragraph: This workspace is not in your accessible list. It may have been removed, or you may need access.\n  - link \"Return to your workspaces\":\n    - /url: /"
+    }
+  ],
+  "artifacts": {},
+  "counts": {
+    "FAIL": 1
+  }
+}

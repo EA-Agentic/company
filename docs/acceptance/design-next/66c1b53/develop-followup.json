@@ -1,0 +1,47 @@
+{
+  "build": {
+    "source_commit": "1a9bf9f797a9b67be0ff63ca61d6a6fd7051de93",
+    "source_tree": "6c4b45f62b332baf6889ebb8fd5c483af995fe44",
+    "index_sha256": "0e2ef7002fdcafa2e74a128eaaa553ff2916981d4d689f1f1ed06fafadb93110",
+    "database": "isolated synthetic fixture",
+    "version": "0150_retention_events"
+  },
+  "asset_sha256": {
+    "/assets/index-C1DH7q3o.js": "49e501493766492d24d9dbfaed408d885ece5a769ddb615761296208e722e674",
+    "/assets/index-C-8_I_sR.css": "dedc0d5a9c51cc544000b28d469d091dc8af7ca237f5fa338553e4ac06729948"
+  },
+  "health_scope": "api-only",
+  "populated_and_empty_workspaces_readable": true,
+  "workflow": "Separate descendant revalidation, not the original geometry candidate",
+  "tests": {
+    "web": {
+      "passed": 152,
+      "failed": 0,
+      "skipped": 0
+    },
+    "build": "PASS",
+    "restricted_preview": {
+      "PASS": 25
+    },
+    "sqlite_browser_journeys": {
+      "status": "PASS",
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "executed": 21,
+      "fixture_sha256": "0b6405116b927e8017c76693b59493800846eebb4725bcbdc5fbc6dd710bd41b",
+      "provider_transport": "in-process deterministic response; no provider HTTP request"
+    }
+  },
+  "commands": [
+    "npm --prefix apps/web ci --prefer-offline --no-audit --no-fund",
+    "npm --prefix apps/web test",
+    "VITE_AGENTIC_COMPANY_REVISION=<candidate> npm --prefix apps/web run build",
+    "fixtures/service_matrix_retry.py (fixture URL 5189 and two primary widths)",
+    "scripts/smoke_workspace_journeys_browser.py --chrome /usr/bin/google-chrome --port 5553 --output $OUT/latest/integration"
+  ],
+  "applicable_limits": [
+    "The full geometry and design acceptance dispositions remain linked to 66c1b53.",
+    "The #294 native history cases ran through the integrated Local browser suite with in-process deterministic transport."
+  ]
+}

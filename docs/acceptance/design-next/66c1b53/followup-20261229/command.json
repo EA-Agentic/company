@@ -1,0 +1,14 @@
+{
+  "case": "commands",
+  "profile": "intercepted",
+  "viewport": [
+    390,
+    844
+  ],
+  "theme": "light",
+  "status": "FAIL",
+  "error_class": "AssertionError",
+  "observation": "Revocation blocks navigation and removes the option, but the access refresh clears its specific denial message.",
+  "artifact": "screenshots/command-denial-before-escape.png",
+  "command": "python fixtures/command_fixture.py --out $OUT"
+}

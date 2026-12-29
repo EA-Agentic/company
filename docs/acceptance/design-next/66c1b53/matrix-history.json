@@ -1,0 +1,400 @@
+{
+  "initial_counts": {
+    "PASS": 218,
+    "FAIL": 23
+  },
+  "initial_affected_rows": [
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-overview-light-1366.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-assistant-light-1366.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-overview-light-1366.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-assistant-light-1366.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-assistant-dark-1366.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-overview-dark-1366.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-assistant-dark-1366.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-overview-light-390.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-assistant-light-390.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-overview-light-390.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-assistant-light-390.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-overview-dark-390.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-assistant-dark-390.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-overview-dark-390.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-assistant-dark-390.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-overview-light-320.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-assistant-light-320.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-overview-light-320.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-assistant-light-320.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "overview",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-overview-dark-320.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "populated",
+      "route": "assistant",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-populated-assistant-dark-320.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "overview",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-overview-dark-320.png",
+      "status": "FAIL"
+    },
+    {
+      "evidence_class": "real_disposable_restricted_api",
+      "fixture": "empty",
+      "route": "assistant",
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "zoom": 100,
+      "overflow_css_px": 0,
+      "reported_error": 1,
+      "artifact": "service-empty-assistant-dark-320.png",
+      "status": "FAIL"
+    }
+  ],
+  "diagnostic_repeats": [
+    {
+      "fixture": "populated",
+      "screen": "overview",
+      "matched": [
+        {
+          "text": "5000 characters left",
+          "visible": false
+        }
+      ],
+      "http_errors": []
+    },
+    {
+      "fixture": "populated",
+      "screen": "assistant",
+      "matched": [
+        {
+          "text": "5000 characters left",
+          "visible": false
+        }
+      ],
+      "http_errors": []
+    },
+    {
+      "fixture": "empty",
+      "screen": "overview",
+      "matched": [
+        {
+          "text": "5000 characters left",
+          "visible": false
+        }
+      ],
+      "http_errors": []
+    },
+    {
+      "fixture": "empty",
+      "screen": "assistant",
+      "matched": [
+        {
+          "text": "5000 characters left",
+          "visible": false
+        }
+      ],
+      "http_errors": []
+    }
+  ],
+  "correction": "Match the complete HTTP 500 error phrase and count HTTP 5xx responses separately. The prior broad regex also matched the hidden draft capacity phrase."
+}

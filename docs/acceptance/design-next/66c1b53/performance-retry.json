@@ -1,0 +1,1192 @@
+{
+  "timestamp": "2026-12-27T07:58:52.036538+00:00",
+  "server_mode": "preview",
+  "browser": "/usr/bin/google-chrome",
+  "viewport": [
+    1440,
+    900
+  ],
+  "cpu_throttle_rate": 1,
+  "cache": "disabled; cleared per fixture",
+  "synthetic_only": true,
+  "cases": [
+    {
+      "fixture": "graph-80",
+      "fingerprint": "e38f733439d8769384e800b02344dfa30ffbd6f2f26bf006bd493051d4538360",
+      "lcp_ms": 260,
+      "worst_observed_interaction_ms": 136,
+      "event_timing": [
+        {
+          "name": "pointerover",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "mouseover",
+          "start": 1243,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerdown",
+          "start": 1243.199999988079,
+          "duration": 32,
+          "interaction": 7335
+        },
+        {
+          "name": "mousedown",
+          "start": 1243.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerup",
+          "start": 1243.3999999761581,
+          "duration": 32,
+          "interaction": 7335
+        },
+        {
+          "name": "mouseup",
+          "start": 1243.3999999761581,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "click",
+          "start": 1243.3999999761581,
+          "duration": 32,
+          "interaction": 7335
+        },
+        {
+          "name": "pointerout",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "pointerleave",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "pointerleave",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "pointerover",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "mouseout",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "mouseover",
+          "start": 1325.0999999940395,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "pointerdown",
+          "start": 1325.699999988079,
+          "duration": 40,
+          "interaction": 7342
+        },
+        {
+          "name": "mousedown",
+          "start": 1325.699999988079,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerup",
+          "start": 1325.8999999761581,
+          "duration": 40,
+          "interaction": 7342
+        },
+        {
+          "name": "mouseup",
+          "start": 1325.8999999761581,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "click",
+          "start": 1325.8999999761581,
+          "duration": 40,
+          "interaction": 7342
+        },
+        {
+          "name": "keydown",
+          "start": 1744.5999999940395,
+          "duration": 72,
+          "interaction": 7349
+        },
+        {
+          "name": "keypress",
+          "start": 1744.5999999940395,
+          "duration": 72,
+          "interaction": 7349
+        },
+        {
+          "name": "beforeinput",
+          "start": 1746.199999988079,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1747,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 1801.3999999761581,
+          "duration": 72,
+          "interaction": 7356
+        },
+        {
+          "name": "keypress",
+          "start": 1801.3999999761581,
+          "duration": 72,
+          "interaction": 7356
+        },
+        {
+          "name": "beforeinput",
+          "start": 1802.0999999940395,
+          "duration": 72,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1802.7999999821186,
+          "duration": 72,
+          "interaction": 0
+        },
+        {
+          "name": "keyup",
+          "start": 1849.699999988079,
+          "duration": 16,
+          "interaction": 7356
+        },
+        {
+          "name": "keydown",
+          "start": 1864.5,
+          "duration": 64,
+          "interaction": 7363
+        },
+        {
+          "name": "keypress",
+          "start": 1864.5,
+          "duration": 64,
+          "interaction": 7363
+        },
+        {
+          "name": "beforeinput",
+          "start": 1865.0999999940395,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1866,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 1926.699999988079,
+          "duration": 48,
+          "interaction": 7370
+        },
+        {
+          "name": "keypress",
+          "start": 1926.699999988079,
+          "duration": 48,
+          "interaction": 7370
+        },
+        {
+          "name": "beforeinput",
+          "start": 1927.2999999821186,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1927.8999999761581,
+          "duration": 48,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 1976.199999988079,
+          "duration": 72,
+          "interaction": 7377
+        },
+        {
+          "name": "keypress",
+          "start": 1976.199999988079,
+          "duration": 72,
+          "interaction": 7377
+        },
+        {
+          "name": "beforeinput",
+          "start": 1977,
+          "duration": 72,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1978,
+          "duration": 72,
+          "interaction": 0
+        },
+        {
+          "name": "keyup",
+          "start": 2028.699999988079,
+          "duration": 16,
+          "interaction": 7377
+        },
+        {
+          "name": "keydown",
+          "start": 2049.5999999940395,
+          "duration": 72,
+          "interaction": 7384
+        },
+        {
+          "name": "keypress",
+          "start": 2049.5999999940395,
+          "duration": 72,
+          "interaction": 7384
+        },
+        {
+          "name": "beforeinput",
+          "start": 2052.199999988079,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 2052.899999976158,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 2116.399999976158,
+          "duration": 64,
+          "interaction": 7391
+        },
+        {
+          "name": "keypress",
+          "start": 2116.399999976158,
+          "duration": 64,
+          "interaction": 7391
+        },
+        {
+          "name": "beforeinput",
+          "start": 2116.899999976158,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 2122.199999988079,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "keyup",
+          "start": 2164.2999999821186,
+          "duration": 16,
+          "interaction": 7391
+        },
+        {
+          "name": "keydown",
+          "start": 2181.199999988079,
+          "duration": 80,
+          "interaction": 7398
+        },
+        {
+          "name": "keypress",
+          "start": 2181.199999988079,
+          "duration": 80,
+          "interaction": 7398
+        },
+        {
+          "name": "beforeinput",
+          "start": 2183.5999999940395,
+          "duration": 72,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 2184.199999988079,
+          "duration": 72,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 2256.5,
+          "duration": 136,
+          "interaction": 7405
+        },
+        {
+          "name": "keypress",
+          "start": 2256.5,
+          "duration": 136,
+          "interaction": 7405
+        },
+        {
+          "name": "beforeinput",
+          "start": 2257.5999999940395,
+          "duration": 136,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 2258.5999999940395,
+          "duration": 136,
+          "interaction": 0
+        },
+        {
+          "name": "keyup",
+          "start": 2368.199999988079,
+          "duration": 16,
+          "interaction": 7405
+        },
+        {
+          "name": "pointerout",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerleave",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerleave",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerleave",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerover",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "mouseout",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "mouseover",
+          "start": 2490.2999999821186,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerdown",
+          "start": 2490.5,
+          "duration": 64,
+          "interaction": 7412
+        },
+        {
+          "name": "mousedown",
+          "start": 2490.5,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerup",
+          "start": 2490.5,
+          "duration": 64,
+          "interaction": 7412
+        },
+        {
+          "name": "mouseup",
+          "start": 2490.5,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "click",
+          "start": 2490.5,
+          "duration": 64,
+          "interaction": 7412
+        },
+        {
+          "name": "pointerout",
+          "start": 2573,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerleave",
+          "start": 2573,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerleave",
+          "start": 2573,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerleave",
+          "start": 2573,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerleave",
+          "start": 2573,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerover",
+          "start": 2573,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2573,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2573,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "mouseout",
+          "start": 2573,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "mouseover",
+          "start": 2573,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerdown",
+          "start": 2573.199999988079,
+          "duration": 64,
+          "interaction": 7419
+        },
+        {
+          "name": "mousedown",
+          "start": 2573.199999988079,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "pointerup",
+          "start": 2573.5,
+          "duration": 64,
+          "interaction": 7419
+        },
+        {
+          "name": "mouseup",
+          "start": 2573.5,
+          "duration": 64,
+          "interaction": 0
+        },
+        {
+          "name": "click",
+          "start": 2573.5,
+          "duration": 64,
+          "interaction": 7419
+        },
+        {
+          "name": "pointerover",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        },
+        {
+          "name": "mouseover",
+          "start": 2597.5999999940395,
+          "duration": 40,
+          "interaction": 0
+        }
+      ],
+      "long_tasks_over_50ms": [
+        {
+          "name": "self",
+          "start": 1452.699999988079,
+          "duration": 73,
+          "interaction": null
+        },
+        {
+          "name": "self",
+          "start": 2256.7999999821186,
+          "duration": 79,
+          "interaction": null
+        }
+      ],
+      "supported_entry_types": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "writes": 0,
+      "pageerrors": [],
+      "collapsed_readiness_requests": 0,
+      "expanded_readiness_requests": 1,
+      "timing_status": "MEASURED",
+      "within_local_target": true
+    },
+    {
+      "fixture": "roster-500",
+      "fingerprint": "506556a5ea16564bd51d857e4a1f8b974e80f7511656fc917ec4e3f037f56a18",
+      "lcp_ms": 560,
+      "worst_observed_interaction_ms": 32,
+      "event_timing": [
+        {
+          "name": "pointerover",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerenter",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "mouseover",
+          "start": 1428.199999988079,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerdown",
+          "start": 1428.300000011921,
+          "duration": 32,
+          "interaction": 5826
+        },
+        {
+          "name": "mousedown",
+          "start": 1428.300000011921,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "pointerup",
+          "start": 1428.5999999940395,
+          "duration": 32,
+          "interaction": 5826
+        },
+        {
+          "name": "mouseup",
+          "start": 1428.5999999940395,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "click",
+          "start": 1428.5999999940395,
+          "duration": 32,
+          "interaction": 5826
+        },
+        {
+          "name": "keydown",
+          "start": 1560.9000000059605,
+          "duration": 32,
+          "interaction": 5840
+        },
+        {
+          "name": "keypress",
+          "start": 1560.9000000059605,
+          "duration": 32,
+          "interaction": 5840
+        },
+        {
+          "name": "beforeinput",
+          "start": 1563.5999999940395,
+          "duration": 32,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1564.800000011921,
+          "duration": 24,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 1595.800000011921,
+          "duration": 16,
+          "interaction": 5847
+        },
+        {
+          "name": "keypress",
+          "start": 1595.800000011921,
+          "duration": 16,
+          "interaction": 5847
+        },
+        {
+          "name": "beforeinput",
+          "start": 1596.4000000059605,
+          "duration": 16,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 1624.4000000059605,
+          "duration": 16,
+          "interaction": 5854
+        },
+        {
+          "name": "keypress",
+          "start": 1624.4000000059605,
+          "duration": 16,
+          "interaction": 5854
+        },
+        {
+          "name": "beforeinput",
+          "start": 1624.800000011921,
+          "duration": 16,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1625.300000011921,
+          "duration": 16,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 1654.5,
+          "duration": 16,
+          "interaction": 5861
+        },
+        {
+          "name": "keypress",
+          "start": 1654.5,
+          "duration": 16,
+          "interaction": 5861
+        },
+        {
+          "name": "beforeinput",
+          "start": 1655.5,
+          "duration": 16,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1656.5999999940395,
+          "duration": 16,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 1707.4000000059605,
+          "duration": 16,
+          "interaction": 5875
+        },
+        {
+          "name": "keypress",
+          "start": 1707.4000000059605,
+          "duration": 16,
+          "interaction": 5875
+        },
+        {
+          "name": "beforeinput",
+          "start": 1707.800000011921,
+          "duration": 16,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1708.4000000059605,
+          "duration": 16,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 1732.5999999940395,
+          "duration": 32,
+          "interaction": 5882
+        },
+        {
+          "name": "keypress",
+          "start": 1732.5999999940395,
+          "duration": 32,
+          "interaction": 5882
+        },
+        {
+          "name": "beforeinput",
+          "start": 1733.0999999940395,
+          "duration": 24,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1733.9000000059605,
+          "duration": 24,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 1762.5,
+          "duration": 24,
+          "interaction": 5889
+        },
+        {
+          "name": "keypress",
+          "start": 1762.5,
+          "duration": 24,
+          "interaction": 5889
+        },
+        {
+          "name": "beforeinput",
+          "start": 1762.9000000059605,
+          "duration": 24,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1763.4000000059605,
+          "duration": 24,
+          "interaction": 0
+        },
+        {
+          "name": "keydown",
+          "start": 1791.199999988079,
+          "duration": 16,
+          "interaction": 5896
+        },
+        {
+          "name": "keypress",
+          "start": 1791.199999988079,
+          "duration": 16,
+          "interaction": 5896
+        },
+        {
+          "name": "beforeinput",
+          "start": 1791.699999988079,
+          "duration": 16,
+          "interaction": 0
+        },
+        {
+          "name": "input",
+          "start": 1792.4000000059605,
+          "duration": 16,
+          "interaction": 0
+        }
+      ],
+      "long_tasks_over_50ms": [
+        {
+          "name": "self",
+          "start": 316.5,
+          "duration": 72,
+          "interaction": null
+        }
+      ],
+      "supported_entry_types": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "writes": 0,
+      "pageerrors": [],
+      "collapsed_readiness_requests": 0,
+      "expanded_readiness_requests": 1,
+      "timing_status": "MEASURED",
+      "within_local_target": true
+    }
+  ],
+  "bundle": {
+    "status": "MEASURED",
+    "source_revision": "UNVERIFIED",
+    "initial_assets": [
+      {
+        "path": "/assets/index-YH-3c1S-.js",
+        "bytes": 379909,
+        "gzip_bytes": 106183,
+        "sha256": "3de12d50e1a4c274d0b6905c2cc112baefed4fa4608d112926cfc73e2e75f016"
+      },
+      {
+        "path": "/assets/index-C-8_I_sR.css",
+        "bytes": 75210,
+        "gzip_bytes": 14320,
+        "sha256": "dedc0d5a9c51cc544000b28d469d091dc8af7ca237f5fa338553e4ac06729948"
+      }
+    ],
+    "graph_chunks": [
+      {
+        "path": "assets/GraphViewer-znvJvsQi.js",
+        "gzip_bytes": 79165
+      }
+    ]
+  },
+  "field_core_web_vitals": "NOT_MEASURED",
+  "status": "PASS"
+}

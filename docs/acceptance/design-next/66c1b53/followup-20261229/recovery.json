@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "passed": 32,
+  "failed": 0,
+  "skipped": 0,
+  "source": {
+    "submitted_sha": "1a9bf9f797a9b67be0ff63ca61d6a6fd7051de93",
+    "tested_sha": "1a9bf9f797a9b67be0ff63ca61d6a6fd7051de93",
+    "tested_tree_sha": "6c4b45f62b332baf6889ebb8fd5c483af995fe44",
+    "event_sha": "1a9bf9f797a9b67be0ff63ca61d6a6fd7051de93",
+    "parents": [
+      "66c1b5379ce03d9cf7447fa1032f40b01511e416",
+      "0d1913b7203e2c1c6f99746b7126c51b7b6ba970"
+    ],
+    "tracked_source_clean": true,
+    "repository": null,
+    "event": null,
+    "run_id": null,
+    "run_attempt": null
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "os": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+    "node": "v24.21.0",
+    "playwright": "1.62.0",
+    "browser": "158.0.8127.88",
+    "browser_executable": "/usr/bin/google-chrome"
+  },
+  "fixture_sha256": "865521f3c3d872e3fcd8b443008de9597d41060aea17db744d88c001186c23af",
+  "checks": [
+    {
+      "id": "320x900/dark/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/home",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/dark/access-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/component-sheet",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/home",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/home-partial-failure",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/home-empty",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/command-menu",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-filter",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-empty-search",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-pagination",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-board",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/work-recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/mission-results",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/mission",
+      "status": "PASS"
+    },
+    {
+      "id": "320x900/light/access-failure",
+      "status": "PASS"
+    }
+  ],
+  "profile": "320 by 900 in both themes, synthetic reads only",
+  "command": "python fixtures/recovery_narrow.py --base-url http://127.0.0.1:5173 --chrome /usr/bin/google-chrome --output $OUT/recovery",
+  "baseline_comparison": "The earlier full suite reported one intermittent failure. No failure recurred in this directed repeat."
+}

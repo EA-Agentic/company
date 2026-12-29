@@ -1,0 +1,78 @@
+{
+  "source_commit": "66c1b5379ce03d9cf7447fa1032f40b01511e416",
+  "source_tree": "a4bf1575e7de935e2d0c13f352839ddb3754d420",
+  "evidence_class": "real disposable SQLite API and browser",
+  "prior_exit": 1,
+  "exit": 0,
+  "provider_http_calls": 0,
+  "cases": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "status": "PASS",
+      "retained_revision": 2,
+      "stale_confirmation_denied": true,
+      "retired_reference_denied": true,
+      "image": "memory-review-320-light.png",
+      "confirmation_http_status": 200
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "status": "PASS",
+      "retained_revision": 2,
+      "stale_confirmation_denied": true,
+      "retired_reference_denied": true,
+      "image": "memory-review-320-dark.png",
+      "confirmation_http_status": 200
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "status": "PASS",
+      "retained_revision": 2,
+      "stale_confirmation_denied": true,
+      "retired_reference_denied": true,
+      "image": "memory-review-390-light.png",
+      "confirmation_http_status": 200
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "status": "PASS",
+      "retained_revision": 2,
+      "stale_confirmation_denied": true,
+      "retired_reference_denied": true,
+      "image": "memory-review-390-dark.png",
+      "confirmation_http_status": 200
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "status": "PASS",
+      "retained_revision": 2,
+      "stale_confirmation_denied": true,
+      "retired_reference_denied": true,
+      "image": "memory-review-1366-light.png",
+      "confirmation_http_status": 200
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "status": "PASS",
+      "retained_revision": 2,
+      "stale_confirmation_denied": true,
+      "retired_reference_denied": true,
+      "image": "memory-review-1366-dark.png",
+      "confirmation_http_status": 200
+    }
+  ],
+  "command": "python fixtures/dynamic_readiness_fixture.py memory --chrome /usr/bin/google-chrome --output $OUT/memory",
+  "change": "Wait for keyboard confirmation to be enabled and for the exact POST response. Retain all original assertions."
+}
