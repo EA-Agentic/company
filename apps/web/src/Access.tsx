@@ -32,8 +32,8 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
     const [managedGuard, setManagedGuard] = useState(false);
     const sequence = useRef(0);
     const leaseDeadline = useRef(0);
-    // A failed refresh must drop the mounted workspace, including read-only
-    // transcripts. Keep it detached through retries until both checks pass.
+    // A changed identity must detach the workspace until both checks pass.
+    // Recoverable permission failures keep unrelated Task recovery state mounted.
     const [withdrawn, setWithdrawn] = useState(false);
     const readAccess = useCallback(async (initial = false) => {
         const next = await api.capabilities(workspaceId);
@@ -74,15 +74,15 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
         catch (cause) {
             if (sequence.current === ticket) {
                 discardAssistantDrafts();
-                setWithdrawn(true);
                 if (cause instanceof ApiError && (cause.status === 403 || cause.status === 404)) setDenied(true);
+                else if (!(cause instanceof ApiError)) setWithdrawn(true);
                 setError(cause instanceof Error ? cause.message : 'Access unavailable');
             }
         }
     }, [workspaceId, readAccess]);
     useEffect(() => {
         void refresh(true);
-        const expire = () => { ++sequence.current; discardAssistantDrafts(); setWithdrawn(true); setAccess(workspaceId, null); setData(null); setError('Session expired. Sign in again to continue.'); };
+        const expire = () => { ++sequence.current; discardAssistantDrafts(); setAccess(workspaceId, null); setData(null); setError('Session expired. Sign in again to continue.'); };
         const update = () => { void refresh(); };
         window.addEventListener('agentic_company:session-expired', expire);
         window.addEventListener('agentic_company:permissions-refresh', update);

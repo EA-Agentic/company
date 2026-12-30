@@ -866,6 +866,8 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
     const pendingCreateHelp = pendingCreate && !busy && <p>Check the list before starting a new request. <button type="button" onClick={() => { createId.current = crypto.randomUUID(); setPendingCreate(false); }}>Start a new request</button></p>;
     const relatedSearch = assistantInThread && <RelatedTasksSearch key={`related:${selected?.id}`} workspaceId={workspaceId}
       disabled={awaitingWrite} addContext={appendContext}/>;
+    // Do not expose cached private messages while workspace access is unverified.
+    if (!access) return <p role="status">Checking workspace access…</p>;
     return <section className={`conversations-panel${assistantDesk ? ' assistant-desk' : ''}`} aria-label={assistantDesk ? 'Assistant workspace' : 'Private conversations'}>
     {error && <p className="conversations-error" role="alert">{error}</p>}
     {assistantDesk && <div className="assistant-toolbar">
