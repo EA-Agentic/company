@@ -1,0 +1,5 @@
+[
+  {"file":"tests.test_native_recovery_faults","case":"test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]","status":"PASS"},
+  {"file":"tests.test_native_recovery_faults","case":"test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]","status":"PASS"},
+  {"file":"tests.test_native_recovery_faults","case":"test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]","status":"PASS"}
+]

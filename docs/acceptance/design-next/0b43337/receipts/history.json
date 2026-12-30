@@ -1,0 +1,52 @@
+[
+  {
+    "theme": "light",
+    "case": "valid",
+    "status": "PASS"
+  },
+  {
+    "theme": "light",
+    "case": "changed-head",
+    "status": "PASS"
+  },
+  {
+    "theme": "light",
+    "case": "malformed",
+    "status": "PASS"
+  },
+  {
+    "theme": "light",
+    "case": "wrong-workspace",
+    "status": "PASS"
+  },
+  {
+    "theme": "light",
+    "case": "duplicate-current",
+    "status": "PASS"
+  },
+  {
+    "theme": "dark",
+    "case": "valid",
+    "status": "PASS"
+  },
+  {
+    "theme": "dark",
+    "case": "changed-head",
+    "status": "PASS"
+  },
+  {
+    "theme": "dark",
+    "case": "malformed",
+    "status": "PASS"
+  },
+  {
+    "theme": "dark",
+    "case": "wrong-workspace",
+    "status": "PASS"
+  },
+  {
+    "theme": "dark",
+    "case": "duplicate-current",
+    "status": "PASS"
+  }
+]

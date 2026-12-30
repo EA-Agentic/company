@@ -1,0 +1,50 @@
+[
+  {
+    "theme": "light",
+    "width": 390,
+    "height": 440,
+    "status": "PASS",
+    "physical_click_delivered": true,
+    "writes": 0,
+    "center": [
+      293.796875,
+      406.46875
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "height": 225,
+    "status": "PASS",
+    "physical_click_delivered": true,
+    "writes": 0,
+    "center": [
+      293.796875,
+      196.28125
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "height": 440,
+    "status": "PASS",
+    "physical_click_delivered": true,
+    "writes": 0,
+    "center": [
+      293.796875,
+      406.46875
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "height": 225,
+    "status": "PASS",
+    "physical_click_delivered": true,
+    "writes": 0,
+    "center": [
+      293.796875,
+      196.28125
+    ]
+  }
+]
