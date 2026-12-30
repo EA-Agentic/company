@@ -37,6 +37,22 @@ def test_admin_model_contract_can_be_pinned_without_a_connection(bundle):
     assert pin({**ref, "content_sha256": "0" * 64}).status_code == 409
     saved = pin(ref)
     assert saved.status_code == 201, saved.text
+    preview = client.get(repo + "/merge-preview?source=contracts&target=main").raise_for_status().json()
+    change = client.post(repo + "/changes", json={"source": "contracts", "target": "main",
+        "expected_preview_sha256": preview["preview_sha256"], "request_id": str(uuid4()),
+        "reason": "Inspect the published model contract"}).raise_for_status().json()
+    url = repo + "/changes/" + change["id"] + "/comments"
+    payload = {"request_id": str(uuid4()), "expected_version": change["version"],
+        "expected_preview_sha256": change["preview_sha256"], "body": "Please verify the contract version.",
+        "expected_candidate_tree_sha256": change["candidate_tree_sha256"]}
+    assert client.post(url, json={**payload, "task_id": str(uuid4())}).status_code == 404
+    assert client.post(url, json={**payload, "expected_version": 9}).status_code == 409
+    posted = client.post(url, json=payload).raise_for_status().json()
+    assert client.post(url, json=payload).json() == posted
+    assert client.post(url, json={**payload, "body": "A different comment"}).status_code == 409
+    rows = client.get(url).raise_for_status().json()["items"]
+    assert len(rows) == 1 and rows[0]["body"] == payload["body"] and rows[0]["task"] is None
+    assert client.get(url.removesuffix("/comments")).json()["review"] is None
     with bundle["factory"]() as session:
         if session.get_bind().dialect.name == "sqlite":
             from agentic_company.config_repository import RevisionRef, build_tree
