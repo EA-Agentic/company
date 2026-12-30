@@ -196,3 +196,7 @@ Base `0b4333715cc234333c60bad79b79b5a2456aa718`. The following paths extend the 
 ### Codex Local
 
 Fetch the merged develop commit in a clean worktree. Record source and tree, build and verify isolated served assets, then execute the table and [session retest](../design/next/P07-SESSION-RETEST.md). Recheck the remaining independent cases with the original acceptance criteria. Report first attempts separately from retries. Preserve exact blockers for real participants, external peers, sandbox and provider evidence. Attach sanitized evidence and per-card dispositions to a PR against develop. Preserve the original database, volumes, credentials, historical evidence and USD 0.019815 reservation. No paid calls, sandbox relaxation, main promotion or production deployment. Revert this integration on a new branch if necessary.
+
+## Integrated Codex session retest on 0b43337
+
+The [retest packet](../acceptance/design-next/0b43337/README.md) records independent browser checks for roster scope, configuration sources and exact history plus scoped API, protocol and restricted PostgreSQL results. The 16 ready and 49 dependency-blocked dispositions are still separate from acceptance. Assistant content now withdraws after an account switch. The remaining shell identity defect is recorded under DSN-03-04 with exact source and screenshot evidence.

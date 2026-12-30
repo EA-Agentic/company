@@ -20,7 +20,10 @@ export function ActionButton({ permission = 'edit', ...props }: ButtonHTMLAttrib
     const access = useAccess();
     return access?.[permission] ? <button {...props}/> : null;
 }
-export function AccessProvider({ workspaceId, identityId, sessionMode, children }: {
+class SessionChanged extends Error {}
+
+export function AccessProvider({ workspaceId, identityId, sessionMode, children, onSessionChanged }: {
+    onSessionChanged?: () => void;
     identityId?: string;
     sessionMode: string;
     workspaceId: string;
@@ -36,14 +39,22 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
     // Recoverable permission failures keep unrelated Task recovery state mounted.
     const [withdrawn, setWithdrawn] = useState(false);
     const readAccess = useCallback(async (initial = false) => {
-        const next = await api.capabilities(workspaceId);
-        if (!initial || hasAssistantDrafts()) {
+        async function verifySession() {
             const session = await api.authSession();
             if (!session.authenticated || session.mode !== sessionMode || session.identity_id !== identityId ||
                 (!identityId && sessionMode !== 'local')) {
-                throw new Error('Session changed. Reload the workspace to continue.');
+                throw new SessionChanged('Session changed. Reload the workspace to continue.');
             }
         }
+        let next: Capabilities;
+        try {
+            next = await api.capabilities(workspaceId);
+        } catch (cause) {
+            // A replacement account may not have access to this workspace at all.
+            if (cause instanceof ApiError && (cause.status===403 || cause.status===404)) await verifySession();
+            throw cause;
+        }
+        if (!initial || hasAssistantDrafts()) await verifySession();
         return next;
     }, [workspaceId, identityId, sessionMode]);
     const refresh = useCallback(async (initial = false) => {
@@ -74,12 +85,13 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
         catch (cause) {
             if (sequence.current === ticket) {
                 discardAssistantDrafts();
+                if (cause instanceof SessionChanged) onSessionChanged?.();
                 if (cause instanceof ApiError && (cause.status === 403 || cause.status === 404)) setDenied(true);
                 else if (!(cause instanceof ApiError)) setWithdrawn(true);
                 setError(cause instanceof Error ? cause.message : 'Access unavailable');
             }
         }
-    }, [workspaceId, readAccess]);
+    }, [workspaceId, readAccess, onSessionChanged]);
     useEffect(() => {
         void refresh(true);
         const expire = () => { ++sequence.current; discardAssistantDrafts(); setAccess(workspaceId, null); setData(null); setError('Session expired. Sign in again to continue.'); };
@@ -115,7 +127,12 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
                 leaseDeadline.current = deadline;
                 if (!next.edit) discardAssistantDrafts();
                 setAccess(workspaceId, next); setData(next);
-            } catch { invalidate(); }
+            } catch (cause) {
+                if (cause instanceof SessionChanged && !cancelled && sequence.current === ticket) {
+                    discardAssistantDrafts();
+                    onSessionChanged?.();
+                } else invalidate();
+            }
             finally { checking = false; }
         };
         const interval = window.setInterval(() => { void check(); }, 15000);
@@ -124,7 +141,7 @@ export function AccessProvider({ workspaceId, identityId, sessionMode, children 
         document.addEventListener("visibilitychange", focus);
         window.addEventListener("focus", focus);
         return () => { cancelled = true; window.clearInterval(interval); window.clearTimeout(expiry); window.removeEventListener("focus", focus); document.removeEventListener("visibilitychange", focus); };
-    }, [data, workspaceId, readAccess]);
+    }, [data, workspaceId, readAccess, onSessionChanged]);
     return <DeniedContext.Provider value={denied}><Context.Provider value={data}>
     {data?.mode !== 'local' && <div className="access-status" role="status">{data ? <><strong>{data.role + ' access'}{data.role_source === 'managed' ? ' · Directory-managed' : ''}</strong>
       <span>{data.manage ? 'Manage setup, draft work and review independently.' : data.review ? 'Review evidence. Editing work requires an editor.' : data.edit ? 'Draft work. Approval requires an independent reviewer.' : data.role_source === 'managed' ? 'Read-only directory lease. Sign in again when it expires.' : 'Read-only. Ask an administrator if you need to contribute.'}</span>

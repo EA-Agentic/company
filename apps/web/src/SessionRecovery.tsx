@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { api, type AuthSession } from './api';
-export default function SessionRecovery({identityId, onResume}: {identityId?: string; onResume: (session: AuthSession) => void}) {
+export default function SessionRecovery({identityId, onResume, onMismatch}: {identityId?: string; onMismatch?:()=>void; onResume: (session: AuthSession) => void}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const returnFocus=useRef<HTMLElement|null>(null);
   const [expired, setExpired] = useState(false);
@@ -17,7 +17,7 @@ export default function SessionRecovery({identityId, onResume}: {identityId?: st
     try {
       const session = await api.authSession();
       if (!session.authenticated) { setError('Sign in in the other tab first, then check again.'); return; }
-      if (identityId && session.identity_id !== identityId) { setError('The signed-in account changed. Reload to clear the previous account’s forms.'); return; }
+      if (identityId && session.identity_id !== identityId) { onMismatch?.(); setError('The signed-in account changed. Reload to clear the previous account’s forms.'); return; }
       onResume(session); window.dispatchEvent(new Event('agentic_company:permissions-refresh'));
       dialog.current?.close(); setExpired(false);
       window.requestAnimationFrame(()=>{

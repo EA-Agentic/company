@@ -64,13 +64,15 @@ def run(base_url, chrome, evidence_dir=None):
                 if request.method == "GET":
                     if path == "/api/auth/session":
                         return route.fulfill(json={"mode":"local","authenticated":True,"platform_admin":True,
-                                                   "identity_id":identity})
+                                                   "identity_id":identity,"display_name":"Private operator A" if identity=="assistant-fixture" else "Operator B"})
                     if path == "/api/workspaces":
                         return route.fulfill(json=[{"id":WORKSPACE,"name":"Fixture workspace","blueprint_id":"company",
                                                     "description":"","created_at":STAMP}])
                     if path in ("/api/blueprints", "/missions", "/organization/teams", "/organization/relations"):
                         return route.fulfill(json=[])
                     if path == "/capabilities":
+                        if identity == "denied-account":
+                            return route.fulfill(status=403, json={"detail":"Workspace denied"})
                         if not editor:
                             return route.fulfill(json={"mode":"local","role":"viewer","edit":False,
                                                        "review":False,"manage":False,"operations":[]})
@@ -414,10 +416,15 @@ def run(base_url, chrome, evidence_dir=None):
                 transcript = page.locator(".conversation-transcript")
                 expect(transcript).to_contain_text(private_text)
                 composer.fill("Do not transfer between identities")
+                expect(page.locator('.app-shell')).to_have_count(1)
+                expect(page.get_by_text("Private operator A", exact=True).first).to_be_attached()
                 identity = "different-editor"
                 page.evaluate(refresh)
                 expect(page.get_by_text("Session changed. Reload the workspace to continue.", exact=True)).to_be_visible()
                 expect(composer).to_have_count(0)
+                expect(page.locator('.app-shell')).to_have_count(0)
+                expect(page.get_by_text("Private operator A", exact=True)).to_have_count(0)
+                expect(page.get_by_text("Fixture workspace", exact=True)).to_have_count(0)
                 expect(transcript).to_have_count(0)
                 expect(page.get_by_text(PROMPT, exact=True)).to_have_count(0)
                 expect(page.get_by_text(private_text, exact=True)).to_have_count(0)
@@ -441,6 +448,18 @@ def run(base_url, chrome, evidence_dir=None):
                 print(f"{theme}: private transcript withdrawn across editor and viewer identity changes PASS")
                 expect(composer).to_have_value("")
                 assert writes == before and not errors
+                identity = "denied-account"
+                page.evaluate(refresh)
+                expect(page.get_by_text("Session changed. Reload the workspace to continue.", exact=True)).to_be_visible()
+                expect(page.locator('.app-shell')).to_have_count(0)
+                assert "Private operator A" not in page.locator("body").aria_snapshot()
+                assert "Fixture workspace" not in page.locator("body").aria_snapshot()
+                with page.expect_response(lambda r: r.url.endswith('/api/auth/session')):
+                    page.get_by_role("button", name="Retry access").click()
+                expect(page.get_by_role("button", name="Retry access")).to_be_enabled()
+                expect(page.locator('.app-shell')).to_have_count(0)
+                assert writes == before and not errors
+                print(f"{theme}: shell labels withdrawn with shared access and 403 PASS")
                 print(f"{theme}: downgrade, changed identity and empty regrant PASS")
             page.close()
         browser.close()

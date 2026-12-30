@@ -1,0 +1,26 @@
+[
+  {
+    "theme": "light",
+    "secondary_workspace_read_denied": 403,
+    "prior_assistant_private_dom_and_ax_absent": true,
+    "prior_account_label_visible": true,
+    "prior_exclusive_workspace_label_in_ax": true,
+    "prior_exclusive_workspace_label_visible": true,
+    "screenshot": "identity-shell-light.png",
+    "screenshot_sha256": "faf48b50b90eac7897dac19424ff725029778d34048697d98a22a2c6f117284b",
+    "explicit_reload_cleared_prior_shell": true,
+    "status": "FAIL"
+  },
+  {
+    "theme": "dark",
+    "secondary_workspace_read_denied": 403,
+    "prior_assistant_private_dom_and_ax_absent": true,
+    "prior_account_label_visible": true,
+    "prior_exclusive_workspace_label_in_ax": true,
+    "prior_exclusive_workspace_label_visible": true,
+    "screenshot": "identity-shell-dark.png",
+    "screenshot_sha256": "8a39cfdd8911ec2cc3ae1e8bd0d0edd3173f34dce43f1d007b9fa7e753256158",
+    "explicit_reload_cleared_prior_shell": true,
+    "status": "FAIL"
+  }
+]

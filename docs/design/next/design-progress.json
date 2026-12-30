@@ -350,13 +350,16 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "PARTIAL",
+      "acceptance": "FAIL",
       "evidence": [
         "WorkspaceFlow.css · role, sign-in and failure state wrapping",
         "../../acceptance/design-next/8f757af/README.md",
-        "../../acceptance/design-next/66c1b53/README.md"
+        "../../acceptance/design-next/66c1b53/README.md",
+        "../../acceptance/design-next/0b43337/README.md"
       ],
-      "blockers": []
+      "blockers": [
+        "After a known identity change the outer shell retains the old account and a previous-account-only workspace in both themes. The new account receives HTTP 403. Assistant private content is withdrawn."
+      ]
     },
     {
       "id": "DSN-03-05",
@@ -376,7 +379,8 @@
         "../../acceptance/design-next/8244a4b/README.md",
         "../../acceptance/design-next/cfffa4c/README.md",
         "../../acceptance/design-next/cca3945/README.md",
-        "../../acceptance/design-next/a4ab417/README.md"
+        "../../acceptance/design-next/a4ab417/README.md",
+        "../../acceptance/design-next/0b43337/README.md"
       ],
       "blockers": []
     },
@@ -427,7 +431,8 @@
         "AssistantDesk.css · centered reading column and send state",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/4b9181e/README.md",
-        "../../acceptance/design-next/66c1b53/README.md"
+        "../../acceptance/design-next/66c1b53/README.md",
+        "../../acceptance/design-next/0b43337/README.md"
       ],
       "blockers": []
     },
@@ -460,7 +465,8 @@
         "AssistantDesk.css · distinct context panel and wrapping attachments",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/b6f3a62/README.md",
-        "../../acceptance/design-next/66c1b53/README.md"
+        "../../acceptance/design-next/66c1b53/README.md",
+        "../../acceptance/design-next/0b43337/README.md"
       ],
       "blockers": []
     },
@@ -509,7 +515,8 @@
         "ManualTasks.css · reading order, optional fields and failure recovery",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/b6f3a62/README.md",
-        "../../acceptance/design-next/66c1b53/README.md"
+        "../../acceptance/design-next/66c1b53/README.md",
+        "../../acceptance/design-next/0b43337/README.md"
       ],
       "blockers": []
     },
@@ -986,9 +993,12 @@
         "WorkspaceDashboard.tsx · failed-read recovery, no automatic write replay",
         "../../acceptance/design-next/8f757af/README.md",
         "../../acceptance/design-next/b6f3a62/README.md",
-        "../../acceptance/design-next/66c1b53/README.md"
+        "../../acceptance/design-next/66c1b53/README.md",
+        "../../acceptance/design-next/0b43337/README.md"
       ],
-      "blockers": []
+      "blockers": [
+        "DSN-03-04: confirmed identity replacement leaves the previous scope in the outer workspace switcher until full reload."
+      ]
     },
     {
       "id": "DSN-11-02",
@@ -998,7 +1008,7 @@
       "source_sha": "a69072027759a2873f8beea9c901958f6c94743a",
       "source_pr": 283,
       "reference_decision": "P07-IMPLEMENTATION.md",
-      "acceptance": "FAIL",
+      "acceptance": "PARTIAL",
       "evidence": [
         "ui/Primitives.tsx · keyboard restoration, focus and narrow reflow",
         "../../acceptance/design-next/8f757af/README.md",
@@ -1008,12 +1018,13 @@
         "../../acceptance/design-next/8244a4b/assistant-short-viewport.md",
         "../../acceptance/design-next/cfffa4c/assistant-findings.md",
         "../../acceptance/design-next/cca3945/assistant-findings.md",
-        "../../acceptance/design-next/a4ab417/README.md"
+        "../../acceptance/design-next/a4ab417/README.md",
+        "../../acceptance/design-next/0b43337/README.md"
       ],
       "blockers": [
-        "P07-F01 scoped reproduction passed. Integrated accessibility and reflow coverage remains open.",
-        "The original same-editor draft loss passed all 28 profiles after three isolated initial-load reruns. Save initially lacked a pointer hit in 24 profiles after remount.",
-        "A secured same-tab identity replacement leaves the previous private transcript visible in both themes after the editor clears. The new identity receives HTTP 404 on the old thread."
+        "All 28 Assistant refresh profiles preserve the exact draft, PNG, selection and immediate pointer hit on 0b43337.",
+        "Integrated accessibility and reflow coverage remains open. Physical keyboard, IME and representative-user evidence are separate.",
+        "The adjacent identity-bound shell failure is tracked under DSN-03-04. Previous Assistant defect evidence remains linked."
       ]
     },
     {
@@ -1116,7 +1127,8 @@
         "../../acceptance/design-next/8244a4b/README.md",
         "../../acceptance/design-next/cfffa4c/README.md",
         "../../acceptance/design-next/cca3945/README.md",
-        "../../acceptance/design-next/a4ab417/README.md"
+        "../../acceptance/design-next/a4ab417/README.md",
+        "../../acceptance/design-next/0b43337/README.md"
       ],
       "blockers": [
         "Q16 broader assistive-technology journeys still required after the scoped Orca checks",
@@ -1179,7 +1191,8 @@
         "../../acceptance/design-next/8244a4b/assistant-short-viewport.md",
         "../../acceptance/design-next/cfffa4c/README.md",
         "../../acceptance/design-next/cca3945/README.md",
-        "../../acceptance/design-next/a4ab417/README.md"
+        "../../acceptance/design-next/a4ab417/README.md",
+        "../../acceptance/design-next/0b43337/README.md"
       ],
       "blockers": [
         "DSN-G03"
@@ -1313,7 +1326,8 @@
         "../../acceptance/design-next/8244a4b/assistant-short-viewport.md",
         "../../acceptance/design-next/cfffa4c/README.md",
         "../../acceptance/design-next/cca3945/README.md",
-        "../../acceptance/design-next/a4ab417/README.md"
+        "../../acceptance/design-next/a4ab417/README.md",
+        "../../acceptance/design-next/0b43337/README.md"
       ],
       "blockers": [
         "DSN-G00",

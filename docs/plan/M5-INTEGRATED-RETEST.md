@@ -25,3 +25,9 @@ Keep the original database, volumes, credentials, historical evidence and USD 0.
 ## Scope boundaries
 
 This batch does not add a general policy editor, a production activation mechanism or grant restoration. The current supported runtime is explicitly isolated and limited to compatible advisory Skills. Unsupported kinds, private sources and admin-only policy definitions must remain unavailable. Broader runtime coverage, owner rules and human acceptance must be tracked separately. Revert application changes through a reviewed branch. Preserve any recorded comments and the additive storage until a separately reviewed migration is available.
+
+## DSN-03-04 follow-up after #309
+
+Keep the [0b43337 observations](../acceptance/design-next/0b43337/shell-identity-finding.md) as historical evidence. Repeat the two-account case on the final integrated tree. Do not copy the old probe's expectation of visible stale labels. On shared access, viewer change and 403 or 404 for the original workspace, check that the old account name, workspace names, command menu, project shortcuts and transcript are absent in the DOM and accessibility tree after the identity mismatch. Check the browser title. Try a failed retry, an overlapping retry, return to the original account and reload explicitly as the new account. Only a fresh directory may reappear. Verify the prior workspace still returns 403 to the new account.
+
+Separately exercise expired-session recovery. Keep the dialog visible and the underlying workspace out of view when reauthentication returns another account. Returning as the original account must preserve the unsaved Task and uncertain request identity. Run the existing 22 manual scenarios and the 28 Assistant profiles. Record both themes, keyboard and Orca. Keep human decisions and sandbox limitations explicit. Include these results in the single integrated report.

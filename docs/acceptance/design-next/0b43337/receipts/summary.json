@@ -1,0 +1,54 @@
+{
+  "draft_refresh": {
+    "first_run": {
+      "PASS": 28
+    },
+    "exact_retention": 28,
+    "pointer_ready_before_user_interaction": 28,
+    "alternate_focus_preserved": 28,
+    "trusted_pointer_clicks": 4,
+    "mutation_attempts": 0
+  },
+  "original_authority": {
+    "PASS": 22
+  },
+  "added_authority": {
+    "PASS": 6
+  },
+  "shell_scope": {
+    "FAIL": 2
+  },
+  "tests": {
+    "manual": {
+      "tests": 22,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "scoped": {
+      "tests": 111,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "postgres-recovery": {
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "web": 155,
+  "screenshot_method": "Browser viewport for CSS profiles; native zoom geometry retained in matrix.",
+  "pilot_initial": "The pilot checked for the held capability request before it arrived; the recorded matrix waits for the response to be captured. Same-editor retention and pointer geometry had passed before this pilot harness failure.",
+  "shell_first": "The secured preview had exited before the supplemental shell probe; its initial connection refused. After restarting the unchanged isolated preview, both themes reproduced the stale shell metadata.",
+  "source_commit": "0b4333715cc234333c60bad79b79b5a2456aa718",
+  "source_tree": "8f53a139543a7bbb57c4c207926462f32682a1cd",
+  "hosted_source_ci": "https://github.com/EA-Agentic/company/actions/runs/52648842354",
+  "paid_provider_calls": 0,
+  "canonical_promotions": 0,
+  "recovery": 160,
+  "native_zoom_screenshots": 2,
+  "assistant_smoke": "PASS",
+  "capture_retry": "The first native image capture used the test venv, which had no Pillow. The isolated system ImageGrab repeat captured both Xvfb displays. The native zoom matrix used browser geometry and had already passed."
+}

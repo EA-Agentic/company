@@ -23,8 +23,53 @@ import { invalidateReadContext, readContextVersion } from './pendingReads';
 const modelNames: Record<OperatingModel, string> = { company: 'Company', team: 'Team', project: 'Project', mission: 'Mission', custom: 'Custom' };
 const WorkspaceView = lazy(() => import('./WorkspaceView'));
 
+type ShellIdentity = Pick<AuthSession,'mode'|'identity_id'>;
+
 export default function App() {
+    const [blocked,setBlocked]=useState<ShellIdentity|null>(null);
+    const [restoring,setRestoring]=useState(false);
+    const generation=useRef(0);
+    const withdraw=useCallback((identity:ShellIdentity)=>{
+        ++generation.current;
+        invalidateReadContext();
+        setCSRFToken(null);
+        document.title='Agentic Company';
+        setBlocked(identity);
+        setRestoring(false);
+    },[]);
+    const retry=useCallback(async()=>{
+        if(!blocked)return;
+        const ticket=++generation.current;
+        setRestoring(true);
+        try {
+            const session=await api.authSession();
+            if(ticket===generation.current && session.authenticated &&
+               session.mode===blocked.mode && session.identity_id===blocked.identity_id &&
+               (blocked.identity_id||blocked.mode==='local'))setBlocked(null);
+        } catch {
+            // Leave all identity-bound views detached on a failed check.
+        } finally {
+            if(ticket===generation.current)setRestoring(false);
+        }
+    },[blocked]);
+    useEffect(()=>{
+        if(!blocked)return;
+        const check=()=>{void retry();};
+        window.addEventListener('agentic_company:permissions-refresh',check);
+        return ()=>{++generation.current;window.removeEventListener('agentic_company:permissions-refresh',check);};
+    },[blocked,retry]);
+    if(blocked)return <main className="content signin-page">
+        <h1>Workspace access paused</h1>
+        <p role="alert">Session changed. Reload the workspace to continue.</p>
+        <button type="button" onClick={()=>window.location.reload()}>Reload workspace</button>
+        <button type="button" disabled={restoring} onClick={()=>void retry()}>Retry access</button>
+    </main>;
+    return <ApplicationShell withdraw={withdraw}/>;
+}
+
+function ApplicationShell({withdraw}:{withdraw:(identity:ShellIdentity)=>void}) {
     const { route, navigate } = useRoute();
+    const [accountPaused,setAccountPaused]=useState(false);
     const [commandOpen, setCommandOpen] = useState(false);
     const commandTrigger = useRef<HTMLButtonElement>(null);
     const [compactNavigation, setCompactNavigation] = useState(() => {
@@ -33,6 +78,9 @@ export default function App() {
     });
     const [projectLinks, setProjectLinks] = useState<{workspaceId: string; items: Project[]} | null>(null);
     const [auth, setAuth] = useState<AuthSession | null>(null);
+    const onSessionChanged=useCallback(()=>{
+        if(auth)withdraw({mode:auth.mode,identity_id:auth.identity_id});
+    },[auth?.mode,auth?.identity_id,withdraw]);
     const [blueprints, setBlueprints] = useState<Blueprint[]>([]);
     const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
     const [blueprintId, setBlueprintId] = useState('blank');
@@ -209,8 +257,11 @@ export default function App() {
         onNavigate={navigate} workspaceType={selected ? modelNames[blueprints.find(item=>item.id===selected.blueprint_id)?.operating_model ?? 'custom'] : undefined}/>;
     return <div className="app-shell" data-workspace={!!selected}>
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <SessionRecovery identityId={auth?.identity_id} onResume={session => { setAuth(session); setCSRFToken(session.csrf_token ?? null); }}/>
-    <div className="app-workspace-shell" data-workspace={!!selected} data-wide-navigation={!compactNavigation}>
+    <SessionRecovery identityId={auth?.identity_id} onMismatch={()=>{
+        // An expired session may resume its pending Task only as the original user.
+        setAccountPaused(true);setCommandOpen(false);document.title='Agentic Company';
+    }} onResume={session => { setAccountPaused(false);setAuth(session); setCSRFToken(session.csrf_token ?? null); }}/>
+    <div className="app-workspace-shell" style={accountPaused?{display:'none'}:undefined} data-workspace={!!selected} data-wide-navigation={!compactNavigation}>
         {selected && <aside className="workspace-sidebar">
           <a className="brand" href="/" onClick={link('/')} aria-label="Agentic Company, all workspaces">{brand}</a>
           <div className="workspace-sidebar-switcher">{workspaceSwitcher}</div>
@@ -331,7 +382,7 @@ export default function App() {
             <ChunkBoundary key={selected.id} message="The workspace interface could not load. Reload to try again."
               actionLabel="Reload workspace" onFallback={() => window.location.reload()}>
               <Suspense fallback={<p className="quiet" role="status">Opening workspace…</p>}>
-                <AccessProvider identityId={auth.identity_id} sessionMode={auth.mode} key={`${auth.identity_id ?? 'local'}:${selected.id}`} workspaceId={selected.id}>
+                <AccessProvider onSessionChanged={onSessionChanged} identityId={auth.identity_id} sessionMode={auth.mode} key={`${auth.identity_id ?? 'local'}:${selected.id}`} workspaceId={selected.id}>
                   <WorkspaceCommandMenu workspaceId={selected.id} archived={!!selected.archived_at}
                     projects={selected.id === projectLinks?.workspaceId ? projectLinks.items : []}
                     open={commandOpen} onOpenChange={setCommandOpen} triggerRef={commandTrigger} navigate={navigate}/>
