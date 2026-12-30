@@ -828,6 +828,8 @@ export type NativeEvaluationRun = {id:string;change_id:string;suite_id:string;re
       gate_passed:boolean;model_quality_measured:false;runtime_conformance_verified:false}}};
 export type NativeEvaluationRecheck = {run_id:string;receipt_sha256:string;matches_recorded:boolean;
   comparison:NativeEvaluationRun['receipt']['comparison'];recorded_review_changed:false;runtime_activated:false};
+export type ConfigDiscussion = {change_id:string;preview_sha256:string;candidate_tree_sha256:string;
+  items:{id:string;author:string;created_at:string;body:string;task:{id:string;mission_id:string|null}|null}[]};
 export type ConfigChangeDetail = ConfigChange & {candidate_tree:ConfigTree;changes:ConfigDelta[];review:{decision:string;authority:string;note:string}|null;activated:false};
 export type AgentProfileRevision = ResourceRevisionRef & {recorded_at: string; reason: string; current: boolean};
 export type SkillHistoryRevision = (ResourceRevisionRef & {available: true; active: boolean; evaluation_state: string})
@@ -1612,7 +1614,7 @@ export const api = {
   configRuntimePreview: (wid:string, rid:string) =>
     request<RuntimeActivationPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(rid)}/activation-preview`),
   configActivateRuntime: (wid:string, rid:string, body:{request_id:string;expected_preview_sha256:string;confirm_workspace_activation:true}) =>
-    request<{generation:number}>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(rid)}/activate`,{method:'POST',body:JSON.stringify(body)}),
+    request<RuntimeActivationPreview & {generation:number;release_id:string;request_id:string}>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(rid)}/activate`,{method:'POST',body:JSON.stringify(body)}),
   configSelectChannel: (wid:string,channel:'sandbox'|'staging',body:{request_id:string;release_id:string;manifest_sha256:string;expected_generation:number}) => request<ConfigChannel>(`/workspaces/${encodeURIComponent(wid)}/version-control/channels/${channel}`,{method:'POST',body:JSON.stringify(body)}),
   configPreview: (wid:string,source:string,target:string) => request<ConfigPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/merge-preview?${new URLSearchParams({source,target})}`),
   evaluationSuites: (wid:string,after?:string) => request<{items:NativeEvaluationSuite[];next_cursor:string|null;evaluated_changes_required:boolean}>(
@@ -1636,6 +1638,9 @@ export const api = {
   evaluationHistory: (wid:string,after?:string) => request<{items:NativeEvaluationRun[];next_cursor:string|null}>(
     `/workspaces/${encodeURIComponent(wid)}/evaluation/runs${after?'?after='+encodeURIComponent(after):''}`),
   configChanges: (wid:string,before?:string) => request<{items:ConfigChange[];next_before:string|null}>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes${before?'?before='+encodeURIComponent(before):''}`),
+  configComments: (wid:string,id:string) => request<ConfigDiscussion>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes/${encodeURIComponent(id)}/comments`),
+  configComment: (wid:string,id:string,body:{request_id:string;expected_version:number;expected_preview_sha256:string;expected_candidate_tree_sha256:string;task_id:string|null;body:string}) =>
+    request<{id:string;change_id:string;preview_sha256:string}>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes/${encodeURIComponent(id)}/comments`,{method:'POST',body:JSON.stringify(body)}),
   configChangeDetail: (wid:string,id:string) => request<ConfigChangeDetail>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes/${encodeURIComponent(id)}`),
   configOpenChange: (wid:string,body:{request_id:string;source:string;target:string;expected_preview_sha256:string;reason:string}) => request<ConfigChangeDetail>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes`,{method:'POST',body:JSON.stringify(body)}),
   configReview: (wid:string,id:string,body:{request_id:string;expected_version:number;expected_preview_sha256:string;expected_candidate_tree_sha256:string;decision:'accepted'|'changes_required';note:string}) => request<{decision:string}>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes/${encodeURIComponent(id)}/review`,{method:'POST',body:JSON.stringify(body)}),
