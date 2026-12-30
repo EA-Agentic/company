@@ -46,6 +46,11 @@ def test_handoff(tmp_path, monkeypatch, master_key, https_fixture):
                         selector = page.get_by_role('combobox', name='Exact approved Workbench grant')
                         limits = selector.evaluate("el => [el.getBoundingClientRect().right, el.closest('details').getBoundingClientRect().right]")
                         assert limits[0] <= limits[1] + 1 and limits[0] <= width
+                        page.get_by_role('button', name='Check snapshot identity').press('Enter')
+                        download_link = page.get_by_role('link', name='Download verified screenshot')
+                        download_link.wait_for()
+                        assert download_link.get_attribute('href') == expected['handoff'] + '&download=true'
+                        assert expected['source_sha256'] in page.get_by_role('region', name='Browser observation').inner_text()
                         link.focus()
                         assert link.get_attribute('href') == url
                         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')

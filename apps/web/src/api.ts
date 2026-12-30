@@ -773,6 +773,8 @@ export type RoutineAdmit = {expected_generation:number;expected_version_sha256:s
 export type RoutineBinding = {request_id:string;expected_generation:number;expected_version_sha256:string};
 export type ConfigPortableManifest = {format:'agentic-company/config-refs-v1';workspace_id:string;tree:ConfigTree;tree_sha256:string};
 export type ConfigImportPreview = {manifest_sha256:string;generation:number;head_commit_id:string|null;protected:boolean;changes:ConfigDelta[]};
+export type ConfigGitPreview = ConfigImportPreview & {proof_sha256:string;runtime_activated:false;
+  git_source:{commit_sha:string;tree_sha:string;blob_sha:string;path:string;object_format:'sha1'|'sha256';manifest_sha256:string;verification:'git_object_identity_only'}};
 export type ConfigReleaseSummary = {id:string;tag:string;manifest_sha256:string;commit_id:string};
 export type ConfigReleaseArtifactRef = {artifact_id:string;content_sha256:string};
 export type ConfigRelease = {id:string;tag:string;manifest_sha256:string;manifest:{commit_id:string;commit_sha256:string;change_id:string;reviewer:string;review_authority:string;tree:ConfigTree;purpose:string;notes?:string;artifact_refs?:ConfigReleaseArtifactRef[]};runtime_activated:false;created_at:string};
@@ -828,6 +830,8 @@ export type NativeEvaluationRun = {id:string;change_id:string;suite_id:string;re
       gate_passed:boolean;model_quality_measured:false;runtime_conformance_verified:false}}};
 export type NativeEvaluationRecheck = {run_id:string;receipt_sha256:string;matches_recorded:boolean;
   comparison:NativeEvaluationRun['receipt']['comparison'];recorded_review_changed:false;runtime_activated:false};
+export type ConfigDiscussion = {change_id:string;preview_sha256:string;candidate_tree_sha256:string;
+  items:{id:string;author:string;created_at:string;body:string;task:{id:string;mission_id:string|null}|null}[]};
 export type ConfigChangeDetail = ConfigChange & {candidate_tree:ConfigTree;changes:ConfigDelta[];review:{decision:string;authority:string;note:string}|null;activated:false};
 export type AgentProfileRevision = ResourceRevisionRef & {recorded_at: string; reason: string; current: boolean};
 export type SkillHistoryRevision = (ResourceRevisionRef & {available: true; active: boolean; evaluation_state: string})
@@ -1285,6 +1289,12 @@ export const api = {
   inspectConversationRun: (wid:string,cid:string,tid:string) => request<RunInspection>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run`),
   workbenchJobs: (wid:string,cid:string,tid:string) => request<WorkbenchJobList>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`),
   workbenchQueue: (wid:string,cid:string,tid:string,body:{request_id:string;grant_id:string;expected_grant_version:number;expected_run_id:string;expected_browser_invocation_id?:string;confirm_offline_runner_transfer:true}) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/workbench-jobs`,{method:'POST',body:JSON.stringify(body)}),
+  browserObservation: (wid:string,id:string) => request<{
+    workspace_id:string;native_run_id:string;job_id:string;source_sha256:string;manifest_sha256:string;
+    receipt_sha256:string;screenshot_sha256:string;generation:string;handoff:string;functional_qa:false;
+    untrusted_page:true;observed_at:string;target:string;profile:string;image_id:string;redirect_chain:string[];
+    source_landmarks:{ordinal:number;tag:string;ref:string}[];
+  }>(`/workspaces/${encodeURIComponent(wid)}/workbench-jobs/${encodeURIComponent(id)}/browser-snapshot`),
   workbenchResult: (wid:string,id:string,body:unknown) => request<WorkbenchJob>(`/workspaces/${encodeURIComponent(wid)}/workbench-jobs/${encodeURIComponent(id)}/result`,{method:'POST',body:JSON.stringify(body)}),
   cancelConversationRun: (wid:string,cid:string,tid:string) => request<ConversationTurn>(
     `/workspaces/${encodeURIComponent(wid)}/conversations/${encodeURIComponent(cid)}/turns/${encodeURIComponent(tid)}/run/cancel`,
@@ -1569,6 +1579,8 @@ export const api = {
       definition:{spec:{key:string;scope:string;effect:'read';timeout_seconds:number;credential_required:boolean};
         function_schema:{function:{description:string;parameters:unknown}}}}[]}>(`/workspaces/${encodeURIComponent(wid)}/version-control/extended-resources`),
   configPortable: (wid:string,id:string) => request<{manifest:ConfigPortableManifest;manifest_sha256:string}>(`/workspaces/${encodeURIComponent(wid)}/version-control/commits/${encodeURIComponent(id)}/portable`),
+  configGitPreview: (wid:string,name:string,proof:unknown) => request<ConfigGitPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/git-import-preview`,{method:'POST',body:JSON.stringify(proof)}),
+  configGitImport: (wid:string,name:string,body:{request_id:string;proof:unknown;expected_proof_sha256:string;expected_generation:number;expected_head:string|null;message:string}) => request<ConfigEvent>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/git-import`,{method:'POST',body:JSON.stringify(body)}),
   configImportPreview: (wid:string,name:string,manifest:ConfigPortableManifest) => request<ConfigImportPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/import-preview`,{method:'POST',body:JSON.stringify(manifest)}),
   configImport: (wid:string,name:string,body:{request_id:string;manifest:ConfigPortableManifest;expected_manifest_sha256:string;expected_generation:number;expected_head:string|null;message:string}) => request<ConfigEvent>(`/workspaces/${encodeURIComponent(wid)}/version-control/branches/${encodeURIComponent(name)}/import`,{method:'POST',body:JSON.stringify(body)}),
   registryReleases: (wid:string,after?:string) => request<{items:RegistryRelease[];next_cursor:string|null;execution_authority:false}>(
@@ -1605,14 +1617,14 @@ export const api = {
     request<Blob>(`/workspaces/${encodeURIComponent(wid)}/registry/skill-packages/export`,
       {method:'POST',body:JSON.stringify({slug:revision.slug,revision_id:revision.id,content_sha256:revision.content_sha256,
         package_format:format,license,provenance,confirm_selected_content:true})},true),
-  configReleases: (wid:string) => request<{items:ConfigReleaseSummary[];truncated:boolean}>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`),
+  configReleases: (wid:string,before?:string) => request<{items:ConfigReleaseSummary[];truncated:boolean}>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases${before?'?before='+encodeURIComponent(before):''}`),
   configRelease: (wid:string,id:string) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(id)}`),
   configPublish: (wid:string,body:{request_id:string;tag:string;change_id:string;commit_id:string;expected_commit_sha256:string;notes?:string;artifact_refs?:ConfigReleaseArtifactRef[]}) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`,{method:'POST',body:JSON.stringify(body)}),
   configChannel: (wid:string,channel:'sandbox'|'staging') => request<ConfigChannel>(`/workspaces/${encodeURIComponent(wid)}/version-control/channels/${channel}`),
   configRuntimePreview: (wid:string, rid:string) =>
     request<RuntimeActivationPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(rid)}/activation-preview`),
   configActivateRuntime: (wid:string, rid:string, body:{request_id:string;expected_preview_sha256:string;confirm_workspace_activation:true}) =>
-    request<{generation:number}>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(rid)}/activate`,{method:'POST',body:JSON.stringify(body)}),
+    request<RuntimeActivationPreview & {generation:number;release_id:string;request_id:string}>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(rid)}/activate`,{method:'POST',body:JSON.stringify(body)}),
   configSelectChannel: (wid:string,channel:'sandbox'|'staging',body:{request_id:string;release_id:string;manifest_sha256:string;expected_generation:number}) => request<ConfigChannel>(`/workspaces/${encodeURIComponent(wid)}/version-control/channels/${channel}`,{method:'POST',body:JSON.stringify(body)}),
   configPreview: (wid:string,source:string,target:string) => request<ConfigPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/merge-preview?${new URLSearchParams({source,target})}`),
   evaluationSuites: (wid:string,after?:string) => request<{items:NativeEvaluationSuite[];next_cursor:string|null;evaluated_changes_required:boolean}>(
@@ -1636,6 +1648,9 @@ export const api = {
   evaluationHistory: (wid:string,after?:string) => request<{items:NativeEvaluationRun[];next_cursor:string|null}>(
     `/workspaces/${encodeURIComponent(wid)}/evaluation/runs${after?'?after='+encodeURIComponent(after):''}`),
   configChanges: (wid:string,before?:string) => request<{items:ConfigChange[];next_before:string|null}>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes${before?'?before='+encodeURIComponent(before):''}`),
+  configComments: (wid:string,id:string) => request<ConfigDiscussion>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes/${encodeURIComponent(id)}/comments`),
+  configComment: (wid:string,id:string,body:{request_id:string;expected_version:number;expected_preview_sha256:string;expected_candidate_tree_sha256:string;task_id:string|null;body:string}) =>
+    request<{id:string;change_id:string;preview_sha256:string}>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes/${encodeURIComponent(id)}/comments`,{method:'POST',body:JSON.stringify(body)}),
   configChangeDetail: (wid:string,id:string) => request<ConfigChangeDetail>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes/${encodeURIComponent(id)}`),
   configOpenChange: (wid:string,body:{request_id:string;source:string;target:string;expected_preview_sha256:string;reason:string}) => request<ConfigChangeDetail>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes`,{method:'POST',body:JSON.stringify(body)}),
   configReview: (wid:string,id:string,body:{request_id:string;expected_version:number;expected_preview_sha256:string;expected_candidate_tree_sha256:string;decision:'accepted'|'changes_required';note:string}) => request<{decision:string}>(`/workspaces/${encodeURIComponent(wid)}/version-control/changes/${encodeURIComponent(id)}/review`,{method:'POST',body:JSON.stringify(body)}),

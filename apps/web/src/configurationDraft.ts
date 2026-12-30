@@ -1,4 +1,4 @@
-import type { ConfigBranch, ConfigCommit, ConfigPreview, ResourceRevisionRef } from './api';
+import type { ConfigRelease, ConfigReleaseSummary, RuntimeActivationPreview, ConfigBranch, ConfigCommit, ConfigPreview, ResourceRevisionRef } from './api';
 
 export function exactConfigurationReference(ref: ResourceRevisionRef): ResourceRevisionRef {
   const { schema_version, workspace_id, resource_kind, resource_id, revision_id, revision_number, content_sha256 } = ref;
@@ -53,4 +53,28 @@ export function adoptTargetRevision(
   }
   const next = draft.filter(ref => key(ref) !== key(anchor));
   return conflict.target ? [...next, exactConfigurationReference(conflict.target)] : next;
+}
+
+
+export function matchesRelease(release:ConfigRelease, summary:ConfigReleaseSummary, workspace:string) {
+  const tree=release.manifest.tree;
+  return release.runtime_activated===false && release.id===summary.id && release.tag===summary.tag &&
+    release.manifest_sha256===summary.manifest_sha256 && release.manifest.commit_id===summary.commit_id &&
+    tree.workspace_id===workspace && tree.schema_version===1 &&
+    new Set(tree.entries.map(item=>item.path)).size===tree.entries.length &&
+    tree.entries.every(item=>item.revision.workspace_id===workspace && item.revision.schema_version===1) &&
+    tree.dependency_lock.every(edge=>edge.skill_revision.workspace_id===workspace) &&
+    (tree.resource_dependencies??[]).every(edge=>edge.revision.workspace_id===workspace);
+}
+
+export function matchesActivation(result:RuntimeActivationPreview, release:ConfigRelease, workspace:string) {
+  const p=result.preview;
+  const skills=release.manifest.tree.entries.map(item=>item.revision).filter(ref=>ref.resource_kind==='skill');
+  return !!result.preview_sha256 && p.workspace_id===workspace && p.release_id===release.id &&
+    p.manifest_sha256===release.manifest_sha256 && Number.isSafeInteger(p.generation) && p.generation>=0 &&
+    (p.generation===0?p.previous_release_id===null:!!p.previous_release_id) &&
+    p.skills.length>0 && p.skills.length===skills.length && new Set(p.skills.map(step=>step.slug)).size===skills.length &&
+    p.skills.every(step=>Number.isSafeInteger(step.generation) && step.generation>=0 &&
+      step.before.workspace_id===workspace && step.before.resource_kind==='skill' && step.before.resource_id===step.slug &&
+      !!step.after && equalReference(step.after,skills.find(ref=>ref.resource_id===step.slug)));
 }

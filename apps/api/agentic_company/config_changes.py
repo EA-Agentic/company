@@ -7,7 +7,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from pydantic import Field
-from sqlalchemy import and_, or_, select, update
+from sqlalchemy import and_, or_, select, update, func
 from sqlalchemy.orm import sessionmaker
 
 from agentic_company.agent_revision_codec import canonical_json
@@ -18,7 +18,7 @@ from agentic_company.config_repository import (
     _ancestor_graph, _utc_timestamp,
 )
 from agentic_company.security_models import WorkspaceMemberRow
-from agentic_company.version_control_models import WorkspaceConfigChangeRow, WorkspaceConfigReviewRow
+from agentic_company.version_control_models import ConfigCommentRow, WorkspaceConfigChangeRow, WorkspaceConfigReviewRow
 from agentic_company.workspace_invitations import principal_for
 
 
@@ -27,6 +27,24 @@ class ChangeCreate(Initialize):
     target: BranchName
     expected_preview_sha256: Digest
     reason: str = Field(min_length=10, max_length=1000)
+
+
+class CommentCreate(Initialize):
+    expected_version: int = Field(strict=True, ge=1)
+    expected_preview_sha256: Digest
+    expected_candidate_tree_sha256: Digest
+    task_id: Identifier | None = None
+    body: str = Field(min_length=10, max_length=1000)
+
+
+def _comment_task(session, request, wid, task_id, *, write=False):
+    if not task_id:
+        return None
+    from agentic_company.work_discussion import _access
+    from agentic_company.db import MissionTaskRow
+    _access(session, request, wid, task_id, write=write)
+    task = session.get(MissionTaskRow, task_id)
+    return {"id": task.id, "mission_id": task.mission_id}
 
 
 class ChangeReview(Initialize):
@@ -148,7 +166,7 @@ def change_contributors(session, change, candidate=None):
     creates the final source commit. Include changed resource authors where
     the existing owner records them; do not infer missing legacy authors.
     """
-    from agentic_company.version_control_models import AgentProfileRevisionRow
+    from agentic_company.version_control_models import AgentProfileRevisionRow, PublishedContractRow
     from agentic_company.routine_models import RoutineVersionRow
     from agentic_company.m7_evaluation_models import EvaluationSuiteRow
     from agentic_company.db import KnowledgeSourceRow, MemoryRecordRow
@@ -170,6 +188,13 @@ def change_contributors(session, change, candidate=None):
         if kind == "agent":
             row = session.get(AgentProfileRevisionRow, ref["revision_id"], populate_existing=True)
             owner = row.created_by if row else None
+        elif kind in ("model_contract", "mcp_catalog"):
+            row = session.get(PublishedContractRow, ref["revision_id"], populate_existing=True)
+            if (not row or row.workspace_id != wid or row.kind != kind or row.resource_id != ref["resource_id"]
+                    or row.version != ref["revision_number"] or row.content_sha256 != ref["content_sha256"]
+                    or not row.author.strip()):
+                raise HTTPException(409, "Published resource attribution unavailable")
+            owner = row.author
         elif kind == "routine":
             row = session.get(RoutineVersionRow, (wid, ref["resource_id"], ref["revision_number"]),
                               populate_existing=True)
@@ -250,6 +275,68 @@ def register_config_change_routes(app: FastAPI, factory: sessionmaker):
         response.headers["Cache-Control"] = "no-store"
         with factory() as session:
             return change_view(session, get_change(session, wid, change_id))
+
+    @app.get(base + "/{change_id}/comments")
+    def comments(wid: str, change_id: str, request: Request, response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        with factory() as session:
+            change = get_change(session, wid, change_id)
+            _candidate(session, change)
+            rows = session.scalars(select(ConfigCommentRow).where(
+                ConfigCommentRow.workspace_id == wid, ConfigCommentRow.change_id == change_id
+            ).order_by(ConfigCommentRow.created_at, ConfigCommentRow.id).limit(101)).all()
+            if len(rows) > 100:
+                raise HTTPException(409, "Discussion exceeds the supported limit")
+            items = []
+            links = {}
+            for row in rows:
+                if (row.preview_sha256 != change.preview_sha256 or
+                        row.candidate_tree_sha256 != change.candidate_tree_sha256):
+                    raise HTTPException(409, "Discussion binding changed")
+                if row.task_id not in links:
+                    try:
+                        links[row.task_id] = _comment_task(session, request, wid, row.task_id)
+                    except HTTPException as exc:
+                        if exc.status_code != 404:
+                            raise
+                        links[row.task_id] = None
+                if row.task_id and not links[row.task_id]:
+                    continue
+                items.append({"id": row.id, "author": row.author, "body": row.body,
+                              "created_at": _utc_timestamp(row.created_at), "task": links[row.task_id]})
+            return {"change_id": change.id, "preview_sha256": change.preview_sha256,
+                    "candidate_tree_sha256": change.candidate_tree_sha256, "items": items}
+
+    @app.post(base + "/{change_id}/comments", status_code=201)
+    def comment(wid: str, change_id: str, payload: CommentCreate, request: Request, response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        with factory.begin() as session:
+            actor = write_actor(session, request, wid, "edit")
+            if request.app.state.security.enabled and not getattr(request.state.principal, "session_hash", None):
+                raise HTTPException(403, "Browser sign-in required for discussion")
+            change = get_change(session, wid, change_id)
+            _comment_task(session, request, wid, payload.task_id, write=True)
+            sha = request_digest("comment", payload, workspace_id=wid, change_id=change_id)
+            row = session.scalar(select(ConfigCommentRow).where(
+                ConfigCommentRow.workspace_id == wid, ConfigCommentRow.author == actor,
+                ConfigCommentRow.request_id == payload.request_id))
+            if row:
+                if row.change_id != change.id or row.request_sha256 != sha:
+                    raise HTTPException(409, "Comment request changed")
+            else:
+                if change.state not in ("open", "approved"):
+                    raise HTTPException(409, "Discussion is closed")
+                _current_candidate(session, change, payload)
+                count = session.scalar(select(func.count()).select_from(ConfigCommentRow).where(
+                    ConfigCommentRow.workspace_id == wid, ConfigCommentRow.change_id == change.id))
+                if count >= 100:
+                    raise HTTPException(409, "Discussion limit reached")
+                row = ConfigCommentRow(workspace_id=wid, change_id=change.id, task_id=payload.task_id,
+                    author=actor, request_id=payload.request_id, request_sha256=sha, body=_bounded_note(payload.body),
+                    preview_sha256=change.preview_sha256, candidate_tree_sha256=change.candidate_tree_sha256)
+                session.add(row)
+                session.flush()
+            return {"id": row.id, "change_id": row.change_id, "preview_sha256": row.preview_sha256}
 
     @app.post(base + "/{change_id}/review")
     def review(wid: str, change_id: str, payload: ChangeReview, request: Request):

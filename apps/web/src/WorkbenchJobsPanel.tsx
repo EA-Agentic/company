@@ -1,6 +1,6 @@
 import './WorkbenchJobsPanel.css';
 import { useEffect, useRef, useState } from 'react';
-import {api,type WorkbenchJobList} from './api';
+import {api,type WorkbenchJobList,type WorkbenchJob} from './api';
 import {ActionButton,useAccess} from './Access';
 import {readContextVersion} from './pendingReads';
 
@@ -82,7 +82,7 @@ function Jobs({workspaceId,conversationId,turnId,runId,editable}:{workspaceId:st
       <ul>{data.items.map(j=><li key={j.id} data-job-state={j.state}><strong>{j.capability??'Workbench job'} · {j.state}</strong>
         {j.delivery&&<p>Document <code>{j.delivery.document_id}</code> · revision {j.delivery.revision}</p>}
         {j.state==='completed'&&j.capability==='browser.screenshot'&&j.browser_snapshot_href===jobPath(j.id)+'/browser-snapshot'&&
-          <p><a href={j.browser_snapshot_href} target="_blank" rel="noopener noreferrer">Inspect snapshot evidence (JSON)</a></p>}
+          <SnapshotEvidence workspaceId={workspaceId} runId={runId} job={j} path={j.browser_snapshot_href}/>}
         {j.manifest_sha256&&<p>Manifest <code>{j.manifest_sha256}</code></p>}
         {j.receipt_sha256&&<p>Receipt <code>{j.receipt_sha256}</code></p>}
         {j.receipt?.error_code&&<p>{j.receipt.error_code}</p>}
@@ -92,4 +92,46 @@ function Jobs({workspaceId,conversationId,turnId,runId,editable}:{workspaceId:st
       {editable&&selected&&<><label>Signed result JSON for {selected.id}<input key={fileEpoch} type="file" accept=".json,application/json" disabled={busy} onChange={e=>setFile(e.target.files?.[0]??null)}/></label><ActionButton type="button" disabled={busy||!file} onClick={submit}>Verify and record receipt</ActionButton></>}
     </>}
   </details>;
+}
+
+function SnapshotEvidence({workspaceId,runId,job,path}:{workspaceId:string;runId:string;job:WorkbenchJob;path:string}){
+  const [record,setRecord]=useState<Awaited<ReturnType<typeof api.browserObservation>>|null>(null);
+  const [error,setError]=useState(false),[busy,setBusy]=useState(false);
+  const ticket=useRef(0);
+  useEffect(()=>()=>{ticket.current++;},[]);
+  async function inspect(){
+    const seq=++ticket.current, version=readContextVersion();
+    const current=()=>ticket.current===seq&&version===readContextVersion();
+    setRecord(null);setBusy(true);setError(false);
+    try{
+      const data=await api.browserObservation(workspaceId,job.id);
+      if(!current())return;
+      if(data.workspace_id!==workspaceId||data.native_run_id!==runId||data.job_id!==job.id||
+        data.manifest_sha256!==job.manifest_sha256||data.source_sha256!==job.source_sha256||
+        data.receipt_sha256!==job.receipt_sha256||data.screenshot_sha256!==job.receipt?.artifact?.sha256||
+        data.functional_qa!==false||data.untrusted_page!==true||!Array.isArray(data.source_landmarks)||
+        !Array.isArray(data.redirect_chain)||!Number.isFinite(Date.parse(data.observed_at))||
+        ![data.generation,data.receipt_sha256,data.manifest_sha256,data.source_sha256,data.screenshot_sha256]
+          .every(hash=>/^[0-9a-f]{64}$/.test(hash))||
+        data.handoff!==path+'?expected_generation='+data.generation)throw Error();
+      setRecord(data);
+    }catch{if(current())setError(true);}
+    finally{if(seq===ticket.current)setBusy(false);}
+  }
+  return <section aria-label="Browser observation" style={{overflowWrap:'anywhere'}}>
+    <a href={path} target="_blank" rel="noopener noreferrer">Inspect snapshot evidence (JSON)</a>
+    <p><button type="button" disabled={busy} onClick={()=>void inspect()}>Check snapshot identity</button></p>
+    {busy&&<p role="status">Checking recorded observation…</p>}
+    {error&&<p role="alert">Snapshot unavailable or changed. Reload jobs to check current access.</p>}
+    {record&&<>
+      <p role="status">Recorded screenshot only. Functional checks remain separate.</p>
+      <p>Observed <time dateTime={record.observed_at}>{new Date(record.observed_at).toLocaleString()}</time> · {record.profile}</p>
+      <p>Target <bdi>{record.target}</bdi> · {record.redirect_chain.length} redirects</p>
+      <p>Image <code>{record.image_id}</code></p>
+      <p>Source <code>{record.source_sha256}</code></p>
+      <p>Screenshot <code>{record.screenshot_sha256}</code></p>
+      <p>Generation <code>{record.generation}</code> · {record.source_landmarks.length} source landmarks</p>
+      <a href={record.handoff+'&download=true'} download>Download verified screenshot</a>
+    </>}
+  </section>;
 }

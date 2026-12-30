@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 
 from agentic_company.agent_revision_codec import canonical_json
 from agentic_company.config_changes import get_change, _reviewer_live, change_contributors
@@ -311,13 +311,19 @@ def register_release_routes(app: FastAPI, factory):
                              request_id=payload.request_id, request_sha=sha)
 
     @app.get(base + "/releases")
-    def releases(wid: str, response: Response):
+    def releases(wid: str, response: Response, before: Identifier | None = None):
         response.headers["Cache-Control"] = "no-store"
         with factory() as session:
             require_workspace(session, wid)
-            rows = session.scalars(select(WorkspaceConfigReleaseRow).where(
-                WorkspaceConfigReleaseRow.workspace_id == wid
-            ).order_by(WorkspaceConfigReleaseRow.created_at.desc(), WorkspaceConfigReleaseRow.id).limit(65)).all()
+            release = WorkspaceConfigReleaseRow
+            query = select(release).where(release.workspace_id == wid)
+            if before:
+                anchor = session.scalar(query.where(release.id == before))
+                if not anchor:
+                    raise HTTPException(404, "Release cursor unavailable")
+                query = query.where(or_(release.created_at < anchor.created_at,
+                    and_(release.created_at == anchor.created_at, release.id > anchor.id)))
+            rows = session.scalars(query.order_by(release.created_at.desc(), release.id).limit(65)).all()
             return {"items": [{"id": row.id, "tag": row.tag, "manifest_sha256": row.manifest_sha256,
                                "commit_id": row.commit_id} for row in rows[:64]], "truncated": len(rows) > 64}
 

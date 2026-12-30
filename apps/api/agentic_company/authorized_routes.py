@@ -284,6 +284,8 @@ WORKSPACE_ROUTE_POLICY = {
     ("GET", "/api/workspaces/{}/version-control/changes"): "read",
     ("GET", "/api/workspaces/{}/version-control/changes/{}"): "read",
     ("POST", "/api/workspaces/{}/version-control/changes"): "edit",
+    ("GET", "/api/workspaces/{}/version-control/changes/{}/comments"): "read",
+    ("POST", "/api/workspaces/{}/version-control/changes/{}/comments"): "edit",
     ("POST", "/api/workspaces/{}/version-control/changes/{}/review"): "review",
     ("POST", "/api/workspaces/{}/version-control/changes/{}/merge"): "review",
     ("POST", "/api/workspaces/{}/version-control/initialize"): "admin",
