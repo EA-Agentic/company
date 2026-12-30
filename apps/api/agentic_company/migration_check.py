@@ -159,7 +159,8 @@ def verify_critical_scope_constraints(connection) -> int:
             raise RuntimeError(f"Missing critical scoped uniqueness: {table}")
         checked += 1
     for table, columns in SCOPE_INDEXES:
-        actual = {tuple(index["column_names"]) for index in inspector.get_indexes(table)}
+        actual = {tuple(index["column_names"]) for index in inspector.get_indexes(table)
+                  if (index.get("dialect_options") or {}).get("postgresql_where") is None}
         if columns not in actual:
             raise RuntimeError(f"Missing critical scope index: {table}")
         checked += 1

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import type { MissionTask, OrgAgent } from './api';
 import { taskPath } from './routes';
 import { taskStatus } from './taskStatus';
@@ -18,6 +18,7 @@ export default function TaskDependencyMap({ workspaceId, missionId, tasks, agent
 }) {
     const agents = allAgents.filter(agent=>agent.workspace_id===workspaceId);
     const [view, setView] = useState<'map' | 'list'>(() => window.matchMedia('(max-width: 700px)').matches || tasks.length > 12 ? 'list' : 'map');
+    const stages = useRef<HTMLDivElement>(null);
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const scoped = tasks.filter(task => task.workspace_id === workspaceId && task.mission_id === missionId);
     const layers = taskGraphLayers(scoped);
@@ -40,18 +41,26 @@ export default function TaskDependencyMap({ workspaceId, missionId, tasks, agent
       {view === 'map' ? <div className="task-dependency-layout"><ChunkBoundary onFallback={() => setView('list')}><Suspense fallback={<UiSectionState state="loading"/>}><GraphViewer projection={projection} selected={selectedId ? `task:${selectedId}` : null} onSelect={id => setSelectedId(id?.startsWith('task:') ? id.slice(5) : null)} ariaLabel="Recorded Task prerequisites" legend="Arrow: prerequisite → dependent" direction="LR" searchable/></Suspense></ChunkBoundary>
         <EntityInspector className="task-dependency-selection" label="Selected Task" selected={!!selected} onDismiss={() => setSelectedId(null)}>{selected ? <><strong>{selected.title}</strong><span>{taskStatus(selected, agents).label}</span>
           <span>Owner: {selected.owner_agent_id ? agents.find(agent => agent.id === selected.owner_agent_id)?.name ?? 'Unavailable Agent' : 'No Agent owner recorded'}</span>
-          <span>{selected.prerequisite_ids.length} loaded prerequisites · {scoped.filter(task => task.prerequisite_ids.includes(selected.id)).length} loaded dependents</span>
+          <span>{selected.prerequisite_ids.filter(id=>byId.has(id)).length} loaded prerequisites · {dependents.get(selected.id)?.length??0} loaded dependents</span>
+          {selected.prerequisite_ids.some(id=>!byId.has(id))&&<span role="status">Some prerequisites are unavailable.</span>}
+          <button type="button" onClick={()=>{
+            setView('list');
+            requestAnimationFrame(()=>{
+              const link=Array.from(stages.current?.querySelectorAll('a')??[]).find(node=>node.dataset.taskId===selected.id);
+              if(link&&document.activeElement===document.body)link.focus();
+            });
+          }}>Find in stage list</button>
           <a href={taskPath(workspaceId, missionId, selected.id)} onClick={event => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                     event.preventDefault();
                     navigate(taskPath(workspaceId, missionId, selected.id));
                 } }}>Open Task details</a></> : <><strong>Select a Task</strong><span>Inspect recorded prerequisites and ownership. This map does not start work.</span></>}</EntityInspector></div> :
-                <div className="task-dependency-stages" tabIndex={0} role="region" aria-label="Task stages and recorded dependencies">{layers.map((layer, index) => <div className="task-dependency-stage" key={index}>
+                <div ref={stages} className="task-dependency-stages" tabIndex={0} role="region" aria-label="Task stages and recorded dependencies">{layers.map((layer, index) => <div className="task-dependency-stage" key={index}>
         <h5>Stage {index + 1}</h5>
         <ul>{layer.map(task => {
                             const path = taskPath(workspaceId, missionId, task.id);
                             const status = taskStatus(task, agents);
                             return <li key={task.id}>
-            <a href={path} onClick={event => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            <a href={path} data-task-id={task.id} aria-current={task.id===selectedId?"true":undefined} onClick={event => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                                 event.preventDefault();
                                 navigate(path);
                             } }}>

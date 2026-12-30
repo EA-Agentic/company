@@ -207,7 +207,8 @@ function DocumentDetail({document:doc,onRefresh,onRecorded}:{document:MissionDoc
     try{
       const recorded=await api.reviewMissionDocument(doc.workspace_id,doc.mission_id,doc.id,{...payload,request_id:requestId.current.id});
       if(!current())return;
-      if(!recorded.id||recorded.review_version!==doc.review_version+1||recorded.decision!==payload.decision)
+      if(!recorded.id||recorded.review_version!==doc.review_version+1||recorded.decision!==payload.decision||
+         recorded.feedback!==payload.feedback)
         throw new ApiError(409,'Decision receipt changed. Refresh the document to check the recorded result.');
       if(current()){setPreview(null);setReviews(null);setChoice('');setFeedback('');setMustRefresh(true);onRecorded();}
     }catch(cause){if(current()){

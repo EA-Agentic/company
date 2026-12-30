@@ -129,3 +129,11 @@ def test_capacity_receipt_rejects_partial_batches_and_misordered_percentiles():
     for change in ({"requests_per_second": 0}, {"count": 95}, {"max_ms": 1}, {"p50_ms": True}, {"p95_ms": float("nan")}):
         with pytest.raises(ValueError):
             rehearsal.capacity_receipt({**metrics, "authenticated_reads": {**metrics["authenticated_reads"], **change}})
+
+
+def test_capacity_inventory_requires_exactly_one_row_per_task():
+    items = [{"id": "a"}, {"id": "b"}]
+    rehearsal.check_task_inventory({"items": items[::-1]}, {"a", "b"})
+    for rows in (items[:1], items + items[:1], [items[0], {"id": "c"}]):
+        with pytest.raises(ValueError, match="inventory changed"):
+            rehearsal.check_task_inventory({"items": rows}, {"a", "b"})

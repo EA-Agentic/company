@@ -377,6 +377,13 @@ def rotate_fixture_credential(source, path, identities):
     return updated, disabled
 
 
+def check_task_inventory(response, expected):
+    # Set equality alone conceals duplicate rows in a paginated read.
+    items = response["items"]
+    if len(items) != len(expected) or {item["id"] for item in items} != expected:
+        raise ValueError("Capacity task inventory changed")
+
+
 def capacity_check(deployment, workspace, identity):
     path = f"/api/workspaces/{workspace}/manual-tasks"
     parallel = 16
@@ -409,7 +416,8 @@ def capacity_check(deployment, workspace, identity):
     ids = {duplicates[0]["id"], *(item["id"] for item in unique)}
     assert len(ids) == 25
     reads, read_metrics = batch("GET", [None] * 96, 200)
-    assert all({item["id"] for item in response["items"]} == ids for response in reads)
+    for response in reads:
+        check_task_inventory(response, ids)
     fixture = str(UUID(workspace))
     assert sql(deployment, "SELECT count(*) FROM mission_task_events "
                            f"WHERE workspace_id='{fixture}' AND event_kind='manual_created'") == "25"
@@ -431,7 +439,7 @@ def replay_restored_capacity(target, workspace, request, expected_id, ids):
     if any(not 0 <= ms < math.inf for ms in timings):
         raise ValueError("Invalid restored replay timing")
     restored = api(target, "GET", path, 200, identity)
-    assert {task["id"] for task in restored["items"]} == ids
+    check_task_inventory(restored, ids)
     fixture = str(UUID(workspace))
     assert sql(target, "SELECT count(*) FROM mission_task_events "
                        f"WHERE workspace_id='{fixture}' AND event_kind='manual_created'") == "25"

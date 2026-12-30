@@ -29,7 +29,10 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
       if(ticket!==generation.current||context!==readContextVersion())return;
       if(next.schema_version!==1||next.historical_only!==true||next.current_run_id!==currentRunId||
          next.replay_available!==false||next.reproduction_available!==false||
-         !next.attempts.some(item=>item.id===currentRunId)||
+         next.attempts[0]?.id!==currentRunId||
+         next.attempts.some((item,index)=>!Number.isSafeInteger(item.version)||item.version<1||
+           (index>0&&item.state!=='paused')||
+           (item.resume_from_run_id??null)!==(next.attempts[index+1]?.id??null))||
          next.attempts.some(item=>!item.id||item.historical_only!==true||
            item.replay_available!==false||item.reproduction_available!==false)||
          new Set(next.attempts.map(item=>item.id)).size!==next.attempts.length){setError('Current Run changed. Refresh Run details first.');return;}
@@ -44,11 +47,20 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
     try {
       const next=await api.conversationRunHistoryEvents(workspaceId,conversationId,turnId,id,after);
       if(ticket===generation.current&&context===readContextVersion()){
-        if(next.historical_only!==true||next.run_id!==id||typeof next.history_complete!=='boolean'||
+        const attempt=history?.attempts.find(row=>row.id===id);
+        const last=next.items.at(-1);
+        if(!attempt||next.historical_only!==true||next.run_id!==id||typeof next.history_complete!=='boolean'||
           (next.next_cursor!==null&&!Number.isSafeInteger(next.next_cursor))||
           (next.next_cursor!==null&&next.next_cursor!==next.items[next.items.length-1]?.cursor)||
           next.items.some((event,i)=>!Number.isSafeInteger(event.cursor)||
+          !Number.isSafeInteger(event.run_version)||event.run_version<1||event.run_version>attempt.version||
+          (i>0&&event.run_version<=next.items[i-1].run_version)||
           event.run_id!==id||event.cursor<=(i?next.items[i-1].cursor:(after??0))))throw new Error('Run changed');
+        if(next.history_complete&&(!last||
+           (after===0&&(next.items[0].run_version!==1||next.items[0].state!=='queued'))||
+           next.items.some((event,i)=>i>0&&event.run_version!==next.items[i-1].run_version+1)||
+           (next.next_cursor===null&&(last.run_version!==attempt.version||last.state!==attempt.state))))
+          throw new Error('Attempt changed since history loaded');
         setPageStarts(starts);setStep(0);setPage(next);
       }
     } catch {if(ticket===generation.current&&context===readContextVersion()){setHistory(null);setError('Recorded events unavailable. Refresh Run history.');}}
