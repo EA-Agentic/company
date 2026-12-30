@@ -1,0 +1,31 @@
+{
+  "local": {
+    "source": {
+      "source_commit": "0b4333715cc234333c60bad79b79b5a2456aa718",
+      "source_tree": "8f53a139543a7bbb57c4c207926462f32682a1cd",
+      "index_sha256": "d9b4a65286ece4aaaacc6bcbca40d6199aee72699132c3f30794b52f7f5a8e5c",
+      "database": "isolated disposable SQLite fixture (local)",
+      "version": "SQLite bootstrap"
+    },
+    "entry_asset_sha256": {
+      "/": "d9b4a65286ece4aaaacc6bcbca40d6199aee72699132c3f30794b52f7f5a8e5c",
+      "/assets/index-BqlvGnGo.js": "010ecfe537f64e3a24cd2e4ad79570ce02d79123ddba3d0bd8f30e02ccf48cbf",
+      "/assets/index-DPckM4rK.css": "66a51dfe854535a8211bb5c0e162bf90f6a852da138de3ba8c75a67be874ef7a"
+    }
+  },
+  "secured": {
+    "source": {
+      "source_commit": "0b4333715cc234333c60bad79b79b5a2456aa718",
+      "source_tree": "8f53a139543a7bbb57c4c207926462f32682a1cd",
+      "index_sha256": "d9b4a65286ece4aaaacc6bcbca40d6199aee72699132c3f30794b52f7f5a8e5c",
+      "database": "isolated disposable SQLite fixture (oidc)",
+      "version": "SQLite bootstrap"
+    },
+    "entry_asset_sha256": {
+      "/": "d9b4a65286ece4aaaacc6bcbca40d6199aee72699132c3f30794b52f7f5a8e5c",
+      "/assets/index-BqlvGnGo.js": "010ecfe537f64e3a24cd2e4ad79570ce02d79123ddba3d0bd8f30e02ccf48cbf",
+      "/assets/index-DPckM4rK.css": "66a51dfe854535a8211bb5c0e162bf90f6a852da138de3ba8c75a67be874ef7a"
+    }
+  },
+  "web_lock_sha256": "e9c476636bdaa6e7facb8ee834675c964b717acc4df4edd2a3ba2fb4ce84914b"
+}

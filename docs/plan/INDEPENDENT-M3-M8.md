@@ -177,3 +177,7 @@ Codex Local should fetch merged develop in a separate worktree, record commit an
 ## Integrated Codex verification on a4ab417
 
 The [current verification packet](../acceptance/design-next/a4ab417/README.md) records 16 dependency-ready and 49 dependency-blocked cards. Restricted PostgreSQL roles and the two isolated capacity runs passed locally. The [frozen candidate's hosted checks](../acceptance/design-next/a4ab417/receipts/baseline-hosted.json) separately retain the registry failure before PostgreSQL testing and the sandbox blocker for CAP-03. Canonical card acceptance is unchanged.
+
+## Integrated Codex session retest on 0b43337
+
+The [retest packet](../acceptance/design-next/0b43337/README.md) records independent browser checks for roster scope, configuration sources and exact history plus scoped API, protocol and restricted PostgreSQL results. The 16 ready and 49 dependency-blocked dispositions are still separate from acceptance. Assistant content now withdraws after an account switch. The remaining shell identity defect is recorded under DSN-03-04 with exact source and screenshot evidence.

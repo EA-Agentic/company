@@ -1,0 +1,128 @@
+[
+  {
+    "theme": "light",
+    "status": "PASS",
+    "models": 67,
+    "catalogs": 67,
+    "capture": "configuration-sources-light.png",
+    "requests": [
+      {
+        "kind": null,
+        "continuation": false,
+        "rows": 64,
+        "fault": "workspace"
+      },
+      {
+        "kind": null,
+        "continuation": false,
+        "rows": 65,
+        "fault": "duplicate"
+      },
+      {
+        "kind": null,
+        "continuation": false,
+        "rows": 64,
+        "fault": "cursor"
+      },
+      {
+        "kind": null,
+        "continuation": false,
+        "rows": 64,
+        "fault": null
+      },
+      {
+        "kind": "model_contract",
+        "continuation": true,
+        "rows": 32,
+        "fault": "kind"
+      },
+      {
+        "kind": "model_contract",
+        "continuation": true,
+        "rows": 32,
+        "fault": null
+      },
+      {
+        "kind": "model_contract",
+        "continuation": true,
+        "rows": 3,
+        "fault": null
+      },
+      {
+        "kind": "mcp_catalog",
+        "continuation": true,
+        "rows": 32,
+        "fault": null
+      },
+      {
+        "kind": "mcp_catalog",
+        "continuation": true,
+        "rows": 3,
+        "fault": null
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "status": "PASS",
+    "models": 67,
+    "catalogs": 67,
+    "capture": "configuration-sources-dark.png",
+    "requests": [
+      {
+        "kind": null,
+        "continuation": false,
+        "rows": 64,
+        "fault": "workspace"
+      },
+      {
+        "kind": null,
+        "continuation": false,
+        "rows": 65,
+        "fault": "duplicate"
+      },
+      {
+        "kind": null,
+        "continuation": false,
+        "rows": 64,
+        "fault": "cursor"
+      },
+      {
+        "kind": null,
+        "continuation": false,
+        "rows": 64,
+        "fault": null
+      },
+      {
+        "kind": "model_contract",
+        "continuation": true,
+        "rows": 32,
+        "fault": "kind"
+      },
+      {
+        "kind": "model_contract",
+        "continuation": true,
+        "rows": 32,
+        "fault": null
+      },
+      {
+        "kind": "model_contract",
+        "continuation": true,
+        "rows": 3,
+        "fault": null
+      },
+      {
+        "kind": "mcp_catalog",
+        "continuation": true,
+        "rows": 32,
+        "fault": null
+      },
+      {
+        "kind": "mcp_catalog",
+        "continuation": true,
+        "rows": 3,
+        "fault": null
+      }
+    ]
+  }
+]

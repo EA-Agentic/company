@@ -1,0 +1,46 @@
+[
+  {
+    "path": "screenshots/identity-hidden-light-True-False.png",
+    "sha256": "0d27d7ca6ad3d5b7231fc2d996d85ba580d77529a277198e6ba6a63d6df59bb3"
+  },
+  {
+    "path": "screenshots/identity-shell-light.png",
+    "sha256": "faf48b50b90eac7897dac19424ff725029778d34048697d98a22a2c6f117284b"
+  },
+  {
+    "path": "screenshots/390x440-light-restored.png",
+    "sha256": "0da2248c527fd2ebc94a3b472fe34e823f333de3a5f0278f2df29340a4bdeed3"
+  },
+  {
+    "path": "screenshots/light-assistant-orca-save.png",
+    "sha256": "268495d90ead3b1a3f76950e16af82c8b270e28c549a2100c6c3a90d6624a5ed"
+  },
+  {
+    "path": "screenshots/identity-hidden-dark-True-False.png",
+    "sha256": "c3165ef63b9ff80699a0e5e28483ed53259a9e69cdc6f9f88165e0c6c3756e64"
+  },
+  {
+    "path": "screenshots/identity-shell-dark.png",
+    "sha256": "8a39cfdd8911ec2cc3ae1e8bd0d0edd3173f34dce43f1d007b9fa7e753256158"
+  },
+  {
+    "path": "screenshots/390x440-dark-restored.png",
+    "sha256": "3196340e8d6b9d8f07c34f5e762724ce339afb2f416611e03fdb9c7d9ac16445"
+  },
+  {
+    "path": "screenshots/dark-assistant-orca-save.png",
+    "sha256": "f1dcf84b5fd6518842fcc5924586db6fc1bf6926245f6421aec80973d23c5e07"
+  },
+  {
+    "path": "screenshots/native-400-light.png",
+    "sha256": "b8826b27b6284770505ccc710179e04af1bff1a573848b51ac2cb8b13ee7cb4d"
+  },
+  {
+    "path": "screenshots/native-400-dark.png",
+    "sha256": "1a3757686c6be251869894fad1a09d4ad9b6e37d90d56a6497da205a3286370d"
+  },
+  {
+    "path": "screenshots/manual-task-restored-390-light.png",
+    "sha256": "6bcdfdbeb0d33e78951f529a923c41708d1c73d428d7827b1614dcf19968d0ef"
+  }
+]
