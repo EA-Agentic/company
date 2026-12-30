@@ -70,11 +70,23 @@ export function matchesRelease(release:ConfigRelease, summary:ConfigReleaseSumma
 export function matchesActivation(result:RuntimeActivationPreview, release:ConfigRelease, workspace:string) {
   const p=result.preview;
   const skills=release.manifest.tree.entries.map(item=>item.revision).filter(ref=>ref.resource_kind==='skill');
-  return !!result.preview_sha256 && p.workspace_id===workspace && p.release_id===release.id &&
+  const last=result.last_applied_generation;
+  return (last==null || (Number.isSafeInteger(last) && last>0 && last<=p.generation &&
+      (last===p.generation)===(p.previous_release_id===release.id))) &&
+    !!result.preview_sha256 && p.workspace_id===workspace && p.release_id===release.id &&
     p.manifest_sha256===release.manifest_sha256 && Number.isSafeInteger(p.generation) && p.generation>=0 &&
     (p.generation===0?p.previous_release_id===null:!!p.previous_release_id) &&
     p.skills.length>0 && p.skills.length===skills.length && new Set(p.skills.map(step=>step.slug)).size===skills.length &&
     p.skills.every(step=>Number.isSafeInteger(step.generation) && step.generation>=0 &&
       step.before.workspace_id===workspace && step.before.resource_kind==='skill' && step.before.resource_id===step.slug &&
       !!step.after && equalReference(step.after,skills.find(ref=>ref.resource_id===step.slug)));
+}
+
+
+export function activationSummary(result:RuntimeActivationPreview) {
+  const {preview:p,last_applied_generation:last}=result;
+  const changed=p.skills.filter(step=>!equalReference(step.before,step.after)).length;
+  const same=p.previous_release_id===p.release_id;
+  const intent=same?(changed?'Reapply':'Already active'):last?'Restore':'Activate';
+  return {intent,changed,unchanged:p.skills.length-changed,noop:same&&changed===0};
 }

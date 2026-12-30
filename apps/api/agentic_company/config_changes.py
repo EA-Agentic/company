@@ -17,6 +17,7 @@ from agentic_company.config_repository import (
     replay_event, request_digest, require_workspace, tree_diff, verified_tree, write_actor,
     _ancestor_graph, _utc_timestamp,
 )
+from agentic_company.config_ownership import require_owners
 from agentic_company.security_models import WorkspaceMemberRow
 from agentic_company.version_control_models import ConfigCommentRow, WorkspaceConfigChangeRow, WorkspaceConfigReviewRow
 from agentic_company.workspace_invitations import principal_for
@@ -356,6 +357,8 @@ def register_config_change_routes(app: FastAPI, factory: sessionmaker):
             secured = request.app.state.security.enabled
             if secured and actor in change_contributors(session, row, candidate):
                 raise HTTPException(403, "Independent human reviewer required")
+            if payload.decision == "accepted":
+                require_owners(session, row, candidate, actor)
             decision = WorkspaceConfigReviewRow(change_id=row.id, workspace_id=wid, reviewer=actor,
                 authority="human_reviewer" if secured else "local_confirmation", decision=payload.decision,
                 note=_bounded_note(payload.note), preview_sha256=row.preview_sha256,
@@ -386,6 +389,7 @@ def register_config_change_routes(app: FastAPI, factory: sessionmaker):
                     or not _reviewer_live(session, security, review)
                     or security.enabled and review.reviewer in change_contributors(session, row, candidate)):
                 raise HTTPException(409, "Current independent review is unavailable")
+            require_owners(session, row, candidate, review.reviewer)
             target = branch_or_404(session, wid, row.target_name)
             from agentic_company.m7_evaluation_pipeline import require_evaluation_ready
             # An evaluated candidate stays bound even if the global policy is

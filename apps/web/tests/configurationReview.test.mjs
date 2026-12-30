@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {matchesActivation, matchesRelease} from '../src/configurationDraft.ts';
+import {activationSummary, matchesActivation, matchesRelease} from '../src/configurationDraft.ts';
 
 const after={schema_version:1,workspace_id:'w',resource_kind:'skill',resource_id:'editor',
   revision_number:2,revision_id:'two',content_sha256:'two-sha'};
@@ -24,4 +24,19 @@ test('activation must cover the exact skill set and generations',()=>{
   for(const delta of [{skills:[]},{skills:[step,step]},{generation:1},{release_id:'other'},
       {skills:[{...step,after:before}]},{skills:[{...step,before:{...before,workspace_id:'other'}}]}])
     assert.equal(check(delta),false);
+});
+
+test('distinguish restoration from reapplying a changed pointer and a no-op',()=>{
+  const step={slug:'editor',before,after,generation:4};
+  const preview={workspace_id:'w',release_id:'r',manifest_sha256:'hash',generation:3,previous_release_id:'old',skills:[step]};
+  const result={preview_sha256:'p',preview,last_applied_generation:1};
+  assert.ok(matchesActivation(result,release,'w'));
+  assert.equal(activationSummary(result).intent,'Restore');
+  for(const last of [0,3,4,1.5])
+    assert.equal(matchesActivation({...result,last_applied_generation:last},release,'w'),false);
+  preview.previous_release_id='r';
+  result.last_applied_generation=3;
+  assert.equal(activationSummary(result).intent,'Reapply');
+  step.before=after;
+  assert.equal(activationSummary(result).noop,true);
 });
