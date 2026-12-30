@@ -8,6 +8,8 @@ from sqlalchemy import select
 
 from agentic_company.agent_revision_codec import canonical_json
 from agentic_company.config_repository import Digest, Identifier, Initialize, digest, request_digest, write_actor
+from agentic_company.config_ownership import require_action
+from agentic_company.security import request_principal
 from agentic_company.config_releases import _release
 from agentic_company.db import ActiveSkillRow, AgentProfileRow, SkillRevisionRow
 from agentic_company.m7_improvement_changes import require_staged_skill_activation
@@ -56,7 +58,8 @@ def _preview(session, security, wid, rid, *, lock_agents=False):
             continue
         if kind != "skill":
             raise HTTPException(409, "This resource kind does not support runtime activation")
-        pointer = session.get(ActiveSkillRow, (wid, resource_id), populate_existing=True)
+        pointer = session.get(ActiveSkillRow, (wid, resource_id), populate_existing=True,
+                              with_for_update=lock_agents)
         old = session.get(SkillRevisionRow, pointer.revision_id) if pointer and pointer.revision_id else None
         new = session.get(SkillRevisionRow, ref["revision_id"])
         if (not old or old.slug != resource_id or old.workspace_id != wid or not new or
@@ -82,9 +85,18 @@ def register_activation_routes(app, factory):
     @app.get(base + "/activation-preview")
     def preview(wid: Identifier, rid: Identifier, request: Request, response: Response):
         response.headers["Cache-Control"] = "no-store"
+        require_action(wid, "activate", request_principal(request))
         with factory() as session:
             value = _preview(session, request.app.state.security, wid, rid)
-            return {"preview": value, "preview_sha256": digest(value)}
+            last = session.scalar(select(WorkspaceConfigActivationRow).where(
+                WorkspaceConfigActivationRow.workspace_id == wid,
+                WorkspaceConfigActivationRow.release_id == rid,
+                WorkspaceConfigActivationRow.generation <= value["generation"]
+            ).order_by(WorkspaceConfigActivationRow.generation.desc()).limit(1))
+            if last and _receipt(last)["preview"]["manifest_sha256"] != value["manifest_sha256"]:
+                raise HTTPException(409, "Prior activation manifest changed")
+            return {"preview": value, "preview_sha256": digest(value),
+                    "last_applied_generation": last.generation if last else None}
 
     @app.post(base + "/activate", status_code=201)
     def activate(wid: Identifier, rid: Identifier, payload: ActivateRelease, request: Request):
@@ -98,6 +110,7 @@ def register_activation_routes(app, factory):
                 if prior.actor != actor or prior.request_sha256 != sha:
                     raise HTTPException(409, "Activation request identity changed")
                 return _receipt(prior)
+            require_action(wid, "activate", actor)
             value = _preview(session, request.app.state.security, wid, rid, lock_agents=True)
             if payload.expected_preview_sha256 != digest(value):
                 raise HTTPException(409, "Runtime configuration changed; review the new preview")

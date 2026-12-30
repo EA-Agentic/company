@@ -779,6 +779,7 @@ export type ConfigReleaseSummary = {id:string;tag:string;manifest_sha256:string;
 export type ConfigReleaseArtifactRef = {artifact_id:string;content_sha256:string};
 export type ConfigRelease = {id:string;tag:string;manifest_sha256:string;manifest:{commit_id:string;commit_sha256:string;change_id:string;reviewer:string;review_authority:string;tree:ConfigTree;purpose:string;notes?:string;artifact_refs?:ConfigReleaseArtifactRef[]};runtime_activated:false;created_at:string};
 export type RuntimeActivationPreview = {
+  last_applied_generation?: number | null;
   preview_sha256: string;
   preview: {
     workspace_id: string; generation: number; release_id: string;

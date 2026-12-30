@@ -6,7 +6,7 @@ from test_model_connections import master_key  # noqa: F401
 from test_run_capabilities import bundle  # noqa: F401
 
 
-def test_admin_model_contract_can_be_pinned_without_a_connection(bundle):
+def test_admin_model_contract_can_be_pinned_without_a_connection(bundle, monkeypatch):
     client, wid = bundle["client"], bundle["wid"]
     repo = f"/api/workspaces/{wid}/version-control"
     candidates = client.get(repo + "/contract-candidates")
@@ -51,6 +51,14 @@ def test_admin_model_contract_can_be_pinned_without_a_connection(bundle):
     payload = {"request_id": str(uuid4()), "expected_version": change["version"],
         "expected_preview_sha256": change["preview_sha256"], "body": "Please verify the contract version.",
         "expected_candidate_tree_sha256": change["candidate_tree_sha256"]}
+    from agentic_company.config_ownership import SETTING
+    import json
+    with monkeypatch.context() as settings:
+        settings.setenv(SETTING, json.dumps({wid: {"model_contract/*": ["independent"]}}))
+        decision = {key: value for key, value in payload.items() if key != "body"}
+        decision.update(decision="accepted", note="Review exact revision")
+        denied = client.post(url.removesuffix("/comments") + "/review", json=decision)
+        assert denied.status_code == 403 and "resource owner" in denied.text
     assert client.post(url, json={**payload, "task_id": str(uuid4())}).status_code == 404
     assert client.post(url, json={**payload, "expected_version": 9}).status_code == 409
     posted = client.post(url, json=payload).raise_for_status().json()

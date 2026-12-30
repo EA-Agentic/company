@@ -31,3 +31,17 @@ This batch does not add a general policy editor, a production activation mechani
 Keep the [0b43337 observations](../acceptance/design-next/0b43337/shell-identity-finding.md) as historical evidence. Repeat the two-account case on the final integrated tree. Do not copy the old probe's expectation of visible stale labels. On shared access, viewer change and 403 or 404 for the original workspace, check that the old account name, workspace names, command menu, project shortcuts and transcript are absent in the DOM and accessibility tree after the identity mismatch. Check the browser title. Try a failed retry, an overlapping retry, return to the original account and reload explicitly as the new account. Only a fresh directory may reappear. Verify the prior workspace still returns 403 to the new account.
 
 Separately exercise expired-session recovery. Keep the dialog visible and the underlying workspace out of view when reauthentication returns another account. Returning as the original account must preserve the unsaved Task and uncertain request identity. Run the existing 22 manual scenarios and the 28 Assistant profiles. Record both themes, keyboard and Orca. Keep human decisions and sandbox limitations explicit. Include these results in the single integrated report.
+
+## M5 operator restrictions and runtime restoration
+
+Optional server setting `AGENTIC_COMPANY_CONFIG_APPROVALS` is a JSON object keyed by canonical Workspace UUID. Omit the variable to retain existing authorization. Configure identical values on every API process outside the configuration repository and roll out consistently before enabling writes. Never include credentials. Example with synthetic principal IDs:
+
+```json
+{"12345678-1234-4123-8123-123456789abc":{"skill/*":["reviewer-a","reviewer-b"],"skill/editor":["reviewer-b"],"publish":["publisher-c"],"sandbox":["admin-d"],"staging":["admin-e"],"activate":["admin-e"]}}
+```
+
+Resource keys use the native resource kind and exact resource ID or a whole-kind wildcard. Use the actual authenticated principal IDs. Matching rules intersect across changed paths, including deletions. A single independent reviewer must satisfy all applicable lists. Split changes with no common reviewer. Existing role, contributor, project and evaluation rules remain in force. Local confirmation cannot satisfy configured owner rules. Malformed configuration blocks policy checks. Absent keys impose no additional restrictions.
+
+The publisher list is checked at publication and again when a release is selected or activated. Removing a publisher may prevent future rollback to their release. Selection and activation lists limit the respective operations. These restrictions do not grant roles, change existing Runs or revoke active pointers. Restore the last reviewed server setting to undo a policy configuration change.
+
+In a disposable secured workspace test accepted, denied and removed owners, changed rules between review and merge, publisher removal before activation, unauthorized channel selection and restoration with the latest allowed release. Check current Skill digests, prior applied generation, repeated no-op and independent pointer drift. Preview again after a concurrent pointer update. Verify no partial activation and unchanged historical Run pins. Browser inspection is still required. Keep production and original credentials untouched.

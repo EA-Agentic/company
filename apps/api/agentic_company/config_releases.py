@@ -13,7 +13,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import and_, or_, select
 
 from agentic_company.agent_revision_codec import canonical_json
-from agentic_company.config_changes import get_change, _reviewer_live, change_contributors
+from agentic_company.config_ownership import require_action, require_owners
+from agentic_company.config_changes import _candidate, get_change, _reviewer_live, change_contributors
 from agentic_company.config_repository import (
     Initialize, Identifier, Digest, branch_or_404, get_commit, read_tree,
     request_digest, write_actor, require_workspace, replay_event, require_head,
@@ -145,6 +146,7 @@ def _review(session, security, change, commit):
         or not _reviewer_live(session, security, review)
         or security.enabled and review.reviewer in change_contributors(session, change)):
         raise HTTPException(409, "Current reviewed protected merge required")
+    require_owners(session, change, _candidate(session, change), review.reviewer)
     return review
 
 
@@ -189,6 +191,7 @@ def _release(session, wid, rid, security=None, *, historical=False):
     if security is not None:
         change = get_change(session, wid, row.change_id)
         review = _review(session, security, change, commit)
+        require_action(wid, "publish", row.actor)
         from agentic_company.m7_evaluation_pipeline import require_evaluation_ready
         require_evaluation_ready(session, security, change)
         if (value["reviewer"] != review.reviewer or value["review_authority"] != review.authority
@@ -348,6 +351,7 @@ def register_release_routes(app: FastAPI, factory):
                 if prior.actor != actor or prior.request_sha256 != sha:
                     raise HTTPException(409, "Release request identity changed")
                 return _release_view(*_release(session, wid, prior.id))
+            require_action(wid, "publish", actor)
             main = branch_or_404(session, wid, "main")
             commit = get_commit(session, wid, payload.commit_id)
             if not main.protected or main.head_commit_id != commit.id or commit.commit_sha256 != payload.expected_commit_sha256:
@@ -396,6 +400,7 @@ def register_release_routes(app: FastAPI, factory):
                 if prior.actor != actor or prior.request_sha256 != sha:
                     raise HTTPException(409, "Channel request identity changed")
                 return _event_view(prior)
+            require_action(wid, channel, actor)
             current = _current_channel(session, wid, channel)
             generation = current.generation if current else 0
             if generation != payload.expected_generation:

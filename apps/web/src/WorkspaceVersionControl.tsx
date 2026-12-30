@@ -7,7 +7,7 @@ import { UiButton, UiPanel } from './ui/Primitives';
 import './ResourceHistory.css';
 import ConfigurationDiscussion from './ConfigurationDiscussion';
 import NativeEvaluationPanel from './NativeEvaluationPanel';
-import { matchesActivation, matchesRelease, adoptTargetRevision, changedConfigurationCount, exactConfigurationReference as exactRef, previewMatchesBranch } from './configurationDraft';
+import { activationSummary, matchesActivation, matchesRelease, adoptTargetRevision, changedConfigurationCount, exactConfigurationReference as exactRef, previewMatchesBranch } from './configurationDraft';
 
 function requestId() {
   const b=crypto.getRandomValues(new Uint8Array(16)); b[6]=(b[6]&15)|64; b[8]=(b[8]&63)|128;
@@ -105,6 +105,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
   const draftChanges=changedConfigurationCount(draft,commit?.tree.entries.map(x=>x.revision)??[]);
   const validPreview=preview&&branch&&previewMatchesBranch(preview,branch,target);
   const writeDisabled=busy||needsRefresh;
+  const transition=runtime?activationSummary(runtime):null;
   const alive=(ticket:number,ctx:number)=>ticket===sequence.current&&ctx===readContextVersion();
   function clear(){setGit(null);setProof('');sequence.current++;locked.current=false;setBusy(false);setNeedsRefresh(false);setBranches([]);setLoaded(false);setInitialized(false);setBranch(null);setEvents([]);setEventBefore(null);setCommit(null);setDraft([]);setUnavailableHead(false);setReplacementConfirmed(false);setResources([]);setResource('');setVersions([]);setRevision('');setPreview(null);setChanges([]);setChangeBefore(null);setDetail(null);setMessage('');setReason('');setNote('');setNewName('');setNotice('');setError('');setCandidates([]);setCandidateId('');setContinuations({});setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');setPortable('');setImportPreview(null);setReleases([]);setReleasesLoaded(false);setRelease(null);setRuntime(null);setSelection(null);setTag('');setReleaseNotes('');setArtifactRefs([]);setArtifactId('');setArtifactDigest('');}
   async function action(fn:(current:()=>boolean)=>Promise<void>, mutation=false) {
@@ -390,13 +391,19 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
             setRuntime(result);
           }
         })}>Preview workspace activation</UiButton>
-        {runtime?.preview.release_id === release.id && <>
+        {runtime?.preview.release_id === release.id && transition && <>
+          <p role="status"><strong>{transition.intent} · <bdi>{release.tag}</bdi></strong> · {transition.changed} changed · {transition.unchanged} unchanged</p>
+          {runtime.last_applied_generation!=null&&<p>Last applied at generation {runtime.last_applied_generation}.</p>}
           <p>Generation {runtime.preview.generation} · Previous release <code>{runtime.preview.previous_release_id??'None'}</code></p>
           <p>Reviewed preview <code>{runtime.preview_sha256}</code></p>
           <ul>{runtime.preview.skills.map(step => <li key={step.slug}>
-            {step.slug} · v{step.before.revision_number} → v{step.after.revision_number}
+            <bdi>{step.slug}</bdi> · v{step.before.revision_number} → v{step.after.revision_number}
+            <details><summary>Inspect Skill revision digests</summary>
+              <p>Current <code>{step.before.content_sha256}</code></p>
+              <p>Target <code>{step.after.content_sha256}</code></p>
+            </details>
           </li>)}</ul>
-          <UiButton disabled={writeDisabled} onClick={() => void action(async current => {
+          <UiButton disabled={writeDisabled||transition.noop} onClick={() => void action(async current => {
             const preview = runtime.preview_sha256, id=requestId();
             setRuntime(null);
             const receipt = await api.configActivateRuntime(workspaceId, release.id, {
