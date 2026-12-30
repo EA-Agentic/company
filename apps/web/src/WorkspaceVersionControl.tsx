@@ -1,13 +1,13 @@
 import { GuidedTextarea } from './ui/GuidedTextarea';
 import { useEffect, useRef, useState } from 'react';
-import { api, ApiError, type ConfigBranch, type PublishedContract, type ContractCandidate, type ContractKind, type ConfigChange, type ConfigChangeDetail, type ConfigCommit, type ConfigDelta, type ConfigEvent, type ConfigPreview, type ResourceRevisionRef, type ConfigPortableManifest, type ConfigImportPreview, type ConfigReleaseSummary, type ConfigRelease, type ConfigReleaseArtifactRef, type ConfigChannel, type RuntimeActivationPreview } from './api';
+import { api, ApiError, type ConfigBranch, type PublishedContract, type ContractCandidate, type ContractKind, type ConfigChange, type ConfigChangeDetail, type ConfigCommit, type ConfigDelta, type ConfigEvent, type ConfigPreview, type ResourceRevisionRef, type ConfigPortableManifest, type ConfigGitPreview, type ConfigImportPreview, type ConfigReleaseSummary, type ConfigRelease, type ConfigReleaseArtifactRef, type ConfigChannel, type RuntimeActivationPreview } from './api';
 import { useAccess } from './Access';
 import { readContextVersion } from './pendingReads';
 import { UiButton, UiPanel } from './ui/Primitives';
 import './ResourceHistory.css';
 import ConfigurationDiscussion from './ConfigurationDiscussion';
 import NativeEvaluationPanel from './NativeEvaluationPanel';
-import { adoptTargetRevision, changedConfigurationCount, exactConfigurationReference as exactRef, previewMatchesBranch } from './configurationDraft';
+import { matchesActivation, matchesRelease, adoptTargetRevision, changedConfigurationCount, exactConfigurationReference as exactRef, previewMatchesBranch } from './configurationDraft';
 
 function requestId() {
   const b=crypto.getRandomValues(new Uint8Array(16)); b[6]=(b[6]&15)|64; b[8]=(b[8]&63)|128;
@@ -90,6 +90,8 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
   const candidate=candidates.find(item=>item.review.revision.revision_id===candidateId);
   const [contracts,setContracts]=useState<NonNullable<Awaited<ReturnType<typeof api.configExtendedResources>>['tool_contract_reviews']>>([]);
   const [extra,setExtra]=useState<ResourceRevisionRef[]>([]),[extraId,setExtraId]=useState('');
+  const [olderReleases,setOlderReleases]=useState(false);
+  const [proof,setProof]=useState(''), [git,setGit]=useState<ConfigGitPreview|null>(null);
   const [portable,setPortable]=useState(''),[importPreview,setImportPreview]=useState<ConfigImportPreview|null>(null);
   const [releases,setReleases]=useState<ConfigReleaseSummary[]>([]),[release,setRelease]=useState<ConfigRelease|null>(null),[tag,setTag]=useState(''),[releaseNotes,setReleaseNotes]=useState('');
   const [artifactRefs,setArtifactRefs]=useState<ConfigReleaseArtifactRef[]>([]),[artifactId,setArtifactId]=useState(''),[artifactDigest,setArtifactDigest]=useState('');
@@ -104,7 +106,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
   const validPreview=preview&&branch&&previewMatchesBranch(preview,branch,target);
   const writeDisabled=busy||needsRefresh;
   const alive=(ticket:number,ctx:number)=>ticket===sequence.current&&ctx===readContextVersion();
-  function clear(){sequence.current++;locked.current=false;setBusy(false);setNeedsRefresh(false);setBranches([]);setLoaded(false);setInitialized(false);setBranch(null);setEvents([]);setEventBefore(null);setCommit(null);setDraft([]);setUnavailableHead(false);setReplacementConfirmed(false);setResources([]);setResource('');setVersions([]);setRevision('');setPreview(null);setChanges([]);setChangeBefore(null);setDetail(null);setMessage('');setReason('');setNote('');setNewName('');setNotice('');setError('');setCandidates([]);setCandidateId('');setContinuations({});setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');setPortable('');setImportPreview(null);setReleases([]);setReleasesLoaded(false);setRelease(null);setRuntime(null);setSelection(null);setTag('');setReleaseNotes('');setArtifactRefs([]);setArtifactId('');setArtifactDigest('');}
+  function clear(){setGit(null);setProof('');sequence.current++;locked.current=false;setBusy(false);setNeedsRefresh(false);setBranches([]);setLoaded(false);setInitialized(false);setBranch(null);setEvents([]);setEventBefore(null);setCommit(null);setDraft([]);setUnavailableHead(false);setReplacementConfirmed(false);setResources([]);setResource('');setVersions([]);setRevision('');setPreview(null);setChanges([]);setChangeBefore(null);setDetail(null);setMessage('');setReason('');setNote('');setNewName('');setNotice('');setError('');setCandidates([]);setCandidateId('');setContinuations({});setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');setPortable('');setImportPreview(null);setReleases([]);setReleasesLoaded(false);setRelease(null);setRuntime(null);setSelection(null);setTag('');setReleaseNotes('');setArtifactRefs([]);setArtifactId('');setArtifactDigest('');}
   async function action(fn:(current:()=>boolean)=>Promise<void>, mutation=false) {
     if(locked.current)return;
     if(mutation&&needsRefresh){setError('Refresh and inspect the current recorded state before another change.');return;}
@@ -115,7 +117,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
       if(current()){
         if(e instanceof ApiError&&(e.status===403||e.status===404)){clear();setError('Configuration access or resource is unavailable. Refresh to check access.');}
         else {
-          if(mutation){setNeedsRefresh(true);setPreview(null);setImportPreview(null);setRuntime(null);setSelection(null);setDetail(null);}
+          if(mutation){setGit(null);setNeedsRefresh(true);setPreview(null);setImportPreview(null);setRuntime(null);setSelection(null);setDetail(null);}
           setError((e instanceof Error?e.message:'Request failed')+(mutation?' — Refresh before submitting another change.':''));
         }
       }
@@ -138,6 +140,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
     }
     if(!current())return;
     if(page.branch.name!==selected||(head&&(head.id!==page.branch.head_commit_id||head.tree.workspace_id!==workspaceId)))throw Error('Branch scope changed');
+    setGit(null);setProof('');setPortable('');
     setName(selected);setBranch(page.branch);setEvents(page.items);setEventBefore(page.next_before);setCommit(head);setUnavailableHead(unavailable);setReplacementConfirmed(false);setDraft(head?.tree.entries.map(x=>exactRef(x.revision))??[]);setMessage('');setPreview(null);setVersions([]);setRevision('');setTarget(selected==='main'?'': 'main');setImportPreview(null);setDetail(null);setReason('');setNote('');setCandidates([]);setCandidateId('');setContinuations({});setPublished([]);setCompareId('');setMoreHistory(false);setContracts([]);setExtra([]);setExtraId('');
   }
   useEffect(()=>{clear();void action(c=>refresh(c,'main'));const invalidate=()=>clear();window.addEventListener('agentic_company:permissions-refresh',invalidate);window.addEventListener('agentic_company:session-expired',invalidate);return()=>{sequence.current++;window.removeEventListener('agentic_company:permissions-refresh',invalidate);window.removeEventListener('agentic_company:session-expired',invalidate);};},[workspaceId]);
@@ -299,6 +302,35 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
       {commit&&<UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configPortable(workspaceId,commit.id);if(c()){setPortable(JSON.stringify(p.manifest,null,2));setImportPreview(null);}})}>Export reference manifest</UiButton>}
       <label>Manifest JSON<textarea dir="ltr" spellCheck={false} maxLength={262144} rows={6} value={portable} disabled={busy} onChange={e=>{setPortable(e.target.value);setImportPreview(null);}}/></label>
       {editable&&!branch.protected&&<><UiButton disabled={busy||unavailableHead||!portable.trim()} onClick={()=>void action(async c=>{const p=await api.configImportPreview(workspaceId,branch.name,JSON.parse(portable) as ConfigPortableManifest);if(c())setImportPreview(p);})}>Preview import</UiButton>{importPreview&&<><Delta items={importPreview.changes}/><UiButton disabled={writeDisabled||draftChanges>0||message.trim().length<3||!importPreview.changes.length||importPreview.protected||importPreview.generation!==branch.generation||importPreview.head_commit_id!==branch.head_commit_id} onClick={()=>mutate(()=>api.configImport(workspaceId,branch.name,{request_id:requestId(),manifest:JSON.parse(portable) as ConfigPortableManifest,expected_manifest_sha256:importPreview.manifest_sha256,expected_generation:importPreview.generation,expected_head:importPreview.head_commit_id,message}))}>Commit previewed import</UiButton></>}</>}
+      {editable&&!branch.protected&&<details>
+        <summary>Import a Git configuration proof</summary>
+        <p>Use a dedicated configuration branch. This verifies Git object identity only. It cannot verify the signer, push changes or activate a release.</p>
+        <label>Git proof JSON<textarea dir="ltr" spellCheck={false} rows={5} maxLength={1048576}
+          value={proof} disabled={busy} onChange={event=>{setProof(event.target.value);setGit(null);}}/></label>
+        <UiButton disabled={busy||!proof.trim()||unavailableHead||draftChanges>0} onClick={()=>void action(async current=>{
+          setGit(null);
+          const input=JSON.parse(proof);
+          const result=await api.configGitPreview(workspaceId,branch.name,input);
+          if(!current())return;
+          const source=result.git_source;
+          if(result.runtime_activated!==false||result.protected||result.generation!==branch.generation||
+            result.head_commit_id!==branch.head_commit_id||!result.proof_sha256||
+            source.verification!=='git_object_identity_only'||source.object_format!==input.object_format||
+            source.commit_sha!==input.commit_sha||source.tree_sha!==input.tree_sha||source.blob_sha!==input.blob_sha||
+            source.manifest_sha256!==result.manifest_sha256)throw Error('Git proof or branch changed. Refresh and review again.');
+          setGit(result);
+        })}>Preview Git import</UiButton>
+        {git&&<>
+          <p>Import into <bdi>{branch.name}</bdi> · generation {git.generation}</p>
+          <p>Commit <code>{git.git_source.commit_sha}</code></p><p>Path <code>{git.git_source.path}</code></p>
+          <p>Manifest <code>{git.manifest_sha256}</code></p><Delta items={git.changes}/>
+          <p>Use a commit message of 3 to 150 characters in the branch editor.</p>
+          <UiButton disabled={writeDisabled||draftChanges>0||message.trim().length<3||message.length>150||!git.changes.length}
+            onClick={()=>mutate(()=>api.configGitImport(workspaceId,branch.name,{request_id:requestId(),
+              proof:JSON.parse(proof),expected_proof_sha256:git.proof_sha256,expected_generation:git.generation,
+              expected_head:git.head_commit_id,message}))}>Commit reviewed Git import</UiButton>
+        </>}
+      </details>}
       <h4>Branch history</h4><ul className="resource-history-list">{events.map(e=><li key={e.id}>#{e.generation} {e.kind} · {e.head_commit_id??'Empty'}</li>)}</ul>
       {eventBefore!==null&&<UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configHistory(workspaceId,name,eventBefore);if(c()){if(p.branch.generation!==branch.generation)throw Error('Branch changed; refresh');setEvents(old=>[...old,...p.items]);setEventBefore(p.next_before);}})}>Older events</UiButton>}
       <div className="resource-history-controls"><label>Merge target<select value={target} disabled={busy} onChange={e=>{setTarget(e.target.value);setPreview(null);}}><option value="">Select</option>{branches.filter(b=>b.name!==name).map(b=><option key={b.name} value={b.name}>{b.name}</option>)}</select></label><UiButton disabled={busy||unavailableHead||draftChanges>0||!target||!branch.head_commit_id} onClick={()=>void action(async c=>{const p=await api.configPreview(workspaceId,name,target);if(c())setPreview(p);})}>Preview merge</UiButton></div>
@@ -314,7 +346,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
         </div>)}
       </section>}<Delta items={preview.changes}/>{editable&&draftChanges===0&&preview.candidate_tree&&!preview.conflicts.length&&!preview.blocker&&<><label>Review request reason<GuidedTextarea minimum={10} dir="auto" value={reason} maxLength={1000} disabled={busy} onChange={e=>setReason(e.target.value)}/></label><UiButton disabled={writeDisabled||reason.trim().length<10} onClick={()=>mutate(()=>api.configOpenChange(workspaceId,{request_id:requestId(),source:preview.source.name,target:preview.target.name,expected_preview_sha256:preview.preview_sha256,reason}))}>Open exact change request</UiButton></>}</>}
       </>}
-      <h4>Change requests</h4>{!changes.length&&<p>No change requests recorded.</p>}<ul className="resource-history-list">{changes.map(ch=><li key={ch.id} data-stale={ch.stale}><strong><bdi>{ch.source}</bdi> → <bdi>{ch.target}</bdi></strong> · {ch.state}{ch.stale?' · stale':''}<UiButton disabled={busy} onClick={()=>void action(async c=>{const d=await api.configChangeDetail(workspaceId,ch.id);if(c()){setDetail(d);setNote('');setArtifactRefs([]);setArtifactId('');setArtifactDigest('');setTag('');setReleaseNotes('');}})}>Inspect exact candidate</UiButton></li>)}</ul>
+      <h4>Change requests</h4>{!changes.length&&<p>No change requests recorded.</p>}<ul className="resource-history-list">{changes.map(ch=><li key={ch.id} data-stale={ch.stale}><strong><bdi>{ch.source}</bdi> → <bdi>{ch.target}</bdi></strong> · {ch.state}{ch.stale?' · stale':''}<UiButton disabled={busy} onClick={()=>void action(async c=>{setDetail(null);const d=await api.configChangeDetail(workspaceId,ch.id);if(c()){if(d.id!==ch.id||d.preview_sha256!==ch.preview_sha256||d.candidate_tree_sha256!==ch.candidate_tree_sha256||d.candidate_tree.workspace_id!==workspaceId||d.activated!==false)throw Error('Candidate changed. Refresh changes.');setDetail(d);setNote('');setArtifactRefs([]);setArtifactId('');setArtifactDigest('');setTag('');setReleaseNotes('');}})}>Inspect exact candidate</UiButton></li>)}</ul>
       {changeBefore&&<UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configChanges(workspaceId,changeBefore);if(c()){setChanges(old=>[...old,...p.items]);setChangeBefore(p.next_before);}})}>Older changes</UiButton>}
       {detail&&<><h4>{detail.source} → {detail.target}</h4><p>{detail.reason} · {detail.state}{detail.stale?' · stale':''}</p>{detail.stale&&<p role="status">The source or target moved. Preview a new change request for the current revisions.</p>}<code>{detail.candidate_tree_sha256}</code><Delta items={detail.changes}/>{detail.review&&<p>{detail.review.decision} ({detail.review.authority}): {detail.review.note}</p>}
       <ConfigurationDiscussion key={[workspaceId,detail.id,detail.preview_sha256,detail.version].join(':')}
@@ -329,10 +361,17 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
         <UiButton disabled={busy||!artifactReady} onClick={()=>{setArtifactRefs(old=>[...old,{artifact_id:artifactId.trim(),content_sha256:artifactDigest.trim()}]);setArtifactId('');setArtifactDigest('');}}>Add artifact reference</UiButton></div>
         <ul className="resource-history-list">{artifactRefs.map(ref=><li key={ref.artifact_id}>Artifact {ref.artifact_id}<code>{ref.content_sha256}</code><UiButton disabled={busy} onClick={()=>setArtifactRefs(old=>old.filter(item=>item.artifact_id!==ref.artifact_id))}>Remove artifact</UiButton></li>)}</ul>
       </details><UiButton disabled={writeDisabled||!tag.trim()} onClick={()=>void action(async c=>{const p=await api.configPublish(workspaceId,{request_id:requestId(),tag:tag.trim(),change_id:detail.id,commit_id:commit.id,expected_commit_sha256:commit.commit_sha256,...(releaseNotes.trim()?{notes:releaseNotes}:{}),...(artifactRefs.length?{artifact_refs:artifactRefs}:{})});if(c()){setRelease(p);setRuntime(null);setSelection(null);setNotice('Release candidate recorded. No deployment.');}},true)}>Publish exact reviewed release</UiButton></>}
-      <UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configReleases(workspaceId);if(c()){setReleases(p.items);setReleasesLoaded(true);if(p.truncated)setNotice('Release list is bounded.');}})}>Load releases</UiButton>
+      <UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configReleases(workspaceId);if(c()){setReleases(p.items);setReleasesLoaded(true);setOlderReleases(p.truncated);}})}>Load releases</UiButton>
+      {releasesLoaded&&olderReleases&&releases.length>0&&<UiButton disabled={busy} onClick={()=>void action(async current=>{
+        const page=await api.configReleases(workspaceId,releases[releases.length-1].id);
+        if(!current())return;
+        const combined=[...releases,...page.items];
+        if(!page.items.length||new Set(combined.map(row=>row.id)).size!==combined.length)throw Error('Release list changed. Reload releases.');
+        setReleases(combined);setOlderReleases(page.truncated);
+      })}>Older releases</UiButton>}
       {releasesLoaded&&!releases.length&&<p>No reviewed releases yet.</p>}
-      <ul className="resource-history-list">{releases.map(r=><li key={r.id}><strong dir="auto">{r.tag}</strong> · <code dir="ltr">{r.manifest_sha256.slice(0,12)}</code><UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configRelease(workspaceId,r.id);if(c()){setRelease(p);setRuntime(null);setSelection(null);}})}>Inspect release</UiButton></li>)}</ul>
-      {release&&<><p>{release.tag} · {release.manifest.review_authority} · {release.manifest.purpose}</p><code>{release.manifest_sha256}</code>{release.manifest.notes&&<section aria-label="Release notes"><h5>Release notes</h5><p className="configuration-release-notes">{release.manifest.notes}</p></section>}{release.manifest.artifact_refs?.length ? <section aria-label="Pinned release artifacts"><h5>Pinned release artifacts</h5><ul className="resource-history-list">{release.manifest.artifact_refs.map(ref=><li key={ref.artifact_id}>Artifact {ref.artifact_id}<code>{ref.content_sha256}</code></li>)}</ul></section>:null}<ReleaseContents release={release}/><label>Validation channel<select value={channel} disabled={busy} onChange={e=>{setChannel(e.target.value as 'sandbox'|'staging');setSelection(null);}}><option value="sandbox">Sandbox</option><option value="staging">Staging</option></select></label><UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configChannel(workspaceId,channel);if(c())setSelection(p);})}>Read current selection</UiButton>{selection&&<><p>Generation {selection.generation} · {selection.release_id??'No selection'}</p>{manage&&!archived&&<UiButton disabled={writeDisabled||selection.release_id===release.id||selection.channel!==channel} onClick={()=>void action(async c=>{const p=await api.configSelectChannel(workspaceId,channel,{request_id:requestId(),release_id:release.id,manifest_sha256:release.manifest_sha256,expected_generation:selection.generation});if(c()){setSelection(p);setNotice('Validation selection recorded. No runtime change.');}},true)}>Select / restore candidate (no runtime activation)</UiButton>}</>}</>}
+      <ul className="resource-history-list">{releases.map(r=><li key={r.id}><strong dir="auto">{r.tag}</strong> · <code dir="ltr">{r.manifest_sha256.slice(0,12)}</code><UiButton disabled={busy} onClick={()=>void action(async c=>{setRelease(null);setRuntime(null);setSelection(null);const p=await api.configRelease(workspaceId,r.id);if(c()){if(!matchesRelease(p,r,workspaceId))throw Error('Release identity changed. Reload releases.');setRelease(p);}})}>Inspect release</UiButton></li>)}</ul>
+      {release&&<><p>{release.tag} · {release.manifest.review_authority} · {release.manifest.purpose}</p><code>{release.manifest_sha256}</code>{release.manifest.notes&&<section aria-label="Release notes"><h5>Release notes</h5><p className="configuration-release-notes">{release.manifest.notes}</p></section>}{release.manifest.artifact_refs?.length ? <section aria-label="Pinned release artifacts"><h5>Pinned release artifacts</h5><ul className="resource-history-list">{release.manifest.artifact_refs.map(ref=><li key={ref.artifact_id}>Artifact {ref.artifact_id}<code>{ref.content_sha256}</code></li>)}</ul></section>:null}<ReleaseContents release={release}/><label>Validation channel<select value={channel} disabled={busy} onChange={e=>{setChannel(e.target.value as 'sandbox'|'staging');setSelection(null);}}><option value="sandbox">Sandbox</option><option value="staging">Staging</option></select></label><UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configChannel(workspaceId,channel);if(c()){if(p.channel!==channel||p.runtime_activated!==false||!Number.isSafeInteger(p.generation)||p.generation<0)throw Error('Channel selection changed.');setSelection(p);}})}>Read current selection</UiButton>{selection&&<><p>Generation {selection.generation} · {selection.release_id??'No selection'}</p>{manage&&!archived&&<UiButton disabled={writeDisabled||selection.release_id===release.id||selection.channel!==channel} onClick={()=>void action(async c=>{const p=await api.configSelectChannel(workspaceId,channel,{request_id:requestId(),release_id:release.id,manifest_sha256:release.manifest_sha256,expected_generation:selection.generation});if(c()){if(p.channel!==channel||p.runtime_activated!==false||p.generation!==selection.generation+1||p.release_id!==release.id)throw Error('Reload the selection to verify the recorded result.');setSelection(p);setNotice('Validation selection recorded. No runtime change.');}},true)}>Select / restore candidate (no runtime activation)</UiButton>}</>}</>}
       {release && manage && !archived && <section aria-label="Workspace runtime">
         <h4>Workspace runtime</h4>
         <p>Review the advisory Skill revisions used by agents in this workspace. To restore an earlier release, inspect its tag and review the changes.</p>
@@ -340,21 +379,27 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
           setRuntime(null);
           const result = await api.configRuntimePreview(workspaceId, release.id);
           if (current()) {
-            if(result.preview.workspace_id!==workspaceId||result.preview.release_id!==release.id||result.preview.manifest_sha256!==release.manifest_sha256)throw Error('Runtime preview scope changed.');
+            if(!matchesActivation(result,release,workspaceId))throw Error('Runtime preview scope changed.');
             setRuntime(result);
           }
         })}>Preview workspace activation</UiButton>
         {runtime?.preview.release_id === release.id && <>
+          <p>Generation {runtime.preview.generation} · Previous release <code>{runtime.preview.previous_release_id??'None'}</code></p>
+          <p>Reviewed preview <code>{runtime.preview_sha256}</code></p>
           <ul>{runtime.preview.skills.map(step => <li key={step.slug}>
             {step.slug} · v{step.before.revision_number} → v{step.after.revision_number}
           </li>)}</ul>
           <UiButton disabled={writeDisabled} onClick={() => void action(async current => {
-            const preview = runtime.preview_sha256;
+            const preview = runtime.preview_sha256, id=requestId();
             setRuntime(null);
             const receipt = await api.configActivateRuntime(workspaceId, release.id, {
-              request_id: requestId(), expected_preview_sha256: preview, confirm_workspace_activation: true,
+              request_id: id, expected_preview_sha256: preview, confirm_workspace_activation: true,
             });
-            if (current()) setNotice(`Workspace runtime generation ${receipt.generation} recorded for ${release.tag}.`);
+            if(!current())return;
+            if(receipt.request_id!==id||receipt.release_id!==release.id||receipt.preview_sha256!==preview||
+                receipt.generation!==runtime.preview.generation+1||!matchesActivation(receipt,release,workspaceId))
+              throw Error('Activation response could not be verified. Reload the current state before retrying.');
+            setNotice(`Workspace runtime generation ${receipt.generation} recorded for ${release.tag}.`);
           }, true)}>Apply reviewed Skill revisions to workspace</UiButton>
         </>}
       </section>}
