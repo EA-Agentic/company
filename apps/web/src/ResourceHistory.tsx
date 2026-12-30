@@ -14,7 +14,8 @@ function display(value: unknown): string {
   return typeof value === 'string' ? value : JSON.stringify(value, null, 2) ?? 'Unavailable';
 }
 function belongs(ref: ResourceRevisionRef, props: Props) {
-  return ref.workspace_id === props.workspaceId && ref.resource_id === props.resourceId && ref.resource_kind === props.kind;
+  return ref.schema_version === 1 && Number.isSafeInteger(ref.revision_number) && ref.revision_number > 0 &&
+    !!ref.revision_id?.trim() && !!ref.content_sha256?.trim() && ref.workspace_id === props.workspaceId && ref.resource_id === props.resourceId && ref.resource_kind === props.kind;
 }
 
 export default function ResourceHistory({workspaceId, resourceId, kind, refreshVersion}: Props) {
@@ -50,8 +51,8 @@ export default function ResourceHistory({workspaceId, resourceId, kind, refreshV
       const incoming=page.items.filter(row=>{
         const ref=reference(row);
         if(!ref)return kind==='skill' && 'available' in row && row.available===false && row.active===false;
-        return belongs(ref,scope) && ref.schema_version===1 && !!ref.revision_id && !!ref.content_sha256 &&
-          (kind==='agent' ? 'current' in row : 'available' in row && row.available===true);
+        return belongs(ref,scope) &&
+          (kind==='agent' ? 'current' in row && typeof row.current==='boolean' : 'available' in row && row.available===true);
       });
       const existing=before===undefined?[]:rows;
       const seen=new Set(existing.map(reference).map(ref=>ref?.revision_id));
@@ -66,6 +67,11 @@ export default function ResourceHistory({workspaceId, resourceId, kind, refreshV
       }
       if(page.next_before_version!==null&&(!incoming.length||page.next_before_version!==upper))
         throw Error('Invalid history cursor');
+      if(kind==='agent' && (!('current_profile_version' in page) ||
+         !Number.isSafeInteger(page.current_profile_version) || typeof page.current_recorded!=='boolean' ||
+         incoming.some(row=>'current' in row && row.current!==(
+           page.current_recorded && row.revision_number===page.current_profile_version))))
+        throw Error('Profile pointer and recorded revisions disagree');
       if('current_profile_version' in page && before!==undefined &&
          (!current || page.current_profile_version!==current.version || page.current_recorded!==current.recorded))
         throw Error('Profile changed between pages');
@@ -107,8 +113,7 @@ export default function ResourceHistory({workspaceId, resourceId, kind, refreshV
          dependencies.agent_revision.revision_number!==target.revision_number||
          dependencies.resolution!=='current_not_historical_lock'||
          dependencies.items.some(item=>item.state==='unavailable'?item.revision!==null:
-           item.state!=='active'||!item.revision||item.revision.workspace_id!==workspaceId||
-           item.revision.resource_kind!=='skill'||item.revision.resource_id!==item.slug))
+           item.state!=='active'||!item.revision||!belongs(item.revision,{workspaceId,kind:'skill',resourceId:item.slug})))
         throw Error('Revision changed');
       setDefinition(profile.definition);setDeps(dependencies);
     } catch {if(ticket===sequence.current&&context===readContextVersion())withdraw('Exact revision or dependencies unavailable. Refresh history.');}

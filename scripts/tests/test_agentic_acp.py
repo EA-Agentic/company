@@ -209,3 +209,21 @@ def test_watch_rejects_regressing_task_or_file_switch(monkeypatch, change):
             adapter.watch(1, "session", item["id"], stop)
     finally:
         adapter.executor.shutdown(wait=True)
+
+
+@pytest.mark.parametrize("change", [{"task_version": 1}, {"file_path": "different.txt"}])
+def test_watch_checks_first_read_against_session_status(monkeypatch, change):
+    status = {**native_status(), "task_version": 2}
+    adapter = acp.Adapter(SimpleNamespace(endpoint="https://fixture.example", binding_sha="a"*64,
+                                         cwd="/fixture", confirm_send_source=False))
+    try:
+        monkeypatch.setattr(adapter, "request", lambda: status)
+        session = adapter.new({"cwd": "/fixture"})["sessionId"]
+        adapter.check_status({**status, "task_version": 3})
+        monkeypatch.setattr(adapter, "request", lambda: {**status, "task_version": 3, **change})
+        monkeypatch.setattr(adapter, "notify", lambda *args: pytest.fail("stale observation"))
+        stop = SimpleNamespace(wait=lambda delay: False, is_set=lambda: False)
+        with pytest.raises(acp.RpcFailure, match="Task version or file changed"):
+            adapter.watch(1, session, status["proposal"]["id"], stop)
+    finally:
+        adapter.executor.shutdown(wait=True)

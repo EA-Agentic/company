@@ -48,7 +48,10 @@ export default function ReviewInbox({workspaceId,navigate}: {workspaceId:string;
     window.addEventListener('agentic_company:session-expired',invalidate);
     if(access)void api.reviews(workspaceId,offset).then(value=>{
       if (!live()) return;
-      if (value.offset !== offset) throw new Error('Review page changed.');
+      if (value.offset !== offset || !Number.isSafeInteger(value.total) || value.total<0 ||
+          value.items.length>pageSize || (value.items.length>0 && offset+value.items.length>value.total) ||
+          value.truncated!==(offset+value.items.length<value.total) ||
+          new Set(value.items.map(decisionIdentity)).size!==value.items.length) throw new Error('Review page changed.');
       if (offset > 0 && !value.items.length && value.total <= offset) {
         // The last item may have been decided while the queue was closed.
         // Re-read the last valid page without opening any other decision.
@@ -75,6 +78,9 @@ export default function ReviewInbox({workspaceId,navigate}: {workspaceId:string;
       returning.current = null;
       pageFocus.current = false;
       const target = row instanceof HTMLElement ? row : summary.current;
+      // A slow page load must not pull focus back from another control.
+      const active=document.activeElement;
+      if(active && active!==document.body && !active.closest('.review-pages'))return;
       target?.focus({preventScroll: true});
       target?.scrollIntoView({block: 'nearest'});
     });

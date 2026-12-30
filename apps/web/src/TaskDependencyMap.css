@@ -10,3 +10,9 @@
 .task-dependency-note {max-width:var(--ux-reading)}
 
 .task-dependency-stages:focus-visible {outline:3px solid var(--ux-focus);outline-offset:-3px}
+
+.task-dependency-stage a[aria-current=true] {background:var(--ux-selection);box-shadow:inset 3px 0 var(--ux-accent)}
+.task-dependency-selection button {min-height:44px;max-width:100%;white-space:normal}
+@media (forced-colors:active) {
+  .task-dependency-stage a[aria-current=true] {border-inline-start:4px solid Highlight}
+}

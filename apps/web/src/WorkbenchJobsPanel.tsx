@@ -30,9 +30,17 @@ function Jobs({workspaceId,conversationId,turnId,runId,editable}:{workspaceId:st
     finally{if(live()){locked.current=false;setBusy(false);}}
   }
   async function load(live:()=>boolean){
+    // A replacement list must never submit a file selected against a previous job.
+    setJobId('');setFile(null);setFileEpoch(x=>x+1);setData(null);
     const value=await api.workbenchJobs(workspaceId,conversationId,turnId);
     if(!live())return;
     if(value.run_id!==runId){setData(null);throw Error('The current Run changed. Refresh Run details.');}
+    if(value.items.some(job=>!job.id||job.model_tool_invocation!==false||
+        (job.state!=='unavailable'&&job.run_id!==runId))||
+       new Set(value.items.map(job=>job.id)).size!==value.items.length||
+       value.eligible_grants.some(item=>!item.id)||
+       new Set(value.eligible_grants.map(item=>item.id)).size!==value.eligible_grants.length)
+      throw Error('Job or grant identity changed. Reload the current Run.');
     setConfirmed(false);setGrantId('');setData(value);
   }
   const grant=data?.eligible_grants.find(g=>g.id===grantId);
@@ -54,14 +62,14 @@ function Jobs({workspaceId,conversationId,turnId,runId,editable}:{workspaceId:st
       const payload:unknown=JSON.parse(await file.text());
       if(!live())return;
       await api.workbenchResult(workspaceId,selected.id,payload);
-      if(!live())return;setFile(null);setFileEpoch(x=>x+1);setJobId('');await load(live);if(live())setNotice('Signed runner receipt recorded and checked. This is not a model tool call or functional QA.');
+      if(!live())return;await load(live);if(live())setNotice('Signed runner receipt recorded and checked. This is not a model tool call or functional QA.');
     });
   }
   const jobPath=(id:string)=>'/api/workspaces/'+encodeURIComponent(workspaceId)+'/workbench-jobs/'+encodeURIComponent(id);
   return <details className="workbench-jobs">
     <summary>Offline Workbench jobs</summary>
     <p>Choose an approved text inspection, outline, document export or static screenshot. An operator transfers the exact bundle to an offline runner. A screenshot records a view and cannot establish functional correctness.</p>
-    <button type="button" disabled={busy} onClick={()=>void act(async live=>{setData(null);await load(live);})}>Load current jobs and eligible grants</button>
+    <button type="button" disabled={busy} onClick={()=>void act(load)}>Load current jobs and eligible grants</button>
     {busy&&<p role="status">Working…</p>}{error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
     {data&&<>{data.blocker&&<p role="status">{data.blocker}</p>}
       {editable&&!data.blocker&&<>{data.eligible_grants.length?<><label>Exact approved Workbench grant<select value={grantId} disabled={busy} onChange={e=>{setGrantId(e.target.value);setConfirmed(false);pending.current=null;}}><option value="">Select</option>{data.eligible_grants.map(g=><option key={g.id} value={g.id}>{g.target.capability} · {g.target.artifact_id} · {g.remaining_calls} remaining</option>)}</select></label>
@@ -73,7 +81,7 @@ function Jobs({workspaceId,conversationId,turnId,runId,editable}:{workspaceId:st
           <p>Source <code>{grant.target.source_sha256}</code></p><p>Image <code>{grant.target.image_id}</code></p><label><input type="checkbox" checked={confirmed} disabled={busy} onChange={e=>setConfirmed(e.target.checked)}/> Confirm transfer of the exact approved workspace-visible source to the trusted offline runner.</label><ActionButton disabled={busy||!confirmed} type="button" onClick={queue}>Record job</ActionButton></>}</>:<p>No current Workbench grant is available. A workspace administrator must approve an exact artifact, profile and image using the Workbench grant API.</p>}</>}
       <ul>{data.items.map(j=><li key={j.id} data-job-state={j.state}><strong>{j.capability??'Workbench job'} · {j.state}</strong>
         {j.delivery&&<p>Document <code>{j.delivery.document_id}</code> · revision {j.delivery.revision}</p>}
-        {j.state==='completed'&&j.browser_snapshot_href===jobPath(j.id)+'/browser-snapshot'&&
+        {j.state==='completed'&&j.capability==='browser.screenshot'&&j.browser_snapshot_href===jobPath(j.id)+'/browser-snapshot'&&
           <p><a href={j.browser_snapshot_href} target="_blank" rel="noopener noreferrer">Inspect snapshot evidence (JSON)</a></p>}
         {j.manifest_sha256&&<p>Manifest <code>{j.manifest_sha256}</code></p>}
         {j.receipt_sha256&&<p>Receipt <code>{j.receipt_sha256}</code></p>}
