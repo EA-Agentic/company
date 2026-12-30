@@ -272,3 +272,25 @@ class PublishedContractRow(Base):
     content_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     author: Mapped[str] = mapped_column(String(255), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+
+
+class ConfigCommentRow(Base):
+    """Append-only discussion never contributes to authorization or model input."""
+    __tablename__ = "workspace_config_comments"
+    __table_args__ = (
+        ForeignKeyConstraint(["workspace_id", "change_id"], ["workspace_config_changes.workspace_id", "workspace_config_changes.id"], name="fk_config_comments_change"),
+        ForeignKeyConstraint(["workspace_id", "task_id"], ["mission_tasks.workspace_id", "mission_tasks.id"], name="fk_config_comments_task"),
+        UniqueConstraint("workspace_id", "author", "request_id", name="uq_config_comment_replay"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    workspace_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    change_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    task_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    author: Mapped[str] = mapped_column(String(64), nullable=False)
+    request_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    request_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    preview_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    candidate_tree_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    body: Mapped[str] = mapped_column(String(1000), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False,
+                                                default=lambda: datetime.now(timezone.utc))
