@@ -78,9 +78,6 @@ export default function ReviewInbox({workspaceId,navigate}: {workspaceId:string;
       returning.current = null;
       pageFocus.current = false;
       const target = row instanceof HTMLElement ? row : summary.current;
-      // A slow page load must not pull focus back from another control.
-      const active=document.activeElement;
-      if(active && active!==document.body && !active.closest('.review-pages'))return;
       target?.focus({preventScroll: true});
       target?.scrollIntoView({block: 'nearest'});
     });
