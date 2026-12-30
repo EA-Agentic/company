@@ -409,19 +409,22 @@ def run(base_url, chrome, evidence_dir=None):
                 page.evaluate(refresh)
                 expect(composer).to_be_editable()
                 expect(composer).to_have_value("")
+                private_text = messages[-1]["content"]
+                assert private_text == "Check this screenshot"
                 transcript = page.locator(".conversation-transcript")
-                expect(transcript).to_contain_text("A saved follow-up")
+                expect(transcript).to_contain_text(private_text)
                 composer.fill("Do not transfer between identities")
                 identity = "different-editor"
                 page.evaluate(refresh)
                 expect(page.get_by_text("Session changed. Reload the workspace to continue.", exact=True)).to_be_visible()
                 expect(composer).to_have_count(0)
                 expect(transcript).to_have_count(0)
-                expect(page.get_by_text("A saved follow-up", exact=True)).to_have_count(0)
+                expect(page.get_by_text(PROMPT, exact=True)).to_have_count(0)
+                expect(page.get_by_text(private_text, exact=True)).to_have_count(0)
                 identity = "assistant-fixture"
                 page.evaluate(refresh)
                 expect(composer).to_be_editable()
-                expect(transcript).to_contain_text("A saved follow-up")
+                expect(transcript).to_contain_text(private_text)
                 expect(composer).to_have_value("")
                 # No unsent draft and the new account only has viewer access.
                 identity = "other-viewer"
@@ -429,7 +432,8 @@ def run(base_url, chrome, evidence_dir=None):
                 page.evaluate(refresh)
                 expect(page.get_by_text("Session changed. Reload the workspace to continue.", exact=True)).to_be_visible()
                 expect(transcript).to_have_count(0)
-                expect(page.get_by_text("A saved follow-up", exact=True)).to_have_count(0)
+                expect(page.get_by_text(PROMPT, exact=True)).to_have_count(0)
+                expect(page.get_by_text(private_text, exact=True)).to_have_count(0)
                 identity = "assistant-fixture"
                 editor = True
                 page.evaluate(refresh)
