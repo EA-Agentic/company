@@ -506,3 +506,22 @@
   .assistant-desk .assistant-welcome:has(.assistant-composer) { padding: 12px; }
   .assistant-desk .assistant-starters button { flex: 1 1 8rem; }
 }
+
+/* Keep the file list and both actions together at high zoom. The saving
+   notice follows the actions and remains available by scrolling. */
+.app-shell[data-compact-assistant-short] .assistant-desk .assistant-composer .conversation-attachments {
+  display: contents;
+}
+.app-shell[data-compact-assistant-short] .assistant-desk .assistant-composer .conversation-attachments > ul {
+  grid-column: 1 / -1;
+  margin-block: 0;
+  max-block-size: 56px;
+}
+.app-shell[data-compact-assistant-short] .assistant-desk .assistant-composer .conversation-attachments > :is(small,p) {
+  grid-column: 1 / -1;
+  order: 1;
+}
+.app-shell[data-compact-assistant-short] .assistant-desk .assistant-composer .conversation-attachment-tools {
+  grid-column: 1;
+  min-width: 0;
+}

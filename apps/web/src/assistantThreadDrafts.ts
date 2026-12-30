@@ -4,7 +4,7 @@ import {sessionContextVersion} from './pendingReads.ts';
 
 export type RepairTarget = {conversationId: string; id: string; title: string; revision: string | null; projectId: string | null};
 export type AssistantRequest = Parameters<typeof api.submitAssistantRequest>[1];
-export type ThreadDraft = {text?: string; files?: AttachmentDraft[]; target?: RepairTarget | null; pending?: AssistantRequest | null};
+export type ThreadDraft = {selection?: [number, number, 'forward' | 'backward' | 'none']; text?: string; files?: AttachmentDraft[]; target?: RepairTarget | null; pending?: AssistantRequest | null};
 
 let activeScope = '';
 let drafts = new Map<string, ThreadDraft>();
