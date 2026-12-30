@@ -166,7 +166,7 @@ def change_contributors(session, change, candidate=None):
     creates the final source commit. Include changed resource authors where
     the existing owner records them; do not infer missing legacy authors.
     """
-    from agentic_company.version_control_models import AgentProfileRevisionRow
+    from agentic_company.version_control_models import AgentProfileRevisionRow, PublishedContractRow
     from agentic_company.routine_models import RoutineVersionRow
     from agentic_company.m7_evaluation_models import EvaluationSuiteRow
     from agentic_company.db import KnowledgeSourceRow, MemoryRecordRow
@@ -188,6 +188,13 @@ def change_contributors(session, change, candidate=None):
         if kind == "agent":
             row = session.get(AgentProfileRevisionRow, ref["revision_id"], populate_existing=True)
             owner = row.created_by if row else None
+        elif kind in ("model_contract", "mcp_catalog"):
+            row = session.get(PublishedContractRow, ref["revision_id"], populate_existing=True)
+            if (not row or row.workspace_id != wid or row.kind != kind or row.resource_id != ref["resource_id"]
+                    or row.version != ref["revision_number"] or row.content_sha256 != ref["content_sha256"]
+                    or not row.author.strip()):
+                raise HTTPException(409, "Published resource attribution unavailable")
+            owner = row.author
         elif kind == "routine":
             row = session.get(RoutineVersionRow, (wid, ref["resource_id"], ref["revision_number"]),
                               populate_existing=True)

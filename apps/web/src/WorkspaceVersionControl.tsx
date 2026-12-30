@@ -167,10 +167,15 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
     setDraft(old=>[...old.filter(r=>r.resource_kind!==ref.resource_kind||r.resource_id!==ref.resource_id),exactRef(ref)]);
     setPreview(null);setImportPreview(null);
   }
-  function stageConflict(path:string) {
+  function stageConflict(path?:string) {
     if(!commit||!branch||!preview)return;
     try {
-      setDraft(adoptTargetRevision(draft,commit,branch,preview,target,path,workspaceId));
+      const paths=path?[path]:preview.conflicts.map(item=>item.path);
+      if(!paths.length||new Set(paths).size!==paths.length)throw Error('Reload the conflict list.');
+      let resolved=draft;
+      for(const entry of paths)resolved=adoptTargetRevision(resolved,commit,branch,preview,target,entry,workspaceId);
+      setDraft(resolved);
+      setGit(null);
       setPreview(null);setImportPreview(null);
       setNotice('Target revision staged in the source draft. Review and commit the draft, then preview the merge again.');
     } catch (e) {setPreview(null);setError(e instanceof Error?e.message:'Conflict unavailable.');}
@@ -336,6 +341,8 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
       <div className="resource-history-controls"><label>Merge target<select value={target} disabled={busy} onChange={e=>{setTarget(e.target.value);setPreview(null);}}><option value="">Select</option>{branches.filter(b=>b.name!==name).map(b=><option key={b.name} value={b.name}>{b.name}</option>)}</select></label><UiButton disabled={busy||unavailableHead||draftChanges>0||!target||!branch.head_commit_id} onClick={()=>void action(async c=>{const p=await api.configPreview(workspaceId,name,target);if(c())setPreview(p);})}>Preview merge</UiButton></div>
       {validPreview&&preview&&<><p>Preview {preview.preview_sha256}</p>{preview.blocker&&<p role="alert">{preview.blocker}</p>}{preview.conflicts.length>0&&<section aria-label="Merge conflicts" className="resource-history-conflicts">
         <p role="alert">Both branches changed these resources. Stage the target revision (or make another reviewed source commit), then preview the new source head.</p>
+        {editable&&!branch.protected&&commit&&preview.conflicts.length>1&&!preview.conflicts.some(x=>x.unavailable)&&
+          <UiButton disabled={busy||draftChanges>0} onClick={()=>stageConflict()}>Stage all target revisions in draft</UiButton>}
         {preview.conflicts.map(x=><div key={x.path} className="resource-history-change">
           <h4>Conflict {x.path}</h4>
           {x.unavailable?<p>Conflicting historical content is unavailable. Build a full replacement using currently accessible references.</p>:<>

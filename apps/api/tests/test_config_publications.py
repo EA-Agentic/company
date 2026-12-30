@@ -41,6 +41,12 @@ def test_admin_model_contract_can_be_pinned_without_a_connection(bundle):
     change = client.post(repo + "/changes", json={"source": "contracts", "target": "main",
         "expected_preview_sha256": preview["preview_sha256"], "request_id": str(uuid4()),
         "reason": "Inspect the published model contract"}).raise_for_status().json()
+    from agentic_company.config_changes import get_change, change_contributors
+    from agentic_company.version_control_models import PublishedContractRow
+    with bundle["factory"]() as session:
+        candidate = get_change(session, wid, change["id"])
+        publisher = session.get(PublishedContractRow, ref["revision_id"])
+        assert publisher.author in change_contributors(session, candidate)
     url = repo + "/changes/" + change["id"] + "/comments"
     payload = {"request_id": str(uuid4()), "expected_version": change["version"],
         "expected_preview_sha256": change["preview_sha256"], "body": "Please verify the contract version.",
@@ -52,7 +58,15 @@ def test_admin_model_contract_can_be_pinned_without_a_connection(bundle):
     assert client.post(url, json={**payload, "body": "A different comment"}).status_code == 409
     rows = client.get(url).raise_for_status().json()["items"]
     assert len(rows) == 1 and rows[0]["body"] == payload["body"] and rows[0]["task"] is None
+    task = client.post(f"/api/workspaces/{wid}/manual-tasks", json={
+        "request_id": str(uuid4()), "title": "Check the selected model contract",
+        "expected_result": "Verify the pinned public revision"}).raise_for_status().json()
+    linked = {**payload, "task_id": task["id"], "request_id": str(uuid4())}
+    assert client.post(url, json=linked).status_code == 201
+    assert [row["task"] for row in client.get(url).json()["items"] if row["task"]] == [
+        {"id": task["id"], "mission_id": None}]
     assert client.get(url.removesuffix("/comments")).json()["review"] is None
+    assert client.get(repo + "/releases", params={"before": str(uuid4())}).status_code == 404
     with bundle["factory"]() as session:
         if session.get_bind().dialect.name == "sqlite":
             from agentic_company.config_repository import RevisionRef, build_tree
@@ -144,3 +158,16 @@ def test_private_candidate_pages_are_kind_and_workspace_bound(bundle):
     assert client.get(path, params={"after": seen[0]}).status_code == 400
     assert client.get(path, params={"source_kind": "mcp_catalog", "after": seen[0]}).status_code == 409
     assert client.get(path, params={**params, "after": str(uuid4())}).status_code == 409
+
+
+def test_discussion_migration_round_trip_without_comments(migration_database):
+    from alembic import command
+    from sqlalchemy import inspect
+    config, engine = migration_database
+    command.upgrade(config, "0151_config_discussion")
+    inspector = inspect(engine)
+    table = "workspace_config_comments"
+    assert {fk["referred_table"] for fk in inspector.get_foreign_keys(table)} == {
+        "mission_tasks", "workspace_config_changes"}
+    command.downgrade(config, "0150_retention_events")
+    assert not inspect(engine).has_table(table)
