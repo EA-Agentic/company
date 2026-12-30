@@ -88,14 +88,16 @@ def register_ag_ui_routes(app, factory):
             with factory() as session:
                 run, scope_pin = _access(session, request, workspace_id, conversation_id, turn_id,
                                          owner, match.group(1) if match else None)
+                version = 0
                 if cursor:
                     row = session.get(ModelRunStateEventRow, cursor)
                     if not row or row.workspace_id != workspace_id or row.run_id != run.id:
                         raise HTTPException(409, "Cursor unavailable for this Run")
-                return run.id, scope_pin
-        run_id, initial_scope = await run_in_threadpool(initialize)
+                    version = row.run_version
+                return run.id, scope_pin, version
+        run_id, initial_scope, initial_version = await run_in_threadpool(initialize)
 
-        def next_event(after):
+        def next_event(after, last_version):
             with factory() as session:
                 run, _ = _access(session, request, workspace_id, conversation_id, turn_id,
                                  owner, run_id, expected_scope=initial_scope)
@@ -104,18 +106,20 @@ def register_ag_ui_routes(app, factory):
                     ModelRunStateEventRow.run_id == run_id,
                     ModelRunStateEventRow.id > after).order_by(ModelRunStateEventRow.id).limit(1))
                 if row is not None:
-                    return row.id, _frame(row), False
-                return after, None, run.state in {"completed", "unknown", "cancelled", "paused"}
+                    if row.run_version <= last_version:
+                        raise HTTPException(409, "Run version out of order")
+                    return row.id, row.run_version, _frame(row), False
+                return after, last_version, None, run.state in {"completed", "unknown", "cancelled", "paused"}
 
         async def stream():
-            after = cursor
+            after, version = cursor, initial_version
             deadline = time.monotonic() + MAX_SECONDS
             count = 0
             while time.monotonic() < deadline and count < MAX_EVENTS:
                 if await request.is_disconnected():
                     return
                 try:
-                    after, frame, terminal = await run_in_threadpool(next_event, after)
+                    after, version, frame, terminal = await run_in_threadpool(next_event, after, version)
                 except HTTPException:
                     # Do not emit private state or expose authorization details
                     # after a live revocation. A reconnect reauthorizes normally.

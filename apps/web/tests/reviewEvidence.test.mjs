@@ -16,6 +16,8 @@ test('legacy comparison requires exactly the same two scored cases and distinct 
         item=>item.baseline.turn.id='next',
         item=>item.candidate.turn.run_id='base',
         item=>item.baseline.turn.run_id=null,
+        item=>item.baseline.turn.id=' ',
+        item=>item.candidate.turn.run_id=' ',
         item=>item.candidate.turn.run_id=null,
         item=>item.candidate.outcomes.first=' ',
         item=>item.baseline.score=0,
@@ -34,7 +36,7 @@ test('manual excerpt preview preserves cutoff, scope, source and selection size'
         model_summary_generated:false};
     assert.equal(matchesCompaction(preview,source,4,false,1),true);
     for(const change of [{source_sha256:'other'},{first_recent_sequence:3},{older_item_count:3},
-        {selected_excerpt_count:0},{execution_authority:true},{canonical_history_changed:true}]){
+        {selected_excerpt_count:0},{producer:{receipt:{}}},{execution_authority:true},{canonical_history_changed:true}]){
         assert.equal(matchesCompaction({...preview,...change},source,4,false,1),false);
     }
 });
@@ -61,7 +63,7 @@ test('native summary preview rejects a substituted producer even with the same r
 
 test('review return identity changes when evidence is replaced on the same route',()=>{
     const row={kind:'task',mission_id:'m',task_id:'t',task_version:2,evidence_sha256:'first'};
-    for(const delta of [{evidence_sha256:'second'},{task_version:3},{mission_id:'elsewhere'},{kind:'plan'}])
+    for(const delta of [{evidence_sha256:'second'},{task_version:3},{projects:[{id:'p'}]},{recorded_at:'later'},{mission_id:'elsewhere'},{kind:'plan'}])
         assert.notEqual(decisionIdentity(row),decisionIdentity({...row,...delta}));
 });
 
@@ -70,6 +72,6 @@ test('document review history must match the latest decision, revision and order
     const first={id:'a',expected_revision:7,artifact_sha256:'h',review_version:1,decision:'request_changes'};
     const last={...first,id:'b',review_version:2,decision:'accepted'};
     assert.ok(matchesReviewHistory(doc,[first,last]));
-    for(const delta of [{id:'a'},{review_version:1},{expected_revision:8},{artifact_sha256:'changed'},{decision:'rejected'}])
+    for(const delta of [{id:'a'},{review_version:1},{expected_revision:8},{artifact_sha256:'changed'},{decision:'rejected'},{feedback:'changed'},{created_at:'later'}])
         assert.equal(matchesReviewHistory(doc,[first,{...last,...delta}]),false);
 });

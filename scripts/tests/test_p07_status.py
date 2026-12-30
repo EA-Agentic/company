@@ -16,6 +16,11 @@ def test_p07_status_reports_the_ledger_without_promotion():
         assert sum(section["source_state"].values()) == count
         assert len(section["pending"]) + section["acceptance"].get("PASS", 0) == count
     assert json.dumps(ledger) == original
+    assert len(report["by_gate"]) == 12
+    assert sum(len(entry["pending"]) for entry in report["by_gate"].values()) == len(report["cards"]["pending"])
+    ledger["entries"][1]["id"] = "DSN-99-99"
+    with pytest.raises(ValueError):
+        summarize(ledger)
     ledger["entries"][1]["id"] = ledger["entries"][0]["id"]
     with pytest.raises(ValueError):
         summarize(ledger)

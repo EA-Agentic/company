@@ -171,6 +171,8 @@ class Adapter:
         self.output_lock = threading.Lock()
         self.initialized = False
         self.session = None
+        self.bound_path = None
+        self.last_task_version = 0
         self.pending = None
         self.executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
 
@@ -232,6 +234,8 @@ class Adapter:
             raise RpcFailure(-32602, "One exact local directory label and no client MCP servers are supported")
         status = self.request()
         self.bound_task_id = status["task_id"]
+        self.bound_path = status["file_path"]
+        self.last_task_version = status["task_version"]
         self.session = str(uuid4())
         return {"sessionId": self.session}
 
@@ -268,24 +272,27 @@ class Adapter:
         if value.get("task_id") != self.bound_task_id:
             raise RpcFailure(-32603, "Native Task changed. Inspect the native UI before continuing.")
 
+    def check_status(self, value):
+        self.check_task(value)
+        # Each prompt starts a new poll loop, but the file binding and version
+        # floor belong to the entire local session.
+        if (value["task_version"] < self.last_task_version or
+                self.bound_path is not None and value["file_path"] != self.bound_path):
+            raise RpcFailure(-32603, "Task version or file changed. Inspect the native status.")
+        self.bound_path = value["file_path"]
+        self.last_task_version = value["task_version"]
+
     def watch(self, ident, session, patch_id, stop):
         """Read only the exact admitted proposal. Stopping observation does not cancel native work."""
         previous = None
         observed_digests = {}
-        last_version = 0
-        observed_path = None
         for attempt in range(6):
             if stop.wait(1 if attempt else 0):
                 break
             value = self.request()
             if stop.is_set():
                 break
-            self.check_task(value)
-            if value["task_version"] < last_version or (
-                    observed_path is not None and value["file_path"] != observed_path):
-                raise RpcFailure(-32603, "Task version or file changed. Inspect the native status.")
-            last_version = value["task_version"]
-            observed_path = value["file_path"]
+            self.check_status(value)
             item = value.get("proposal")
             if not item or item["id"] != patch_id:
                 raise RpcFailure(-32603, "Proposal changed. Inspect the exact native status.")
@@ -334,7 +341,7 @@ class Adapter:
                 return
             if instruction == "status":
                 value = self.request()
-                self.check_task(value)
+                self.check_status(value)
                 self.notify(session, "Native status (not a completion or release decision):\n" +
                             json.dumps(value, ensure_ascii=True, indent=2))
             else:

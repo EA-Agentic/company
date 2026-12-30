@@ -177,3 +177,22 @@ Codex Local should fetch merged develop in a separate worktree, record commit an
 ## Integrated Codex verification on a4ab417
 
 The [current verification packet](../acceptance/design-next/a4ab417/README.md) records 16 dependency-ready and 49 dependency-blocked cards. Restricted PostgreSQL roles and the two isolated capacity runs passed locally. The [frozen candidate's hosted checks](../acceptance/design-next/a4ab417/receipts/baseline-hosted.json) separately retain the registry failure before PostgreSQL testing and the sandbox blocker for CAP-03. Canonical card acceptance is unchanged.
+
+
+## Independent follow-up to #306
+
+Base `0b4333715cc234333c60bad79b79b5a2456aa718`. The following paths extend the existing work areas. No new grants, schema changes, deployment or acceptance decisions. The original 16 eligible and 49 dependent card counts are unchanged. Keep the 65-card inventory and earlier verification assignments above.
+
+| Scope | Implementation and independent verification |
+| --- | --- |
+| M3 UX-22 | TeamStructureExplorer filters unresolved reporting endpoints and places keyboard focus on the first profile after pagination. Check filtered page transitions and missing managers in both views. Participant evidence remains required. |
+| M4 CAP-03 | WorkbenchJobsPanel drops pending file selection on list replacement and checks job, grant and Run identity. Select a signed file, reload the list and verify it cannot be submitted without reselecting it. Use the approved sandbox only. |
+| M5 E-VER-06, E-UX-01 | ResourceHistory checks schema, version and current pointer consistency through inspection, dependency lookup and comparison. Include legacy gaps and a stale page. |
+| M6 E-INT-03, E-INT-04 | agentic_acp.py binds path and version across status and watch requests. m6_ag_ui.py checks progression from the resumed event. Test stale observations and independent peer reconnects. No native writes are needed. |
+| M7 CTX-02, CTX-04 | reviewEvidence rejects impossible excerpt counts, mixed producers, missing selection provenance and blank comparison identities. Check valid manual and native previews. Do not spend provider funds. |
+| M8 QA-06, OPS-05, QA-08 | migration_check excludes partial indexes from full-scope requirements. RunHistory checks predecessor links, event order and final state. The private server rehearsal rejects duplicate inventory before and after restore. Test on disposable data only. Keep OPS-01, OPS-02, OPS-04, OPS-09 and QA-07 checks from the preceding packet. |
+| P07 DSN-02-08, DSN-05-04 to 06, DSN-11-06 | TaskDependencyMap links a selection to its stage. ReviewInbox checks pagination and return context. MissionDocuments checks returned feedback. Verify focus at 320px and high zoom, receipt replacement and refresh without repeat submission. scripts/p07_status.py groups the historical ledger by gate and rejects substituted IDs. |
+
+### Codex Local
+
+Fetch the merged develop commit in a clean worktree. Record source and tree, build and verify isolated served assets, then execute the table and [session retest](../design/next/P07-SESSION-RETEST.md). Recheck the remaining independent cases with the original acceptance criteria. Report first attempts separately from retries. Preserve exact blockers for real participants, external peers, sandbox and provider evidence. Attach sanitized evidence and per-card dispositions to a PR against develop. Preserve the original database, volumes, credentials, historical evidence and USD 0.019815 reservation. No paid calls, sandbox relaxation, main promotion or production deployment. Revert this integration on a new branch if necessary.

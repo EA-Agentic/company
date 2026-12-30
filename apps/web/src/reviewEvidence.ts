@@ -5,8 +5,8 @@ type Evaluation = NonNullable<SkillImprovement['evaluation']>;
 export function recordedCheck(evaluation: Evaluation, side: 'baseline' | 'candidate', id: string) {
     const result = evaluation[side];
     const scenario = evaluation.scenarios[id];
-    if (!id.trim() || typeof scenario !== 'string' || !scenario.trim() ||
-        result.turn.state !== 'completed' || !result.turn.run_id || !result.turn.id) return null;
+    if (!result.turn.id?.trim() || !result.turn.run_id?.trim() || !id.trim() || typeof scenario !== 'string' || !scenario.trim() ||
+        result.turn.state !== 'completed') return null;
     const expected = evaluation.expected?.[id];
     const actual = result.outcomes?.[id];
     const check = result.checks?.[id];
@@ -38,6 +38,8 @@ export function matchesCompaction(next:CompactionPreview, source:CompactionSourc
                                   cutoff:number|undefined, useSummary:boolean, count:number){
     const summary=source?.native_summary;
     const receipt=next.producer?.receipt;
+    if(!Number.isSafeInteger(cutoff) || (cutoff??0)<2 || !Number.isSafeInteger(count) ||
+       (!useSummary && (count<1 || count>16 || count>(source?.items.length??0) || receipt!=null)))return false;
     return !!source && source.execution_authority===false && !!source.source_sha256 && next.execution_authority===false && next.canonical_history_changed===false &&
       next.source_sha256===source.source_sha256 && next.first_recent_sequence===source.first_recent_sequence &&
       next.first_recent_sequence===cutoff &&
@@ -52,6 +54,7 @@ export function matchesCompaction(next:CompactionPreview, source:CompactionSourc
         Number.isSafeInteger(summary.input_tokens) && summary.input_tokens>=0 &&
         Number.isSafeInteger(summary.output_tokens) && summary.output_tokens>=0 &&
         receipt.input_tokens===summary.input_tokens && receipt.output_tokens===summary.output_tokens &&
+        (summary.input_selection_sha256===null || !!summary.input_selection_sha256?.trim()) &&
         receipt.input_selection_sha256===summary.input_selection_sha256));
 }
 
@@ -60,16 +63,18 @@ type DocumentReview = import('./api').DocumentReview;
 
 export function decisionIdentity(item:DecisionItem) {
     return JSON.stringify([item.kind,item.mission_id,item.task_id,item.review_id,item.receipt_id,
-        item.qa_version,item.task_version,item.evidence_sha256,item.state]);
+        item.qa_version,item.task_version,item.evidence_sha256,item.state,item.recorded_at,
+        item.projects?.map(project=>project.id).sort()]);
 }
 
 export function matchesReviewHistory(doc:import('./api').MissionDocument, rows:DocumentReview[]) {
     const latest=rows.at(-1);
     if(!latest)return doc.review_version===0 && !doc.latest_review;
     return latest.review_version===doc.review_version &&
+        latest.feedback===doc.latest_review?.feedback && latest.created_at===doc.latest_review?.created_at &&
         latest.decision===doc.latest_review?.decision && latest.review_version===doc.latest_review?.review_version &&
         new Set(rows.map(row=>row.id)).size===rows.length &&
-        rows.every((row,i)=>!!row.id && Number.isSafeInteger(row.review_version) &&
+        rows.every((row,i)=>!!row.id?.trim() && ['accepted','request_changes','rejected'].includes(row.decision) && Number.isSafeInteger(row.review_version) &&
             row.review_version>(i?rows[i-1].review_version:0) &&
             row.expected_revision===doc.revision && row.artifact_sha256===doc.content_sha256);
 }

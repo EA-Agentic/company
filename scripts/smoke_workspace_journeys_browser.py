@@ -693,6 +693,11 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
         attempts_panel.get_by_role('button', name='Previous events', exact=True).press('Enter')
         expect(replay).to_contain_text('1 of 1 on this page · queued')
         assert len(stops) == 1
+        projected[events_path] = dict(full, items=[full['items'][0], dict(full['items'][1], state='completed')])
+        read_events.press('Enter')
+        expect(attempts_panel).to_contain_text('Recorded events unavailable.')
+        expect(replay).to_have_count(0)
+        projected[events_path] = full
         details.locator('summary').first.press('Enter')
         turns = api.read(thread + '/turns')
         turns['items'][0].update(response_available=False, response_text=None, blocked_reason='REFERENCE_INVALID')
