@@ -1,0 +1,37 @@
+{
+  "group": "postgres-RUN-05",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 37.016,
+  "counts": {
+    "passed": 3
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/postgres-RUN-05.xml",
+    "apps/api/tests/test_native_recovery_faults.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+      "outcome": "passed",
+      "seconds": 9.866
+    },
+    {
+      "node": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+      "outcome": "passed",
+      "seconds": 8.371
+    },
+    {
+      "node": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+      "outcome": "passed",
+      "seconds": 8.637
+    }
+  ]
+}

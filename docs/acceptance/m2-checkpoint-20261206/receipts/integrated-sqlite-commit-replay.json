@@ -1,0 +1,32 @@
+{
+  "group": "integrated-sqlite-commit-replay",
+  "source_sha": "0ef9934dd7acb22d64ab78d2839b4c839901c499",
+  "source_tree": "a8f3516ac73438a3986f0d894df29e79d01d5c04",
+  "exit_code": 1,
+  "seconds": 11.985,
+  "counts": {
+    "failure": 1
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/integrated-sqlite-commit-replay.xml",
+    "-o",
+    "pythonpath=/tmp/agentic-119-integrated/apps/api /tmp/agentic-119-integrated/apps/api/tests",
+    "/tmp/agentic-112-receipt/docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py::test_atomic_agent_and_skill_commit_and_branch_compare_and_swap"
+  ],
+  "cases": [
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py::test_atomic_agent_and_skill_commit_and_branch_compare_and_swap",
+      "outcome": "failure",
+      "seconds": 4.366,
+      "locations": [
+        "docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py:41"
+      ]
+    }
+  ]
+}

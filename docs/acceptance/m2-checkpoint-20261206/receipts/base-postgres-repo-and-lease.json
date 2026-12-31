@@ -1,0 +1,39 @@
+{
+  "group": "base-postgres-repo-and-lease",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 16.862,
+  "counts": {
+    "passed": 3
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-postgres-repo-and-lease.xml",
+    "-o",
+    "pythonpath=/tmp/agentic-m2-evidence-base/apps/api /tmp/agentic-m2-evidence-base/apps/api/tests",
+    "/tmp/agentic-112-receipt/docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py"
+  ],
+  "cases": [
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py::test_atomic_agent_and_skill_commit_and_branch_compare_and_swap",
+      "outcome": "passed",
+      "seconds": 3.283
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py::test_queued_run_keeps_admission_profile_after_live_edit",
+      "outcome": "passed",
+      "seconds": 3.278
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py::test_local_managed_block_ends_existing_browser_access_on_next_read",
+      "outcome": "passed",
+      "seconds": 4.074
+    }
+  ]
+}

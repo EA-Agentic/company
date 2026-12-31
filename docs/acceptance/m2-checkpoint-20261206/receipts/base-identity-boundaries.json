@@ -1,0 +1,80 @@
+{
+  "group": "base-identity-boundaries",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 39.026,
+  "counts": {
+    "passed": 11
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-identity-boundaries.xml",
+    "apps/api/tests/test_security.py::test_invalid_signed_tokens_are_rejected",
+    "apps/api/tests/test_security.py::test_callback_rejects_wrong_nonce_and_authorized_party",
+    "apps/api/tests/test_security.py::test_browser_session_management_is_unavailable_in_local_mode",
+    "apps/api/tests/test_security.py::test_token_role_claims_do_not_create_membership"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_security.py::test_invalid_signed_tokens_are_rejected[changes0]",
+      "outcome": "passed",
+      "seconds": 3.309
+    },
+    {
+      "node": "apps/api/tests/test_security.py::test_invalid_signed_tokens_are_rejected[changes1]",
+      "outcome": "passed",
+      "seconds": 3.23
+    },
+    {
+      "node": "apps/api/tests/test_security.py::test_invalid_signed_tokens_are_rejected[changes2]",
+      "outcome": "passed",
+      "seconds": 3.296
+    },
+    {
+      "node": "apps/api/tests/test_security.py::test_invalid_signed_tokens_are_rejected[changes3]",
+      "outcome": "passed",
+      "seconds": 2.958
+    },
+    {
+      "node": "apps/api/tests/test_security.py::test_invalid_signed_tokens_are_rejected[changes4]",
+      "outcome": "passed",
+      "seconds": 2.908
+    },
+    {
+      "node": "apps/api/tests/test_security.py::test_invalid_signed_tokens_are_rejected[changes5]",
+      "outcome": "passed",
+      "seconds": 3.284
+    },
+    {
+      "node": "apps/api/tests/test_security.py::test_callback_rejects_wrong_nonce_and_authorized_party[override0]",
+      "outcome": "passed",
+      "seconds": 3.512
+    },
+    {
+      "node": "apps/api/tests/test_security.py::test_callback_rejects_wrong_nonce_and_authorized_party[override1]",
+      "outcome": "passed",
+      "seconds": 2.977
+    },
+    {
+      "node": "apps/api/tests/test_security.py::test_callback_rejects_wrong_nonce_and_authorized_party[override2]",
+      "outcome": "passed",
+      "seconds": 3.336
+    },
+    {
+      "node": "apps/api/tests/test_security.py::test_browser_session_management_is_unavailable_in_local_mode",
+      "outcome": "passed",
+      "seconds": 3.23
+    },
+    {
+      "node": "apps/api/tests/test_security.py::test_token_role_claims_do_not_create_membership",
+      "outcome": "passed",
+      "seconds": 2.907
+    }
+  ]
+}

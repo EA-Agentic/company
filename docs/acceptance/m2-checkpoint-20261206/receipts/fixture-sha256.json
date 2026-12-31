@@ -1,0 +1,34 @@
+{
+  "executed_final_overlays_before_eof_normalization": {
+    "test_knowledge_mechanics.py": "807e4249854422d04925709666de941e4fb4b4c5c55f7ffc8ab5c3f3b14e4a16",
+    "test_m2_checkpoint_acceptance.py": "d89e77b395564c9842c35de3cacb989112bc48ca36db420c96b995ffb5eba408",
+    "test_newly_ready.py": "c845cb7c87b54823f2f942c8036f0c3d0e9993fac93ff6f02f057a914337e845",
+    "test_m2_dispatch_acceptance.py": "699eb202ee5aaf469c957e4c56626d3de86ad0fc1589248f3a7a39d0f04f19d5",
+    "test_ready_acceptance.py": "01c584da1e210c07a20e3d9acd4612113ba127e0c2e749e5e6a43c597a32a8d5",
+    "test_agent_history_migration.py": "e0f0ef82abab1c2c77e8fae6d92c69de1ce0d349853ba5dce89b4853d4caacf8",
+    "test_m2_decision_acceptance.py": "087ddda94548474b480447f539b8903601a102053baf4c0828f5e9979cf8896b",
+    "test_foundation_acceptance.py": "8f9ca9dff05daf8a8371a4b4beea8754bfdbfd0b85421cd78ab17348aaa7a243",
+    "test_repository_and_lease.py": "43388267eaea8b1cd8fc54515910c477b5ac12a3db3c86c2016546e7ae07ee34",
+    "test_m2_lineage_admission.py": "f14765a8aadf2188ce74f8eacdc7e71e3df4dabecbd49e6b68a1a13164ba11cd",
+    "test_budget_contention_acceptance.py": "ed089a3de74a64ccf3b74c11c1729fcbf852fdca27645f387df5ccc304d81a7e",
+    "test_identity_mapping_acceptance.py": "de3c80495d8de7eeddb697ff00b914a78ab207f78bb7b303155abf3cb221b7e8"
+  },
+  "published": {
+    "test_agent_history_migration.py": "821427ef11103c9293a1771d58d75117228b0bedc3c0729bef194c98b426b1b9",
+    "test_budget_contention_acceptance.py": "ed089a3de74a64ccf3b74c11c1729fcbf852fdca27645f387df5ccc304d81a7e",
+    "test_foundation_acceptance.py": "8f9ca9dff05daf8a8371a4b4beea8754bfdbfd0b85421cd78ab17348aaa7a243",
+    "test_identity_mapping_acceptance.py": "de3c80495d8de7eeddb697ff00b914a78ab207f78bb7b303155abf3cb221b7e8",
+    "test_knowledge_mechanics.py": "807e4249854422d04925709666de941e4fb4b4c5c55f7ffc8ab5c3f3b14e4a16",
+    "test_m2_checkpoint_acceptance.py": "6c659bfa8dbf615f284249040257bdbf1e3a634cf4f3a6ec23a48084e76c8abf",
+    "test_m2_decision_acceptance.py": "b7626da120535c33b5af8fb53ad8f539bc6dc1eb653161e1d9fb0d55cc29780f",
+    "test_m2_dispatch_acceptance.py": "1e3d38ed3e45c761688999b8b763891289cbef49f95ebe3cfbd1f01ca9bce802",
+    "test_m2_lineage_admission.py": "f14765a8aadf2188ce74f8eacdc7e71e3df4dabecbd49e6b68a1a13164ba11cd",
+    "test_newly_ready.py": "c845cb7c87b54823f2f942c8036f0c3d0e9993fac93ff6f02f057a914337e845",
+    "test_ready_acceptance.py": "01c584da1e210c07a20e3d9acd4612113ba127e0c2e749e5e6a43c597a32a8d5",
+    "test_repository_and_lease.py": "43388267eaea8b1cd8fc54515910c477b5ac12a3db3c86c2016546e7ae07ee34"
+  },
+  "original_checkpoint_fixtures": "6c9c80d5e7c5d1ef2e79b8b050481cc4085776c7",
+  "repair_matrix_fixtures": "c7509461da2e0740f4da0a6d737a926a984afdb4",
+  "first_knowledge_control": "aeb28b88439960e1ee122976829f7f809926b951",
+  "original_repository_fixture": "receipts/original-repository-fixture.patch"
+}

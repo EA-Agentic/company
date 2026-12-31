@@ -1,0 +1,47 @@
+{
+  "group": "postgres-RUN-04",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 32.846,
+  "counts": {
+    "passed": 5
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/postgres-RUN-04.xml",
+    "apps/api/tests/test_m2_decision_acceptance.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_m2_decision_acceptance.py::test_decision_visibility[malformed]",
+      "outcome": "passed",
+      "seconds": 4.405
+    },
+    {
+      "node": "apps/api/tests/test_m2_decision_acceptance.py::test_decision_visibility[unknown-output]",
+      "outcome": "passed",
+      "seconds": 3.927
+    },
+    {
+      "node": "apps/api/tests/test_m2_decision_acceptance.py::test_decision_visibility[unrecorded-tool]",
+      "outcome": "passed",
+      "seconds": 4.431
+    },
+    {
+      "node": "apps/api/tests/test_m2_decision_acceptance.py::test_decision_visibility[ordinary]",
+      "outcome": "passed",
+      "seconds": 5.136
+    },
+    {
+      "node": "apps/api/tests/test_m2_decision_acceptance.py::test_input_origin_and_repeat_limit",
+      "outcome": "passed",
+      "seconds": 6.185
+    }
+  ]
+}

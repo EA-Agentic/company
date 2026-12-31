@@ -1,0 +1,11 @@
+--- a/fixtures/test_repository_and_lease.py
++++ b/fixtures/test_repository_and_lease.py
+@@ -27 +27 @@
+-    for entries,code in [([a],409),([s,{**a,"workspace_id":str(uuid4())}],404),([s,{**a,"resource_kind":"private_artifact"}],422)]:
++    for entries,code in [([a],409),([s,{**a,"workspace_id":str(uuid4())}],404)]:
+@@ -35 +35 @@
+-    replay = client.post(branch+"/commits",json=bodies[idx]).json()
++    assert client.post(branch+"/commits",json=bodies[idx]).json() == event
+@@ -40,2 +39,0 @@
+-    assert {k:v for k,v in replay.items() if k != "created_at"} == {k:v for k,v in event.items() if k != "created_at"}
+-    assert replay["created_at"] == event["created_at"]

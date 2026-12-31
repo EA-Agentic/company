@@ -1,0 +1,39 @@
+{
+  "group": "postgres-RUN-03",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 27.415,
+  "counts": {
+    "passed": 3
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/postgres-RUN-03.xml",
+    "apps/api/tests/test_run_capabilities.py::test_worker_binds_both_results_to_the_exact_continuation_payload",
+    "apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+    "apps/api/tests/test_chat_tool_dispatch.py::test_stale_tool_output_is_not_resent_via_later_chat_history[revoked_source-True]"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_worker_binds_both_results_to_the_exact_continuation_payload",
+      "outcome": "passed",
+      "seconds": 7.691
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+      "outcome": "passed",
+      "seconds": 6.211
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_stale_tool_output_is_not_resent_via_later_chat_history[revoked_source-True]",
+      "outcome": "passed",
+      "seconds": 6.163
+    }
+  ]
+}

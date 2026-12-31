@@ -1,0 +1,76 @@
+{
+  "group": "postgres-RUN-02",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 118.486,
+  "counts": {
+    "passed": 10
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/postgres-RUN-02.xml",
+    "apps/api/tests/test_run_capabilities.py::test_quote_is_ordered_finite_and_scope_checked",
+    "apps/api/tests/test_project_execution.py::test_credit_run_reserves_both_project_and_workspace_credits",
+    "apps/api/tests/test_project_execution.py::test_two_projects_share_agent_with_distinct_checkout_and_budget",
+    "apps/api/tests/test_project_execution.py::test_project_agent_knowledge_grant_filters_worker_context",
+    "apps/api/tests/test_native_scope_matrix.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_quote_is_ordered_finite_and_scope_checked",
+      "outcome": "passed",
+      "seconds": 5.036
+    },
+    {
+      "node": "apps/api/tests/test_project_execution.py::test_credit_run_reserves_both_project_and_workspace_credits",
+      "outcome": "passed",
+      "seconds": 4.392
+    },
+    {
+      "node": "apps/api/tests/test_project_execution.py::test_two_projects_share_agent_with_distinct_checkout_and_budget",
+      "outcome": "passed",
+      "seconds": 6.913
+    },
+    {
+      "node": "apps/api/tests/test_project_execution.py::test_project_agent_knowledge_grant_filters_worker_context[allow]",
+      "outcome": "passed",
+      "seconds": 6.165
+    },
+    {
+      "node": "apps/api/tests/test_project_execution.py::test_project_agent_knowledge_grant_filters_worker_context[revoke_grant_in_queue]",
+      "outcome": "passed",
+      "seconds": 5.115
+    },
+    {
+      "node": "apps/api/tests/test_project_execution.py::test_project_agent_knowledge_grant_filters_worker_context[revoke_source_in_queue]",
+      "outcome": "passed",
+      "seconds": 5.141
+    },
+    {
+      "node": "apps/api/tests/test_project_execution.py::test_project_agent_knowledge_grant_filters_worker_context[revoke_source_after_read]",
+      "outcome": "passed",
+      "seconds": 5.825
+    },
+    {
+      "node": "apps/api/tests/test_native_scope_matrix.py::test_workspace_routes_enforce_registered_denials_for_every_member_role",
+      "outcome": "passed",
+      "seconds": 61.34
+    },
+    {
+      "node": "apps/api/tests/test_native_scope_matrix.py::test_native_run_surfaces_reauthorize_owner_project_and_reconnect_cursor",
+      "outcome": "passed",
+      "seconds": 7.647
+    },
+    {
+      "node": "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export",
+      "outcome": "passed",
+      "seconds": 2.888
+    }
+  ]
+}

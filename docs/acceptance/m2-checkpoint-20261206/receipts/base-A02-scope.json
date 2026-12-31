@@ -1,0 +1,76 @@
+{
+  "group": "base-A02-scope",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 276.073,
+  "counts": {
+    "passed": 10
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-A02-scope.xml",
+    "apps/api/tests/test_native_scope_matrix.py",
+    "apps/api/tests/test_project_execution.py::test_project_budget_and_revocation",
+    "apps/api/tests/test_run_capabilities.py::test_quote_is_ordered_finite_and_scope_checked",
+    "apps/api/tests/test_tool_grants.py::test_granted_search_is_workspace_visible_only_and_replay_is_current",
+    "apps/api/tests/test_skills.py::test_versions_immutable_rollback_explicit_cas_and_deactivation"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_native_scope_matrix.py::test_workspace_routes_enforce_registered_denials_for_every_member_role",
+      "outcome": "passed",
+      "seconds": 125.765
+    },
+    {
+      "node": "apps/api/tests/test_native_scope_matrix.py::test_native_run_surfaces_reauthorize_owner_project_and_reconnect_cursor",
+      "outcome": "passed",
+      "seconds": 9.44
+    },
+    {
+      "node": "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export",
+      "outcome": "passed",
+      "seconds": 6.088
+    },
+    {
+      "node": "apps/api/tests/test_project_execution.py::test_project_budget_and_revocation[revoked-before]",
+      "outcome": "passed",
+      "seconds": 26.61
+    },
+    {
+      "node": "apps/api/tests/test_project_execution.py::test_project_budget_and_revocation[revoked-during]",
+      "outcome": "passed",
+      "seconds": 6.958
+    },
+    {
+      "node": "apps/api/tests/test_project_execution.py::test_project_budget_and_revocation[unknown]",
+      "outcome": "passed",
+      "seconds": 6.592
+    },
+    {
+      "node": "apps/api/tests/test_project_execution.py::test_project_budget_and_revocation[insufficient]",
+      "outcome": "passed",
+      "seconds": 40.593
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_quote_is_ordered_finite_and_scope_checked",
+      "outcome": "passed",
+      "seconds": 12.667
+    },
+    {
+      "node": "apps/api/tests/test_tool_grants.py::test_granted_search_is_workspace_visible_only_and_replay_is_current",
+      "outcome": "passed",
+      "seconds": 5.797
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_versions_immutable_rollback_explicit_cas_and_deactivation",
+      "outcome": "passed",
+      "seconds": 20.445
+    }
+  ]
+}

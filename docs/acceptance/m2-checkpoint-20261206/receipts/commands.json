@@ -1,0 +1,89 @@
+{
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "commands": [
+    {
+      "name": "base-knowledge-v1",
+      "args": [
+        "/tmp/m2-112-venv/bin/python",
+        "scripts/knowledge_benchmark.py",
+        "--dataset",
+        "scripts/evaluations/knowledge_lexical_v1.json"
+      ],
+      "exit_code": 0,
+      "summary": "See retrieval-benchmark.json"
+    },
+    {
+      "name": "base-knowledge-v2-first",
+      "args": [
+        "/tmp/m2-112-venv/bin/python",
+        "scripts/knowledge_benchmark.py",
+        "--dataset",
+        "scripts/evaluations/knowledge_retrieval_v2.json"
+      ],
+      "exit_code": 0,
+      "summary": "See retrieval-benchmark.json"
+    },
+    {
+      "name": "base-knowledge-v2-second",
+      "args": [
+        "/tmp/m2-112-venv/bin/python",
+        "scripts/knowledge_benchmark.py",
+        "--dataset",
+        "scripts/evaluations/knowledge_retrieval_v2.json"
+      ],
+      "exit_code": 0,
+      "summary": "See retrieval-benchmark.json"
+    },
+    {
+      "name": "base-plan-validator",
+      "args": [
+        "/tmp/m2-112-venv/bin/python",
+        "scripts/implementation_plan.py",
+        "validate"
+      ],
+      "exit_code": 0,
+      "summary": "Plan valid: 100 tasks; 7 phases. Plan consistency only; no implementation or runtime checks executed."
+    },
+    {
+      "name": "base-program",
+      "args": [
+        "/tmp/m2-112-venv/bin/python",
+        "scripts/program_plan.py",
+        "validate"
+      ],
+      "exit_code": 0,
+      "summary": "Program mapping valid: 171 cards; core ledger has its own validator."
+    },
+    {
+      "name": "base-syntax",
+      "args": [
+        "make",
+        "check",
+        "PYTHON=/tmp/m2-112-venv/bin/python"
+      ],
+      "exit_code": 0,
+      "summary": "git diff --check\n/tmp/m2-112-venv/bin/python -m compileall -q apps/api/agentic_company scripts"
+    }
+  ],
+  "setup_and_publication": [
+    "git fetch origin develop",
+    "git ls-remote origin refs/heads/develop refs/pull/112/head refs/pull/112/merge",
+    "git rev-parse HEAD HEAD^{tree}",
+    "git diff --name-status <integrated-develop> <combined-test-commit>",
+    "python scripts/program_plan.py validate",
+    "python scripts/implementation_plan.py render",
+    "python scripts/implementation_plan.py validate",
+    "git diff --check",
+    "git push origin HEAD:refs/heads/codex/m2-checkpoint-validation-20261206"
+  ],
+  "service_peak_bytes": {
+    "native admission": 405487616,
+    "native gate matrix": 590364672,
+    "independent base": 519000064,
+    "checkpoint rechecks": 354070528,
+    "milestones": 317243392,
+    "newly eligible": 284741632,
+    "repository and identity": 267915264,
+    "integrated idempotency recheck": 240525312
+  }
+}

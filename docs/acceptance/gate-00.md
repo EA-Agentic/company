@@ -57,3 +57,5 @@ The original observations above describe their historical checkpoints. See the [
 ## Acceptance decision — 2026-12-06
 
 The accepted integration candidate `5708a9e73750b59d10943275768174869dc973b0` passed the two canonical validators, core and unified plan-tool tests, strict MkDocs build and public-language check. [FND-05](../plan/VISUAL_TARGET.md#december-6-work-comparison) records the owner's approved Work comparison. The other five prerequisites retain their accepted source-bound evidence. The [native gate record](native-gates-20261206.md#accepted-cards) records the completed baseline gate and remaining runtime acceptance separately.
+
+The [draft #117 checkpoint archive](m2-checkpoint-20261206/README.md) preserves the earlier foundation and M2 receipts. The accepted integration candidate is recorded above.

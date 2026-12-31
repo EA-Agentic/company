@@ -1,0 +1,53 @@
+{
+  "group": "postgres-stop-interleave",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 38.097,
+  "counts": {
+    "passed": 6
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/postgres-stop-interleave.xml",
+    "apps/api/tests/test_m2_dispatch_acceptance.py::test_stop_prevents_next_effect",
+    "apps/api/tests/test_m2_dispatch_acceptance.py::test_inflight_final_or_unknown_is_never_replayed"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_m2_dispatch_acceptance.py::test_stop_prevents_next_effect[before-claim]",
+      "outcome": "passed",
+      "seconds": 5.006
+    },
+    {
+      "node": "apps/api/tests/test_m2_dispatch_acceptance.py::test_stop_prevents_next_effect[after-claim]",
+      "outcome": "passed",
+      "seconds": 4.39
+    },
+    {
+      "node": "apps/api/tests/test_m2_dispatch_acceptance.py::test_stop_prevents_next_effect[receipt-commit]",
+      "outcome": "passed",
+      "seconds": 5.777
+    },
+    {
+      "node": "apps/api/tests/test_m2_dispatch_acceptance.py::test_inflight_final_or_unknown_is_never_replayed[answer]",
+      "outcome": "passed",
+      "seconds": 5.457
+    },
+    {
+      "node": "apps/api/tests/test_m2_dispatch_acceptance.py::test_inflight_final_or_unknown_is_never_replayed[unknown]",
+      "outcome": "passed",
+      "seconds": 4.661
+    },
+    {
+      "node": "apps/api/tests/test_m2_dispatch_acceptance.py::test_inflight_final_or_unknown_is_never_replayed[stale-worker]",
+      "outcome": "passed",
+      "seconds": 5.489
+    }
+  ]
+}

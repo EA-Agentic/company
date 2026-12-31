@@ -1,0 +1,80 @@
+{
+  "candidate": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+  "source_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064",
+  "clean_install_and_smoke": "PASS",
+  "application_version": "0.3.0-alpha.1",
+  "services": {
+    "api": {
+      "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+      "state": "running",
+      "health": "healthy",
+      "revision": "292d2a9e9eac27ce7a69250bceacc2bb8d990290"
+    },
+    "chat-model-worker": {
+      "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+      "state": "running",
+      "health": null,
+      "revision": "292d2a9e9eac27ce7a69250bceacc2bb8d990290"
+    },
+    "db": {
+      "image": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c",
+      "state": "running",
+      "health": "healthy"
+    },
+    "task-coordinator": {
+      "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+      "state": "running",
+      "health": null
+    },
+    "task-delivery-worker": {
+      "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+      "state": "running",
+      "health": null
+    },
+    "task-dispatcher": {
+      "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+      "state": "running",
+      "health": null
+    },
+    "task-interaction-worker": {
+      "image": "sha256:ba5f1cbc4f8ff78a8c505f6241f533466b478d02a646e264d9298eb945ab9a76",
+      "state": "running",
+      "health": null
+    },
+    "web": {
+      "image": "sha256:94947fee8b7e113e6b7d63b4ac425a56a440d8ef5c98f04c7b85d502acbd4880",
+      "state": "running",
+      "health": "healthy",
+      "revision": "292d2a9e9eac27ce7a69250bceacc2bb8d990290"
+    }
+  },
+  "encrypted_provider_key_file_readable_by_api_and_native_worker": true,
+  "newly_seeded_source_pins": [
+    {
+      "revision": 2,
+      "sha256": "74e2b1c2cc77abef0699bde8355ec0da401f694e76298aa57efb10c286917cf8"
+    },
+    {
+      "revision": 2,
+      "sha256": "2c7929fda47b376349ebd6079a883f81afddaab374499798a96dc96f4bb38a8e"
+    }
+  ],
+  "mission_state": "draft",
+  "workflow_phase": "objective_and_sources_only",
+  "identity_mode": "local",
+  "plan_preflight": {
+    "Researcher": {
+      "http_status": 409,
+      "ready": null,
+      "blocker": null,
+      "error": "Agent model or budget is unavailable"
+    },
+    "Writer": {
+      "http_status": 409,
+      "ready": null,
+      "blocker": null,
+      "error": "Agent model or budget is unavailable"
+    }
+  },
+  "real_submissions": 0
+}

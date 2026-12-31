@@ -1,0 +1,254 @@
+{
+  "run": 47659849656,
+  "job": 146114639410,
+  "groups": [
+    {
+      "group": "program_plan",
+      "sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+      "tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+      "args": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "scripts/program_plan.py",
+        "validate"
+      ],
+      "exit_code": 0,
+      "cases": []
+    },
+    {
+      "group": "implementation_plan",
+      "sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+      "tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+      "args": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "scripts/implementation_plan.py",
+        "validate"
+      ],
+      "exit_code": 0,
+      "cases": []
+    },
+    {
+      "group": "strict-docs",
+      "sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+      "tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+      "args": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-m",
+        "mkdocs",
+        "build",
+        "--strict",
+        "--site-dir",
+        "/tmp/tmpa___7dkw/site"
+      ],
+      "exit_code": 0,
+      "cases": []
+    },
+    {
+      "group": "public-language",
+      "sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+      "tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+      "args": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "scripts/check_public_language.py"
+      ],
+      "exit_code": 0,
+      "cases": []
+    },
+    {
+      "group": "whitespace",
+      "sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+      "tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+      "args": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD^1",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "cases": []
+    },
+    {
+      "group": "knowledge-controls",
+      "sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+      "tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+      "args": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "--disable-warnings",
+        "--junitxml=/tmp/tmpa___7dkw/knowledge-controls.xml",
+        "/home/runner/work/agentic-company/agentic-company/source/../evidence/docs/acceptance/m2-checkpoint-20261206/fixtures/test_knowledge_mechanics.py"
+      ],
+      "exit_code": 1,
+      "cases": [
+        {
+          "node": "evidence.docs.acceptance.m2-checkpoint-20261206.fixtures.test_knowledge_mechanics::test_no_executed_query_cannot_pass",
+          "status": "passed"
+        },
+        {
+          "node": "evidence.docs.acceptance.m2-checkpoint-20261206.fixtures.test_knowledge_mechanics::test_wrong_answer_key_cannot_change_retrieved_documents",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "group": "knowledge-import-and-scope",
+      "sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+      "tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+      "args": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "--disable-warnings",
+        "--junitxml=/tmp/tmpa___7dkw/knowledge-import-and-scope.xml",
+        "apps/api/tests/test_knowledge_import_jobs.py",
+        "apps/api/tests/test_knowledge_lifecycle.py",
+        "apps/api/tests/test_knowledge_sources.py",
+        "apps/api/tests/test_knowledge_search.py"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "node": "tests.test_knowledge_import_jobs::test_import_queue_publishes_once_and_drops_a_cancelled_claim",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_export_contains_only_current_revision_and_safe_metadata",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_rebuild_restores_current_index_without_touching_other_sources_or_citations",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_revision_drift_and_revocation_cannot_resurrect_old_text",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_invalid_original_digest_cannot_be_exported_or_reindexed",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_rebuild_error_rolls_back_deleted_chunks[IntegrityError-409]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_rebuild_error_rolls_back_deleted_chunks[OperationalError-503]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_existing_workspace_and_owner_permissions_also_apply_to_exports_and_rebuilds",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_rebuild_requires_only_strict_pinned_identity[payload0]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_rebuild_requires_only_strict_pinned_identity[payload1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_rebuild_requires_only_strict_pinned_identity[payload2]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_lifecycle::test_rebuild_requires_only_strict_pinned_identity[payload3]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_sources::test_source_revision_idempotency_and_revoke",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_sources::test_workspace_visibility_private_owner_and_role",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_sources::test_source_validation_and_pagination",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_sources::test_knowledge_migration_refuses_data_loss",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_synthetic_search_fixture_citations_follow_current_revision",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_exact_search_normalizes_unicode_and_tracks_revision_and_revoke",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_exact_identifier_query_does_not_cite_longer_sku_or_version",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_exact_phrase_with_identifier_does_not_cite_embedded_identifier",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_search_scope_applies_before_reading_private_content",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_synonym_fallback_uses_visible_original_text_for_citations",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_search_refuses_revision_with_broken_content_digest",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_multi_term_fallback_is_scoped_and_cites_current_text",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_fallback_prefers_named_topic_over_generic_body_terms",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_fallback_ignores_question_words_without_guessing",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_fallback_does_not_guess_changed_sku_or_version",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_mixed_numeric_identifier_keeps_hyphenated_topic_as_context",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_fallback_requires_exact_identifier_and_cites_its_local_context",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_fallback_keeps_schema_field_queries_unanchored",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_fallback_cites_two_terms_across_adjacent_lines",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_synonym_queries_match_plural_forms",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_fallback_cites_bounded_distant_terms_without_joining_unrelated_sections",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_knowledge_search::test_fallback_keeps_private_and_workspace_scopes",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "group": "sqlite-policy-interleave",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 11.003,
+  "counts": {
+    "passed": 1
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/sqlite-policy-interleave.xml",
+    "apps/api/tests/test_m2_dispatch_acceptance.py::test_stale_review_denied_after_concurrent_grant_change"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_m2_dispatch_acceptance.py::test_stale_review_denied_after_concurrent_grant_change",
+      "outcome": "passed",
+      "seconds": 4.396
+    }
+  ]
+}

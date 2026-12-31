@@ -1,0 +1,59 @@
+{
+  "group": "base-sqlite-live-and-history",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 28.424,
+  "counts": {
+    "passed": 7
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-sqlite-live-and-history.xml",
+    "-o",
+    "pythonpath=/tmp/agentic-m2-evidence-base/apps/api /tmp/agentic-m2-evidence-base/apps/api/tests",
+    "/tmp/agentic-112-receipt/docs/acceptance/m2-checkpoint-20261206/fixtures/test_ready_acceptance.py"
+  ],
+  "cases": [
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_ready_acceptance.py::test_project_executor_revalidates_current_membership_and_archive",
+      "outcome": "passed",
+      "seconds": 3.669
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_ready_acceptance.py::test_concurrent_profile_edits_preserve_exact_original_revision",
+      "outcome": "passed",
+      "seconds": 3.658
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_ready_acceptance.py::test_skill_typed_reference_tracks_activation_without_rewriting_history",
+      "outcome": "passed",
+      "seconds": 3.233
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_ready_acceptance.py::test_seeded_agent_has_no_invented_history_and_first_edit_records_baseline",
+      "outcome": "passed",
+      "seconds": 4.023
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_ready_acceptance.py::test_retention_inventory_is_read_only_and_owner_scoped",
+      "outcome": "passed",
+      "seconds": 3.225
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_ready_acceptance.py::test_template_application_and_upgrade_keep_original_agent_snapshots",
+      "outcome": "passed",
+      "seconds": 4.08
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_ready_acceptance.py::test_invalid_agent_history_codec_refuses_noncanonical_unscoped_or_oversized_bytes",
+      "outcome": "passed",
+      "seconds": 0.001
+    }
+  ]
+}

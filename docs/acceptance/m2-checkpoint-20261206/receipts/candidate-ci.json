@@ -1,0 +1,106 @@
+{
+  "repo": "ehsanasadi72/agentic-company",
+  "source_pr": 112,
+  "source_head": "a6cb551dcca94756e6e9586c1696a21eeb99ba93",
+  "candidate_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "workflow": 47654360536,
+  "jobs": [
+    {
+      "id": 146097380209,
+      "name": "Isolated PostgreSQL process roles",
+      "sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+      "status": "success",
+      "summary": [
+        "Successfully built agentic-company-api",
+        "Disposable PostgreSQL role suite PASS"
+      ]
+    },
+    {
+      "id": 146097380315,
+      "name": "API and script tests",
+      "sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+      "status": "failure",
+      "summary": [
+        "Successfully built agentic-company-api",
+        "1 failed, 1098 passed, 178 skipped in 335.13s (0:05:35)"
+      ]
+    },
+    {
+      "id": 146097380360,
+      "name": "Clean Local installation",
+      "sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+      "status": "success",
+      "summary": [
+        "#21 10.80 Successfully built agentic-company-api",
+        "4 passed in 0.71s"
+      ]
+    },
+    {
+      "id": 146097380470,
+      "name": "Production React browser fixture",
+      "sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+      "status": "success",
+      "summary": [
+        "Successfully built agentic-company-api"
+      ]
+    },
+    {
+      "id": 146097380514,
+      "name": "Isolated private-server recovery",
+      "sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+      "status": "success",
+      "summary": [
+        "#28 16.38 Successfully built agentic-company-api"
+      ]
+    },
+    {
+      "id": 146097380525,
+      "name": "Web tests and build",
+      "sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+      "status": "success",
+      "summary": []
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15990275033,
+      "name": "postgres-roles-190ba2796c99610b04fa9c418f11891467dda3e6-1",
+      "digest": "sha256:bcffadee44abe893e0cb6563f3b42a1b5d024d3048db70d3ac1156dc06b0c953",
+      "expired": false
+    },
+    {
+      "id": 15989922396,
+      "name": "workspace-recovery-190ba2796c99610b04fa9c418f11891467dda3e6-1",
+      "digest": "sha256:92de937e81363cf190317db3b3ec4a5862deee4dbadfdd23cc74702cf3ca0dde",
+      "expired": false
+    },
+    {
+      "id": 15989697378,
+      "name": "workspace-local-journeys-190ba2796c99610b04fa9c418f11891467dda3e6-1",
+      "digest": "sha256:c54b87699dc32165272b21325859697c7e6eff67a559fba12d7c8e4f94c2e396",
+      "expired": false
+    },
+    {
+      "id": 15989608099,
+      "name": "private-server-recovery-190ba2796c99610b04fa9c418f11891467dda3e6-1",
+      "digest": "sha256:9e234223eac9cd110e05900127f8b66983a76b2531434f4777fc5e5dc0376a0b",
+      "expired": false
+    }
+  ],
+  "failure": [
+    "apps/api/agentic_company/chat_dispatch.py:272:",
+    "apps/api/agentic_company/model_tool_step.py:65: in execute_read_tool_step",
+    "apps/api/agentic_company/tool_invocation.py:300: ToolInvocationError",
+    "apps/api/tests/test_run_capabilities.py:369:",
+    "apps/api/tests/test_workspace_invitations.py:81: in parallel",
+    "apps/api/tests/test_workspace_invitations.py:78: in run",
+    "apps/api/tests/test_run_capabilities.py:369: in <lambda>",
+    "apps/api/tests/test_run_capabilities.py:118: in dispatch",
+    "apps/api/agentic_company/chat_dispatch.py:441: in dispatch_reserved_chat_run",
+    "apps/api/agentic_company/model_run_results.py:257: in stop_chat_dispatch",
+    "apps/api/agentic_company/model_run_results.py:102: in settle_dispatched_model_usage",
+    "apps/api/agentic_company/model_budgets.py:172: ModelBudgetError",
+    "FAILED apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant - agentic_company.model_budgets.ModelBudgetError: BUDGET_CHANGED",
+    "1 failed, 1098 passed, 178 skipped in 335.13s (0:05:35)"
+  ]
+}

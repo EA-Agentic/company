@@ -1,0 +1,77 @@
+{
+  "group": "base-A02-unit",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 2.901,
+  "counts": {
+    "passed": 11
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-A02-unit.xml",
+    "apps/api/tests/test_company_constitution.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_child_allow_set_cannot_widen_platform_actions",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_deny_union_overrides_every_allow_set",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_child_scope_cannot_widen_or_cross_workspace",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_conflicting_scope_layers_fail_closed",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_numeric_limits_take_the_most_restrictive_value",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_mandatory_approvals_are_unioned_and_cannot_be_removed",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_policy_layer_rejects_unknown_schema_and_bad_limits",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_layers_must_be_parent_to_child",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_policy_requires_one_platform_root_and_unique_hierarchy_levels",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_policy_without_explicit_parent_allow_set_fails_closed",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_company_constitution.py::test_workspace_route_authorization_uses_platform_and_live_role_intersection",
+      "outcome": "passed",
+      "seconds": 0.001
+    }
+  ]
+}

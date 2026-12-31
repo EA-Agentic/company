@@ -1,0 +1,34 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux",
+  "kernel": "6.8.0-124-generic",
+  "packages": {
+    "pytest": "9.2.0",
+    "fastapi": "0.165.0",
+    "sqlalchemy": "2.1.9",
+    "alembic": "1.20.1",
+    "psycopg": "3.3.9",
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0"
+  },
+  "postgres_image": "public.ecr.aws/docker/library/postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+  "observed_postgres_image_id": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c",
+  "migrated_head": "0139_task_document_returns",
+  "resources": {
+    "cpu_quota_percent": 50,
+    "duty_cycle_ms": [
+      160,
+      200
+    ],
+    "memory_high_mib": 1100,
+    "memory_max_mib": 1600,
+    "swap_max_mib": 0,
+    "nice": 15,
+    "minimum_host_available_gib": 5,
+    "pytest_workers": 1,
+    "postgres_cpu": 0.35,
+    "postgres_memory_mib": 256,
+    "observed_run02_peak_bytes": 405487616,
+    "observed_matrix_peak_bytes": 590364672
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "source_commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+  "source_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064",
+  "status": "PASS",
+  "isolated_roles": true,
+  "real_idp": "NOT_RUN",
+  "tls": "NOT_RUN",
+  "live_model": "NOT_RUN",
+  "schema_revision": "0148_native_dependency_inputs",
+  "backup_sha256": {
+    "database.dump": "1867581c03ba408efa4884b938e29c91856dc3158332cb4555de34a2c2dc96a5",
+    "workspaces.tar.gz": "f00f7a1f4029bdb9cdb57351460575d659104e7a97b29779df5babe25970f243"
+  },
+  "restored_fingerprints": {
+    "workspace_rows_sha256": "5cb6bfee637463a2cdc8295ceb2b73c3eab196baa7fdde22ea9be78e91ec54bc",
+    "workspace_artifact_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+    "recovered_edit_sha256": "6500cdfb12fa01e2615be36d64f4d8615c9e03325c9ae1f62f42a3a8897efb1c",
+    "applied_edit_sha256": "0322ee82ae90fb29a3474be0b9e22813c36c40262f0c9d47ce38be58c481e1bd"
+  },
+  "images": {
+    "source": {
+      "api": "sha256:c96aee652d1ce2d6fe7b8e4a187d2b36f439e11362186ba953bd6f0857d7ec3c",
+      "web": "sha256:9120fde36797787a12668d37e7e26afccdf545c1d97ab5037359a5a87d53b9c5",
+      "db": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c"
+    },
+    "restored": {
+      "api": "sha256:c96aee652d1ce2d6fe7b8e4a187d2b36f439e11362186ba953bd6f0857d7ec3c",
+      "web": "sha256:9120fde36797787a12668d37e7e26afccdf545c1d97ab5037359a5a87d53b9c5",
+      "db": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c"
+    }
+  },
+  "timings_seconds": {
+    "quiesced_backup_seconds": 15.13,
+    "empty_restore_seconds": 8.38,
+    "restored_startup_and_smoke_seconds": 30.63
+  },
+  "checks": [
+    "synthetic_acl",
+    "interrupted_effect_readback",
+    "database_restore",
+    "artifact_bytes",
+    "reject_nonempty_database",
+    "restored_sessions_invalid",
+    "restored_invitation_revoked",
+    "restore_review_fence",
+    "restored_scope",
+    "restored_http_smoke",
+    "watch_recovery",
+    "expired_planner_claim",
+    "bounded_http_concurrency"
+  ],
+  "capacity": {
+    "parallel_clients": 16,
+    "durable_tasks": 25,
+    "creation_events": 25,
+    "same_key_posts": {
+      "count": 24,
+      "p50_ms": 1786.8,
+      "p95_ms": 2091.8,
+      "max_ms": 2104.0,
+      "requests_per_second": 11.2
+    },
+    "distinct_posts": {
+      "count": 24,
+      "p50_ms": 268.2,
+      "p95_ms": 704.4,
+      "max_ms": 753.4,
+      "requests_per_second": 30.4
+    },
+    "authenticated_reads": {
+      "count": 96,
+      "p50_ms": 166.3,
+      "p95_ms": 1482.3,
+      "max_ms": 1536.6,
+      "requests_per_second": 38.5
+    }
+  }
+}

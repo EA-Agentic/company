@@ -1,0 +1,463 @@
+[
+  {
+    "id": "FND-02",
+    "status": "done",
+    "accepted_commit": "9dcbfa0ce1a8af04dfc0123a33f71ba08d3d896c",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "plan": [
+        "fnd-02-plan-9dcbfa0"
+      ],
+      "docs": [
+        "fnd-02-docs-9dcbfa0"
+      ]
+    }
+  },
+  {
+    "id": "GATE-01",
+    "status": "done",
+    "accepted_commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "plan": [
+        "gate-01-b38fbaa6-plan"
+      ],
+      "api-unit": [
+        "gate-01-b38fbaa6-readiness"
+      ],
+      "api-scope": [
+        "gate-01-b38fbaa6-scope"
+      ],
+      "web": [
+        "gate-01-b38fbaa6-web"
+      ],
+      "browser": [
+        "gate-01-b38fbaa6-dependency-390"
+      ]
+    }
+  },
+  {
+    "id": "UX-08",
+    "status": "done",
+    "accepted_commit": "73289a689f232d8e3d997f5de19508114589ae07",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "web": [
+        "ux-08-73289a68-web"
+      ],
+      "browser": [
+        "ux-08-73289a68-390-light-viewer"
+      ]
+    }
+  },
+  {
+    "id": "UX-10",
+    "status": "done",
+    "accepted_commit": "d8b621642115c8c77c1e81da23f86a6b6da67377",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "web": [
+        "ux-10-d8b62164-web"
+      ],
+      "browser": [
+        "ux-10-d8b62164-390-light-cancelled"
+      ],
+      "api-unit": [
+        "ux-10-d8b62164-run-390-light"
+      ]
+    }
+  },
+  {
+    "id": "UX-11",
+    "status": "done",
+    "accepted_commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "web": [
+        "ux-11-cbdb166b-web"
+      ],
+      "browser": [
+        "ux-11-cbdb166b-320-light-work-page-error"
+      ]
+    }
+  },
+  {
+    "id": "UX-12",
+    "status": "done",
+    "accepted_commit": "b70e0852a4448f8557d656b49611b91d137acca9",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "web": [
+        "ux-12-b70e0852-web"
+      ],
+      "browser": [
+        "ux-12-b70e0852-390-light-missing"
+      ]
+    }
+  },
+  {
+    "id": "UX-13",
+    "status": "done",
+    "accepted_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "web": [
+        "ux-13-f8df078a-web"
+      ],
+      "browser": [
+        "ux-13-f8df078a-manual-tasks-saved-390-light"
+      ]
+    }
+  },
+  {
+    "id": "UX-14",
+    "status": "done",
+    "accepted_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "web": [
+        "ux-14-f8df078a-web"
+      ],
+      "browser": [
+        "ux-14-f8df078a-execution-failed-320-light"
+      ]
+    }
+  },
+  {
+    "id": "UX-15",
+    "status": "done",
+    "accepted_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "web": [
+        "ux-15-f8df078a-web"
+      ],
+      "browser": [
+        "ux-15-f8df078a-revoked-320-light"
+      ],
+      "api-unit": [
+        "ux-15-f8df078a-api-unit"
+      ],
+      "api-scope": [
+        "ux-15-f8df078a-api-scope"
+      ]
+    }
+  },
+  {
+    "id": "UX-16",
+    "status": "done",
+    "accepted_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "web": [
+        "ux-16-f8df078a-web"
+      ],
+      "browser": [
+        "ux-16-f8df078a-conflict-320-light"
+      ],
+      "api-unit": [
+        "ux-16-f8df078a-api-unit"
+      ],
+      "api-scope": [
+        "ux-16-f8df078a-api-scope"
+      ]
+    }
+  },
+  {
+    "id": "RUN-01",
+    "status": "done",
+    "accepted_commit": "aa2519535c529a5788005f3715dee9cb3d8e63f8",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "run-01-api-unit-aa25195"
+      ],
+      "api-scope": [
+        "run-01-api-scope-aa25195"
+      ],
+      "docs": [
+        "run-01-docs-aa25195"
+      ]
+    }
+  },
+  {
+    "id": "TOOL-01",
+    "status": "done",
+    "accepted_commit": "f425f00f3339a5569eeffe32c350277da8cf92ff",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "tool-01-api-unit-20261206-pr111"
+      ],
+      "api-scope": [
+        "tool-01-api-scope-20261206-pr111"
+      ],
+      "postgres": [
+        "tool-01-postgres-20261206-pr111"
+      ]
+    }
+  },
+  {
+    "id": "RUN-02",
+    "status": "done",
+    "accepted_commit": "f28c372892a4c3518aeda9308b328c79257c0074",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "run02-finite-policy-api-unit-20261206"
+      ],
+      "api-scope": [
+        "run02-policy-change-api-scope-20261206"
+      ],
+      "postgres": [
+        "run02-restricted-admission-postgres-20261206"
+      ]
+    }
+  },
+  {
+    "id": "RUN-03",
+    "status": "done",
+    "accepted_commit": "f28c372892a4c3518aeda9308b328c79257c0074",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "run03-input-and-output-bounds-api-unit-20261206"
+      ],
+      "api-scope": [
+        "run03-no-extra-effect-api-scope-20261206"
+      ],
+      "postgres": [
+        "run03-restricted-receipts-postgres-20261206"
+      ]
+    }
+  },
+  {
+    "id": "RUN-04",
+    "status": "done",
+    "accepted_commit": "645e228f6462860cc32ac1db3942437e0d98bb9d",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "run-04-input-reviewed-sqlite-api-unit-20261207"
+      ],
+      "api-scope": [
+        "run-04-input-reviewed-postgres-api-scope-20261207"
+      ]
+    }
+  },
+  {
+    "id": "RUN-05",
+    "status": "done",
+    "accepted_commit": "6f6f0fc48e5015c1454b0ce915ac382b4f927e92",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "run-05-stop-exact-sqlite-api-unit-20261207"
+      ],
+      "api-scope": [
+        "run-05-stop-exact-postgres-api-scope-20261207"
+      ],
+      "postgres": [
+        "run-05-crash-postgres-postgres-20261207"
+      ]
+    }
+  },
+  {
+    "id": "RUN-06",
+    "status": "done",
+    "accepted_commit": "ba1443145e215e5bc14f30ad376df4d86dc41a02",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "run-06-api-unit-native-authority-20261214"
+      ],
+      "api-scope": [
+        "run-06-api-scope-native-authority-20261214"
+      ],
+      "postgres": [
+        "run-06-postgres-native-authority-20261214"
+      ]
+    }
+  },
+  {
+    "id": "RUN-07",
+    "status": "done",
+    "accepted_commit": "090cfbf386e5a5f920d95c9fd689d4d532aa13f2",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "run07-presets-api-unit-20261206"
+      ],
+      "api-scope": [
+        "run07-scope-api-scope-20261206"
+      ]
+    }
+  },
+  {
+    "id": "DEL-01",
+    "status": "done",
+    "accepted_commit": "bd86b7810ab512d3715d5248622d0cf768d9bc23",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "del01-codex-unit-20261206"
+      ],
+      "api-scope": [
+        "del01-codex-scope-20261206"
+      ]
+    }
+  },
+  {
+    "id": "DEL-02",
+    "status": "done",
+    "accepted_commit": "ba1443145e215e5bc14f30ad376df4d86dc41a02",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "del-02-api-unit-native-authority-20261214"
+      ],
+      "api-scope": [
+        "del-02-api-scope-native-authority-20261214"
+      ],
+      "postgres": [
+        "del-02-postgres-native-authority-20261214"
+      ]
+    }
+  },
+  {
+    "id": "DEL-03",
+    "status": "done",
+    "accepted_commit": "99a794206f76410f2ef0449f8337244c71900748",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "del-03-typed-api-unit-20261207"
+      ],
+      "api-scope": [
+        "del-03-typed-api-scope-20261207"
+      ],
+      "postgres": [
+        "del-03-typed-postgres-20261207"
+      ]
+    }
+  },
+  {
+    "id": "DEL-04",
+    "status": "done",
+    "accepted_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "del-04-f8df078a-api-unit"
+      ],
+      "api-scope": [
+        "del-04-f8df078a-api-scope"
+      ],
+      "postgres": [
+        "del-04-f8df078a-postgres"
+      ]
+    }
+  },
+  {
+    "id": "DEL-05",
+    "status": "done",
+    "accepted_commit": "b9634e5222a940f14d24503c536504df99389c22",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "del-05-api-unit-native-authority-20261214"
+      ],
+      "api-scope": [
+        "del-05-api-scope-native-authority-20261214"
+      ],
+      "postgres": [
+        "del-05-postgres-native-authority-20261214"
+      ]
+    }
+  },
+  {
+    "id": "DEL-06",
+    "status": "done",
+    "accepted_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "del-06-api-unit-delivery-20261214"
+      ],
+      "api-scope": [
+        "del-06-api-scope-delivery-20261214"
+      ],
+      "postgres": [
+        "del-06-postgres-delivery-20261214"
+      ],
+      "docker": [
+        "del-06-docker-delivery-20261214"
+      ]
+    }
+  },
+  {
+    "id": "CTX-01",
+    "status": "done",
+    "accepted_commit": "7715951e502dcc10760e2951285da68de70a74e3",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "ctx-01-api-unit-20261206"
+      ],
+      "api-scope": [
+        "ctx-01-api-scope-20261206"
+      ],
+      "postgres": [
+        "ctx-01-postgres-20261206"
+      ]
+    }
+  },
+  {
+    "id": "TOOL-02",
+    "status": "done",
+    "accepted_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "tool-02-f8df078a-api-unit"
+      ],
+      "api-scope": [
+        "tool-02-f8df078a-api-scope"
+      ],
+      "docker": [
+        "tool-02-f8df078a-offline-terminal"
+      ]
+    }
+  },
+  {
+    "id": "API-03",
+    "status": "done",
+    "accepted_commit": "3fe1bbb0423da2518de897d4001f793dca6b2850",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "api-03-api-unit-native-authority-20261214"
+      ],
+      "api-scope": [
+        "api-03-api-scope-native-authority-20261214"
+      ],
+      "postgres": [
+        "api-03-postgres-native-authority-20261214"
+      ]
+    }
+  },
+  {
+    "id": "ORG-01",
+    "status": "done",
+    "accepted_commit": "9a6cc8dac647972130f7e07e9c5c28b56fefe7df",
+    "ancestor_of_candidate": true,
+    "qualified_receipts": {
+      "api-unit": [
+        "org-01-role-presets-20261213"
+      ],
+      "api-scope": [
+        "org-01-role-scope-20261213"
+      ]
+    }
+  }
+]

@@ -1,0 +1,258 @@
+{
+  "group": "sqlite-RUN-03",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 1,
+  "seconds": 80.331,
+  "counts": {
+    "passed": 41,
+    "failure": 1,
+    "skipped": 1
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/sqlite-RUN-03.xml",
+    "apps/api/tests/test_run_capabilities.py::test_worker_binds_both_results_to_the_exact_continuation_payload",
+    "apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+    "apps/api/tests/test_chat_tool_dispatch.py",
+    "apps/api/tests/test_model_tool_step.py",
+    "apps/api/tests/test_provider_results.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_worker_binds_both_results_to_the_exact_continuation_payload",
+      "outcome": "passed",
+      "seconds": 5.073
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+      "outcome": "failure",
+      "seconds": 4.346,
+      "locations": [
+        "apps/api/tests/test_run_capabilities.py:369",
+        "apps/api/tests/test_workspace_invitations.py:81",
+        "apps/api/tests/test_workspace_invitations.py:78",
+        "apps/api/tests/test_run_capabilities.py:118",
+        "apps/api/agentic_company/chat_dispatch.py:441",
+        "apps/api/agentic_company/model_run_results.py:257",
+        "apps/api/agentic_company/model_run_results.py:102",
+        "apps/api/agentic_company/model_budgets.py:172"
+      ],
+      "summary": "agentic_company.model_budgets.ModelBudgetError: BUDGET_CHANGED"
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_multiple_tool_steps_and_continuation_outcomes[full]",
+      "outcome": "passed",
+      "seconds": 3.969
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_multiple_tool_steps_and_continuation_outcomes[repeat]",
+      "outcome": "passed",
+      "seconds": 4.348
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_multiple_tool_steps_and_continuation_outcomes[unsent]",
+      "outcome": "passed",
+      "seconds": 3.699
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_multiple_tool_steps_and_continuation_outcomes[unknown]",
+      "outcome": "passed",
+      "seconds": 4.69
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_confirmed_tool_turn_reads_once_and_settles_both_provider_steps",
+      "outcome": "passed",
+      "seconds": 3.681
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_stale_tool_output_is_not_resent_via_later_chat_history[revoked_source-False]",
+      "outcome": "passed",
+      "seconds": 4.033
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_stale_tool_output_is_not_resent_via_later_chat_history[invalid_receipt-False]",
+      "outcome": "passed",
+      "seconds": 5.789
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_stale_tool_output_is_not_resent_via_later_chat_history[unused_grant-False]",
+      "outcome": "passed",
+      "seconds": 4.344
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_stale_tool_output_is_not_resent_via_later_chat_history[revoked_source-True]",
+      "outcome": "skipped",
+      "seconds": 0.0,
+      "locations": [
+        "apps/api/tests/test_chat_tool_dispatch.py:160"
+      ],
+      "summary": "Disposable API and model PostgreSQL role URLs are required"
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_second_send_timeout_keeps_full_reservation_without_replay",
+      "outcome": "passed",
+      "seconds": 4.705
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_crash_after_first_receipt_settles_known_usage_without_resend",
+      "outcome": "passed",
+      "seconds": 4.051
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_source_revoked_between_read_and_continuation_stops_second_send",
+      "outcome": "passed",
+      "seconds": 3.945
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_definitively_unsent_second_call_settles_first_receipt",
+      "outcome": "passed",
+      "seconds": 3.646
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_revoked_grant_stops_tool_execution[True]",
+      "outcome": "passed",
+      "seconds": 5.072
+    },
+    {
+      "node": "apps/api/tests/test_chat_tool_dispatch.py::test_revoked_grant_stops_tool_execution[False]",
+      "outcome": "passed",
+      "seconds": 3.359
+    },
+    {
+      "node": "apps/api/tests/test_model_tool_step.py::test_provider_proposal_executes_one_real_scoped_read_with_replay_guard",
+      "outcome": "passed",
+      "seconds": 3.14
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_complete_text_and_usage_are_preserved_without_logging_content",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_configured_alias_retains_reported_identity",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change0-MODEL_MISMATCH]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change1-MODEL_MISMATCH]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change2-CHOICES_INVALID]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change3-RESPONSE_INCOMPLETE]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change4-TOOLS_UNSUPPORTED]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change5-USAGE_MISSING]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change6-USAGE_INVALID]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_rejects_ambiguous_or_unpriced_responses[change7-USAGE_INVALID]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_is_only_a_bounded_untrusted_proposal",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change0-MODEL_MISMATCH]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change1-CHOICES_INVALID]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change2-USAGE_MISSING]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_identity_and_usage_errors[change3-USAGE_INVALID]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>0]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>1]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>2]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>3]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unapproved_or_ambiguous_calls[<lambda>4]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"secret\",\"query\":\"different\"}]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"secret\",\"extra\":true}]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"\\\\u0000\"}]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"   \"}]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_provider_results.py::test_read_tool_proposal_rejects_unsafe_arguments[{\"query\":\"valid\", \"limit\":99}]",
+      "outcome": "passed",
+      "seconds": 0.0
+    }
+  ]
+}

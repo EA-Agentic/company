@@ -1,0 +1,312 @@
+{
+  "schema": "agentic-company-pytest-evidence-v1",
+  "invocation_id": "0c0e58de-5827-47cb-8b56-d4387f98845f",
+  "selectors": [
+    "apps/api/tests/test_contract_drift.py::test_amendment_review_pins_exact_task_mapping",
+    "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+    "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+    "apps/api/tests/test_reviewed_document_source_lifecycle.py",
+    "apps/api/tests/test_reviewed_document_revisions.py",
+    "apps/api/tests/test_document_review_races.py",
+    "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export",
+    "apps/api/tests/test_task_native_execution.py::test_settled_task_rework_requires_a_fresh_exact_admission",
+    "apps/api/tests/test_task_native_execution.py::test_unknown_native_task_cannot_rework_or_resend"
+  ],
+  "pytest_version": "9.2.0",
+  "status": "PASS",
+  "code": "OK",
+  "exit_code": 0,
+  "reported_exit_code": 0,
+  "counts": {
+    "collected": 9,
+    "selected": 9,
+    "deselected": 0,
+    "executed": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "not_run": 0,
+    "errors": 0,
+    "collection_skipped": 0
+  },
+  "selected_nodes": [
+    "apps/api/tests/test_contract_drift.py::test_amendment_review_pins_exact_task_mapping[native-wave]",
+    "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+    "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+    "apps/api/tests/test_reviewed_document_source_lifecycle.py::test_exact_document_replay_conflict_and_source_withdrawal[declared-input]",
+    "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+    "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+    "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export",
+    "apps/api/tests/test_task_native_execution.py::test_settled_task_rework_requires_a_fresh_exact_admission",
+    "apps/api/tests/test_task_native_execution.py::test_unknown_native_task_cannot_rework_or_resend"
+  ],
+  "deselected_nodes": [],
+  "missing_selectors": [],
+  "tests": [
+    {
+      "node_id": "apps/api/tests/test_contract_drift.py::test_amendment_review_pins_exact_task_mapping[native-wave]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_contract_drift.py::test_amendment_review_pins_exact_task_mapping[native-wave]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_contract_drift.py::test_amendment_review_pins_exact_task_mapping[native-wave]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_contract_drift.py::test_amendment_review_pins_exact_task_mapping[native-wave]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_reviewed_document_source_lifecycle.py::test_exact_document_replay_conflict_and_source_withdrawal[declared-input]",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_reviewed_document_source_lifecycle.py::test_exact_document_replay_conflict_and_source_withdrawal[declared-input]",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_reviewed_document_source_lifecycle.py::test_exact_document_replay_conflict_and_source_withdrawal[declared-input]",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_reviewed_document_source_lifecycle.py::test_exact_document_replay_conflict_and_source_withdrawal[declared-input]",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_task_native_execution.py::test_settled_task_rework_requires_a_fresh_exact_admission",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_task_native_execution.py::test_settled_task_rework_requires_a_fresh_exact_admission",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_task_native_execution.py::test_settled_task_rework_requires_a_fresh_exact_admission",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_task_native_execution.py::test_settled_task_rework_requires_a_fresh_exact_admission",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    },
+    {
+      "node_id": "apps/api/tests/test_task_native_execution.py::test_unknown_native_task_cannot_rework_or_resend",
+      "outcome": "passed",
+      "xfailed": false,
+      "xpassed": false,
+      "phases": [
+        {
+          "node_id": "apps/api/tests/test_task_native_execution.py::test_unknown_native_task_cannot_rework_or_resend",
+          "outcome": "passed",
+          "phase": "setup",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_task_native_execution.py::test_unknown_native_task_cannot_rework_or_resend",
+          "outcome": "passed",
+          "phase": "call",
+          "strict_xpass": false,
+          "wasxfail": false
+        },
+        {
+          "node_id": "apps/api/tests/test_task_native_execution.py::test_unknown_native_task_cannot_rework_or_resend",
+          "outcome": "passed",
+          "phase": "teardown",
+          "strict_xpass": false,
+          "wasxfail": false
+        }
+      ]
+    }
+  ],
+  "collection": [],
+  "output_sha256": "f9f5ad1b5c51520733dadcc6731481e1470c2f4802ea5f69f92eebe0281c96ef"
+}

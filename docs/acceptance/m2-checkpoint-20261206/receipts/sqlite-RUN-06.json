@@ -1,0 +1,156 @@
+{
+  "group": "sqlite-RUN-06",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 1,
+  "seconds": 503.216,
+  "counts": {
+    "passed": 18,
+    "failure": 3
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/sqlite-RUN-06.xml",
+    "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent",
+    "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent",
+    "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+    "apps/api/tests/test_m2_checkpoint_acceptance.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+      "outcome": "passed",
+      "seconds": 17.275
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+      "outcome": "passed",
+      "seconds": 24.69
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+      "outcome": "passed",
+      "seconds": 29.935
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+      "outcome": "passed",
+      "seconds": 7.55
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+      "outcome": "passed",
+      "seconds": 22.814
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+      "outcome": "passed",
+      "seconds": 30.879
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+      "outcome": "passed",
+      "seconds": 8.73
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+      "outcome": "passed",
+      "seconds": 48.373
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+      "outcome": "passed",
+      "seconds": 9.127
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+      "outcome": "passed",
+      "seconds": 48.574
+    },
+    {
+      "node": "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+      "outcome": "passed",
+      "seconds": 6.892
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_admission_failure_rolls_back_staged_child_and_allocation",
+      "outcome": "passed",
+      "seconds": 6.911
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_inspection_requires_current_checkpoint[scope]",
+      "outcome": "passed",
+      "seconds": 36.906
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_inspection_requires_current_checkpoint[pins]",
+      "outcome": "passed",
+      "seconds": 25.28
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_inspection_requires_current_checkpoint[history]",
+      "outcome": "failure",
+      "seconds": 47.189,
+      "locations": [
+        "apps/api/tests/test_m2_checkpoint_acceptance.py:152",
+        "apps/api/tests/test_m2_checkpoint_acceptance.py:60"
+      ],
+      "summary": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) CHECK constraint failed: ck_model_run_call_receipt"
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_inspection_requires_current_checkpoint[lineage]",
+      "outcome": "passed",
+      "seconds": 12.779
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_invalid_queued_child_never_sends_or_copies_output[checkpoint]",
+      "outcome": "failure",
+      "seconds": 6.98,
+      "locations": [
+        "apps/api/tests/test_m2_checkpoint_acceptance.py:188",
+        "apps/api/tests/test_run_capabilities.py:118",
+        "apps/api/agentic_company/chat_dispatch.py:83",
+        "apps/api/agentic_company/chat_run_preparation.py:292",
+        "apps/api/agentic_company/native_work_policy.py:165"
+      ],
+      "summary": "agentic_company.model_runs.ModelRunError: NATIVE_POLICY_CHANGED"
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_invalid_queued_child_never_sends_or_copies_output[orphan]",
+      "outcome": "failure",
+      "seconds": 38.897,
+      "locations": [
+        "apps/api/tests/test_m2_checkpoint_acceptance.py:188",
+        "apps/api/tests/test_run_capabilities.py:118",
+        "apps/api/agentic_company/chat_dispatch.py:83",
+        "apps/api/agentic_company/chat_run_preparation.py:269"
+      ],
+      "summary": "agentic_company.model_runs.ModelRunError: CHAT_RUN_NOT_READY"
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_invalid_queued_child_never_sends_or_copies_output[project-executor]",
+      "outcome": "passed",
+      "seconds": 16.713
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_invalid_queued_child_never_sends_or_copies_output[revoked-executor]",
+      "outcome": "passed",
+      "seconds": 7.641
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_legacy_reconfirmed_child_has_its_own_reservation",
+      "outcome": "passed",
+      "seconds": 39.948,
+      "measurements": {
+        "parent_ceiling_microusd": "40",
+        "settled_parent_microusd": "2",
+        "reserved_child_microusd": "40"
+      }
+    }
+  ]
+}

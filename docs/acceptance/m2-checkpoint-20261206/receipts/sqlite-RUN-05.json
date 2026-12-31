@@ -1,0 +1,174 @@
+{
+  "group": "sqlite-RUN-05",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 182.941,
+  "counts": {
+    "passed": 30
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/sqlite-RUN-05.xml",
+    "apps/api/tests/test_chat_dispatch.py",
+    "apps/api/tests/test_native_recovery_faults.py",
+    "apps/api/tests/test_native_run_projection.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_dispatch_commits_claim_then_stores_answer_once",
+      "outcome": "passed",
+      "seconds": 4.706
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_owner_can_cancel_after_claim_before_send[False]",
+      "outcome": "passed",
+      "seconds": 4.612
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_owner_can_cancel_after_claim_before_send[True]",
+      "outcome": "passed",
+      "seconds": 4.097
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_pause_committed_before_presend_settlement_is_preserved",
+      "outcome": "passed",
+      "seconds": 4.245
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_membership_change_after_claim_blocks_plain_chat[revoked]",
+      "outcome": "passed",
+      "seconds": 4.028
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_membership_change_after_claim_blocks_plain_chat[viewer]",
+      "outcome": "passed",
+      "seconds": 4.792
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_connection_change_after_claim_blocks_first_send[disabled]",
+      "outcome": "passed",
+      "seconds": 3.268
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_connection_change_after_claim_blocks_first_send[rotated]",
+      "outcome": "passed",
+      "seconds": 4.431
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_bad_usage_is_unknown_and_never_replayed",
+      "outcome": "passed",
+      "seconds": 3.715
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_transport_exception_is_unknown_without_leaking_secret",
+      "outcome": "passed",
+      "seconds": 3.228
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_proven_pre_send_failure_releases_reservation",
+      "outcome": "passed",
+      "seconds": 4.053
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_possible_send_failure_keeps_reservation",
+      "outcome": "passed",
+      "seconds": 3.527
+    },
+    {
+      "node": "apps/api/tests/test_chat_dispatch.py::test_second_turn_receives_only_settled_first_answer",
+      "outcome": "passed",
+      "seconds": 4.069
+    },
+    {
+      "node": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[claimed-before-call-cancelled-0-0-1]",
+      "outcome": "passed",
+      "seconds": 7.299
+    },
+    {
+      "node": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[result-before-commit-unknown-1-0-1]",
+      "outcome": "passed",
+      "seconds": 10.953
+    },
+    {
+      "node": "apps/api/tests/test_native_recovery_faults.py::test_model_worker_process_exit_preserves_call_and_budget[committed-before-worker-return-completed-1-7-0]",
+      "outcome": "passed",
+      "seconds": 20.018
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_legacy_run_keeps_inspection_and_empty_history_without_invented_outputs",
+      "outcome": "passed",
+      "seconds": 18.108
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_native_cost_keeps_credit_units_and_unknown_actual_amount",
+      "outcome": "passed",
+      "seconds": 17.114
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_durable_event_cursor_and_call_reference_remain_stable_for_unknown_result",
+      "outcome": "passed",
+      "seconds": 4.745
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_native_events_follow_actual_admission_claim_and_unknown_transitions",
+      "outcome": "passed",
+      "seconds": 3.254
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_controls_follow_existing_send_fence_and_current_role[queued-None-False-controls0]",
+      "outcome": "passed",
+      "seconds": 3.544
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_controls_follow_existing_send_fence_and_current_role[dispatching-None-False-controls1]",
+      "outcome": "passed",
+      "seconds": 3.332
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_controls_follow_existing_send_fence_and_current_role[dispatching-1-False-controls2]",
+      "outcome": "passed",
+      "seconds": 5.093
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_controls_follow_existing_send_fence_and_current_role[dispatching-1-True-controls3]",
+      "outcome": "passed",
+      "seconds": 3.961
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_controls_follow_existing_send_fence_and_current_role[completed-1-False-controls4]",
+      "outcome": "passed",
+      "seconds": 3.998
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_controls_follow_existing_send_fence_and_current_role[unknown-1-False-controls5]",
+      "outcome": "passed",
+      "seconds": 4.018
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_controls_follow_existing_send_fence_and_current_role[cancelled-None-False-controls6]",
+      "outcome": "passed",
+      "seconds": 5.496
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_private_owner_workspace_and_project_revocation_guard_both_reads",
+      "outcome": "passed",
+      "seconds": 4.263
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_scoped_input_references_and_safe_reason_never_copy_arbitrary_payload",
+      "outcome": "passed",
+      "seconds": 3.343
+    },
+    {
+      "node": "apps/api/tests/test_native_run_projection.py::test_projection_reads_do_not_write_and_foreign_rows_are_not_adapted",
+      "outcome": "passed",
+      "seconds": 3.606
+    }
+  ]
+}
