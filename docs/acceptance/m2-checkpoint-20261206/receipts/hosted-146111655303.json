@@ -1,0 +1,315 @@
+{
+  "run": 47658903490,
+  "job": 146111655303,
+  "groups": [
+    {
+      "sha": "73bb845240e1d27a56d43eeb8ca80b8da251d8f2",
+      "tree": "af8211e0758da87c3aceecc3e79fc00d26ca9725",
+      "backend": "postgres",
+      "group": "worker",
+      "selectors": [
+        "apps/api/tests/test_m2_lineage_admission.py::test_worker_cancels_invalid_checkpoint_without_transport"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "node": "tests.test_m2_lineage_admission::test_worker_cancels_invalid_checkpoint_without_transport",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "sha": "73bb845240e1d27a56d43eeb8ca80b8da251d8f2",
+      "tree": "af8211e0758da87c3aceecc3e79fc00d26ca9725",
+      "backend": "postgres",
+      "group": "admission",
+      "selectors": [
+        "apps/api/tests/test_run_capabilities.py::test_quote_is_ordered_finite_and_scope_checked",
+        "apps/api/tests/test_m2_dispatch_acceptance.py::test_stale_review_denied_after_concurrent_grant_change"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "node": "tests.test_run_capabilities::test_quote_is_ordered_finite_and_scope_checked",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_dispatch_acceptance::test_stale_review_denied_after_concurrent_grant_change",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "sha": "73bb845240e1d27a56d43eeb8ca80b8da251d8f2",
+      "tree": "af8211e0758da87c3aceecc3e79fc00d26ca9725",
+      "backend": "postgres",
+      "group": "budget",
+      "selectors": [
+        "apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+        "apps/api/tests/test_budget_contention_acceptance.py::test_one_remaining_read_settles_both_runs_exactly",
+        "apps/api/tests/test_budget_contention_acceptance.py::test_concurrent_exact_settlement_and_rolled_back_failure"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "node": "tests.test_run_capabilities::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_budget_contention_acceptance::test_one_remaining_read_settles_both_runs_exactly[microusd-workspace-0]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_budget_contention_acceptance::test_one_remaining_read_settles_both_runs_exactly[microusd-workspace-1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_budget_contention_acceptance::test_one_remaining_read_settles_both_runs_exactly[microusd-project-0]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_budget_contention_acceptance::test_one_remaining_read_settles_both_runs_exactly[microusd-project-1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_budget_contention_acceptance::test_one_remaining_read_settles_both_runs_exactly[microcredits-workspace-0]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_budget_contention_acceptance::test_one_remaining_read_settles_both_runs_exactly[microcredits-workspace-1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_budget_contention_acceptance::test_one_remaining_read_settles_both_runs_exactly[microcredits-project-0]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_budget_contention_acceptance::test_one_remaining_read_settles_both_runs_exactly[microcredits-project-1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_budget_contention_acceptance::test_concurrent_exact_settlement_and_rolled_back_failure",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "sha": "73bb845240e1d27a56d43eeb8ca80b8da251d8f2",
+      "tree": "af8211e0758da87c3aceecc3e79fc00d26ca9725",
+      "backend": "postgres",
+      "group": "tools",
+      "selectors": [
+        "apps/api/tests/test_run_capabilities.py::test_worker_binds_both_results_to_the_exact_continuation_payload"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "node": "tests.test_run_capabilities::test_worker_binds_both_results_to_the_exact_continuation_payload",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "sha": "73bb845240e1d27a56d43eeb8ca80b8da251d8f2",
+      "tree": "af8211e0758da87c3aceecc3e79fc00d26ca9725",
+      "backend": "postgres",
+      "group": "typed",
+      "selectors": [
+        "apps/api/tests/test_m2_decision_acceptance.py"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "node": "tests.test_m2_decision_acceptance::test_decision_visibility[malformed]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_decision_acceptance::test_decision_visibility[unknown-output]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_decision_acceptance::test_decision_visibility[unrecorded-tool]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_decision_acceptance::test_decision_visibility[ordinary]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_decision_acceptance::test_input_origin_and_repeat_limit",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "sha": "73bb845240e1d27a56d43eeb8ca80b8da251d8f2",
+      "tree": "af8211e0758da87c3aceecc3e79fc00d26ca9725",
+      "backend": "postgres",
+      "group": "fences",
+      "selectors": [
+        "apps/api/tests/test_m2_dispatch_acceptance.py::test_stop_prevents_next_effect",
+        "apps/api/tests/test_m2_dispatch_acceptance.py::test_inflight_final_or_unknown_is_never_replayed"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "node": "tests.test_m2_dispatch_acceptance::test_stop_prevents_next_effect[before-claim]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_dispatch_acceptance::test_stop_prevents_next_effect[after-claim]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_dispatch_acceptance::test_stop_prevents_next_effect[receipt-commit]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_dispatch_acceptance::test_inflight_final_or_unknown_is_never_replayed[answer]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_dispatch_acceptance::test_inflight_final_or_unknown_is_never_replayed[unknown]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_dispatch_acceptance::test_inflight_final_or_unknown_is_never_replayed[stale-worker]",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "sha": "73bb845240e1d27a56d43eeb8ca80b8da251d8f2",
+      "tree": "af8211e0758da87c3aceecc3e79fc00d26ca9725",
+      "backend": "postgres",
+      "group": "checkpoint",
+      "selectors": [
+        "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent",
+        "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent",
+        "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+        "apps/api/tests/test_m2_checkpoint_acceptance.py",
+        "apps/api/tests/test_m2_lineage_admission.py::test_worker_denies_changed_lineage_before_transport",
+        "apps/api/tests/test_m2_lineage_admission.py::test_admission_denial_has_no_child_or_second_reservation"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "node": "tests.test_run_capabilities::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_run_capabilities::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_run_capabilities::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_run_capabilities::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_run_capabilities::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_run_capabilities::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_run_capabilities::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_run_capabilities::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_run_capabilities::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_run_capabilities::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_run_capabilities::test_resume_counts_a_pending_proposal_without_charging_a_read",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_checkpoint_acceptance::test_admission_failure_rolls_back_staged_child_and_allocation",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_checkpoint_acceptance::test_inspection_requires_current_checkpoint[scope]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_checkpoint_acceptance::test_inspection_requires_current_checkpoint[pins]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_checkpoint_acceptance::test_inspection_requires_current_checkpoint[history]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_checkpoint_acceptance::test_inspection_requires_current_checkpoint[lineage]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_checkpoint_acceptance::test_invalid_queued_child_never_sends_or_copies_output[checkpoint]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_checkpoint_acceptance::test_invalid_queued_child_never_sends_or_copies_output[orphan]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_checkpoint_acceptance::test_invalid_queued_child_never_sends_or_copies_output[project-executor]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_checkpoint_acceptance::test_invalid_queued_child_never_sends_or_copies_output[revoked-executor]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_checkpoint_acceptance::test_legacy_reconfirmed_child_has_its_own_reservation",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_lineage_admission::test_worker_denies_changed_lineage_before_transport[turn-key]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_lineage_admission::test_worker_denies_changed_lineage_before_transport[foreign-conversation]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_lineage_admission::test_worker_denies_changed_lineage_before_transport[foreign-owner]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_lineage_admission::test_worker_denies_changed_lineage_before_transport[foreign-agent]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_lineage_admission::test_worker_denies_changed_lineage_before_transport[second-child]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_lineage_admission::test_admission_denial_has_no_child_or_second_reservation[parent-call]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_lineage_admission::test_admission_denial_has_no_child_or_second_reservation[missing-receipt]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_m2_lineage_admission::test_admission_denial_has_no_child_or_second_reservation[unknown-call]",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

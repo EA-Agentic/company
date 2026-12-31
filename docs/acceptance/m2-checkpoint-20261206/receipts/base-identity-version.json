@@ -1,0 +1,140 @@
+{
+  "group": "base-identity-version",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 182.729,
+  "counts": {
+    "passed": 23
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-identity-version.xml",
+    "scripts/tests/test_keycloak_fixture.py",
+    "apps/api/tests/test_organization.py::test_agent_profile_versioning_and_team_membership_updates",
+    "apps/api/tests/test_skills.py",
+    "apps/api/tests/test_runtime_prompt_skills.py"
+  ],
+  "cases": [
+    {
+      "node": "scripts/tests/test_keycloak_fixture.py::test_browser_profile_scope_is_declared_and_assigned",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_keycloak_fixture.py::test_api_scope_maps_audience_and_authenticated_subject_in_access_token",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_organization.py::test_agent_profile_versioning_and_team_membership_updates",
+      "outcome": "passed",
+      "seconds": 2.17
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_skill_revision_requires_eval_and_exact_human_action",
+      "outcome": "passed",
+      "seconds": 31.137
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_versions_immutable_rollback_explicit_cas_and_deactivation",
+      "outcome": "passed",
+      "seconds": 19.612
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_privileged_skill_manifests_rejected_by_contract[extra0]",
+      "outcome": "passed",
+      "seconds": 3.022
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_privileged_skill_manifests_rejected_by_contract[extra1]",
+      "outcome": "passed",
+      "seconds": 4.013
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_privileged_skill_manifests_rejected_by_contract[extra2]",
+      "outcome": "passed",
+      "seconds": 3.961
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_privileged_skill_manifests_rejected_by_contract[extra3]",
+      "outcome": "passed",
+      "seconds": 3.556
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_privileged_skill_manifests_rejected_by_contract[extra4]",
+      "outcome": "passed",
+      "seconds": 4.435
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_cross_workspace_revision_is_not_activatable",
+      "outcome": "passed",
+      "seconds": 7.984
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_active_skill_is_pinned_to_real_advisory_context_and_trace",
+      "outcome": "passed",
+      "seconds": 15.203
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_provider_payload_is_pinned_and_rechecked_through_advisory_completion[before_send]",
+      "outcome": "passed",
+      "seconds": 12.089
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_provider_payload_is_pinned_and_rechecked_through_advisory_completion[after_send]",
+      "outcome": "passed",
+      "seconds": 3.225
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_provider_payload_is_pinned_and_rechecked_through_advisory_completion[wire_drift]",
+      "outcome": "passed",
+      "seconds": 3.251
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_provider_payload_is_pinned_and_rechecked_through_advisory_completion[current]",
+      "outcome": "passed",
+      "seconds": 3.302
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_unactivated_skill_is_not_silently_used",
+      "outcome": "passed",
+      "seconds": 5.052
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_active_skill_integrity_failure_blocks_worker",
+      "outcome": "passed",
+      "seconds": 4.033
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_activated_skill_requires_untampered_manifest",
+      "outcome": "passed",
+      "seconds": 4.02
+    },
+    {
+      "node": "apps/api/tests/test_skills.py::test_runtime_keeps_skill_guidance_in_lower_trust_user_message",
+      "outcome": "passed",
+      "seconds": 2.954
+    },
+    {
+      "node": "apps/api/tests/test_runtime_prompt_skills.py::test_chat_skill_is_in_scope_and_pinned_before_dispatch[False]",
+      "outcome": "passed",
+      "seconds": 11.972
+    },
+    {
+      "node": "apps/api/tests/test_runtime_prompt_skills.py::test_chat_skill_is_in_scope_and_pinned_before_dispatch[True]",
+      "outcome": "passed",
+      "seconds": 22.892
+    },
+    {
+      "node": "apps/api/tests/test_runtime_prompt_skills.py::test_mission_planning_selects_its_own_skill_scope",
+      "outcome": "passed",
+      "seconds": 5.009
+    }
+  ]
+}

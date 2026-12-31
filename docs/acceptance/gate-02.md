@@ -1,5 +1,7 @@
 # GATE-02 — Native request, output review and recovery
 
+The historical reports from [PR #265](https://github.com/EA-Agentic/company/pull/265) retain the [exact-source offline run](assets/gate-02-292d2a9/README.md) and the [two live attempts](assets/gate-02-c531232/README.md). Their recorded authorizations apply to those attempts.
+
 [Offline d37498b verification](post-272-d37498b.md#gate-02-offline-and-reservations) passed the scoped transport and restricted recovery checks. The second historical attempt still reserves USD 0.019815 with unconfirmed cost and usage. Exact live delivery and independent review remain open.
 
 [Integrated 5a0db1a verification](integrated-5a0db1a.md#gate-02-and-the-provider-response-contract) confirms the synthetic SSE contract and the current read-only state of both earlier reservations. Live delivery and independent acceptance are pending.

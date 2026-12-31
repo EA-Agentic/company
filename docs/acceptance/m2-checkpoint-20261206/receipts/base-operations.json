@@ -1,0 +1,332 @@
+{
+  "group": "base-operations",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 203.003,
+  "counts": {
+    "passed": 61
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-operations.xml",
+    "apps/api/tests/test_model_connections.py",
+    "apps/api/tests/test_model_budgets.py",
+    "apps/api/tests/test_runtime_work_status.py",
+    "apps/api/tests/test_deploy_runtime.py",
+    "scripts/tests/test_provider_master_key_check.py",
+    "scripts/tests/test_data_integrity_audit.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_key_is_write_only_and_lifecycle_is_scoped",
+      "outcome": "passed",
+      "seconds": 38.541
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_rejects_missing_or_unsafe_key_file",
+      "outcome": "passed",
+      "seconds": 12.316
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_rejects_swapped_envelope_without_exposing_key",
+      "outcome": "passed",
+      "seconds": 2.952
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_rejects_unsafe_endpoint_before_saving[http://example.com/v1]",
+      "outcome": "passed",
+      "seconds": 4.275
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_rejects_unsafe_endpoint_before_saving[https://127.0.0.1/v1]",
+      "outcome": "passed",
+      "seconds": 2.991
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_rejects_unsafe_endpoint_before_saving[https://localhost/v1]",
+      "outcome": "passed",
+      "seconds": 2.941
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_rejects_unsafe_endpoint_before_saving[https://user:secret@example.com/v1]",
+      "outcome": "passed",
+      "seconds": 3.897
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_rejects_unsafe_endpoint_before_saving[https://example.com/v1?key=secret]",
+      "outcome": "passed",
+      "seconds": 3.298
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_rejects_unsafe_endpoint_before_saving[https://example.com:8443/v1]",
+      "outcome": "passed",
+      "seconds": 3.359
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_rejects_unsafe_endpoint_before_saving[https://10.0.0.1/v1]",
+      "outcome": "passed",
+      "seconds": 3.191
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_rejects_credential_embedded_in_metadata",
+      "outcome": "passed",
+      "seconds": 4.051
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_registry_requires_workspace_admin",
+      "outcome": "passed",
+      "seconds": 3.927
+    },
+    {
+      "node": "apps/api/tests/test_model_connections.py::test_provider_migration_downgrade_does_not_discard_credentials",
+      "outcome": "passed",
+      "seconds": 1.047
+    },
+    {
+      "node": "apps/api/tests/test_model_budgets.py::test_budget_reservation_and_reconciliation_fail_closed",
+      "outcome": "passed",
+      "seconds": 1.849
+    },
+    {
+      "node": "apps/api/tests/test_model_budgets.py::test_budget_updates_roll_back_with_run_transaction",
+      "outcome": "passed",
+      "seconds": 5.831
+    },
+    {
+      "node": "apps/api/tests/test_model_budgets.py::test_budget_migration_downgrade_preserves_existing_ledger",
+      "outcome": "passed",
+      "seconds": 14.948
+    },
+    {
+      "node": "apps/api/tests/test_runtime_work_status.py::test_stalled_leases_use_active_state_and_deadline",
+      "outcome": "passed",
+      "seconds": 15.663
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_database_url_file_and_conflict",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[worker]",
+      "outcome": "passed",
+      "seconds": 0.331
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[mission_worker]",
+      "outcome": "passed",
+      "seconds": 0.023
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[mission_executor]",
+      "outcome": "passed",
+      "seconds": 0.017
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[qa_worker]",
+      "outcome": "passed",
+      "seconds": 0.015
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[task_dispatcher]",
+      "outcome": "passed",
+      "seconds": 0.012
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[task_delivery_worker]",
+      "outcome": "passed",
+      "seconds": 0.21
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[task_interaction_worker]",
+      "outcome": "passed",
+      "seconds": 0.028
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[mission_task_worker]",
+      "outcome": "passed",
+      "seconds": 0.015
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[collaboration_worker]",
+      "outcome": "passed",
+      "seconds": 0.018
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[patch_snapshot_worker]",
+      "outcome": "passed",
+      "seconds": 0.012
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_every_worker_uses_the_mounted_database_url[patch_model_worker]",
+      "outcome": "passed",
+      "seconds": 0.012
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_migrations_and_readiness_from_database_file",
+      "outcome": "passed",
+      "seconds": 11.73
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_workspace_archive_round_trip_with_links",
+      "outcome": "passed",
+      "seconds": 0.009
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_unsafe_archive_is_rejected_before_extracting_any_files[traversal]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_unsafe_archive_is_rejected_before_extracting_any_files[absolute-link]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_unsafe_archive_is_rejected_before_extracting_any_files[fifo]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_backup_rejects_an_outside_workspace_link",
+      "outcome": "passed",
+      "seconds": 0.207
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_stdin_restore_checks_all_members_before_writing_and_cleans_spool",
+      "outcome": "passed",
+      "seconds": 0.003
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_stdin_restore_uses_target_storage_and_preserves_binary_links",
+      "outcome": "passed",
+      "seconds": 0.03
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_secret_permissions_only_touch_known_regular_files",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_secret_permissions_reject_external_hard_link",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_placeholder_keys_never_call_a_model[mission_graph-openai_planner-AGENTIC_COMPANY_PLANNER_API_KEY-AGENTIC_COMPANY_PLANNER_MODEL]",
+      "outcome": "passed",
+      "seconds": 1.486
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_placeholder_keys_never_call_a_model[collaboration_graph-runtime_adviser-AGENTIC_COMPANY_COLLAB_API_KEY-AGENTIC_COMPANY_COLLAB_MODEL]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_deploy_runtime.py::test_placeholder_keys_never_call_a_model[patch_model_worker-model_suggestor-AGENTIC_COMPANY_PATCH_API_KEY-AGENTIC_COMPANY_PATCH_MODEL]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "scripts/tests/test_provider_master_key_check.py::test_key_preflight_checks_content_owner_mode_and_links",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_provider_master_key_check.py::test_compose_overlay_exposes_key_only_to_api_and_chat_worker",
+      "outcome": "passed",
+      "seconds": 0.015
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_single_column_primary_key_references_have_executed_audit_coverage",
+      "outcome": "passed",
+      "seconds": 3.586
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_empty_current_schema_passes_and_mismatches_are_counted",
+      "outcome": "passed",
+      "seconds": 7.775
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_missing_requested_workspace_is_counted_as_a_target_claim",
+      "outcome": "passed",
+      "seconds": 3.635
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_qa_receipt_payload_audit_checks_identity_and_canonical_bytes",
+      "outcome": "passed",
+      "seconds": 9.483
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_missing_tables_are_not_called_clean",
+      "outcome": "passed",
+      "seconds": 0.234
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_duplicate_audit_counts_groups_without_returning_keys",
+      "outcome": "passed",
+      "seconds": 0.03
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_task_return_audit_detects_parent_task_scope_mismatch",
+      "outcome": "passed",
+      "seconds": 6.587
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_task_dependency_audit_detects_cross_mission_link_in_same_workspace",
+      "outcome": "passed",
+      "seconds": 6.157
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_history_audit_rejects_nonnull_mission_claim_on_standalone_task_but_accepts_absent_claim",
+      "outcome": "passed",
+      "seconds": 8.018
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_work_report_audit_detects_wrong_plan_and_foreign_attachment",
+      "outcome": "passed",
+      "seconds": 5.471
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_goal_and_project_links_detect_cross_workspace_and_orphan_without_data_leak",
+      "outcome": "passed",
+      "seconds": 5.16
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_run_grant_unknown_close_and_qa_receipt_scope_are_audited",
+      "outcome": "passed",
+      "seconds": 0.251
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_static_qa_audit_checks_mission_and_worktree_against_the_execution",
+      "outcome": "passed",
+      "seconds": 0.021
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_collaboration_audit_checks_optional_parent_mission_and_actor",
+      "outcome": "passed",
+      "seconds": 0.017
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_active_skill_audit_checks_slug_and_allows_inactive_pointer",
+      "outcome": "passed",
+      "seconds": 0.018
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_qa_receipt_audit_detects_wrong_scope_and_review_binding",
+      "outcome": "passed",
+      "seconds": 0.023
+    },
+    {
+      "node": "scripts/tests/test_data_integrity_audit.py::test_composite_scope_checks_match_the_entire_key",
+      "outcome": "passed",
+      "seconds": 0.006
+    }
+  ]
+}

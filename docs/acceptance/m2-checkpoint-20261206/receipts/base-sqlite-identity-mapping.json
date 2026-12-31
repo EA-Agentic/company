@@ -1,0 +1,34 @@
+{
+  "group": "base-sqlite-identity-mapping",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 11.552,
+  "counts": {
+    "passed": 2
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-sqlite-identity-mapping.xml",
+    "-o",
+    "pythonpath=/tmp/agentic-m2-evidence-base/apps/api /tmp/agentic-m2-evidence-base/apps/api/tests",
+    "/tmp/agentic-112-receipt/docs/acceptance/m2-checkpoint-20261206/fixtures/test_identity_mapping_acceptance.py"
+  ],
+  "cases": [
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_identity_mapping_acceptance.py::test_preview_is_exact_and_conflicts_cannot_grant",
+      "outcome": "passed",
+      "seconds": 3.715
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_identity_mapping_acceptance.py::test_signed_membership_reconciliation_requires_review_and_preserves_manual_role",
+      "outcome": "passed",
+      "seconds": 3.848
+    }
+  ]
+}

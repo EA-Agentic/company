@@ -1,0 +1,238 @@
+{
+  "group": "base-plan",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 0.76,
+  "counts": {
+    "passed": 43
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-plan.xml",
+    "scripts/tests/test_implementation_plan.py",
+    "scripts/tests/test_program_plan.py"
+  ],
+  "cases": [
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_all_skipped_or_unexecuted_pass_does_not_complete",
+      "outcome": "passed",
+      "seconds": 0.009
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_created_proposed_file_is_valid_after_task_has_started",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_done_needs_commit_pr_or_local_reason_and_every_gate",
+      "outcome": "passed",
+      "seconds": 0.005
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_done_requires_completed_predecessors_and_traceable_evidence",
+      "outcome": "passed",
+      "seconds": 0.006
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_duplicate_ids_and_invalid_enums_contracts_gates_are_rejected",
+      "outcome": "passed",
+      "seconds": 0.004
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_duplicate_json_object_keys_fail_instead_of_overwriting_progress",
+      "outcome": "passed",
+      "seconds": 0.013
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_latest_gate_evidence_controls_completion_and_commit_must_match",
+      "outcome": "passed",
+      "seconds": 0.01
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_missing_dependency_and_cycles_are_diagnosed",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_proposed_new_and_existing_paths_are_distinct_and_safe",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_ready_selection_honors_dependencies_and_both_active_and_batch_locks",
+      "outcome": "passed",
+      "seconds": 0.028
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_render_is_deterministic_complete_and_does_not_edit_json",
+      "outcome": "passed",
+      "seconds": 0.006
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_required_arrays_and_locks_reject_malformed_values_without_crashing",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_show_limits_prompt_to_selected_card_and_supports_json",
+      "outcome": "passed",
+      "seconds": 0.006
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_source_index_option_works_before_or_after_validate",
+      "outcome": "passed",
+      "seconds": 0.007
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_source_index_supplements_real_files_but_does_not_hide_bad_paths",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_unknown_progress_task_and_status_are_rejected",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::ImplementationPlanTests::test_valid_card_and_unrecorded_tasks_are_not_done",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_a_failed_independent_review_cannot_be_hidden_by_passing_fixture_checks",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_actual_case_outcomes_control_counts_and_overall_status",
+      "outcome": "passed",
+      "seconds": 0.003
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_applicable_source_can_bind_explicit_changes_between_real_checkouts",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_browser_evidence_binds_the_exact_screenshot_and_context",
+      "outcome": "passed",
+      "seconds": 0.006
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_browser_requires_artifact_coverage_and_matching_environment",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_duplicate_receipt_ids_cannot_hide_a_contradictory_observation",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_exact_commit_and_pr_merge_tree_identity_are_not_interchangeable",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_human_review_is_distinct_and_references_the_capture_actually_reviewed",
+      "outcome": "passed",
+      "seconds": 0.004
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_live_model_cannot_be_replaced_by_fixture_or_connectivity_metadata",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_malformed_nested_evidence_and_non_json_counts_fail_without_crashing",
+      "outcome": "passed",
+      "seconds": 0.004
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_missing_selected_case_and_duplicate_case_status_are_rejected",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_mixed_partial_and_blocked_receipts_remain_truthful_but_not_done",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_partial_mirror_uses_verified_files_without_a_fictional_checkout",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_published_schema_and_example_receipts_match_runtime_contract",
+      "outcome": "passed",
+      "seconds": 0.214
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_real_service_gates_require_the_real_service_and_role_context",
+      "outcome": "passed",
+      "seconds": 0.003
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_shared_artifact_reference_cannot_claim_two_capture_identities",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_unit_or_source_evidence_cannot_be_promoted_to_other_gate_classes",
+      "outcome": "passed",
+      "seconds": 0.003
+    },
+    {
+      "node": "scripts/tests/test_implementation_plan.py::EvidenceContractTests::test_unsafe_public_references_are_rejected_without_opening_them",
+      "outcome": "passed",
+      "seconds": 0.005
+    },
+    {
+      "node": "scripts/tests/test_program_plan.py::ProgramPlanTests::test_additional_ledger_cannot_override_core",
+      "outcome": "passed",
+      "seconds": 0.01
+    },
+    {
+      "node": "scripts/tests/test_program_plan.py::ProgramPlanTests::test_complete_inventory_and_status",
+      "outcome": "passed",
+      "seconds": 0.008
+    },
+    {
+      "node": "scripts/tests/test_program_plan.py::ProgramPlanTests::test_cycle",
+      "outcome": "passed",
+      "seconds": 0.01
+    },
+    {
+      "node": "scripts/tests/test_program_plan.py::ProgramPlanTests::test_done_without_evidence_fails_closed",
+      "outcome": "passed",
+      "seconds": 0.009
+    },
+    {
+      "node": "scripts/tests/test_program_plan.py::ProgramPlanTests::test_duplicate_assignment",
+      "outcome": "passed",
+      "seconds": 0.011
+    },
+    {
+      "node": "scripts/tests/test_program_plan.py::ProgramPlanTests::test_missing_assignment",
+      "outcome": "passed",
+      "seconds": 0.01
+    },
+    {
+      "node": "scripts/tests/test_program_plan.py::ProgramPlanTests::test_ready_respects_dependencies",
+      "outcome": "passed",
+      "seconds": 0.011
+    },
+    {
+      "node": "scripts/tests/test_program_plan.py::ProgramPlanTests::test_unknown_dependency",
+      "outcome": "passed",
+      "seconds": 0.009
+    }
+  ]
+}

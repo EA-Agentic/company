@@ -1,0 +1,68 @@
+{
+  "group": "postgres-previous",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 57.498,
+  "counts": {
+    "passed": 9
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/postgres-previous.xml",
+    "apps/api/tests/test_work_discussions.py",
+    "apps/api/tests/test_workspace_invitations.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_work_discussions.py::test_discussion_replays_versions_and_tombstones_without_revealing_old_content",
+      "outcome": "passed",
+      "seconds": 8.309
+    },
+    {
+      "node": "apps/api/tests/test_work_discussions.py::test_discussion_rechecks_shared_artifact_visibility_and_task_scope",
+      "outcome": "passed",
+      "seconds": 7.657
+    },
+    {
+      "node": "apps/api/tests/test_work_discussions.py::test_discussion_concurrent_duplicate_and_conflicting_revisions",
+      "outcome": "passed",
+      "seconds": 5.795
+    },
+    {
+      "node": "apps/api/tests/test_work_discussions.py::test_project_discussion_scope_and_concurrent_project_link",
+      "outcome": "passed",
+      "seconds": 4.748
+    },
+    {
+      "node": "apps/api/tests/test_work_discussions.py::test_discussion_history_append_only_and_identity_tables_denied_to_worker",
+      "outcome": "passed",
+      "seconds": 2.89
+    },
+    {
+      "node": "apps/api/tests/test_workspace_invitations.py::test_invitation_binds_identity_role_and_audit_without_disclosing_secret",
+      "outcome": "passed",
+      "seconds": 5.062
+    },
+    {
+      "node": "apps/api/tests/test_workspace_invitations.py::test_expiry_revocation_and_issuer_demotion_revoke_pending_authority",
+      "outcome": "passed",
+      "seconds": 5.845
+    },
+    {
+      "node": "apps/api/tests/test_workspace_invitations.py::test_invitation_has_one_atomic_transition_under_concurrency[duplicate-accept]",
+      "outcome": "passed",
+      "seconds": 3.99
+    },
+    {
+      "node": "apps/api/tests/test_workspace_invitations.py::test_invitation_has_one_atomic_transition_under_concurrency[accept-versus-revoke]",
+      "outcome": "passed",
+      "seconds": 3.6
+    }
+  ]
+}

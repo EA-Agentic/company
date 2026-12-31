@@ -1,0 +1,83 @@
+{
+  "group": "base-mission-revision",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 93.871,
+  "counts": {
+    "passed": 10,
+    "skipped": 1
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-mission-revision.xml",
+    "apps/api/tests/test_plan_revisions.py",
+    "apps/api/tests/test_task_dispatcher.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_plan_revisions.py::test_answer_is_pinned_into_fresh_plan_and_old_snapshot_survives",
+      "outcome": "passed",
+      "seconds": 3.775
+    },
+    {
+      "node": "apps/api/tests/test_plan_revisions.py::test_approval_and_revision_cannot_both_commit[sqlite]",
+      "outcome": "passed",
+      "seconds": 7.976
+    },
+    {
+      "node": "apps/api/tests/test_plan_revisions.py::test_approval_and_revision_cannot_both_commit[postgres]",
+      "outcome": "skipped",
+      "seconds": 0.001,
+      "locations": [
+        "apps/api/tests/test_plan_revisions.py:87"
+      ],
+      "summary": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "node": "apps/api/tests/test_plan_revisions.py::test_revision_failure_keeps_old_plan_and_never_approves_it",
+      "outcome": "passed",
+      "seconds": 4.316
+    },
+    {
+      "node": "apps/api/tests/test_plan_revisions.py::test_interrupted_revision_does_not_accept_stale_planner_result",
+      "outcome": "passed",
+      "seconds": 3.347
+    },
+    {
+      "node": "apps/api/tests/test_plan_revisions.py::test_revision_route_requires_editor",
+      "outcome": "passed",
+      "seconds": 3.593
+    },
+    {
+      "node": "apps/api/tests/test_plan_revisions.py::test_plan_revision_migration_round_trip_on_empty_db",
+      "outcome": "passed",
+      "seconds": 23.717
+    },
+    {
+      "node": "apps/api/tests/test_task_dispatcher.py::test_opt_in_dispatch_runs_real_advisory_and_requires_review",
+      "outcome": "passed",
+      "seconds": 27.604
+    },
+    {
+      "node": "apps/api/tests/test_task_dispatcher.py::test_missing_capability_blocks_without_started_task",
+      "outcome": "passed",
+      "seconds": 4.358
+    },
+    {
+      "node": "apps/api/tests/test_task_dispatcher.py::test_dispatch_refuses_unapproved_stale_or_dependency_blocked_tasks",
+      "outcome": "passed",
+      "seconds": 5.071
+    },
+    {
+      "node": "apps/api/tests/test_task_dispatcher.py::test_dispatch_missing_model_does_not_forge_review",
+      "outcome": "passed",
+      "seconds": 4.643
+    }
+  ]
+}

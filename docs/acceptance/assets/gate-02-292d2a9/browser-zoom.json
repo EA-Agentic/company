@@ -1,0 +1,41 @@
+{
+  "source": {
+    "commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+    "source_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064",
+    "tested_commit": "292d2a9e9eac27ce7a69250bceacc2bb8d990290",
+    "tested_tree": "52f89e5d4d872fb35581719379b1ef74c4c79064"
+  },
+  "transport": "Chrome tabs.setZoom",
+  "checks": {
+    "light": {
+      "zoom": 2,
+      "before": 1440,
+      "after": 720,
+      "captures": {
+        "home": {
+          "reference": "docs/acceptance/assets/gate-02-292d2a9/zoom-light-home.png",
+          "sha256": "eeefddb601bffc04480d8eb3a1e648a08242d083be4fab4ad39da0c58521e958"
+        },
+        "assistant": {
+          "reference": "docs/acceptance/assets/gate-02-292d2a9/zoom-light-assistant.png",
+          "sha256": "5b9d5b83a354c917458edee8e6b5c7bd8b86cc47245e1ceb3f39bd04ed251488"
+        }
+      }
+    },
+    "dark": {
+      "zoom": 2,
+      "before": 1440,
+      "after": 720,
+      "captures": {
+        "home": {
+          "reference": "docs/acceptance/assets/gate-02-292d2a9/zoom-dark-home.png",
+          "sha256": "283bc0c284a8f89d28a99a159b911b9736f84041984ee6f76679869b3f82b86f"
+        },
+        "assistant": {
+          "reference": "docs/acceptance/assets/gate-02-292d2a9/zoom-dark-assistant.png",
+          "sha256": "20e266a2c6603f343edd1fd285e766cb14938ce4b783fb9bf5b33721406ef5ec"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "group": "integrated-managed-identity",
+  "source_sha": "0ef9934dd7acb22d64ab78d2839b4c839901c499",
+  "source_tree": "a8f3516ac73438a3986f0d894df29e79d01d5c04",
+  "exit_code": 0,
+  "seconds": 1.714,
+  "counts": {
+    "passed": 18,
+    "skipped": 1
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/integrated-managed-identity.xml",
+    "apps/api/tests/test_identity_preflight.py",
+    "scripts/tests/test_local_db_role_secrets.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_report_has_exact_revision_and_never_claims_full_acceptance",
+      "outcome": "passed",
+      "seconds": 0.045
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[wrong-issuer]",
+      "outcome": "passed",
+      "seconds": 0.219
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[cross-origin]",
+      "outcome": "passed",
+      "seconds": 0.046
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[no-pkce]",
+      "outcome": "passed",
+      "seconds": 0.033
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[weak-key]",
+      "outcome": "passed",
+      "seconds": 0.066
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[duplicate-kid]",
+      "outcome": "passed",
+      "seconds": 0.233
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[unsupported-auth]",
+      "outcome": "passed",
+      "seconds": 0.077
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[no-code]",
+      "outcome": "passed",
+      "seconds": 0.031
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[anonymous-access]",
+      "outcome": "passed",
+      "seconds": 0.261
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[local-mode]",
+      "outcome": "passed",
+      "seconds": 0.031
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[authenticated]",
+      "outcome": "passed",
+      "seconds": 0.017
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[redirect]",
+      "outcome": "passed",
+      "seconds": 0.024
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_broken_live_contract_blocks_preflight[numeric-auth]",
+      "outcome": "passed",
+      "seconds": 0.042
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_transport_exception_does_not_leak_secrets",
+      "outcome": "passed",
+      "seconds": 0.016
+    },
+    {
+      "node": "apps/api/tests/test_identity_preflight.py::test_invalid_revision_performs_no_network",
+      "outcome": "passed",
+      "seconds": 0.224
+    },
+    {
+      "node": "scripts/tests/test_local_db_role_secrets.py::test_runtime_copy_is_private_idempotent_and_detects_drift",
+      "outcome": "skipped",
+      "seconds": 0.0,
+      "locations": [
+        "scripts/tests/test_local_db_role_secrets.py:27"
+      ],
+      "summary": "Run the Docker integration with AGENTIC_COMPANY_TEST_DOCKER=1 after Local install"
+    },
+    {
+      "node": "scripts/tests/test_local_db_role_secrets.py::test_runtime_copy_rejects_source_as_target_and_public_source",
+      "outcome": "passed",
+      "seconds": 0.004
+    },
+    {
+      "node": "scripts/tests/test_local_db_role_secrets.py::test_missing_helper_image_is_pulled_before_any_secret_mount",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "scripts/tests/test_local_db_role_secrets.py::test_copy_failure_does_not_publish_an_incomplete_directory",
+      "outcome": "passed",
+      "seconds": 0.002
+    }
+  ]
+}

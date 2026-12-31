@@ -1,0 +1,39 @@
+{
+  "group": "postgres-checkpoint-recheck",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 29.741,
+  "counts": {
+    "passed": 3
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/postgres-checkpoint-recheck.xml",
+    "apps/api/tests/test_m2_checkpoint_acceptance.py::test_inspection_requires_current_checkpoint[history]",
+    "apps/api/tests/test_m2_checkpoint_acceptance.py::test_invalid_queued_child_never_sends_or_copies_output[checkpoint]",
+    "apps/api/tests/test_m2_checkpoint_acceptance.py::test_invalid_queued_child_never_sends_or_copies_output[orphan]"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_inspection_requires_current_checkpoint[history]",
+      "outcome": "passed",
+      "seconds": 10.171
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_invalid_queued_child_never_sends_or_copies_output[checkpoint]",
+      "outcome": "passed",
+      "seconds": 5.868
+    },
+    {
+      "node": "apps/api/tests/test_m2_checkpoint_acceptance.py::test_invalid_queued_child_never_sends_or_copies_output[orphan]",
+      "outcome": "passed",
+      "seconds": 6.148
+    }
+  ]
+}

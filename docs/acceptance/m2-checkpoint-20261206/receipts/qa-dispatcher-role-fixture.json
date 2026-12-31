@@ -1,0 +1,162 @@
+{
+  "group": "qa-dispatcher-role-fixture",
+  "source_sha": "aeb28b88439960e1ee122976829f7f809926b951",
+  "source_tree": "b919a86506097d789a39627596e79058872bafd4",
+  "exit_code": 0,
+  "seconds": 1.086,
+  "counts": {
+    "passed": 28
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/qa-dispatcher-role-fixture.xml",
+    "apps/api/tests/test_database_process_role.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_role_guard_rejects_invalid_role_name",
+      "outcome": "passed",
+      "seconds": 0.049
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_role_guard_cannot_be_satisfied_by_sqlite",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_api_role_cannot_write_migration_history",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_api_role_cannot_read_archive_bytes_or_write_operator_evidence",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_snapshot_worker]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_patch_model_worker]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_role_denies_missing_read_or_extra_write",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_role_rejects_grants_that_bypass_image_admission[grant0]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_role_rejects_grants_that_bypass_image_admission[grant1]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_role_rejects_grants_that_bypass_image_admission[grant2]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_role_rejects_grants_that_bypass_image_admission[grant3]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_executor_role_rejects_schema_create_or_model_secret_read",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_git_role_rejects_model_read_and_unowned_job_creation",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_qa_role_cannot_approve_or_modify_mission",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_snapshot_role_cannot_read_model_secrets_or_create_drafts",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_planner_role_reads_only_the_settled_plan_projection",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_dispatcher]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_coordinator]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_delivery]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_interactions]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_dispatcher_requires_only_project_link_identity_columns[project_mission_links-mission_id]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_dispatcher_requires_only_project_link_identity_columns[project_task_links-task_id]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_planner_worker]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_advisory_worker]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_patch_model_worker]",
+      "outcome": "passed",
+      "seconds": 0.001
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_candidates]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_decisions]",
+      "outcome": "passed",
+      "seconds": 0.0
+    },
+    {
+      "node": "apps/api/tests/test_database_process_role.py::test_model_role_rejects_read_authority_for_reviewed_outputs[mission_task_document_returns]",
+      "outcome": "passed",
+      "seconds": 0.0
+    }
+  ]
+}

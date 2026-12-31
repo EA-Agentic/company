@@ -1,0 +1,43 @@
+{
+  "checkouts": [
+    {
+      "purpose": "initial baseline",
+      "commit": "c43fbe321d9cb126eba2954fce0b882a184301fa",
+      "tree": "ae7263d8f95593dfc36aadb1ca314aa67d9d96dc"
+    },
+    {
+      "purpose": "112 source",
+      "commit": "a6cb551dcca94756e6e9586c1696a21eeb99ba93",
+      "tree": "167f89aba228956de8e03bf5923d0063caaf1012"
+    },
+    {
+      "purpose": "112 original preview",
+      "commit": "190ba2796c99610b04fa9c418f11891467dda3e6",
+      "tree": "167f89aba228956de8e03bf5923d0063caaf1012"
+    },
+    {
+      "purpose": "independent merged validation",
+      "commit": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+      "tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a"
+    },
+    {
+      "purpose": "merged integration",
+      "commit": "0ef9934dd7acb22d64ab78d2839b4c839901c499",
+      "tree": "a8f3516ac73438a3986f0d894df29e79d01d5c04"
+    },
+    {
+      "purpose": "112 + integrated 119",
+      "commit": "73bb845240e1d27a56d43eeb8ca80b8da251d8f2",
+      "tree": "af8211e0758da87c3aceecc3e79fc00d26ca9725"
+    }
+  ],
+  "original_fixture_commit": "6c9c80d5e7c5d1ef2e79b8b050481cc4085776c7",
+  "repair_matrix_fixture_commit": "c7509461da2e0740f4da0a6d737a926a984afdb4",
+  "first_milestone_workflow_commit": "aeb28b88439960e1ee122976829f7f809926b951",
+  "qa_overlay": "Additional pytest selectors/fixtures only. The validation-only combined tree was published for reproducibility. Integration and acceptance ownership remain separate.",
+  "combined_product_diff_vs_develop": [
+    "apps/api/agentic_company/call_context.py",
+    "apps/api/agentic_company/chat_run_preparation.py",
+    "apps/api/agentic_company/native_continuations.py"
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "sha": "0ef9934dd7acb22d64ab78d2839b4c839901c499",
+  "id": 47657976632,
+  "jobs": [
+    {
+      "id": 146111877425,
+      "name": "Clean Local installation",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install and seed synthetic data",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the private database role copy",
+          "conclusion": "success"
+        },
+        {
+          "name": "Report service state",
+          "conclusion": "success"
+        },
+        {
+          "name": "Remove disposable services and data",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 146111879330,
+      "name": "Isolated private-server recovery",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rehearse restricted-role backup, recovery and capacity",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain the sanitized recovery receipt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 146111879453,
+      "name": "API and script tests",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/check_public_language.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install -e './apps/api[dev]' pytest-xdist",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pytest -q -n 4 apps/api/tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pytest -q scripts/tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run make check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 146111906556,
+      "name": "Web tests and build",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --no-audit --no-fund",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 146111908912,
+      "name": "Production React browser fixture",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set browser evidence directory",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set Local journey evidence directory",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record checkout provenance before dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build the production frontend",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Playwright and Chromium",
+          "conclusion": "success"
+        },
+        {
+          "name": "Capture read-only production routes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the disposable Local API dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Capture persisted manual work and the native conversation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain synthetic screenshots and result manifest",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain Local API journey evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 146111927813,
+      "name": "Isolated PostgreSQL process roles",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install -e './apps/api[dev]'",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/ci_postgres_roles.py --report \"$RUNNER_TEMP/postgres-roles.json\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain sanitized role evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15991660389,
+      "name": "workspace-recovery-0ef9934dd7acb22d64ab78d2839b4c839901c499-1",
+      "digest": "sha256:f4ca60d706180a4fd4e8fb958c20eea4d257628637d11dd431ab8e1d3cf84815",
+      "expired": false
+    },
+    {
+      "id": 15991400999,
+      "name": "postgres-roles-0ef9934dd7acb22d64ab78d2839b4c839901c499-1",
+      "digest": "sha256:a7de699171ab9b0de3df6c0ef83f150be9de2d889fb85664bf395d35f089f96f",
+      "expired": false
+    },
+    {
+      "id": 15991386684,
+      "name": "private-server-recovery-0ef9934dd7acb22d64ab78d2839b4c839901c499-1",
+      "digest": "sha256:80c456cdc90f2c18f8b854e43626890f9e3de077921358376427e2d137eeb0f9",
+      "expired": false
+    },
+    {
+      "id": 15991346569,
+      "name": "workspace-local-journeys-0ef9934dd7acb22d64ab78d2839b4c839901c499-1",
+      "digest": "sha256:1de597fe5b6fbcc40428f544d0b489d10bf6674042a08faa14e67c4c158c62c2",
+      "expired": false
+    }
+  ],
+  "logs": [
+    {
+      "id": 146111877425,
+      "selected": [
+        "2026-12-06T14:07:48.3091950Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-06T14:09:02.9369906Z 4 passed in 1.30s"
+      ]
+    },
+    {
+      "id": 146111879330,
+      "selected": [
+        "2026-12-06T13:57:40.6671340Z [command]/usr/bin/git log -1 --format=%H"
+      ]
+    },
+    {
+      "id": 146111879453,
+      "selected": [
+        "2026-12-06T13:57:45.2466025Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-06T14:03:31.3177492Z 1099 passed, 178 skipped in 327.04s (0:05:27)",
+        "2026-12-06T14:04:09.5882566Z 300 passed, 1 skipped, 98 subtests passed in 37.20s"
+      ]
+    },
+    {
+      "id": 146111906556,
+      "selected": [
+        "2026-12-06T13:57:40.8964277Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-06T13:57:52.9340910Z ℹ tests 139"
+      ]
+    },
+    {
+      "id": 146111908912,
+      "selected": [
+        "2026-12-06T13:57:42.3564760Z [command]/usr/bin/git log -1 --format=%H"
+      ]
+    },
+    {
+      "id": 146111927813,
+      "selected": [
+        "2026-12-06T13:57:39.6057454Z [command]/usr/bin/git log -1 --format=%H"
+      ]
+    }
+  ]
+}

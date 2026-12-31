@@ -1,0 +1,44 @@
+{
+  "group": "base-sqlite-newly-ready",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 21.132,
+  "counts": {
+    "passed": 4
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-sqlite-newly-ready.xml",
+    "-o",
+    "pythonpath=/tmp/agentic-m2-evidence-base/apps/api /tmp/agentic-m2-evidence-base/apps/api/tests",
+    "/tmp/agentic-112-receipt/docs/acceptance/m2-checkpoint-20261206/fixtures/test_newly_ready.py"
+  ],
+  "cases": [
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_newly_ready.py::test_mission_draft_revision_is_scoped_and_preserves_original_request",
+      "outcome": "passed",
+      "seconds": 3.532
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_newly_ready.py::test_failed_replacement_preserves_published_source_and_cancelled_claim_stays_closed",
+      "outcome": "passed",
+      "seconds": 4.077
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_newly_ready.py::test_agent_diff_and_dependency_metadata_require_current_workspace_membership",
+      "outcome": "passed",
+      "seconds": 3.28
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_newly_ready.py::test_two_skill_revisions_diff_and_current_dependency_resolution",
+      "outcome": "passed",
+      "seconds": 3.978
+    }
+  ]
+}

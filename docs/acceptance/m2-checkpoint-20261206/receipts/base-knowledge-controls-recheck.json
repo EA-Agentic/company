@@ -1,0 +1,32 @@
+{
+  "group": "base-knowledge-controls-recheck",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 42.922,
+  "counts": {
+    "passed": 2
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-knowledge-controls-recheck.xml",
+    "/tmp/agentic-112-receipt/docs/acceptance/m2-checkpoint-20261206/fixtures/test_knowledge_mechanics.py"
+  ],
+  "cases": [
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_knowledge_mechanics.py::test_no_executed_query_cannot_pass",
+      "outcome": "passed",
+      "seconds": 22.625
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_knowledge_mechanics.py::test_wrong_answer_key_cannot_change_retrieved_documents",
+      "outcome": "passed",
+      "seconds": 15.606
+    }
+  ]
+}

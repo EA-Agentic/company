@@ -1,0 +1,63 @@
+{
+  "group": "postgres-lineage-fences",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 55.926,
+  "counts": {
+    "passed": 8
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/postgres-lineage-fences.xml",
+    "apps/api/tests/test_m2_lineage_admission.py::test_worker_denies_changed_lineage_before_transport",
+    "apps/api/tests/test_m2_lineage_admission.py::test_admission_denial_has_no_child_or_second_reservation"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_m2_lineage_admission.py::test_worker_denies_changed_lineage_before_transport[turn-key]",
+      "outcome": "passed",
+      "seconds": 7.228
+    },
+    {
+      "node": "apps/api/tests/test_m2_lineage_admission.py::test_worker_denies_changed_lineage_before_transport[foreign-conversation]",
+      "outcome": "passed",
+      "seconds": 6.241
+    },
+    {
+      "node": "apps/api/tests/test_m2_lineage_admission.py::test_worker_denies_changed_lineage_before_transport[foreign-owner]",
+      "outcome": "passed",
+      "seconds": 6.11
+    },
+    {
+      "node": "apps/api/tests/test_m2_lineage_admission.py::test_worker_denies_changed_lineage_before_transport[foreign-agent]",
+      "outcome": "passed",
+      "seconds": 6.535
+    },
+    {
+      "node": "apps/api/tests/test_m2_lineage_admission.py::test_worker_denies_changed_lineage_before_transport[second-child]",
+      "outcome": "passed",
+      "seconds": 6.241
+    },
+    {
+      "node": "apps/api/tests/test_m2_lineage_admission.py::test_admission_denial_has_no_child_or_second_reservation[parent-call]",
+      "outcome": "passed",
+      "seconds": 5.409
+    },
+    {
+      "node": "apps/api/tests/test_m2_lineage_admission.py::test_admission_denial_has_no_child_or_second_reservation[missing-receipt]",
+      "outcome": "passed",
+      "seconds": 5.045
+    },
+    {
+      "node": "apps/api/tests/test_m2_lineage_admission.py::test_admission_denial_has_no_child_or_second_reservation[unknown-call]",
+      "outcome": "passed",
+      "seconds": 5.807
+    }
+  ]
+}

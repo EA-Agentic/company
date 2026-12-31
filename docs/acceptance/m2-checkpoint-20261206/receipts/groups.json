@@ -1,0 +1,469 @@
+[
+  {
+    "group": "base-A02-scope",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 276.073,
+    "counts": {
+      "passed": 10
+    }
+  },
+  {
+    "group": "base-A02-unit",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 2.901,
+    "counts": {
+      "passed": 11
+    }
+  },
+  {
+    "group": "base-KNW01",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 107.855,
+    "counts": {
+      "passed": 6
+    }
+  },
+  {
+    "group": "base-contention-regression",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 44.691,
+    "counts": {
+      "passed": 1
+    }
+  },
+  {
+    "group": "base-identity-boundaries",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 39.026,
+    "counts": {
+      "passed": 11
+    }
+  },
+  {
+    "group": "base-identity-version",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 182.729,
+    "counts": {
+      "passed": 23
+    }
+  },
+  {
+    "group": "base-knowledge-controls-recheck",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 42.922,
+    "counts": {
+      "passed": 2
+    }
+  },
+  {
+    "group": "base-mission-revision",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 93.871,
+    "counts": {
+      "passed": 10,
+      "skipped": 1
+    }
+  },
+  {
+    "group": "base-operations",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 203.003,
+    "counts": {
+      "passed": 61
+    }
+  },
+  {
+    "group": "base-plan",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 0.76,
+    "counts": {
+      "passed": 43
+    }
+  },
+  {
+    "group": "base-postgres-0119",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 9.06,
+    "counts": {
+      "passed": 1
+    }
+  },
+  {
+    "group": "base-postgres-identity-mapping",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 10.616,
+    "counts": {
+      "passed": 2
+    }
+  },
+  {
+    "group": "base-postgres-live-and-history",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 25.129,
+    "counts": {
+      "passed": 7
+    }
+  },
+  {
+    "group": "base-postgres-newly-ready",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 18.928,
+    "counts": {
+      "passed": 4
+    }
+  },
+  {
+    "group": "base-postgres-repo-and-lease",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 16.862,
+    "counts": {
+      "passed": 3
+    }
+  },
+  {
+    "group": "base-sqlite-0119",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 8.407,
+    "counts": {
+      "passed": 1
+    }
+  },
+  {
+    "group": "base-sqlite-identity-mapping",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 11.552,
+    "counts": {
+      "passed": 2
+    }
+  },
+  {
+    "group": "base-sqlite-live-and-history",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 28.424,
+    "counts": {
+      "passed": 7
+    }
+  },
+  {
+    "group": "base-sqlite-newly-ready",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 0,
+    "seconds": 21.132,
+    "counts": {
+      "passed": 4
+    }
+  },
+  {
+    "group": "base-sqlite-repo-and-lease",
+    "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+    "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+    "exit_code": 1,
+    "seconds": 56.184,
+    "counts": {
+      "failure": 1,
+      "passed": 2
+    }
+  },
+  {
+    "group": "integrated-foundation",
+    "source_sha": "0ef9934dd7acb22d64ab78d2839b4c839901c499",
+    "source_tree": "a8f3516ac73438a3986f0d894df29e79d01d5c04",
+    "exit_code": 0,
+    "seconds": 9.18,
+    "counts": {
+      "passed": 57
+    }
+  },
+  {
+    "group": "integrated-managed-identity",
+    "source_sha": "0ef9934dd7acb22d64ab78d2839b4c839901c499",
+    "source_tree": "a8f3516ac73438a3986f0d894df29e79d01d5c04",
+    "exit_code": 0,
+    "seconds": 1.714,
+    "counts": {
+      "passed": 18,
+      "skipped": 1
+    }
+  },
+  {
+    "group": "integrated-postgres-commit-replay",
+    "source_sha": "0ef9934dd7acb22d64ab78d2839b4c839901c499",
+    "source_tree": "a8f3516ac73438a3986f0d894df29e79d01d5c04",
+    "exit_code": 0,
+    "seconds": 11.694,
+    "counts": {
+      "passed": 1
+    }
+  },
+  {
+    "group": "integrated-sqlite-commit-replay",
+    "source_sha": "0ef9934dd7acb22d64ab78d2839b4c839901c499",
+    "source_tree": "a8f3516ac73438a3986f0d894df29e79d01d5c04",
+    "exit_code": 1,
+    "seconds": 11.985,
+    "counts": {
+      "failure": 1
+    }
+  },
+  {
+    "group": "postgres-RUN-02",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 118.486,
+    "counts": {
+      "passed": 10
+    }
+  },
+  {
+    "group": "postgres-RUN-03",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 27.415,
+    "counts": {
+      "passed": 3
+    }
+  },
+  {
+    "group": "postgres-RUN-04",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 32.846,
+    "counts": {
+      "passed": 5
+    }
+  },
+  {
+    "group": "postgres-RUN-05",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 37.016,
+    "counts": {
+      "passed": 3
+    }
+  },
+  {
+    "group": "postgres-RUN-06",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 1,
+    "seconds": 195.345,
+    "counts": {
+      "passed": 18,
+      "failure": 3
+    }
+  },
+  {
+    "group": "postgres-checkpoint-recheck",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 29.741,
+    "counts": {
+      "passed": 3
+    }
+  },
+  {
+    "group": "postgres-checkpoint-worker",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 15.554,
+    "counts": {
+      "passed": 1
+    }
+  },
+  {
+    "group": "postgres-lineage-fences",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 55.926,
+    "counts": {
+      "passed": 8
+    }
+  },
+  {
+    "group": "postgres-policy-interleave",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 11.309,
+    "counts": {
+      "passed": 1
+    }
+  },
+  {
+    "group": "postgres-previous",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 57.498,
+    "counts": {
+      "passed": 9
+    }
+  },
+  {
+    "group": "postgres-stop-interleave",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 38.097,
+    "counts": {
+      "passed": 6
+    }
+  },
+  {
+    "group": "qa-dispatcher-role-fixture",
+    "source_sha": "aeb28b88439960e1ee122976829f7f809926b951",
+    "source_tree": "b919a86506097d789a39627596e79058872bafd4",
+    "exit_code": 0,
+    "seconds": 1.086,
+    "counts": {
+      "passed": 28
+    }
+  },
+  {
+    "group": "sqlite-RUN-02",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 184.065,
+    "counts": {
+      "passed": 18
+    }
+  },
+  {
+    "group": "sqlite-RUN-03",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 1,
+    "seconds": 80.331,
+    "counts": {
+      "passed": 41,
+      "failure": 1,
+      "skipped": 1
+    }
+  },
+  {
+    "group": "sqlite-RUN-04",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 103.016,
+    "counts": {
+      "passed": 10
+    }
+  },
+  {
+    "group": "sqlite-RUN-05",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 182.941,
+    "counts": {
+      "passed": 30
+    }
+  },
+  {
+    "group": "sqlite-RUN-06",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 1,
+    "seconds": 503.216,
+    "counts": {
+      "passed": 18,
+      "failure": 3
+    }
+  },
+  {
+    "group": "sqlite-checkpoint-recheck",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 21.42,
+    "counts": {
+      "passed": 3
+    }
+  },
+  {
+    "group": "sqlite-checkpoint-worker",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 34.211,
+    "counts": {
+      "passed": 1
+    }
+  },
+  {
+    "group": "sqlite-lineage-fences",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 77.541,
+    "counts": {
+      "passed": 8
+    }
+  },
+  {
+    "group": "sqlite-policy-interleave",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 11.003,
+    "counts": {
+      "passed": 1
+    }
+  },
+  {
+    "group": "sqlite-stop-interleave",
+    "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+    "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+    "exit_code": 0,
+    "seconds": 31.274,
+    "counts": {
+      "passed": 6
+    }
+  }
+]

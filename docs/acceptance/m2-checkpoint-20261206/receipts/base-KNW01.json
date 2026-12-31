@@ -1,0 +1,53 @@
+{
+  "group": "base-KNW01",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 0,
+  "seconds": 107.855,
+  "counts": {
+    "passed": 6
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-KNW01.xml",
+    "scripts/tests/test_knowledge_benchmark.py",
+    "apps/api/tests/test_knowledge_citations.py"
+  ],
+  "cases": [
+    {
+      "node": "scripts/tests/test_knowledge_benchmark.py::test_fixed_lexical_dataset_covers_scope_revision_revoke_and_no_answer",
+      "outcome": "passed",
+      "seconds": 29.36
+    },
+    {
+      "node": "scripts/tests/test_knowledge_benchmark.py::test_benchmark_detects_a_wrong_expected_source",
+      "outcome": "passed",
+      "seconds": 6.197
+    },
+    {
+      "node": "scripts/tests/test_knowledge_benchmark.py::test_local_corpus_measurement_uses_real_file_hashes_and_workspace_scope",
+      "outcome": "passed",
+      "seconds": 5.734
+    },
+    {
+      "node": "scripts/tests/test_knowledge_benchmark.py::test_local_corpus_reader_rejects_final_symlink",
+      "outcome": "passed",
+      "seconds": 0.002
+    },
+    {
+      "node": "apps/api/tests/test_knowledge_citations.py::test_citation_verifies_exact_current_quote_and_rejects_stale_or_false",
+      "outcome": "passed",
+      "seconds": 40.33
+    },
+    {
+      "node": "apps/api/tests/test_knowledge_citations.py::test_citation_acl_and_corrupt_revision",
+      "outcome": "passed",
+      "seconds": 11.929
+    }
+  ]
+}

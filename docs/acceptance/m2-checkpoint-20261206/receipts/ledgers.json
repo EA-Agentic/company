@@ -1,0 +1,177 @@
+{
+  "develop_sha": "0ef9934dd7acb22d64ab78d2839b4c839901c499",
+  "merged": [
+    {
+      "id": "M0",
+      "title": "Foundation",
+      "done": 10,
+      "total": 14,
+      "percent": 71.4
+    },
+    {
+      "id": "M1",
+      "title": "Workspace UX",
+      "done": 3,
+      "total": 11,
+      "percent": 27.3
+    },
+    {
+      "id": "M2",
+      "title": "Verified Execution",
+      "done": 4,
+      "total": 36,
+      "percent": 11.1
+    },
+    {
+      "id": "M3",
+      "title": "Team & Identity",
+      "done": 2,
+      "total": 19,
+      "percent": 10.5
+    },
+    {
+      "id": "M4",
+      "title": "Automation",
+      "done": 0,
+      "total": 15,
+      "percent": 0.0
+    },
+    {
+      "id": "M5",
+      "title": "Workspace GitOps",
+      "done": 0,
+      "total": 18,
+      "percent": 0.0
+    },
+    {
+      "id": "M6",
+      "title": "Protocols & Ecosystem",
+      "done": 0,
+      "total": 18,
+      "percent": 0.0
+    },
+    {
+      "id": "M7",
+      "title": "Evaluation & Memory",
+      "done": 0,
+      "total": 12,
+      "percent": 0.0
+    },
+    {
+      "id": "M8",
+      "title": "Production Readiness",
+      "done": 4,
+      "total": 23,
+      "percent": 17.4
+    },
+    {
+      "id": "M9",
+      "title": "Release & Adoption",
+      "done": 0,
+      "total": 5,
+      "percent": 0.0
+    }
+  ],
+  "proposed": [
+    {
+      "id": "M0",
+      "title": "Foundation",
+      "done": 12,
+      "total": 14,
+      "percent": 85.7
+    },
+    {
+      "id": "M1",
+      "title": "Workspace UX",
+      "done": 3,
+      "total": 11,
+      "percent": 27.3
+    },
+    {
+      "id": "M2",
+      "title": "Verified Execution",
+      "done": 4,
+      "total": 36,
+      "percent": 11.1
+    },
+    {
+      "id": "M3",
+      "title": "Team & Identity",
+      "done": 5,
+      "total": 19,
+      "percent": 26.3
+    },
+    {
+      "id": "M4",
+      "title": "Automation",
+      "done": 0,
+      "total": 15,
+      "percent": 0.0
+    },
+    {
+      "id": "M5",
+      "title": "Workspace GitOps",
+      "done": 3,
+      "total": 18,
+      "percent": 16.7
+    },
+    {
+      "id": "M6",
+      "title": "Protocols & Ecosystem",
+      "done": 0,
+      "total": 18,
+      "percent": 0.0
+    },
+    {
+      "id": "M7",
+      "title": "Evaluation & Memory",
+      "done": 0,
+      "total": 12,
+      "percent": 0.0
+    },
+    {
+      "id": "M8",
+      "title": "Production Readiness",
+      "done": 4,
+      "total": 23,
+      "percent": 17.4
+    },
+    {
+      "id": "M9",
+      "title": "Release & Adoption",
+      "done": 0,
+      "total": 5,
+      "percent": 0.0
+    }
+  ],
+  "proposed_additions": [
+    "A-02",
+    "E-IDN-01",
+    "E-IDN-02",
+    "E-VER-01",
+    "E-VER-02",
+    "E-VER-03",
+    "GATE-00",
+    "KNW-01"
+  ],
+  "remaining_dependency_ready": [
+    "UX-02",
+    "RUN-02",
+    "KNW-02",
+    "OPS-01",
+    "OPS-02",
+    "OPS-04",
+    "QA-06",
+    "QA-07",
+    "OPS-05",
+    "OPS-09",
+    "QA-08",
+    "E-FND-04",
+    "E-VER-04",
+    "E-IDN-03",
+    "E-VER-05",
+    "A-03"
+  ],
+  "prior_accepted_unchanged": 23,
+  "prior_evidence_prefixes_unchanged": true
+}

@@ -1,0 +1,43 @@
+{
+  "group": "base-sqlite-repo-and-lease",
+  "source_sha": "a221f2e8b33d71bd89ed8f66eada140bcf5b3ac9",
+  "source_tree": "3ed007baf54b24c07a39ec5b2f05f027dc86ac5a",
+  "exit_code": 1,
+  "seconds": 56.184,
+  "counts": {
+    "failure": 1,
+    "passed": 2
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/base-sqlite-repo-and-lease.xml",
+    "-o",
+    "pythonpath=/tmp/agentic-m2-evidence-base/apps/api /tmp/agentic-m2-evidence-base/apps/api/tests",
+    "/tmp/agentic-112-receipt/docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py"
+  ],
+  "cases": [
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py::test_atomic_agent_and_skill_commit_and_branch_compare_and_swap",
+      "outcome": "failure",
+      "seconds": 13.152,
+      "locations": [
+        "docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py:35"
+      ]
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py::test_queued_run_keeps_admission_profile_after_live_edit",
+      "outcome": "passed",
+      "seconds": 15.262
+    },
+    {
+      "node": "docs/acceptance/m2-checkpoint-20261206/fixtures/test_repository_and_lease.py::test_local_managed_block_ends_existing_browser_access_on_next_read",
+      "outcome": "passed",
+      "seconds": 20.993
+    }
+  ]
+}

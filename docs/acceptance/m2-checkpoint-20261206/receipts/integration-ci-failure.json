@@ -1,0 +1,11 @@
+{
+  "run": 47656261444,
+  "job": 146103277987,
+  "sha": "d726e802345cb80932455506ddafd572d0efff84",
+  "failures": [
+    "E               RuntimeError: Database role privileges do not match process policy",
+    "FAILED apps/api/tests/test_database_process_role.py::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_dispatcher] - RuntimeError: Database role privileges do not match ",
+    "1 failed, 1098 passed, 178 skipped in 490.20s (0:08:10)"
+  ],
+  "qa_fix": "9177d61b984bcdcf45edd9e66473eae39ec165a2"
+}

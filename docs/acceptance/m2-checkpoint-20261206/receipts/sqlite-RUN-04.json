@@ -1,0 +1,73 @@
+{
+  "group": "sqlite-RUN-04",
+  "source_sha": "190ba2796c99610b04fa9c418f11891467dda3e6",
+  "source_tree": "167f89aba228956de8e03bf5923d0063caaf1012",
+  "exit_code": 0,
+  "seconds": 103.016,
+  "counts": {
+    "passed": 10
+  },
+  "command": [
+    "/tmp/m2-112-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--disable-warnings",
+    "--tb=short",
+    "--junitxml=/tmp/m2-112-logs/sqlite-RUN-04.xml",
+    "apps/api/tests/test_m2_decision_acceptance.py",
+    "apps/api/tests/test_model_run_results.py"
+  ],
+  "cases": [
+    {
+      "node": "apps/api/tests/test_m2_decision_acceptance.py::test_decision_visibility[malformed]",
+      "outcome": "passed",
+      "seconds": 6.926
+    },
+    {
+      "node": "apps/api/tests/test_m2_decision_acceptance.py::test_decision_visibility[unknown-output]",
+      "outcome": "passed",
+      "seconds": 15.582
+    },
+    {
+      "node": "apps/api/tests/test_m2_decision_acceptance.py::test_decision_visibility[unrecorded-tool]",
+      "outcome": "passed",
+      "seconds": 17.855
+    },
+    {
+      "node": "apps/api/tests/test_m2_decision_acceptance.py::test_decision_visibility[ordinary]",
+      "outcome": "passed",
+      "seconds": 21.696
+    },
+    {
+      "node": "apps/api/tests/test_m2_decision_acceptance.py::test_input_origin_and_repeat_limit",
+      "outcome": "passed",
+      "seconds": 5.205
+    },
+    {
+      "node": "apps/api/tests/test_model_run_results.py::test_priced_response_pins_rate_and_settles_once_with_private_reply",
+      "outcome": "passed",
+      "seconds": 3.238
+    },
+    {
+      "node": "apps/api/tests/test_model_run_results.py::test_known_usage_can_settle_a_priced_run_without_a_conversation",
+      "outcome": "passed",
+      "seconds": 3.686
+    },
+    {
+      "node": "apps/api/tests/test_model_run_results.py::test_missing_usage_never_releases_reservation_or_claims_success",
+      "outcome": "passed",
+      "seconds": 4.241
+    },
+    {
+      "node": "apps/api/tests/test_model_run_results.py::test_usage_migration_rejects_downgrade_with_private_response",
+      "outcome": "passed",
+      "seconds": 13.867
+    },
+    {
+      "node": "apps/api/tests/test_model_run_results.py::test_two_step_reservation_rounds_each_possible_provider_call",
+      "outcome": "passed",
+      "seconds": 3.335
+    }
+  ]
+}
